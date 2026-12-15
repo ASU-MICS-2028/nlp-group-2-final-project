@@ -26,3 +26,12 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
+Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
+blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
+gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guidelines caught five that were off
+(for example amoxicillin is 7 days, not 5, and typhoid needs 10 to 14 days of ciprofloxacin), so we fixed them and
+wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
+then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
+sentence nobody said), so we can measure how many mistakes the grounding check really catches.
