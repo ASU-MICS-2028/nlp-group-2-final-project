@@ -5,3 +5,4 @@ One row per meaningful AI-assisted task, as in Prosit 3.
 | Date | Who | Task (PLAN ID) | Tool | What the AI did | What we checked |
 |---|---|---|---|---|---|
 | 2026-12-15 | Elise | P0.1 | Claude | Drafted the initial docs (README, PLAN, proposal, architecture, ADR proposals, ethics) from the brief, our Prosit 3 repo and a literature search | Team to review in the P0.3 spike; ADRs stay "proposed" until accepted |
+| 2026-12-15 | Nana | N3 (script checker) | Claude | Wrote src/notes/scripts.py (checks each consultation script and lists problems in plain English) and tests/test_scripts.py (16 tests); ran the whole suite for the first time in this repo | Ran pytest: 96 passed, 10 skipped (evidence/n3-check-scripts-pytest.txt); checker says c01 is ok. Caught and fixed one wrong test the AI wrote |
