@@ -26,3 +26,12 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Kobina (Evaluation) · Breaking transcripts on purpose
+For the WER curve we need notes written from transcripts with 5%, 10%, 20% ... errors, but we have no audio at those
+levels. So we wrote an error injector that damages the correct script turns to a chosen WER. We first wanted to copy
+the error pattern of Whisper in Prosit 3, but when we looked closely most of those errors were glued words in the
+dataset's references and dictated punctuation, not mishearings, so we used a simple stated mix instead and will swap
+in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
+out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
+the thing you meant to create.
