@@ -34,3 +34,10 @@ it on our own planted-error notes, and it failed in an instructive way: it never
 "cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
 if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
 wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
+
+### 2026-12-15 · Kobina (Evaluation) · How sure were we in Prosit 3?
+We built the V2 fairness table: WER per accent with confidence intervals, the gap between the best and worst accent,
+and a paired test between two systems. To test it we ran it on our Prosit 3 results. It reproduced our old numbers
+exactly, which was reassuring, and then showed what we never reported: on 20 clips, Whisper's 0.31 WER could easily
+have been anywhere between about 0.20 and 0.46. That is why E1 needs many more clips per accent, and why every number
+in this report will carry an interval.

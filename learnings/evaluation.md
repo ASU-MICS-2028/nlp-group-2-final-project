@@ -19,6 +19,11 @@ Owner: Opei   Backup: Nana
   term list. On correct reference notes 3 of 84 sentences are wrongly marked, all paraphrases ("not controlled"
   for "uncontrolled", "SP" for the full drug name, "vomiting blood" for "bleeding signs").
   Evidence: evidence/v1-note-metrics-validation.txt.
+- 2026-12-15 · V2 fairness table tool (`src/evaluation/fairness.py`): for one or two ASR runs on the same clips, WER,
+  CER and drug recall per accent with 95% intervals, the best-to-worst gap, seen vs held-out accents, and a paired
+  test between the runs (overall and per accent). Dry run on Prosit 3's 20 clips reproduces our old numbers exactly
+  (Whisper 0.3065, RNN 1.0217) and shows something we never reported: on 20 clips the Whisper WER interval is
+  [0.196, 0.461], so a single 20-clip WER is very uncertain (evidence/v2-fairness-dryrun-prosit3.md).
 - Honest limit: the rules were tuned on the same 10 scripts they are checked on, so the numbers above are a sanity
   check, not an unbiased accuracy. V3 therefore includes a hand check of the evaluator on real LLM notes (PLAN.md).
 
@@ -27,6 +32,7 @@ Owner: Opei   Backup: Nana
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
   (evidence/v1-pytest.txt: 37 passed; whole suite 126 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
+- `python -m pytest tests/test_fairness.py` (5 tests); `python -m evaluation.fairness --run A=a.csv --run B=b.csv --heldout x,y`
 
 ## Glossary (every technical term in one line)
 - CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
