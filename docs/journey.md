@@ -15,3 +15,14 @@ We looked at extending each of our three Prosits. After a team vote we chose opt
 patient, whether they speak accented English or Twi. It builds on Prosit 3, where we measured Whisper-small on
 AfriSpeech but did not finish fine-tuning or the per-accent comparison, so those became Phase 1. We started a new repo
 instead of reusing the Prosit 3 one, because that repo is linked from an already graded report.
+
+### 2026-12-15 · Perfect (English ASR) · Starting point and a two-day reset
+Our starting point is the lecturer's feedback on Prosit 3: comparing Whisper-small with our own RNN on 20 clips was not
+apples to apples, and Group 1 fine-tuned Whisper, which we left open. So this project asks
+whether fine-tuning Whisper on Ghanaian speech helps, and whether that shows up as fewer lost or invented facts in a
+clinical note. We then found that our plan was written for seven weeks, but the real deadline is the morning of 18
+December. We reset PLAN.md to a day-by-day schedule, cut the extras (language detection, translate-first route,
+accent-balanced training, volunteer recordings) and added a Twi fallback: if the Twi data cannot be downloaded by the
+morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
+into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
+Lesson: write the deadline into the plan on day 1.
