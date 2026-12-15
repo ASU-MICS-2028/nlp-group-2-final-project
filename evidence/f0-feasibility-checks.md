@@ -40,6 +40,23 @@ Treat every line as "reported, check it" until someone opens the source and writ
 - Still not seen: size of the Akan file inside `Transcribed data`, whether download needs a login, Akan variety
   (Asante / Akuapem / Fante), audio format and sample rate.
 
+### Check 1 update 3 (2026-12-15, Elise expanded `Transcribed data`; screenshot read by AI)
+- `Transcribed data` holds one zip per language plus the images:
+  | File | Size | MD5 (as shown on the page) |
+  |---|---|---|
+  | **Akan.zip** | **7.13 GB** | a5eb315db0cbc5a92995956c08d61c71 |
+  | Dagaare.zip | 5.41 GB | 29ca277779fa1b9d4b2972197a74719a |
+  | Dagbani.zip | 5.19 GB | 9827a2e15d1aab81c6335b948a900480 |
+  | Ewe.zip | 5.28 GB | 7cefd029bbec8a8c64f51b406a7f8dc1 |
+  | Ikposo.zip | 5.44 GB | dd73e2736a4aa651e94fd1c0eb1fccb6 |
+  | images.zip | 178.94 MB | 83b012f84d51478113efdb997a2d4073 |
+- We need only **Akan.zip (7.13 GB)**. Zip plus unzipped copy is roughly 15 GB, which should fit a free Colab disk
+  (inference, not measured). After download, check the MD5 above before using the file.
+- Each file has its own download button; whether it asks for a login is still unconfirmed (first download attempt
+  will tell).
+- Status: **likely GO for Twi** (licence recorded, Akan downloadable as one 7.13 GB file). Final GO once the download
+  works and the MD5 matches. Variety, format and sample rate: read from the first files.
+
 ## Check 2: does LoRA fine-tuning of Whisper fit a free Colab T4 (16 GB)?
 - Source: Hugging Face PEFT guide "int8 training for automatic speech recognition" (official docs).
 - Reported there: LoRA on whisper-large-v2 in under 8 GB on a T4; full fine-tuning runs out of memory.
