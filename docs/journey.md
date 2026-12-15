@@ -26,3 +26,12 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Opei (Evaluation) · A list of the words that matter most
+Word error rate counts every word the same, but in a clinic a wrong drug name is far worse than a wrong "the". So we
+want a second score: how many medical words the speech model gets right. For that the code needs a list of which words
+are medical. There was no ready list, so we built one: the drugs and conditions from our first script, the rare,
+clinical-looking words in all 5,051 clinical sentences of AfriSpeech's dev and test splits, and common Ghanaian drugs
+and conditions. The mined words had a lot of junk (typos, words glued together, general biology words), which we took
+out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
+pick are covered. We left the train split out on purpose, because test clips must never come from training data.
