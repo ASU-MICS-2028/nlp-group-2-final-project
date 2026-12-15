@@ -32,7 +32,9 @@ The three tests for "sentence S contains fact F" (all must pass):
    because a safety-net instruction talks about the future, not about now.
 
 Two words are the same if they are equal, or both have 5+ letters and share the first STEM_LETTERS (5) letters
-("worse"/"worsen", "vomited"/"vomiting"). A few clinical abbreviations are expanded first (ABBREVIATIONS).
+("worse"/"worsen", "vomited"/"vomiting"). Before that, a few clinical abbreviations are expanded (ABBREVIATIONS),
+everyday phrases are mapped to note wording (PHRASES: "twice a day" -> "twice daily", "percent" -> "%"), and number
+words become digits (NUMBER_WORDS: "four" -> "4"), because doctors say "four tablets" and notes write "4 tablets".
 
 Worked example (c01): fact f11 = "4 tablets twice daily for 3 days"
   S = "Artemether-lumefantrine, 4 tablets twice daily for 3 days."  -> anchors 4, 3, tablets present;
@@ -83,17 +85,40 @@ ABBREVIATIONS = {
     "hrs": "hours",
 }
 
+NUMBER_WORDS = {
+    "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8",
+    "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "fourteen": "14", "fifteen": "15", "twenty": "20",
+    "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100",
+}
+# Same meaning, different words, common in consultations and notes. Applied before tokenising, longest first.
+PHRASES = {
+    "three times a day": "three times daily",
+    "twice a day": "twice daily",
+    "once a day": "once daily",
+    "times a day": "times daily",
+    "a day": "daily",
+    "per day": "daily",
+    "every day": "daily",
+    "percent": "%",
+    "oxygen saturation": "spo2",
+}
+
 _TOKEN = re.compile(r"\d+(?:\.\d+)?|[^\W\d_]+(?:'[^\W\d_]+)?|[.,;:!?]")
 _ABBREV = re.compile(r"\b(" + "|".join(ABBREVIATIONS) + r")\b")
+_PHRASE = re.compile(r"\b(" + "|".join(sorted(PHRASES, key=len, reverse=True)) + r")(?!\w)")
+_NUMBER_WORD = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")\b")
 
 
 def tokens(text: str) -> list[str]:
     """Lower-case tokens: numbers (decimals kept: "38.9"), words, and the punctuation that ends a negation's reach.
 
-    "5mg" becomes "5", "mg"; "168/100" becomes "168", "100"; "BP" becomes "blood", "pressure".
+    "5mg" becomes "5", "mg"; "168/100" becomes "168", "100"; "BP" becomes "blood", "pressure";
+    "four tablets twice a day" becomes "4", "tablets", "twice", "daily".
     """
     text = unicodedata.normalize("NFC", text).lower()
     text = _ABBREV.sub(lambda m: ABBREVIATIONS[m.group(1)], text)
+    text = _PHRASE.sub(lambda m: PHRASES[m.group(1)], text)
+    text = _NUMBER_WORD.sub(lambda m: NUMBER_WORDS[m.group(1)], text)
     return _TOKEN.findall(text)
 
 

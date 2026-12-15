@@ -1,0 +1,19 @@
+# Command: python -m evaluation.run_x3 survival --scripts <c01-c10> --transcripts <runs/x3> --terms <medical_terms.csv>
+# Transcripts: the 180 from evidence/x3-injector-check.txt (same command and seeds; mix 60/20/20; drug words weighted x3).
+# Inputs identical to PRs #4 (c01 turns/facts), #5 (terms), #6 (c02-c10). Date: 2026-12-15T23:12Z; Linux, Python 3.13.
+# Items = 10 scripts x 3 seeds per level; 95% CI = percentile bootstrap over items, 2000 resamples, seed 42.
+# 'not checkable' = facts a string rule cannot find even in the gold turn: 57 of the 124 facts. 34 come from Twi
+#   turns and 7 from mixed turns (the fact is English, the words spoken are Twi), 16 from English turns where the
+#   doctor paraphrases or the fact is inferred (e.g. 'uncontrolled hypertension' from 'blood pressure 168 over 100').
+#   Counted per item, so 171 = 57 x 3 seeds. Survival is measured on the other 67 facts (201 = 67 x 3) only.
+# This is NOT note quality: it is how many readable gold facts are still in the damaged transcript, a ceiling for
+#   what a note can report without guessing.
+
+target WER | items | facts readable (gold) | still readable | survival [95% CI] | not checkable
+---|---|---|---|---|---
+0.00 | 30 | 201 | 201 | 1.0000 [1.0000, 1.0000] | 171
+0.05 | 30 | 201 | 180 | 0.8955 [0.8601, 0.9297] | 171
+0.10 | 30 | 201 | 158 | 0.7861 [0.7356, 0.8341] | 171
+0.20 | 30 | 201 | 132 | 0.6567 [0.6089, 0.7010] | 171
+0.30 | 30 | 201 | 105 | 0.5224 [0.4575, 0.5867] | 171
+0.40 | 30 | 201 | 82 | 0.4080 [0.3491, 0.4706] | 171

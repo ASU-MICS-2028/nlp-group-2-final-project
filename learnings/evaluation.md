@@ -31,6 +31,12 @@ Owner: Opei   Backup: Nana
   (evidence/x3-injector-check.txt). We first tried to learn the error pattern from Prosit 3's 20 Whisper clips, but
   most of those errors are glued reference words ("loopdiuretic") and dictated punctuation ("full stop"), which a
   spoken consultation does not have, so we did not use them.
+- 2026-12-15 · X3 scoring (`src/evaluation/run_x3.py`) and a first X3 result: how many gold facts can still be read
+  in the damaged transcript at each WER (fact survival). At 10% WER 79% survive [74%, 83%], at 20% 66%, at 40% 41%
+  (evidence/x3-fact-survival.txt). This is a ceiling for the note, not note quality: the note part of the same script
+  runs as soon as N1 writes notes. 57 of 124 facts cannot be checked this way: 41 are spoken in Twi or mixed turns,
+  16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and
+  everyday phrases ("twice a day" -> "twice daily", "percent" -> %); its results on the planted notes did not change.
 
 ## How to check it
 (exact commands or files)
@@ -39,6 +45,8 @@ Owner: Opei   Backup: Nana
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
 - `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 23 passed)
 - `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
+- `python -m evaluation.run_x3 survival --scripts data_scripts/consultations --transcripts runs/x3` (evidence/x3-fact-survival.txt)
+- `python -m pytest tests/test_run_x3.py` (4 tests)
 
 ## Glossary (every technical term in one line)
 - CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
@@ -52,6 +60,7 @@ Owner: Opei   Backup: Nana
 - error injection: damaging a correct transcript on purpose to a known WER, to test what happens downstream.
 - S:D:I mix: the share of substitutions, deletions and insertions among the errors.
 - seed: the number that fixes the random choices, so the same command gives the same damage.
+- fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
 
 Viva practice: pending
 

@@ -1,11 +1,10 @@
 # Command: PYTHONPATH=src python -m evaluation.validate_note_metrics --scripts <c01-c10> --planted <planted_errors.json> --terms <medical_terms.csv>
-# Date: 2026-12-15T22:54Z; branch v1-metrics; Linux, Python 3.13
+# Date: 2026-12-15T23:13Z; branch x3-scoring (re-run after number words and PHRASES were added to the tokeniser); Linux, Python 3.13
 # Inputs: c02-c10 and planted_errors.json byte-identical to PR #6; medical_terms.csv byte-identical to PR #5;
 #   c01 = PR #4's c01 (key facts and reference note identical; only sign-off fields added). Once #4-#6 merge, the
 #   defaults point at the repo copies and the command is just: python -m evaluation.validate_note_metrics
 # Settings were chosen on these same scripts (no held-out set exists yet): read part 1 and 2 as a sanity check,
 #   not as an unbiased accuracy figure.
-
 # V1 note evaluator validation
 # scripts: 10 (c01, c02, c03, c04, c05, c06, c07, c08, c09, c10); planted variants: 47; terms: 1325
 # settings: MIN_COVERAGE=0.6, NEGATION_WINDOW=3, STEM_LETTERS=5
@@ -47,7 +46,7 @@ False marks on true sentences: 3/84 = 0.036 (part 1)
  recall drop is expected to be 0.)
 
 ## 3. Negative control: note of script A scored against the facts of script B
-pairs: 90; mean fact recall 0.021; highest 0.286 (note c01 vs facts c05)
+pairs: 90; mean fact recall 0.022; highest 0.286 (note c01 vs facts c05)
     'found' f02: 'fever'
     'found' f12: 'paracetamol'
     'found' f13: '1 g every 8 hours as needed'
