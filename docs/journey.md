@@ -26,3 +26,10 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Kobina (Evaluation) · A first ethics draft that waits for our numbers
+We drafted the ethical analysis early, so that it argues from our own measurements instead of general worries: the
+accent gap, how many facts survive transcription errors, how many invented sentences the check catches. Where a
+number does not exist yet the draft has a slot that names the evidence file it must come from. Every outside claim
+(the 0.35 vs 0.19 WER gap, Whisper inventing text in about 1% of transcriptions, clinicians following wrong advice
+more often) was checked against the paper before it went in.
