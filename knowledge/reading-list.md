@@ -15,3 +15,5 @@ Starter list found on 2026-12-15 by a web search (venue and abstract seen, full 
 | Yim et al. (2023), ACI-Bench: Ambient Clinical Intelligence Dataset for Benchmarking Automatic Visit Note Generation, Scientific Data 10 (https://pmc.ncbi.nlm.nih.gov/articles/PMC10482860) | note generation task and metrics | sure it exists; not yet read | |
 | Nimo, Olatunji et al. (2025), AfriMed-QA: A Pan-African, Multi-Specialty, Medical QA Benchmark, ACL (https://aclanthology.org/2025.acl-long.96) | LLMs in African medical contexts | sure it exists; not yet read | |
 | Chen et al. (2023), HyPoradise: An Open Baseline for Generative Speech Recognition with LLMs, NeurIPS Datasets & Benchmarks (https://arxiv.org/abs/2309.15701) | optional ASR error correction | sure it exists; not yet read | |
+| Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall | bootstrap 95% intervals (V1, src/evaluation/stats.py) | sure it exists; not yet read | |
+| Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/) | paired bootstrap test for "A beats B" claims (V1) | sure it exists; not yet read | |

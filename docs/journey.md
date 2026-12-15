@@ -26,3 +26,11 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Kobina (Evaluation) · Teaching the evaluator to read "no"
+We wrote the V1 scoring code: character error rate, how many drug names and doses the ASR keeps, and a note
+evaluator that checks a generated note against the gold facts of each script. Before trusting the evaluator we ran
+it on our own planted-error notes, and it failed in an instructive way: it never noticed when "no cough" had become
+"cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
+if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
+wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.

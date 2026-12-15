@@ -5,3 +5,4 @@ One row per meaningful AI-assisted task, as in Prosit 3.
 | Date | Who | Task (PLAN ID) | Tool | What the AI did | What we checked |
 |---|---|---|---|---|---|
 | 2026-12-15 | Elise | P0.1 | Claude | Drafted the initial docs (README, PLAN, proposal, architecture, ADR proposals, ethics) from the brief, our Prosit 3 repo and a literature search | Team to review in the P0.3 spike; ADRs stay "proposed" until accepted |
+| 2026-12-15 | Kobina (Opei) | V1 | Claude | Wrote the V1 metric functions (CER, term/drug/dose recall, note evaluator, flag scores, bootstrap) with 37 hand-worked tests, and the evaluator check on the 10 scripts and 47 planted notes | Hand-worked test values, 37 tests pass (evidence/v1-pytest.txt); evaluator checked on the planted notes (evidence/v1-note-metrics-validation.txt) |
