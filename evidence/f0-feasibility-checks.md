@@ -30,6 +30,16 @@ Treat every line as "reported, check it" until someone opens the source and writ
   (gated or private). Not used.
 - Status: **licence found (conflicting, stricter one applied); download feasibility still OPEN.**
 
+### Check 1 update 2 (2026-12-15, Elise opened the Science Data Bank page in a browser; screenshots read by AI)
+- Page shows: data volume **152.01 GB**, **16 files**, version 7 (updated 2026-02-26), funding Google LLC.
+  152.01 GB matches the DataCite byte count (163,223,691,388 bytes / 1024^3 = 152.01), so both describe the same files.
+- Top-level folders: **`Data`** and **`Transcribed data`** (separate). We only need `Transcribed data` (Akan part).
+- Fig. 1 on the page, **Akan transcribed**: 18,787 files, **104.38 h** (male 10,920 files / 60.67 h; female
+  7,867 files / 43.71 h). Recording places: indoor 9,622, outdoor 8,333, other 501, office 329, car 2.
+  Gender is unbalanced (about 58% male by hours), and most audio is not studio-quality: note both in the report.
+- Still not seen: size of the Akan file inside `Transcribed data`, whether download needs a login, Akan variety
+  (Asante / Akuapem / Fante), audio format and sample rate.
+
 ## Check 2: does LoRA fine-tuning of Whisper fit a free Colab T4 (16 GB)?
 - Source: Hugging Face PEFT guide "int8 training for automatic speech recognition" (official docs).
 - Reported there: LoRA on whisper-large-v2 in under 8 GB on a T4; full fine-tuning runs out of memory.
