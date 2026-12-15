@@ -21,12 +21,24 @@ Owner: Opei   Backup: Nana
   Evidence: evidence/v1-note-metrics-validation.txt.
 - Honest limit: the rules were tuned on the same 10 scripts they are checked on, so the numbers above are a sanity
   check, not an unbiased accuracy. V3 therefore includes a hand check of the evaluator on real LLM notes (PLAN.md).
+- 2026-12-15 · Error injector for the WER curve (V3, X3): `src/evaluation/error_injector.py`. It damages a script's
+  correct turns to a chosen WER (0 to 40%), so N1 can write notes from each level and we can draw note quality
+  against WER. Substitutions change numbers into other numbers (dose errors), change one letter the way Whisper did
+  in Prosit 3 (laxative -> lexative), or swap in another word; drug names are hit 3 times as often. The S:D:I mix is
+  an assumption (60/20/20) until Perfect's E2 output gives a real one (`--mix-from`). What went wrong: the WER
+  alignment sometimes counts two neighbouring edits as one, so the first version came out up to 0.03 below target;
+  it now adds errors until the measured WER reaches the target. All 180 transcripts are within 0.01 of target
+  (evidence/x3-injector-check.txt). We first tried to learn the error pattern from Prosit 3's 20 Whisper clips, but
+  most of those errors are glued reference words ("loopdiuretic") and dictated punctuation ("full stop"), which a
+  spoken consultation does not have, so we did not use them.
 
 ## How to check it
 (exact commands or files)
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
   (evidence/v1-pytest.txt: 37 passed; whole suite 126 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
+- `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 23 passed)
+- `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
 
 ## Glossary (every technical term in one line)
 - CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
@@ -37,6 +49,9 @@ Owner: Opei   Backup: Nana
 - 95% interval: the middle 95% of the bootstrap scores (2.5th to 97.5th percentile).
 - paired bootstrap: both systems scored on the same re-drawn items, so only the systems differ.
 - best-to-worst gap: worst group score minus best group score (e.g. accents), with its own interval.
+- error injection: damaging a correct transcript on purpose to a known WER, to test what happens downstream.
+- S:D:I mix: the share of substitutions, deletions and insertions among the errors.
+- seed: the number that fixes the random choices, so the same command gives the same damage.
 
 Viva practice: pending
 

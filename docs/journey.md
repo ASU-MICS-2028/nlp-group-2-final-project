@@ -34,3 +34,12 @@ it on our own planted-error notes, and it failed in an instructive way: it never
 "cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
 if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
 wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
+
+### 2026-12-15 · Kobina (Evaluation) · Breaking transcripts on purpose
+For the WER curve we need notes written from transcripts with 5%, 10%, 20% ... errors, but we have no audio at those
+levels. So we wrote an error injector that damages the correct script turns to a chosen WER. We first wanted to copy
+the error pattern of Whisper in Prosit 3, but when we looked closely most of those errors were glued words in the
+dataset's references and dictated punctuation, not mishearings, so we used a simple stated mix instead and will swap
+in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
+out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
+the thing you meant to create.
