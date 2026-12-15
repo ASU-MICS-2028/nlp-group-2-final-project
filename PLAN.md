@@ -17,6 +17,9 @@ that day is done. **Cut** = dropped for the 2-day sprint (kept in the tables as 
 | Thu 17 Dec | V2 evaluation table; V3 error propagation (reduced); V5/R4 ethics; R1-R3, R5 drafts; R6 integrator checks; R8 repo check | Per-accent split and English vs Twi table |
 | Fri 18 Dec (morning) | Report PDF with GitHub link on page 1, upload to Canvas | |
 
+**How and why, day by day:** [docs/sprint-plan.md](docs/sprint-plan.md) (proposed 2026-12-15 by Opei, team to
+confirm under P0.2). It holds no status; status stays in this file.
+
 **Twi fallback:** if UGSpeechData is not downloadable (and its licence not read) by the morning of Wed 16 Dec, we
 fine-tune English only, report Twi zero-shot, and say so in the report.
 
@@ -44,6 +47,9 @@ generated from the transcript only" is **proposed, team to confirm** (P0.2).
 
 Rotation rule (kept from Prosit 3): everyone runs the whole pipeline once on 5 consultations and writes one report
 paragraph about a stage they don't own.
+
+Help rule (sprint, 2026-12-15): anyone may work on anyone's task. The owner answers for it and reviews it; the
+helper says so in the team chat first and writes "(X helping Y)" in the PR title. Details: docs/sprint-plan.md.
 
 Cover rule (kept from Prosit 3): if someone can't work, their backup covers. Add a dated cover note here, keep the
 absent person's name in brackets on their rows, and write "(X covering Y)" in the PR title. How we work together:

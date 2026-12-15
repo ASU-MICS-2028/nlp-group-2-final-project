@@ -26,3 +26,11 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Kobina (Evaluation) · A day-by-day sprint plan
+I asked Claude to turn our reset PLAN.md and the five additions we agreed on (modality comparison, WER curve,
+grounding baselines, per-accent results, ablations) into one step-by-step plan with owners and the rubric item each
+step feeds. The first version lived only in a shared doc and drifted from the repo within hours (it still listed the
+scripts as not started), so we moved it into docs/sprint-plan.md and took all status out of it: status stays in
+PLAN.md. We also wrote down that anyone can work on anyone's task, because two days is too short to wait for one
+person. Lesson: a plan outside the repo goes stale fast.
