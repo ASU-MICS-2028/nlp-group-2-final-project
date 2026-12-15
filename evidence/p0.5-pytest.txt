@@ -1,0 +1,113 @@
+# P0.5 pytest run: carried-over Prosit 3 code in the new repo
+# Date: 2026-12-15T12:42Z
+# Commit: 87baeac (main, after PR #1 merge) + requirements.txt with jiwer added
+# Machine: Darwin arm64, Python 3.14.6, fresh venv from requirements.txt
+# Not installed: ffmpeg (7 audio-format tests skip), gradio (1 demo test skips; it is in requirements-model.txt)
+# Command: python -m pytest -v -rs
+
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/claude-501/s/791560217050/scratchpad/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/eliseoyi/Documents/School/Ashesi/Semester 1/Natural Language Processing/nlp-group-2-final-project
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.15.1
+collecting ... collected 90 items
+
+tests/test_app.py::test_good_clip_shows_transcript_and_draft_warning PASSED [  1%]
+tests/test_app.py::test_no_audio_shows_message PASSED                    [  2%]
+tests/test_app.py::test_crashing_model_shows_message PASSED              [  3%]
+tests/test_app.py::test_resample_note_is_shown PASSED                    [  4%]
+tests/test_app.py::test_page_builds_when_gradio_is_installed SKIPPED     [  5%]
+tests/test_audio_checks.py::test_good_16k_mono_passes_unchanged PASSED   [  6%]
+tests/test_audio_checks.py::test_44k_is_downsampled_with_note PASSED     [  7%]
+tests/test_audio_checks.py::test_8k_is_upsampled_with_warning PASSED     [  8%]
+tests/test_audio_checks.py::test_stereo_is_mixed_to_mono PASSED          [ 10%]
+tests/test_audio_checks.py::test_no_file_given[None] PASSED              [ 11%]
+tests/test_audio_checks.py::test_no_file_given[] PASSED                  [ 12%]
+tests/test_audio_checks.py::test_missing_file PASSED                     [ 13%]
+tests/test_audio_checks.py::test_zero_byte_file PASSED                   [ 14%]
+tests/test_audio_checks.py::test_not_audio_file PASSED                   [ 15%]
+tests/test_audio_checks.py::test_valid_header_but_no_frames PASSED       [ 16%]
+tests/test_audio_checks.py::test_too_long PASSED                         [ 17%]
+tests/test_audio_checks.py::test_default_limit_is_60_minutes PASSED      [ 18%]
+tests/test_audio_checks.py::test_bad_limit_setting_falls_back_to_default[abc] PASSED [ 20%]
+tests/test_audio_checks.py::test_bad_limit_setting_falls_back_to_default[0] PASSED [ 21%]
+tests/test_audio_checks.py::test_bad_limit_setting_falls_back_to_default[-5] PASSED [ 22%]
+tests/test_audio_checks.py::test_describe_lengths PASSED                 [ 23%]
+tests/test_audio_checks.py::test_long_recording_gets_a_note_and_is_kept PASSED [ 24%]
+tests/test_audio_checks.py::test_silent PASSED                           [ 25%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.mp3-codec_args0-False] SKIPPED [ 26%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.ogg-codec_args1-False] SKIPPED [ 27%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.flac-codec_args2-False] SKIPPED [ 28%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.m4a-codec_args3-True] SKIPPED [ 30%]
+tests/test_audio_checks.py::test_common_formats_become_16k_mono[.webm-codec_args4-True] SKIPPED [ 31%]
+tests/test_audio_checks.py::test_long_m4a_is_still_rejected SKIPPED      [ 32%]
+tests/test_audio_checks.py::test_garbage_with_audio_name_fails_cleanly SKIPPED [ 33%]
+tests/test_audio_checks.py::test_without_ffmpeg_m4a_gives_clear_message PASSED [ 34%]
+tests/test_audio_checks.py::test_stuck_conversion_times_out PASSED       [ 35%]
+tests/test_make_manifest.py::test_same_seed_same_clips PASSED            [ 36%]
+tests/test_make_manifest.py::test_different_seed_different_clips PASSED  [ 37%]
+tests/test_make_manifest.py::test_filters_accent_domain_and_excluded PASSED [ 38%]
+tests/test_make_manifest.py::test_too_few_eligible_fails_loudly PASSED   [ 40%]
+tests/test_make_manifest.py::test_safe_filename_has_no_slash PASSED      [ 41%]
+tests/test_make_manifest.py::test_manifest_is_readable_by_run_eval PASSED [ 42%]
+tests/test_pipeline.py::test_good_audio_gives_text_and_draft_warning PASSED [ 43%]
+tests/test_pipeline.py::test_resample_note_reaches_the_result PASSED     [ 44%]
+tests/test_pipeline.py::test_bad_audio_gives_message_not_crash PASSED    [ 45%]
+tests/test_pipeline.py::test_empty_transcript_is_flagged PASSED          [ 46%]
+tests/test_pipeline.py::test_model_returning_none_is_flagged PASSED      [ 47%]
+tests/test_pipeline.py::test_model_crash_gives_message PASSED            [ 48%]
+tests/test_pipeline.py::test_out_of_memory_gives_message PASSED          [ 50%]
+tests/test_report.py::test_main_table PASSED                             [ 51%]
+tests/test_report.py::test_by_accent_and_domain_with_small_group_flag PASSED [ 52%]
+tests/test_report.py::test_head_to_head PASSED                           [ 53%]
+tests/test_report.py::test_hardest_clips_listed_first PASSED             [ 54%]
+tests/test_report.py::test_different_clips_are_refused PASSED            [ 55%]
+tests/test_report.py::test_different_reference_is_refused PASSED         [ 56%]
+tests/test_report.py::test_duplicate_ids_and_labels_are_refused PASSED   [ 57%]
+tests/test_report.py::test_bad_run_spec PASSED                           [ 58%]
+tests/test_report.py::test_one_model_and_status_column PASSED            [ 60%]
+tests/test_report.py::test_cli_writes_file PASSED                        [ 61%]
+tests/test_report.py::test_cli_refuses_unfair_comparison_with_a_message PASSED [ 62%]
+tests/test_run_eval.py::test_paths_are_relative_to_the_manifest PASSED   [ 63%]
+tests/test_run_eval.py::test_failed_clip_is_kept_and_scored_as_all_deletions PASSED [ 64%]
+tests/test_run_eval.py::test_summary_and_csv PASSED                      [ 65%]
+tests/test_run_eval.py::test_missing_column_and_empty_reference_fail_loudly PASSED [ 66%]
+tests/test_run_eval.py::test_cli_with_stub_model PASSED                  [ 67%]
+tests/test_transcribe.py::test_find_index_returns_position PASSED        [ 68%]
+tests/test_transcribe.py::test_find_index_missing_fails_loudly PASSED    [ 70%]
+tests/test_transcribe.py::test_find_index_duplicate_fails_loudly PASSED  [ 71%]
+tests/test_transcribe.py::test_decode_resamples_stereo_44k_to_mono_16k PASSED [ 72%]
+tests/test_transcribe.py::test_decode_empty_bytes_fails_loudly PASSED    [ 73%]
+tests/test_transcribe.py::test_csv_is_readable_by_the_wer_tool PASSED    [ 74%]
+tests/test_wer.py::test_worked_example_from_understanding_md PASSED      [ 75%]
+tests/test_wer.py::test_self_test_question_3 PASSED                      [ 76%]
+tests/test_wer.py::test_identical_is_zero PASSED                         [ 77%]
+tests/test_wer.py::test_case_and_punctuation_do_not_count PASSED         [ 78%]
+tests/test_wer.py::test_numbers_are_not_converted PASSED                 [ 80%]
+tests/test_wer.py::test_empty_hypothesis_is_all_deletions PASSED         [ 81%]
+tests/test_wer.py::test_wer_can_exceed_one PASSED                        [ 82%]
+tests/test_wer.py::test_empty_reference_raises PASSED                    [ 83%]
+tests/test_wer.py::test_alignment_lists_each_step PASSED                 [ 84%]
+tests/test_wer.py::test_corpus_wer_is_not_the_mean_of_clip_wers PASSED   [ 85%]
+tests/test_wer.py::test_apostrophe_and_unicode_kept_as_one_word PASSED   [ 86%]
+tests/test_wer.py::test_fake_csv_overall_and_grouped PASSED              [ 87%]
+tests/test_wer.py::test_missing_column_fails_loudly PASSED               [ 88%]
+tests/test_wer.py::test_empty_reference_row_fails_loudly PASSED          [ 90%]
+tests/test_wer.py::test_empty_hypothesis_cell_is_allowed PASSED          [ 91%]
+tests/test_wer.py::test_unknown_group_column_fails PASSED                [ 92%]
+tests/test_wer.py::test_cli_prints_table PASSED                          [ 93%]
+tests/test_wer_vs_jiwer.py::test_matches_jiwer_on_2000_random_pairs PASSED [ 94%]
+tests/test_whisper_model.py::test_adapter_passes_audio_and_settings_and_strips_text PASSED [ 95%]
+tests/test_whisper_model.py::test_model_is_loaded_once_for_many_clips PASSED [ 96%]
+tests/test_whisper_model.py::test_missing_text_key_gives_empty_string PASSED [ 97%]
+tests/test_whisper_model.py::test_stub_is_the_default PASSED             [ 98%]
+tests/test_whisper_model.py::test_real_model_needs_transformers_installed PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_app.py:46: could not import 'gradio': No module named 'gradio'
+SKIPPED [5] tests/test_audio_checks.py:141: ffmpeg is not installed
+SKIPPED [1] tests/test_audio_checks.py:163: ffmpeg is not installed
+SKIPPED [1] tests/test_audio_checks.py:173: ffmpeg is not installed
+======================== 82 passed, 8 skipped in 1.04s =========================
