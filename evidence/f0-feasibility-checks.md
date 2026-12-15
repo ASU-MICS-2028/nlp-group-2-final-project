@@ -9,13 +9,13 @@ Treat every line as "reported, check it" until someone opens the source and writ
 - NOT found: the dataset's own licence (the CC BY 4.0 notice we saw belongs to the paper, not the data).
 - A separate set, UGAkan-ImpairedSpeechData (about 50 h), is a different dataset. Do not mix them up.
 - Open: licence (Prosit 3 taught us to read it first), how to download, which Akan variety (Asante Twi vs Fante).
-- Status: UNVERIFIED. Blocks F1.
+- Status: UNVERIFIED. Blocks T1 (and so T2, T3).
 
 ## Check 2: does LoRA fine-tuning of Whisper fit a free Colab T4 (16 GB)?
 - Source: Hugging Face PEFT guide "int8 training for automatic speech recognition" (official docs).
 - Reported there: LoRA on whisper-large-v2 in under 8 GB on a T4; full fine-tuning runs out of memory.
 - Whisper-small is much smaller, so it should fit. That is an inference, not a measurement.
-- Open: run a 1-step smoke test on Colab and save the log here. Blocks F2.
+- Open: run a 1-step smoke test on Colab and save the log here. Blocks E3 (and T3).
 - Status: LIKELY, UNTESTED.
 
 ## Check 3: which free LLM writes the notes?
@@ -24,7 +24,7 @@ Treat every line as "reported, check it" until someone opens the source and writ
 - Community posts (not official) mention about 250 requests/day for a Flash model and about 100/day for a Pro model.
 - Our need: about 20 scenarios x 2 ASR variants x a few prompt versions, so a few hundred calls at most.
 - Fallback: a small open-weights instruct model on Colab, no quota.
-- Open: read the numbers in AI Studio and pick one (ADR-8). Blocks F3.
+- Open: read the numbers in AI Studio and pick one (ADR-3). Blocks N1.
 - Status: UNDECIDED.
 
 ## Check 4: lecturer approval

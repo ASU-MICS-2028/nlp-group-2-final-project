@@ -102,14 +102,14 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 | T2 | Zero-shot Twi baselines on a small Twi test set (candidates in ADR-2) | Elise | T1 | WER/CER per candidate in experiments/log.md | todo |
 | T3 | Fine-tune the best candidate on the Akan subset (Colab T4, small subset first) | Elise (Perfect backup) | T2 | WER/CER change measured; model on Hugging Face | todo |
 | T4 | Record the bilingual test set: volunteers read the patient turns of our fictional scripts (N3) in Twi; doctor turns in English | Elise + Twi speaker | P0.4, N3 | consented recordings stored off-repo; manifest in repo | cut (sprint; needs P0.4) |
-| T5 | Evaluate Twi ASR on T4, including English medical words said inside Twi sentences (code-switching) | Elise (Opei reviews) | T3, T4 | per-language and code-switch error table | todo |
+| T5 | Evaluate Twi ASR on T4, including English medical words said inside Twi sentences (code-switching) | Elise (Opei reviews) | T3, T4 | per-language and code-switch error table | cut (needs T4 recordings; Twi WER/CER comes from T2/T3) |
 
 ## Phase 3 — Notes and grounding (weeks 2–4) · Nana
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
 | N1 | Note generator: transcript in, SOAP note out, fixed template (model choice in ADR-3) | Nana | P0.3 | works on 3 scripts; output saved in evidence/ | todo |
-| N2 | Grounding check: link each note sentence to the turns and timestamps that support it; flag sentences with no support | Nana | N1 | pytest with a planted invented sentence that gets flagged | todo |
+| N2 | Grounding check: link each note sentence to the transcript turns that support it (no audio timestamps, E5 is cut); flag sentences with no support | Nana | N1 | pytest with a planted invented sentence that gets flagged | todo |
 | N3 | Fictional consultation scripts (doctor in English, patient in Twi/English) + reference SOAP note + **gold key facts** per script. Sprint size: as many as fit on 16 Dec (target 20, minimum 10; say the real count in the report) | Nana + Twi speaker (Opei reviews facts) | none | scripts in `data_scripts/consultations/` | todo (Must) |
 | N4 | Twi route comparison: translate Twi turns to English first, vs give the Twi transcript directly to the note generator | Nana | N1, T3 | both routes scored on the same scripts | cut |
 
@@ -117,7 +117,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| I1 | One pipeline command: consultation audio + turn list (speaker, language) → transcript → note → flags | Nana (Opei backup) | E3, T3, N2 | runs end to end on 3 recorded consultations | todo |
+| I1 | One pipeline command: consultation audio + turn list (speaker, language) → transcript → note → flags | Nana (Opei backup) | E3, T3, N2 | runs end to end on 3 consultations. **Open:** T4 is cut, so the team must decide which audio to use here and in V3 | todo |
 | I2 | Demo: extend the Prosit 3 Gradio app to show the note with flagged sentences and click-to-hear audio | Nana | I1 | screenshot + short screen recording in evidence/ | cut |
 | I3 | Automatic language detection per turn instead of a given turn list | Nana | I1 | accuracy on T4 turns | cut |
 
@@ -126,7 +126,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
 | V1 | Metrics code with pytest: WER/CER (from Prosit 3), medical-term recall, accent gap, note fact recall/precision, unsupported-sentence rate | Opei | P0.5 | tests pass on hand-worked examples | todo |
-| V2 | Fairness table: per-accent and English-vs-Twi error rates, held-out accents, best-worst gap, with bootstrap confidence intervals | Opei | E2–E4, T5 | table + plot in evidence/ | todo |
+| V2 | Fairness table: per-accent and English-vs-Twi error rates, held-out accents, best-worst gap, with bootstrap confidence intervals | Opei | E2, E3, T2 (and T3 unless the Twi fallback is used) | table + plot in evidence/ | todo |
 | V3 | Error propagation: notes from **perfect** transcripts vs from **ASR** transcripts, same 20 scripts | Opei | N1, I1 | fact recall and invented-sentence counts for both | todo |
 | V4 | Grounding check quality: plant known invented sentences; measure how many are caught and how many true sentences are wrongly flagged | Opei + Nana | N2 | precision/recall of the flag | todo |
 | V5 | Ethics analysis with our own numbers (fairness gaps, invented-sentence rate) plus NLP ethics literature | Opei (all contribute) | V2, V3 | report section drafted | todo |
@@ -152,7 +152,8 @@ marked sections, as the brief requires.
 Already cut for the sprint (2026-12-15): I3, I2, N4, E4, E5, T4. If still short: per-accent split and English vs Twi
 table (Should), then Twi fine-tuning (fallback above).
 
-Never cut: E3, T3, N2, V2, V3. They carry the three research questions.
+Never cut: E3, N2, V2, V3. They carry the three research questions. T3 is the one exception: it is dropped only
+through the Twi fallback above, and then the report gives Twi zero-shot results from T2 instead.
 
 ## Deliverables checklist
 | Item | Owner | Proof file | Status |

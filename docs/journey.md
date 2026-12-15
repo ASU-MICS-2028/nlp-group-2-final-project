@@ -17,8 +17,8 @@ AfriSpeech but did not finish fine-tuning or the per-accent comparison, so those
 instead of reusing the Prosit 3 one, because that repo is linked from an already graded report.
 
 ### 2026-12-15 · Perfect (English ASR) · Starting point and a two-day reset
-Our starting point is the lecturer's feedback on Prosit 3: comparing Whisper-small (WER 0.3065) with our own RNN (WER
-1.0217) on 20 clips was not apples to apples, and Group 1 fine-tuned Whisper, which we left open. So this project asks
+Our starting point is the lecturer's feedback on Prosit 3: comparing Whisper-small with our own RNN on 20 clips was not
+apples to apples, and Group 1 fine-tuned Whisper, which we left open. So this project asks
 whether fine-tuning Whisper on Ghanaian speech helps, and whether that shows up as fewer lost or invented facts in a
 clinical note. We then found that our plan was written for seven weeks, but the real deadline is the morning of 18
 December. We reset PLAN.md to a day-by-day schedule, cut the extras (language detection, translate-first route,
