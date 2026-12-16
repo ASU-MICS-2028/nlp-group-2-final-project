@@ -46,6 +46,14 @@ and conditions. The mined words had a lot of junk (typos, words glued together, 
 out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
 pick are covered. We left the train split out on purpose, because test clips must never come from training data.
 
+### 2026-12-15 · Kobina (Evaluation) · A day-by-day sprint plan
+I asked Claude to turn our reset PLAN.md and the five additions we agreed on (modality comparison, WER curve,
+grounding baselines, per-accent results, ablations) into one step-by-step plan with owners and the rubric item each
+step feeds. The first version lived only in a shared doc and drifted from the repo within hours (it still listed the
+scripts as not started), so we moved it into docs/sprint-plan.md and took all status out of it: status stays in
+PLAN.md. We also wrote down that anyone can work on anyone's task, because two days is too short to wait for one
+person. Lesson: a plan outside the repo goes stale fast.
+
 ### 2026-12-15 · Kobina (Evaluation) · Teaching the evaluator to read "no"
 We wrote the V1 scoring code: character error rate, how many drug names and doses the ASR keeps, and a note
 evaluator that checks a generated note against the gold facts of each script. Before trusting the evaluator we ran
@@ -53,6 +61,22 @@ it on our own planted-error notes, and it failed in an instructive way: it never
 "cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
 if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
 wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
+
+### 2026-12-15 · Kobina (Evaluation) · Breaking transcripts on purpose
+For the WER curve we need notes written from transcripts with 5%, 10%, 20% ... errors, but we have no audio at those
+levels. So we wrote an error injector that damages the correct script turns to a chosen WER. We first wanted to copy
+the error pattern of Whisper in Prosit 3, but when we looked closely most of those errors were glued words in the
+dataset's references and dictated punctuation, not mishearings, so we used a simple stated mix instead and will swap
+in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
+out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
+the thing you meant to create.
+
+### 2026-12-15 · Kobina (Evaluation) · A first ethics draft that waits for our numbers
+We drafted the ethical analysis early, so that it argues from our own measurements instead of general worries: the
+accent gap, how many facts survive transcription errors, how many invented sentences the check catches. Where a
+number does not exist yet the draft has a slot that names the evidence file it must come from. Every outside claim
+(the 0.35 vs 0.19 WER gap, Whisper inventing text in about 1% of transcriptions, clinicians following wrong advice
+more often) was checked against the paper before it went in.
 
 ### 2026-12-15 · Kobina (Evaluation) · How sure were we in Prosit 3?
 We built the V2 fairness table: WER per accent with confidence intervals, the gap between the best and worst accent,
@@ -91,3 +115,17 @@ accent on the same data we then measured, so luck alone makes the gap look bigge
 a few clips. Now every bootstrap round re-scores all the groups and picks the best and worst again, and we report how
 often the same two came out on top and bottom. She also found that a note which swaps salbutamol for another drug
 still "finds" the salbutamol fact; we wrote that down as the first thing to check by hand.
+
+### 2026-12-16 · Opei (Evaluation) · Error injector keeps "38.9" in one piece
+Nana's review caught a real bug: the injector lower-cased the transcript and removed all punctuation before damaging
+it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence ends. Our fact checker reads 38.9 as one
+number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
+full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
+on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
+
+### 2026-12-16 · Opei (Evaluation) · Ethics draft waits for its own numbers
+Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after she found
+the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
+results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
+safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
+
