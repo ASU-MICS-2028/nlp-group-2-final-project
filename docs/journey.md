@@ -54,6 +54,14 @@ scripts as not started), so we moved it into docs/sprint-plan.md and took all st
 PLAN.md. We also wrote down that anyone can work on anyone's task, because two days is too short to wait for one
 person. Lesson: a plan outside the repo goes stale fast.
 
+### 2026-12-15 · Kobina (Evaluation) · Teaching the evaluator to read "no"
+We wrote the V1 scoring code: character error rate, how many drug names and doses the ASR keeps, and a note
+evaluator that checks a generated note against the gold facts of each script. Before trusting the evaluator we ran
+it on our own planted-error notes, and it failed in an instructive way: it never noticed when "no cough" had become
+"cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
+if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
+wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -77,3 +85,10 @@ so we read the text columns through Hugging Face's dataset viewer API instead, 1
 took three tries and one row never came back. The surprise: the train split already has almost a thousand Twi
 clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
 We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.
+
+### 2026-12-16 · Opei (Evaluation) · The accent gap leans high
+Nana's review of the metrics pointed out a trap in our best-to-worst accent gap: we chose the best and the worst
+accent on the same data we then measured, so luck alone makes the gap look bigger, most of all for accents with only
+a few clips. Now every bootstrap round re-scores all the groups and picks the best and worst again, and we report how
+often the same two came out on top and bottom. She also found that a note which swaps salbutamol for another drug
+still "finds" the salbutamol fact; we wrote that down as the first thing to check by hand.

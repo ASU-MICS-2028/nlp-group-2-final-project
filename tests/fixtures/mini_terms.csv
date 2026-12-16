@@ -1,0 +1,14 @@
+term,category,source
+amlodipine,drug,test
+nifedipine,drug,test
+paracetamol,drug,test
+artemether-lumefantrine,drug,test
+headache,symptom,test
+fever,symptom,test
+cough,symptom,test
+malaria,condition,test
+blood pressure,clinical,test
+blood,clinical,test
+mg,dose_unit,test
+g,dose_unit,test
+tablets,dose_unit,test
