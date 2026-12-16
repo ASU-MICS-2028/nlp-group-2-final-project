@@ -2,3 +2,6 @@ numpy==2.5.5
 soundfile==0.14.0
 librosa==1.0.1
 pytest==9.2.0
+jiwer==4.0.0
+fastapi==0.168.1
+httpx==0.29.0

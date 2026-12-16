@@ -43,6 +43,16 @@ Keeping these formats fixed lets every owner work in parallel with fake inputs u
 **4. Reference files (for evaluation), per fictional script:** the script, a reference SOAP note, and a key-facts list
 (`fact_id, type (symptom|drug|dose|diagnosis|plan), value`).
 
+**Sprint version (2026-12-15, see ADR-8 (proposed) and ADR-9 (accepted 2026-12-16) in docs/decisions.md):**
+- One JSON file per script holds all three parts of interface 4 (turns, reference note, key facts). Full field list:
+  data_scripts/README.md; example: data_scripts/consultations/c01.json.
+- No consultation audio at all (ADR-9): nobody is recorded; the "ASR transcript" of a script is the script with
+  injected errors (X3), read at the WERs measured on real AfriSpeech (English) and UGSpeechData (Twi) audio.
+- No timestamps: `start_s`, `end_s`, `audio_path` and `words` are left out, and `supported_by` is a
+  list of turn IDs (e.g. `[4]`), not objects with start/end times.
+- Fact types gain `history` (e.g. drug allergies, medicine taken at home) and `finding` (e.g. temperature, test
+  result), because these did not fit the five types above.
+
 ## Design choices that keep the project doable
 
 - **Turns are given, not detected.** Each consultation comes with a turn list (who spoke, in which language, when),

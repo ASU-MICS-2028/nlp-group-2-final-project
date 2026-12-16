@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it live | Ayamra Bilingual Notes</title>
+<meta name="description" content="Run the pipeline live: damage a transcript like speech recognition would, write the note, and check every sentence.">
+<link rel="preload" href="fonts/andika-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gentium-book-plus-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Ayamra Bilingual Notes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="explore.html">Explore the notes</a>
+      <a href="results.html">Results</a>
+      <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-demo" href="try.html">Try it live</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head try-head">
+  <h1>Record a consultation, get a checked note</h1>
+  <p class="lede">Speak a short consultation in English, Twi or both. The system writes out what was said, writes the
+    doctor's note, and checks every sentence of the note against the transcript, marking the ones nobody said.</p>
+  <p id="backend" class="status-line" role="status">Checking the live backend…</p>
+</section>
+
+<section class="wrap explore workspace">
+  <ol class="try-steps">
+    <li id="record-box">
+      <h2 class="h3">Step 1. Record the consultation</h2>
+      <p class="actions">
+        <button class="button" id="record" type="button" aria-pressed="false">Start recording</button>
+        <button class="button ghost" id="upload-btn" type="button">Upload an audio file</button>
+        <input id="upload" type="file" accept="audio/*" hidden>
+        <span id="record-status" class="small" role="status"></span>
+      </p>
+      <p class="small">Up to 2 minutes; play doctor and patient with a friend. Do not record real patients. The audio is
+        sent once to Google's Gemini to be written out and is not stored by us. This speech-to-text is Gemini, not our
+        own fine-tuned Whisper, which is too big for this free website. Gemini has not been tested on Twi, so expect
+        mistakes in Twi turns.</p>
+    </li>
+    <li>
+      <h2 class="h3">Step 2. Read the checked note</h2>
+      <p class="small">The note is written and checked as soon as the transcript is ready. Each sentence is marked
+        supported, flagged (a wavy red line, with the reason), or "needs a Twi reader" when it rests on Twi that the
+        checker cannot read.</p>
+      <p class="actions"><button class="button ghost" id="write-note" type="button" disabled>Write the note again</button></p>
+    </li>
+    <li>
+      <h2 class="h3">Step 3. Correct the note</h2>
+      <p class="small">Click into any sentence and change it, then press <b>Check again</b>. Try changing a dose or
+        removing a "no" to see the checker react.</p>
+      <p class="actions"><button class="button ghost" id="recheck" type="button" disabled>Check again</button>
+        <label class="toggle"><input type="checkbox" id="gloss-toggle"> Let the checker read the English meaning of
+          Twi turns (only our sample consultations have one)</label></p>
+    </li>
+  </ol>
+  <div class="results-area">
+  <p id="summary" class="summary" role="status"></p>
+  <div class="example">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="h3">Transcript <span id="wer-note" class="small"></span></h2>
+        <label class="toggle"><input type="checkbox" id="show-gloss"> Show English meaning of Twi turns</label>
+      </div>
+      <ol id="turns" class="turns"><li class="small">Nothing yet: record a consultation, or load a sample below.</li></ol>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2 class="h3">Note, as checked</h2></div>
+      <ol id="note" class="note-list"><li class="empty">No note yet.</li></ol>
+      <p class="legend-row">
+        <span class="badge supported">✓ supported</span>
+        <span class="badge flagged">⚠ flagged</span>
+        <span class="badge unverifiable">? needs a Twi reader</span>
+      </p>
+    </div>
+  </div>
+  </div>
+  <p class="small fine-print">We store nothing. To write the note, the transcript (your recording's, or one of our
+    fictional scripts) is sent to Google's Gemini free tier, which may use its inputs. The checker is the same code as in our evaluation
+    (<code>src/notes/grounding.py</code>); a sentence it marks supported can still be wrong, and a flag is a reason to
+    look, not proof of a mistake.</p>
+</section>
+
+<section class="wrap" id="samples" aria-labelledby="samples-h">
+  <h2 id="samples-h">No microphone? Use one of our sample consultations</h2>
+  <p>Our 10 fictional consultations, with the speech recognition errors simulated by our error injector (wrong,
+    dropped and extra words; drug names and numbers hit more often). Same choice, same errors every time.</p>
+  <div class="picker">
+    <label>Consultation <select id="pick-script"></select></label>
+    <label>Speech recognition errors (word error rate)
+      <select id="pick-wer">
+        <option value="0">0% (perfect transcript)</option>
+        <option value="0.05">5%</option>
+        <option value="0.1">10%</option>
+        <option value="0.2">20%</option>
+        <option value="0.3">30%</option>
+      </select>
+    </label>
+  </div>
+  <p class="actions"><button class="button ghost" id="load-sample" type="button">Load and write the note</button>
+    <button class="button ghost" id="saved-note" type="button">Load with our hand-written note</button></p>
+  <p class="small">"Load with our hand-written note" uses the correct note we wrote for that consultation and needs no
+    language model, so it works even when note writing is switched off.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>ICS4554 Natural Language Processing, Group 2, Ashesi University. All consultations on this site are fictional;
+      no patient data is used.</p>
+    <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
+      and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
+  </div>
+</footer>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="try.js"></script>
+</body>
+</html>

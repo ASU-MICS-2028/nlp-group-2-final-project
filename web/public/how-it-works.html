@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Ayamra Bilingual Notes</title>
+<meta name="description" content="The pipeline: speech recognition, note writing and the grounding check, and how each is evaluated.">
+<link rel="preload" href="fonts/andika-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gentium-book-plus-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Ayamra Bilingual Notes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="explore.html">Explore the notes</a>
+      <a href="results.html">Results</a>
+      <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-demo" href="try.html">Try it live</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head">
+  <h1>How it works</h1>
+  <p class="lede">Four steps, each one tested on its own, so we can tell where a mistake in the final note came from.</p>
+</section>
+
+<section id="pipeline" class="wrap">
+  <h2>The pipeline at a glance</h2>
+  <ol class="pipeline">
+    <li><span class="step">1</span><strong>Speech</strong><span>Each turn of the consultation, labelled with who spoke and in which language.</span></li>
+    <li><span class="step">2</span><strong>Speech recognition</strong><span>Whisper for English, fine-tuned on African-accented clinical speech; a separate route for Twi.</span></li>
+    <li><span class="step">3</span><strong>Note</strong><span>A language model writes a SOAP note. Every sentence must name the turns it came from.</span></li>
+    <li><span class="step">4</span><strong>Grounding check</strong><span>Our own code reads the cited turns and flags sentences whose numbers, drugs or "no"s do not match.</span></li>
+  </ol>
+</section>
+
+<section class="wrap steps">
+  <article id="data">
+    <h2>The test material</h2>
+    <p><strong>Consultations.</strong> We wrote 10 fictional consultations (malaria, hypertension, diabetes, a child with
+      diarrhoea, pneumonia, antenatal care, typhoid, a urine infection, gastritis, asthma). The doctor speaks English;
+      the patient answers in Twi, English or a mix. Each script has a correct reference note and a list of gold facts.
+      Doses were checked against Ghana's Standard Treatment Guidelines (7th edition, 2017), and a Twi speaker in our
+      team read every Twi line.</p>
+    <p><strong>Speech.</strong> For speech recognition we use real recordings: the AfriSpeech-200 test split (accented
+      English, clinical and general) and UGSpeechData (Akan/Twi). We did not record anyone ourselves.</p>
+  </article>
+  <article>
+    <h2>Speech recognition</h2>
+    <p>English turns go to Whisper. We measure it as it comes (zero-shot) and after fine-tuning with LoRA on
+      African-accented clinical speech, on a fixed test set: every Ghanaian clip, six well-represented accents, and 36
+      accents the model never heard in training. Twi turns take a separate route, fine-tuned on Akan speech. We score
+      both with word error rate (WER) and character error rate (CER). The <a href="results.html">results page</a> says
+      which of these runs are finished.</p>
+  </article>
+  <article>
+    <h2>Writing the note</h2>
+    <p>A language model reads the transcript, with each turn numbered and labelled by speaker and language, and writes
+      a SOAP note (subjective, objective, assessment, plan). Two rules matter most: use only what was said, and cite
+      the turn numbers behind every sentence. Twi turns are given to the model as Twi; the model never sees our English
+      glosses. Temperature is 0, and the exact prompt is saved with each note.</p>
+  </article>
+  <article>
+    <h2>The grounding check</h2>
+    <p>Our own code, not another language model, checks each sentence against the turns it cites:</p>
+    <ul>
+      <li><strong>Citations:</strong> does the sentence cite turns that exist?</li>
+      <li><strong>Numbers:</strong> is every dose, duration and reading in the sentence also in the cited turns?</li>
+      <li><strong>Drugs:</strong> is every drug name (from our medical term list) also there?</li>
+      <li><strong>"No"s:</strong> does a negative sentence ("No fever.") match a negative answer, including the Twi
+        "daabi" in reply to a yes/no question, and the other way round?</li>
+      <li><strong>Overlap:</strong> do enough of the sentence's content words appear in the cited turns?</li>
+    </ul>
+    <p>Each sentence ends up <span class="badge supported">✓ supported</span>, <span class="badge flagged">⚠ flagged</span>,
+      or <span class="badge unverifiable">? needs a Twi reader</span> when the cited turns are in Twi and the check cannot
+      read them. A flag asks the doctor to look; it is not a verdict.</p>
+  </article>
+  <article>
+    <h2>How we evaluate it</h2>
+    <ul>
+      <li><strong>Planted mistakes:</strong> 47 copies of our correct notes, each with exactly one mistake (wrong dose,
+        wrong drug, wrong finding, a removed "no", or a sentence nobody said), plus the correct sentences, measure how
+        many mistakes the check catches and how many correct sentences it wrongly flags.</li>
+      <li><strong>Recognition errors on purpose:</strong> we damage the perfect transcripts at chosen word error rates
+        (5% to 40%) and measure how many facts survive and how the notes change. We then read that curve at the error
+        rates our recognisers really reach on real audio.</li>
+      <li><strong>Fairness:</strong> every score is reported per accent and for English and Twi separately, with 95%
+        bootstrap confidence intervals, and the best-to-worst accent gap.</li>
+    </ul>
+  </article>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>ICS4554 Natural Language Processing, Group 2, Ashesi University. All consultations on this site are fictional;
+      no patient data is used.</p>
+    <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
+      and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
+  </div>
+</footer>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+
+</body>
+</html>

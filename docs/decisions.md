@@ -64,7 +64,7 @@ Prosit 3 (2026-12-01). They stay proposed until the team records acceptance here
 - Gave up: embedding-similarity only (simpler, but similar-sounding sentences with a wrong dose would pass).
 
 ### ADR-5: test data and consent
-- Status: proposed
+- Status: superseded by ADR-9 (2026-12-16)
 - Date: 2026-12-15
 - Chose (proposal): 20 fictional consultation scripts written by the team (doctor in English, patient in Twi or
   mixed), recorded by consenting adult volunteers. Audio kept off GitHub in a shared drive with restricted access;
@@ -75,7 +75,74 @@ Prosit 3 (2026-12-01). They stay proposed until the team records acceptance here
 
 ---
 
-## Carried over from Prosit 3
+## Sprint adjustments (proposed 2026-12-15, after the PLAN reset)
+
+ADR-4 and ADR-5 above were written for the 7-week plan. The sprint cut E5 (word timestamps) and T4 (volunteer
+recordings), so parts of them no longer fit. ADR-8 and ADR-9 are proposals to replace those parts; if the team accepts
+them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
+
+### ADR-8: grounding links to transcript turns, not audio time (sprint)
+- Status: proposed
+- Date: 2026-12-15
+- Chose (proposal): keep ADR-4's method (the generator cites turn IDs; our code verifies each citation by checking the
+  sentence's key facts appear in the cited turns, by string/fuzzy match), but `supported_by` holds **turn IDs only**,
+  with no start/end times. The second LLM yes/no check is optional, only if time allows.
+- Why: E5 (word timestamps) is cut, and the scripts have no audio. A turn ID is enough to show a doctor where a
+  sentence came from and to measure the flag (V4).
+- Gave up: "click a sentence to hear the audio" (it was in I2, also cut).
+- Options considered (cost, risk): embedding similarity only (cheap, but a sentence with the wrong dose can still look
+  similar); LLM-only check (easy, but the checker can also be wrong, and costs quota).
+
+### ADR-9: test consultations are text scripts; no recordings, ASR errors are injected (sprint)
+- Status: accepted (2026-12-16, option 2; proposed by Opei, chosen by Kobina for the team)
+- Date: 2026-12-15, decided 2026-12-16
+- Chose: the test consultations are N3's fictional text scripts (format: data_scripts/README.md). Their turns are the
+  **perfect transcripts** for N1, N2, V3 and V4. For the **ASR transcripts** in V3 we inject ASR-style errors into
+  those turns (`src/evaluation/error_injector.py`, X3) at a range of WERs, and we **anchor the curve with real WERs
+  measured on real audio we already have**: English on the AfriSpeech clinical test set (E2/E3), Twi on UGSpeechData
+  Akan (T2/T3). The report reads the curve at those measured WERs ("at our measured English WER and Twi WER, this
+  share of the facts survives") and says plainly that the consultation errors are simulated.
+- Why: no recording, so no consent process, no audio storage and no recording time in a 3-day sprint; the curve covers
+  every WER, not just the one our system happens to reach; the real-audio WERs keep it tied to our actual systems.
+- Gave up: real code-switched consultation audio (a doctor and a Twi-speaking patient in one recording), so we cannot
+  show how ASR errors fall in a real mixed conversation; option 1 (teammates read 2-3 scripts aloud, real errors,
+  needs the self-consent note) and option 3 (AfriSpeech clips only: no Twi, no consultation structure). Synthetic
+  speech (text-to-speech, e.g. Meta MMS Akan) was also considered for an end-to-end demo and not chosen: it is cleaner
+  than real speakers, so its ASR errors would look too small.
+- Follow-ups this creates: the injector applies one error rate to every turn; reading the curve at separate English and
+  Twi WERs needs a per-language target (English turns at the E2 WER, Twi and mixed turns at the T2 WER). I1 runs from
+  transcripts (perfect or injected) to note and flags; the speech step is shown on real AfriSpeech / UGSpeechData clips.
+- Since nobody is recorded, P0.4 (recording consent) is closed: see docs/ethics-and-data.md.
+
+
+### ADR-11: project website and web app (supersedes the hosting part of ADR-7)
+- Status: proposed (the team agreed on 2026-12-16 to build a website; Kobina chose a live web app with a backend on
+  2026-12-16, replacing the earlier GitHub Pages + Hugging Face Space plan; still to agree as a team: whose Vercel
+  account and whose Gemini key/quota it runs on)
+- Date: 2026-12-16
+- Chose (proposal): one web app in `web/`, hosted on Vercel's free Hobby plan (Root Directory `web`):
+  - pages: `web/public/` (home, how it works, explore the notes, results, data/ethics/team, try it), plain
+    HTML/CSS/JS; every number comes from evidence/ through `src/demo/site_data.py`;
+  - backend: `web/app.py` (FastAPI): `/api/inject` (X3 error injector), `/api/check` (N2 grounding check, needs no
+    model), `/api/note` (N1 note generator on Gemini, then N2; needs the GEMINI_API_KEY and GEMINI_MODEL host
+    secrets, never in the repo); `/api/transcribe` (Kobina asked for recording on 2026-12-16: a short browser
+    recording is written out by Gemini with the same key, since our Whisper cannot run on the free host; the page
+    says so, warns against recording real patients, and stores nothing);
+  - `/api/note` is not an open proxy to the key (review on #18): it writes notes only for one of our scripts, sent
+    by id (the server loads it and runs the injector itself), or for a transcript that `/api/transcribe` made on
+    this page (an HMAC token proves it). Calls are braked per visitor (Vercel sets the client IP header) and for
+    all visitors together (30 per 10 minutes per server instance).
+  - the code it runs is copied from src/ into `web/lib/` by `web/sync.py`; a test fails when a copy is stale.
+- Why: the marker can try the real pipeline (damage a transcript, write a note, edit a sentence, see it checked),
+  and the site is always on and free. Vercel Hobby runs Python/FastAPI functions (checked 2026-12-16 on vercel.com
+  docs: Python runtime, FastAPI preset, `public/` served by the CDN, 300 s max duration, 500 MB function bundle).
+  Free Hugging Face CPU Spaces for Gradio/Docker need PRO since July 2026, and GitHub Pages needs an org admin to
+  switch on, so both were dropped. A separate `web/` root keeps the repo's ASR stack (librosa, numpy) out of the
+  function. If the model is off, out of quota or fails, the page says so and uses our hand-written notes, and the
+  Explore page needs no backend at all.
+- Gave up: (B) static site only (nothing to try); (C) Gradio on a Hugging Face ZeroGPU Space (small daily quota,
+  account older than 30 days); (D) live speech recognition (an ASR model does not fit the free function; the app
+  starts from the transcript and simulates recognition errors with X3 instead).
 
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)
@@ -94,3 +161,14 @@ Prosit 3 (2026-12-01). They stay proposed until the team records acceptance here
 - Chose: extend the Prosit 3 Gradio demo (local first; Hugging Face Spaces only if time allows).
 - Why: already built and tested (audio formats, length limits, input checks); we only add the note view and flags.
 - Gave up: a custom web front end (more code for no grade benefit).
+
+---
+
+### ADR-10: E3 puts LoRA in the decoder only and trains on the Mac
+- Status: proposed (adjusts ADR-1, which is still proposed)
+- Date: 2026-12-16
+- Chose: LoRA on q_proj and v_proj of the **decoder** only, encoder frozen, on a 360-clip subset, on an Apple M4 (MPS).
+- Why: with LoRA in the encoder too, a smoke test took about 165 s per step on this machine; decoder-only took about
+  2 s per step in a 3-step test (the full run was slower, because the machine swapped).
+- Gave up: adapting the encoder, which is the part that hears the accent. Results may understate what LoRA can do.
+- Options considered (cost, risk): Colab T4 with encoder+decoder LoRA (ADR-1's plan; not tried); fewer clips.

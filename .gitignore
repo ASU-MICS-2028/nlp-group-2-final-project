@@ -4,6 +4,7 @@
 
 # data and audio
 data/
+!web/public/data/
 *.wav
 *.flac
 *.mp3
@@ -27,3 +28,6 @@ __pycache__/
 
 # os / editor
 .DS_Store
+
+# generated runs (rebuilt by seed, e.g. the X3 injected transcripts)
+runs/

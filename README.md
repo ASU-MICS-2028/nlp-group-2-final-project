@@ -46,10 +46,12 @@ consultation audio (doctor turns in English, patient turns in Twi / English)
 |---|---|---|
 | `src/asr_english/` | English ASR: fine-tuning, inference, accent analysis | Perfect |
 | `src/asr_twi/` | Twi ASR: baselines, fine-tuning, inference | Elise |
-| `src/notes/` | Note generation and the sentence-to-audio grounding check | Nana |
+| `src/notes/` | Note generation and the grounding check (each sentence linked to transcript turns, ADR-8) | Nana |
 | `src/pipeline/` | Joins ASR and notes into one run | Nana |
 | `src/evaluation/` | WER/CER (carried over from Prosit 3), medical-term, fairness and note metrics | Opei |
 | `src/demo/` | Gradio demo (carried over from Prosit 3, extended) | Nana |
+| `src/models/` | Whisper transcription of AfriSpeech clips to a CSV for the WER tool (carried over from Prosit 3) | Perfect |
+| `src/manifest/` | Seeded test-set builder: picks clips and writes the manifest (carried over from Prosit 3, used for E1) | Perfect |
 | `data_scripts/` | Scripts that download or rebuild datasets. **No audio or datasets in the repo.** | Elise |
 | `experiments/` | Run configs and `log.md` (one row per run) | everyone |
 | `evidence/` | Raw output behind every number in the report | everyone |
