@@ -56,27 +56,48 @@ def check_script(data: dict) -> list[str]:
     return problems
 
 
+def is_whole_number(value) -> bool:
+    """True for 3, False for "3", 3.0, True or [3] (JSON slips we want to report, not crash on)."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def one_of(value, allowed: set) -> bool:
+    """Safe membership test: a list or dict typed by mistake is reported, never raises."""
+    return isinstance(value, str) and value in allowed
+
+
+def label(item: dict, key: str, fallback: str) -> tuple[str, str | None]:
+    """The name to use in messages (e.g. "s3"), plus a problem if the id is not text."""
+    value = item.get(key, fallback)
+    if isinstance(value, str) and value.strip():
+        return value, None
+    return fallback, f"{fallback}: {key} must be text, got {value!r}"
+
+
 def check_turns(turns: list) -> tuple[set, list[str]]:
     if not isinstance(turns, list) or not turns:
         return set(), ["'turns' must be a non-empty list"]
     problems, seen = [], set()
     for n, turn in enumerate(turns, start=1):
         where = f"turn #{n}"
+        if not isinstance(turn, dict):
+            problems.append(f"{where}: must be an object {{...}}, got {turn!r}")
+            continue
         tid = turn.get("turn_id")
-        if not isinstance(tid, int) or isinstance(tid, bool):
+        if not is_whole_number(tid):
             problems.append(f"{where}: turn_id must be a whole number, got {tid!r}")
         elif tid in seen:
             problems.append(f"{where}: turn_id {tid} is used twice")
         else:
             seen.add(tid)
-        if turn.get("speaker") not in SPEAKERS:
+        if not one_of(turn.get("speaker"), SPEAKERS):
             problems.append(f"{where}: speaker must be one of {sorted(SPEAKERS)}, got {turn.get('speaker')!r}")
         language = turn.get("language")
-        if language not in LANGUAGES:
+        if not one_of(language, LANGUAGES):
             problems.append(f"{where}: language must be one of {sorted(LANGUAGES)}, got {language!r}")
         if not str(turn.get("text", "")).strip():
             problems.append(f"{where}: text is empty")
-        if language in {"tw", "mixed"} and not str(turn.get("gloss_en", "")).strip():
+        if one_of(language, {"tw", "mixed"}) and not str(turn.get("gloss_en", "")).strip():
             problems.append(f"{where}: Twi or mixed turns need a gloss_en (English meaning)")
     return seen, problems
 
@@ -86,21 +107,29 @@ def check_note(sentences: list, turn_ids: set) -> list[str]:
         return ["'reference_note' must be a non-empty list of sentences"]
     problems, seen = [], set()
     for n, sentence in enumerate(sentences, start=1):
-        sid = sentence.get("id", f"sentence #{n}")
-        if sid in seen:
+        if not isinstance(sentence, dict):
+            problems.append(f"sentence #{n}: must be an object {{...}}, got {sentence!r}")
+            continue
+        sid, id_problem = label(sentence, "id", f"sentence #{n}")
+        if id_problem:
+            problems.append(id_problem)
+        elif sid in seen:
             problems.append(f"{sid}: sentence id used twice")
         seen.add(sid)
-        if sentence.get("section") not in SECTIONS:
+        if not one_of(sentence.get("section"), SECTIONS):
             problems.append(f"{sid}: section must be one of {sorted(SECTIONS)}, got {sentence.get('section')!r}")
         if not str(sentence.get("text", "")).strip():
             problems.append(f"{sid}: text is empty")
         support = sentence.get("supported_by")
         if not isinstance(support, list) or not support:
             problems.append(f"{sid}: supported_by must list at least one turn_id")
-        else:
-            unknown = [t for t in support if t not in turn_ids]
-            if unknown:
-                problems.append(f"{sid}: supported_by points to turn(s) that do not exist: {unknown}")
+            continue
+        not_numbers = [t for t in support if not is_whole_number(t)]
+        if not_numbers:
+            problems.append(f"{sid}: supported_by must hold whole numbers, got {not_numbers!r}")
+        unknown = [t for t in support if is_whole_number(t) and t not in turn_ids]
+        if unknown:
+            problems.append(f"{sid}: supported_by points to turn(s) that do not exist: {unknown}")
     return problems
 
 
@@ -109,16 +138,24 @@ def check_facts(facts: list, turn_ids: set) -> list[str]:
         return ["'key_facts' must be a non-empty list"]
     problems, seen = [], set()
     for n, fact in enumerate(facts, start=1):
-        fid = fact.get("fact_id", f"fact #{n}")
-        if fid in seen:
+        if not isinstance(fact, dict):
+            problems.append(f"fact #{n}: must be an object {{...}}, got {fact!r}")
+            continue
+        fid, id_problem = label(fact, "fact_id", f"fact #{n}")
+        if id_problem:
+            problems.append(id_problem)
+        elif fid in seen:
             problems.append(f"{fid}: fact_id used twice")
         seen.add(fid)
-        if fact.get("type") not in FACT_TYPES:
+        if not one_of(fact.get("type"), FACT_TYPES):
             problems.append(f"{fid}: type must be one of {sorted(FACT_TYPES)}, got {fact.get('type')!r}")
         if not str(fact.get("value", "")).strip():
             problems.append(f"{fid}: value is empty")
-        if fact.get("turn_id") not in turn_ids:
-            problems.append(f"{fid}: turn_id {fact.get('turn_id')!r} does not exist")
+        tid = fact.get("turn_id")
+        if not is_whole_number(tid):
+            problems.append(f"{fid}: turn_id must be a whole number, got {tid!r}")
+        elif tid not in turn_ids:
+            problems.append(f"{fid}: turn_id {tid} does not exist")
     return problems
 
 

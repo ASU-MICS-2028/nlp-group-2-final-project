@@ -93,6 +93,29 @@ def test_empty_text_and_no_traps():
     assert len(broken(change)) == 2
 
 
+# Hand-typed JSON slips: each must be REPORTED, never crash the checker (Opei's review of #17 found the first one).
+MALFORMED = {
+    "turn is not an object": (lambda d: d["turns"].append("hello"), "turn #4: must be an object"),
+    "sentence is not an object": (lambda d: d["reference_note"].append("x"), "sentence #3: must be an object"),
+    "fact is not an object": (lambda d: d["key_facts"].append(5), "fact #3: must be an object"),
+    "citation is a list": (lambda d: d["reference_note"][0].update(supported_by=[[1]]), "supported_by must hold whole numbers"),
+    "fact turn_id is a list": (lambda d: d["key_facts"][0].update(turn_id=[2]), "f01: turn_id must be a whole number"),
+    "sentence id is a list": (lambda d: d["reference_note"][0].update(id=["s1"]), "sentence #1: id must be text"),
+    "fact id is a list": (lambda d: d["key_facts"][1].update(fact_id=["f02"]), "fact #2: fact_id must be text"),
+    "speaker is a list": (lambda d: d["turns"][0].update(speaker=["doctor"]), "speaker must be one of"),
+    "language is a list": (lambda d: d["turns"][1].update(language=["tw"]), "language must be one of"),
+    "section is a list": (lambda d: d["reference_note"][1].update(section=["plan"]), "section must be one of"),
+    "type is a list": (lambda d: d["key_facts"][1].update(type=["dose"]), "type must be one of"),
+}
+
+
+@pytest.mark.parametrize("case", MALFORMED, ids=list(MALFORMED))
+def test_malformed_items_are_reported_not_raised(case):
+    change, expected = MALFORMED[case]
+    problems = broken(change)  # would raise AttributeError/TypeError before the fix
+    assert any(expected in p for p in problems), problems
+
+
 def test_file_name_must_match_id(tmp_path):
     path = tmp_path / "c02.json"
     path.write_text(json.dumps(GOOD), encoding="utf-8")
