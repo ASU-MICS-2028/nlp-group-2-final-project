@@ -50,3 +50,12 @@ and a paired test between two systems. To test it we ran it on our Prosit 3 resu
 exactly, which was reassuring, and then showed what we never reported: on 20 clips, Whisper's 0.31 WER could easily
 have been anywhere between about 0.20 and 0.46. That is why E1 needs many more clips per accent, and why every number
 in this report will carry an interval.
+
+### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
+Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
+blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
+gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guidelines caught five that were off
+(for example amoxicillin is 7 days, not 5, and typhoid needs 10 to 14 days of ciprofloxacin), so we fixed them and
+wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
+then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
+sentence nobody said), so we can measure how many mistakes the grounding check really catches.

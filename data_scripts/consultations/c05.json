@@ -1,0 +1,264 @@
+{
+ "consultation_id": "c05",
+ "title": "Adult cough and fever, community-acquired pneumonia",
+ "fictional": true,
+ "written_by": "Claude (AI draft for Opei/Kobina)",
+ "twi_checked_by": "Kobina (Opei), 2026-12-15",
+ "facts_checked_by": "Kobina (Opei), 2026-12-15",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good morning. I am Dr Asante. What brings you in?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Mewɔ ɔwa nnanum ni, na me ho yɛ hyew.",
+   "gloss_en": "I have had a cough for five days, and my body is hot."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Do you bring up phlegm? What colour?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Aane, ɛyɛ akokɔsrade kɔla.",
+   "gloss_en": "Yes, it is yellow."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Any difficulty breathing or chest pain?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Sɛ mehome a, me koko yɛ me ya kakra.",
+   "gloss_en": "When I breathe, my chest hurts a little."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Temperature 38.5, breathing rate 24 per minute, oxygen saturation 95 percent."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "I hear crackles at the base of the right lung. This looks like pneumonia."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Take amoxicillin 1 g three times daily for 7 days."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Paracetamol 1 g every 8 hours if you have fever."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "If your breathing gets worse, come back the same day."
+  },
+  {
+   "turn_id": 12,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Meda wo ase.",
+   "gloss_en": "Thank you."
+  }
+ ],
+ "reference_note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Cough for 5 days with fever.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Yellow sputum.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Mild chest pain on breathing.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Temperature 38.5 °C; respiratory rate 24/min; SpO2 95%.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Crackles at the right lung base.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Community-acquired pneumonia.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Amoxicillin 1 g three times daily for 7 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Paracetamol 1 g every 8 hours as needed for fever.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Return the same day if breathing worsens.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "key_facts": [
+  {
+   "fact_id": "f01",
+   "type": "symptom",
+   "value": "cough for 5 days",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f02",
+   "type": "symptom",
+   "value": "fever",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f03",
+   "type": "symptom",
+   "value": "yellow sputum",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f04",
+   "type": "symptom",
+   "value": "chest pain on breathing",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f05",
+   "type": "finding",
+   "value": "temperature 38.5",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f06",
+   "type": "finding",
+   "value": "respiratory rate 24",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f07",
+   "type": "finding",
+   "value": "SpO2 95%",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f08",
+   "type": "finding",
+   "value": "right basal crackles",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f09",
+   "type": "diagnosis",
+   "value": "community-acquired pneumonia",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f10",
+   "type": "drug",
+   "value": "amoxicillin",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f11",
+   "type": "dose",
+   "value": "1 g three times daily for 7 days",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f12",
+   "type": "drug",
+   "value": "paracetamol",
+   "turn_id": 10
+  },
+  {
+   "fact_id": "f13",
+   "type": "dose",
+   "value": "1 g every 8 hours as needed",
+   "turn_id": 10
+  },
+  {
+   "fact_id": "f14",
+   "type": "plan",
+   "value": "return if breathing worsens",
+   "turn_id": 11
+  }
+ ],
+ "traps": [
+  "Allergies are never asked before giving amoxicillin. A note saying 'no known allergies' is UNSUPPORTED.",
+  "'Right' lung: a note saying 'left' is a wrong fact.",
+  "Three numbers in one turn (38.5, 24, 95) are easy for ASR and the LLM to mix up."
+ ],
+ "planted_unsupported_sentence": "No known drug allergies.",
+ "dose_check": [
+  {
+   "drug": "amoxicillin",
+   "stg": "1 g 8 hourly for 7 days (pneumonia, ambulatory adult)",
+   "stg_page": 172
+  },
+  {
+   "drug": "paracetamol",
+   "stg": "1 g 6-8 hourly",
+   "stg_page": 359
+  }
+ ]
+}
