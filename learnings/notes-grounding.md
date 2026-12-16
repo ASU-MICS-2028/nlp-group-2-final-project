@@ -43,6 +43,20 @@ Result (evidence/v4-grounding-planted.md, 47 planted notes, 84 true sentences, p
 - Misses we know: "Ringer's lactate" and "ipratropium" are not in the term list. False flags: inferred diagnoses
   ("Hypertension, not controlled." from a BP reading), "Type 2", "18-month-old" vs "one and a half years".
 - Not tested: ASR transcripts (errors in the turn text), real LLM notes, English answers with "yes".
+2026-12-15, N1 code (Opei helping Nana). `src/notes/generate.py` builds one prompt per consultation (fixed SOAP
+rules + one fictional worked example + the transcript as `[turn] speaker (language): text`), calls a model through a
+one-method interface (`complete(prompt)`), and parses the JSON answer into sentences with `supported_by` turn ids,
+the format N2 checks. Backends: `gemini` (REST, key from GEMINI_API_KEY), `transformers` (open model, Colab),
+`echo` (tests). Twi turns go in as Twi (direct route); glosses are never sent. Temperature 0; the prompt and its
+sha256 are saved with each note. A bad answer is recorded as a failed note, never skipped. Citations to turns that
+do not exist are kept (and reported) so N2 can flag them. Not run on a real model yet: ADR-3 must pin the model.
+2026-12-16, after Nana's review on #15: the prompt now asks for numbers as digits ("four tablets" -> "4 tablets"),
+because the gold facts and the evaluator anchor on digits, and the old rule ("keep every number exactly as said")
+contradicted the worked example. A blocked or empty Gemini answer (safety filter), a timeout or a network error is
+now retried (waits 5, 15, 60 s) and then recorded as a failed note instead of stopping the batch; a bad key or a
+wrong model id (HTTP 400/401/403/404) still stops the run, because every script would fail the same way.
+Ethics: the gemini route sends transcripts to Google's free tier, which may use inputs to improve its products. That
+is acceptable only because every script is fictional; real consultations could not use this route.
 
 ## How to check it
 - Open `data_scripts/consultations/c01.json` and read the turns, reference note and key facts side by side.
@@ -52,6 +66,10 @@ Result (evidence/v4-grounding-planted.md, 47 planted notes, 84 true sentences, p
 ```
 pytest tests/test_grounding.py tests/test_run_v4.py
 cd src && python -m evaluation.run_v4 <scripts_dir> <planted_errors.json> --terms <medical_terms.csv> --out ../evidence/v4-grounding-planted.md
+- N1:
+```
+pytest tests/test_generate.py
+cd src && python -m notes.generate ../data_scripts/consultations/c01.json --backend gemini --model <ADR-3 id> --out-dir ../evidence/n1
 ```
 
 ## Glossary (every technical term in one line)
@@ -70,6 +88,8 @@ cd src && python -m evaluation.run_v4 <scripts_dir> <planted_errors.json> --term
 - negation scope: the words a "no"/"not" applies to (NegEx idea: trigger word plus a window).
 - oracle gloss: the script's English translation of a Twi turn; a perfect translation the real pipeline lacks.
 - stress test: invented sentences given a fake but plausible citation.
+- backend: the model behind the one-method interface `complete(prompt)`; gemini, transformers or echo (tests).
+- direct route: Twi turns go to the model as Twi; the English glosses are never sent.
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)
 Viva practice: pending.
