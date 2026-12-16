@@ -43,6 +43,15 @@ we are being marked, and we will link a live demo once the pipeline runs end to 
 holds a typed number. A small script reads our evidence files and writes the data the pages show, so when a result
 changes, the site changes with it. Results we do not have yet say "not measured yet" instead of a placeholder number.
 
+### 2026-12-15 · Opei (Evaluation) · A list of the words that matter most
+Word error rate counts every word the same, but in a clinic a wrong drug name is far worse than a wrong "the". So we
+want a second score: how many medical words the speech model gets right. For that the code needs a list of which words
+are medical. There was no ready list, so we built one: the drugs and conditions from our first script, the rare,
+clinical-looking words in all 5,051 clinical sentences of AfriSpeech's dev and test splits, and common Ghanaian drugs
+and conditions. The mined words had a lot of junk (typos, words glued together, general biology words), which we took
+out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
+pick are covered. We left the train split out on purpose, because test clips must never come from training data.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
