@@ -12,6 +12,14 @@ Owner: Opei   Backup: Nana
 ## How to check it
 (exact commands or files)
 - `pytest tests/test_medical_terms.py` (every term survives our WER normaliser unchanged; no duplicates)
+- `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
+  (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
+- `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
+- `python -m pytest tests/test_fairness.py` (5 tests); `python -m evaluation.fairness --run A=a.csv --run B=b.csv --heldout x,y`
+- `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 25 passed)
+- `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
+- `python -m evaluation.run_x3 survival --scripts data_scripts/consultations --transcripts runs/x3` (evidence/x3-fact-survival.txt)
+- `python -m pytest tests/test_run_x3.py` (4 tests)
 
 ## Glossary (every technical term in one line)
 - medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
@@ -49,19 +57,6 @@ Owner: Opei   Backup: Nana
   other words (dose, "inhaler") without its drug word. Check this case first in the 20-sentence hand check (V3).
 - Honest limit: the rules were tuned on the same 10 scripts they are checked on, so the numbers above are a sanity
   check, not an unbiased accuracy. V3 therefore includes a hand check of the evaluator on real LLM notes (PLAN.md).
-
-## How to check it
-(exact commands or files)
-- `pytest tests/test_medical_terms.py` (every term survives our WER normaliser unchanged; no duplicates)
-- `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
-  (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
-- `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
-- `python -m pytest tests/test_fairness.py` (5 tests); `python -m evaluation.fairness --run A=a.csv --run B=b.csv --heldout x,y`
-
-## Glossary (every technical term in one line)
-- medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
-- Zipf frequency: how common a word is in general English, on a 0-8 log scale (wordfreq); below 3.3 = rare, so likely jargon.
-- datasets-server: Hugging Face's web API that returns a dataset's rows as JSON, so we can read transcripts without downloading audio.
 - CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
 - fact recall: gold facts found in a note / gold facts in the script.
 - unsupported sentence: a note sentence that no gold fact backs up (our measure of invented content).
@@ -70,7 +65,6 @@ Owner: Opei   Backup: Nana
 - 95% interval: the middle 95% of the bootstrap scores (2.5th to 97.5th percentile).
 - paired bootstrap: both systems scored on the same re-drawn items, so only the systems differ.
 - best-to-worst gap: worst group score minus best group score (e.g. accents), with its own interval.
-
 - 2026-12-15 · Error injector for the WER curve (V3, X3): `src/evaluation/error_injector.py`. It damages a script's
   correct turns to a chosen WER (0 to 40%), so N1 can write notes from each level and we can draw note quality
   against WER. Substitutions change numbers into other numbers (dose errors), change one letter the way Whisper did
@@ -90,13 +84,6 @@ Owner: Opei   Backup: Nana
   against it. We first tried to learn the error pattern from Prosit 3's 20 Whisper clips, but
   most of those errors are glued reference words ("loopdiuretic") and dictated punctuation ("full stop"), which a
   spoken consultation does not have, so we did not use them.
-
-## How to check it
-(exact commands or files)
-- `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 25 passed)
-- `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
-
-## Glossary (every technical term in one line)
 - error injection: damaging a correct transcript on purpose to a known WER, to test what happens downstream.
 - S:D:I mix: the share of substitutions, deletions and insertions among the errors.
 - seed: the number that fixes the random choices, so the same command gives the same damage.
@@ -106,27 +93,7 @@ Owner: Opei   Backup: Nana
   runs as soon as N1 writes notes. 57 of 124 facts cannot be checked this way: 41 are spoken in Twi or mixed turns,
   16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and
   everyday phrases ("twice a day" -> "twice daily", "percent" -> %); its results on the planted notes did not change.
-
-## How to check it
-(exact commands or files)
-- `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
-  (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
-- `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
-- `python -m evaluation.run_x3 survival --scripts data_scripts/consultations --transcripts runs/x3` (evidence/x3-fact-survival.txt)
-- `python -m pytest tests/test_run_x3.py` (4 tests)
-
-## Glossary (every technical term in one line)
-- CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
-- fact recall: gold facts found in a note / gold facts in the script.
-- unsupported sentence: a note sentence that no gold fact backs up (our measure of invented content).
-- evaluator vs system: the evaluator reads the gold facts; the grounding check (N2) only reads the transcript.
-- bootstrap: re-draw the test items with replacement many times to see how much a score wobbles.
-- 95% interval: the middle 95% of the bootstrap scores (2.5th to 97.5th percentile).
-- paired bootstrap: both systems scored on the same re-drawn items, so only the systems differ.
-- best-to-worst gap: worst group score minus best group score (e.g. accents), with its own interval.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
-
-
 Viva practice: pending
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)
@@ -146,4 +113,3 @@ Viva practice: pending
 - wordfreq Python package (https://pypi.org/project/wordfreq/): sure
 - Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall (percentile interval): sure it exists; chapter number not checked
 - Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/): sure (paired bootstrap)
-
