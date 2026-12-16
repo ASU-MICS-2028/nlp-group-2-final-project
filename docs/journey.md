@@ -43,3 +43,11 @@ took three tries and one row never came back. The surprise: the train split alre
 clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
 We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.
 
+### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
+Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
+blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
+gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guidelines caught five that were off
+(for example amoxicillin is 7 days, not 5, and typhoid needs 10 to 14 days of ciprofloxacin), so we fixed them and
+wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
+then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
+sentence nobody said), so we can measure how many mistakes the grounding check really catches.

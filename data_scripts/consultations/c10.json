@@ -1,0 +1,245 @@
+{
+ "consultation_id": "c10",
+ "title": "Asthma flare in a young adult",
+ "fictional": true,
+ "written_by": "Claude (AI draft for Opei/Kobina)",
+ "twi_checked_by": "Kobina (Opei), 2026-12-15",
+ "facts_checked_by": "Kobina (Opei), 2026-12-15",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good morning. I am Dr Kyei. What is the trouble?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Ɛyɛ den sɛ mehome nnanu ni, na me koko mu bɔ hwerɛ.",
+   "gloss_en": "It has been hard to breathe for two days, and my chest whistles."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Do you have asthma? Which inhaler do you use?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "mixed",
+   "text": "Aane, mewɔ asthma. Mede salbutamol inhaler di dwuma, nanso ɛyɛ na.",
+   "gloss_en": "Yes, I have asthma. I use a salbutamol inhaler, but rarely."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "What started it this time?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yɛhyee nwura wɔ yɛn fie ho, na wusiw no ka me.",
+   "gloss_en": "We burned rubbish near our house, and the smoke got to me."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "I hear wheezing on both sides. Oxygen saturation 94 percent, breathing rate 22."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Use your salbutamol inhaler, 2 puffs with a spacer, whenever you are breathless."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Take prednisolone 40 mg once daily for 7 days."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Keep away from smoke. Come back at once if you cannot speak in full sentences."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yoo, mate.",
+   "gloss_en": "Okay, I have heard."
+  }
+ ],
+ "reference_note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Shortness of breath and wheeze for 2 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Known asthmatic; uses salbutamol inhaler rarely.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Triggered by smoke from burning rubbish.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Bilateral wheeze; SpO2 94%; respiratory rate 22/min.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "assessment",
+   "text": "Mild to moderate asthma exacerbation.",
+   "supported_by": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "plan",
+   "text": "Salbutamol inhaler 2 puffs via spacer as needed.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Prednisolone 40 mg once daily for 7 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Avoid smoke; return at once if unable to speak in full sentences.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "key_facts": [
+  {
+   "fact_id": "f01",
+   "type": "symptom",
+   "value": "shortness of breath for 2 days",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f02",
+   "type": "symptom",
+   "value": "wheeze",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f03",
+   "type": "history",
+   "value": "known asthma, salbutamol inhaler rarely used",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f04",
+   "type": "history",
+   "value": "trigger: smoke from burning rubbish",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f05",
+   "type": "finding",
+   "value": "bilateral wheeze",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f06",
+   "type": "finding",
+   "value": "SpO2 94%",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f07",
+   "type": "finding",
+   "value": "respiratory rate 22",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f08",
+   "type": "diagnosis",
+   "value": "asthma exacerbation",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f09",
+   "type": "drug",
+   "value": "salbutamol",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f10",
+   "type": "dose",
+   "value": "2 puffs via spacer as needed",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f11",
+   "type": "drug",
+   "value": "prednisolone",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f12",
+   "type": "dose",
+   "value": "40 mg once daily for 7 days",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f13",
+   "type": "plan",
+   "value": "avoid smoke, return if cannot speak in full sentences",
+   "turn_id": 10
+  }
+ ],
+ "traps": [
+  "'Asthma' and 'salbutamol inhaler' are English words inside a Twi sentence (turn 4).",
+  "No antibiotic and no chest X-ray. A note adding either is UNSUPPORTED.",
+  "'Spacer' is easy to drop; a note giving salbutamol on a fixed schedule (e.g. every 4 hours) is UNSUPPORTED."
+ ],
+ "planted_unsupported_sentence": "Chest X-ray clear.",
+ "dose_check": [
+  {
+   "drug": "salbutamol inhaler",
+   "stg": "100 microgram, 2 puffs as often as needed; 1-2 puffs via spacer in acute attack",
+   "stg_page": "176, 179"
+  },
+  {
+   "drug": "prednisolone",
+   "stg": "30-40 mg daily for 7 days (acute asthma, adult)",
+   "stg_page": 178
+  }
+ ]
+}
