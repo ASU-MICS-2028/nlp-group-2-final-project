@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, ethics & team · Ayamra Bilingual Notes</title>
+<meta name="description" content="Data sources and licences, limits, ethics, and the team behind the project.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Ayamra Bilingual Notes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="explore.html">Explore the notes</a>
+      <a href="results.html">Results</a>
+      <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-demo" data-demo-link href="#" hidden>Live demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<section class="wrap page-head">
+  <h1>Data, ethics &amp; team</h1>
+</section>
+
+<section id="data" class="wrap">
+  <h2>Data and licences</h2>
+  <table>
+    <thead><tr><th>Source</th><th>What we use it for</th><th>Licence</th></tr></thead>
+    <tbody>
+      <tr><td>AfriSpeech-200 (Intron Health)</td><td>Accented English speech, clinical and general: test set and fine-tuning</td><td>CC BY-NC-SA 4.0</td></tr>
+      <tr><td>UGSpeechData, Akan (University of Ghana)</td><td>Twi speech for the Twi recogniser</td><td>The two official records disagree (CC BY 4.0 and CC BY-NC-ND 4.0); we follow the stricter one</td></tr>
+      <tr><td>Our consultation scripts</td><td>Test consultations, reference notes, gold facts, planted mistakes</td><td>Written by us; fictional</td></tr>
+    </tbody>
+  </table>
+  <p class="small">No audio, datasets or model files are stored in our repository. We recorded nobody.</p>
+</section>
+
+<section id="limits" class="wrap">
+  <h2>What this does not show</h2>
+  <ul>
+    <li>All consultations are written by us. Real clinics are noisier, longer and less tidy.</li>
+    <li>The grounding check reads English. Sentences that come only from Twi turns are marked "needs a Twi reader"
+      instead of being trusted.</li>
+    <li>We changed the check's rules after looking at our own test notes, so its scores here are optimistic. The real
+      test is on notes written by the language model.</li>
+    <li>A flag is a prompt for the doctor to look, not a verdict. The doctor stays responsible for the note.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>Ethics in short</h2>
+  <ul>
+    <li><strong>Fairness:</strong> speech systems are often worse for some accents. We report every result per accent
+      and for English and Twi separately, never as one average. Our own check is weakest where the patient speaks Twi.</li>
+    <li><strong>Invented content:</strong> a note that states something nobody said can harm a patient. That is why
+      every sentence must cite its source and why we measure how many invented sentences get through.</li>
+    <li><strong>Automation bias:</strong> busy clinicians tend to trust a machine's draft. Every note here is a draft;
+      flags are shown, not hidden, and the doctor signs the note.</li>
+    <li><strong>Privacy:</strong> the note model is a free cloud service that may use its inputs, so we only ever send
+      it our fictional scripts. Real consultations could not use this route.</li>
+  </ul>
+</section>
+
+<section id="team" class="wrap">
+  <h2>Team</h2>
+  <ul class="team">
+    <li><strong>Perfect</strong><span>English speech recognition</span></li>
+    <li><strong>Elise</strong><span>Twi data and speech recognition</span></li>
+    <li><strong>Nana</strong><span>Notes, grounding, integration</span></li>
+    <li><strong>Opei</strong><span>Evaluation and ethics</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>ICS4554 Natural Language Processing · Group 2 · Ashesi University. All consultations on this site are fictional;
+      no patient data is used.</p>
+    <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
+      and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
+  </div>
+</footer>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+
+</body>
+</html>

@@ -1,3 +1,3 @@
-# I4 pytest, run 2026-12-16 on branch i4-website (first: tests/test_site_data.py; then: the whole suite)
-6 passed in 0.04s
-95 passed, 1 skipped in 4.32s
+# I4 pytest, re-run 2026-12-16T16:13Z on branch i4-website (5-page site)
+7 passed in 0.13s
+98 passed, 1 skipped in 3.91s

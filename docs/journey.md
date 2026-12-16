@@ -51,3 +51,9 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · From one page to a project website
+Kobina wanted a full website the lecturer can open any time, so the one-page results site became five pages: a home
+page with three headline numbers, how the pipeline works, an explorer with all ten consultations and every checked
+note, the results charts, and a page on data, ethics and the team. The explorer is computed in advance, so it never
+depends on a model being awake or a quota being left. We kept the rule that no number on the site is typed by hand.

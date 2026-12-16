@@ -10,6 +10,13 @@ the evidence files and writes `site/data/results.json`, so no number on the site
 no evidence file shows "not measured yet". `.github/workflows/pages.yml` publishes `site/` on every push to main
 that touches it. Checked in Chromium at 1280 px (light and dark) and 390 px; no console errors. Not tested: the
 Pages workflow itself (it runs only on main, after an admin sets Settings > Pages > Source to GitHub Actions).
+2026-12-16, later: the site became a five-page project site (Kobina asked for a full website on GitHub Pages):
+Home (three headline numbers read from results.json: stress-test recall, fact survival at 10% WER, test clips), How
+it works, Explore the notes (all 10 scripts and 57 notes, 10 correct + 47 planted, each checked by N2 in advance and
+stored in `site/data/examples.json`; pick a script and a version, click a sentence to see its turns), Results, and
+Data, ethics & team (first names only). Shared helpers in `common.js`; one small script per page. Checked in
+Chromium at 1280 px light and iPhone 13 dark, including the phone menu; no console errors. examples.json was built
+with the grounding code from PR #14; it must be rebuilt when real LLM notes exist.
 
 ## How to check it
 ```

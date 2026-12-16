@@ -4,7 +4,7 @@
   "grounding": "evidence/v4-grounding-planted.md",
   "survival": "evidence/x3-fact-survival.txt",
   "test_set": "evidence/e1-test-set-counts.md",
-  "example": "site/data/example.json"
+  "example": "site/data/examples.json"
  },
  "grounding": [
   {

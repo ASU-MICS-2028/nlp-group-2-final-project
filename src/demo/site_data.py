@@ -5,7 +5,7 @@ to site/data/results.json together with the file it came from. Re-run this after
 
 Run (from src/):
   python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival.txt \
-      --e1 ../evidence/e1-test-set-counts.md --example ../site/data/example.json --out ../site/data/results.json
+      --e1 ../evidence/e1-test-set-counts.md --example ../site/data/examples.json --out ../site/data/results.json
 Any input can be left out; its section then shows "not measured yet" on the site.
 """
 
@@ -84,8 +84,8 @@ def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | Non
         data["sources"]["test_set"] = f"evidence/{e1.name}"
     if example:
         ex = json.loads(example.read_text(encoding="utf-8"))
-        if not ex.get("note") or not ex.get("turns"):
-            raise ValueError("example needs 'turns' and 'note'")
+        if not ex.get("scripts") or not ex.get("notes"):
+            raise ValueError("examples need 'scripts' and 'notes'")
         data["sources"]["example"] = f"site/data/{example.name}"
     return data
 

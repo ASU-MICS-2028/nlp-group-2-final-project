@@ -56,10 +56,10 @@ def test_missing_table_fails_loudly():
 
 def test_build_records_sources_and_skips_missing_inputs(tmp_path):
     (tmp_path / "v4-grounding-planted.md").write_text(V4)
-    ex = tmp_path / "example.json"
-    ex.write_text(json.dumps({"turns": [{"turn_id": 1}], "note": [{"id": "s1"}]}))
+    ex = tmp_path / "examples.json"
+    ex.write_text(json.dumps({"scripts": {"c01": {"turns": [{"turn_id": 1}]}}, "notes": [{"id": "c01-reference"}]}))
     data = sd.build(tmp_path / "v4-grounding-planted.md", None, None, ex)
-    assert data["sources"] == {"grounding": "evidence/v4-grounding-planted.md", "example": "site/data/example.json"}
+    assert data["sources"] == {"grounding": "evidence/v4-grounding-planted.md", "example": "site/data/examples.json"}
     assert "survival" not in data
 
 
@@ -68,7 +68,23 @@ def test_site_files_agree_with_each_other():
     from pathlib import Path
     site = Path(__file__).resolve().parents[1] / "site"
     results = json.loads((site / "data" / "results.json").read_text(encoding="utf-8"))
-    example = json.loads((site / "data" / "example.json").read_text(encoding="utf-8"))
-    ids = {t["turn_id"] for t in example["turns"]}
-    assert all(set(s["supported_by"]) <= ids for s in example["note"])
+    examples = json.loads((site / "data" / "examples.json").read_text(encoding="utf-8"))
+    for item in examples["notes"]:
+        ids = {t["turn_id"] for t in examples["scripts"][item["consultation_id"]]["turns"]}
+        assert all(set(s["supported_by"]) <= ids for s in item["note"]), item["id"]
+        assert sum(s["planted"] for s in item["note"]) == (0 if item["error_type"] == "none" else 1)
+    assert len(examples["scripts"]) == 10 and len(examples["notes"]) == 57
     assert {"grounding", "survival", "test_set"} <= set(results)
+
+
+def test_every_page_links_every_other_page_and_its_scripts_exist():
+    from pathlib import Path
+    import re
+    site = Path(__file__).resolve().parents[1] / "site"
+    pages = ["index.html", "how-it-works.html", "explore.html", "results.html", "about.html"]
+    for page in pages:
+        html = (site / page).read_text(encoding="utf-8")
+        for other in pages:
+            assert f'href="{other}"' in html, (page, other)
+        for src in re.findall(r'<script src="([^"]+)"', html):
+            assert (site / src).exists(), (page, src)

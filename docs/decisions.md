@@ -115,7 +115,9 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Date: 2026-12-16
 - Chose (proposal): (A) an always-on static results site in `site/`, published by GitHub Pages from `main`, whose numbers
   are generated from evidence/ by `src/demo/site_data.py`; plus a small live demo on a Hugging Face ZeroGPU Space,
-  linked from the site only once it works.
+  linked from the site only once it works. 2026-12-16 (Kobina): a full multi-page project site (home, how it works,
+  explore the notes, results, data/ethics/team) on GitHub Pages; "explore" shows all 10 scripts and 57 checked notes,
+  computed in advance, so it works without a model or a server.
 - Why: the static site cannot go down before marking and costs nothing; the live demo shows the pipeline running.
   Since July 2026, free Hugging Face CPU Spaces for Gradio/Docker need PRO, so the live part uses ZeroGPU (free, a
   small daily GPU quota, account older than 30 days) (checked 2026-12-15 on huggingface.co docs).

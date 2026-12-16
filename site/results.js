@@ -1,83 +1,5 @@
-// Results site (PLAN I4). Reads data/results.json and data/example.json; no framework, no build step.
+// Results page: charts drawn from data/results.json (built from evidence files by src/demo/site_data.py).
 "use strict";
-
-const LABELS = {
-  "a": "Citations only (finds uncited ones only)",
-  "a+b": "Citations + content check",
-  "a+b gloss": "…with a perfect Twi translation",
-  "stress a+b": "Stress test (headline): fakes cite a turn",
-  "stress gloss": "Stress test + perfect translation",
-};
-const VERDICT = { supported: "✓ supported", flagged: "⚠ flagged", unverifiable: "? needs a Twi reader" };
-const LANG = { en: "English", tw: "Twi", mixed: "Twi + English" };
-const SVG = "http://www.w3.org/2000/svg";
-const tip = document.getElementById("tooltip");
-
-function el(tag, attrs = {}, text) {
-  const node = tag.startsWith("svg:") ? document.createElementNS(SVG, tag.slice(4)) : document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-function pct(x) { return `${Math.round(x * 1000) / 10}%`; }
-function showTip(evt, html) {
-  tip.innerHTML = html; tip.hidden = false;
-  tip.style.left = `${Math.min(evt.clientX + 14, innerWidth - 280)}px`;
-  tip.style.top = `${evt.clientY + 14}px`;
-}
-function hideTip() { tip.hidden = true; }
-function table(target, head, rows, numeric = []) {
-  const t = el("table"), tr = el("tr");
-  head.forEach((h, i) => tr.append(el("th", numeric.includes(i) ? { class: "num" } : {}, h)));
-  t.append(el("thead")); t.tHead.append(tr);
-  const body = el("tbody");
-  rows.forEach((r) => {
-    const row = el("tr");
-    r.forEach((c, i) => row.append(el("td", numeric.includes(i) ? { class: "num" } : {}, c)));
-    body.append(row);
-  });
-  t.append(body); target.replaceChildren(t);
-}
-function source(id, path) {
-  const p = document.getElementById(id);
-  p.replaceChildren("Source: ", el("code", {}, path));
-}
-
-// ---- worked example ----
-function renderExample(ex) {
-  const turns = document.getElementById("turns"), note = document.getElementById("note");
-  document.getElementById("example-intro").textContent =
-    `${ex.title} (consultation ${ex.consultation_id}, fictional). The doctor speaks English; the patient answers in Twi. ` +
-    "The note on the right was checked by our grounding code, which never sees the English meaning of the Twi turns.";
-  const byId = new Map();
-  for (const t of ex.turns) {
-    const li = el("li", { "data-turn": t.turn_id });
-    li.append(el("span", { class: "who" }, `${t.turn_id} · ${t.speaker} · ${LANG[t.language] || t.language}`), el("br"));
-    li.append(el("span", { lang: t.language === "tw" ? "ak" : "en" }, t.text));
-    if (t.gloss_en) li.append(el("span", { class: "gloss", hidden: "" }, t.gloss_en));
-    turns.append(li); byId.set(t.turn_id, li);
-  }
-  document.getElementById("gloss-toggle").addEventListener("change", (e) => {
-    turns.querySelectorAll(".gloss").forEach((g) => { g.hidden = !e.target.checked; });
-  });
-  const select = (li, s) => {
-    note.querySelectorAll("li").forEach((x) => x.classList.toggle("active", x === li));
-    byId.forEach((t, id) => t.classList.toggle("cited", s.supported_by.includes(id)));
-  };
-  for (const s of ex.note) {
-    const li = el("li", { class: s.verdict, tabindex: "0" });
-    li.append(el("span", { class: "section" }, s.section), el("br"));
-    li.append(el("span", { class: `badge ${s.verdict}` }, VERDICT[s.verdict]));
-    if (s.planted) li.append(el("span", { class: "badge planted" }, "planted mistake"));
-    else if (s.verdict === "flagged") li.append(el("span", { class: "badge planted" }, "false alarm: this sentence is correct"));
-    li.append(document.createTextNode(s.text));
-    const why = s.reasons.length ? s.reasons.join("; ") : "numbers, drugs and negatives match the cited turns";
-    li.append(el("span", { class: "why" }, `Cites turn ${s.supported_by.join(", ") || "none"}: ${why}`));
-    li.addEventListener("click", () => select(li, s));
-    li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(li, s); } });
-    note.append(li);
-  }
-}
 
 // ---- chart 1: grounding recall and precision, grouped horizontal bars ----
 function renderGrounding(rows, src) {
@@ -150,22 +72,15 @@ function renderTestSet(ts, src) {
   source("source-testset", `${src} · clip-list fingerprint ${ts.fingerprint}`);
 }
 
-function pending(id, text) {
-  const node = document.getElementById(id);
-  node.closest(".result").classList.add("pending");
-  node.replaceChildren(el("p", {}, text));
-}
+
 
 async function main() {
-  const cfg = window.SITE_CONFIG || {};
-  if (cfg.demoUrl) { const a = document.getElementById("demo-link"); a.href = cfg.demoUrl; a.hidden = false; }
-  const [res, ex] = await Promise.all([fetch("data/results.json").then((r) => r.json()), fetch("data/example.json").then((r) => r.json())]);
-  document.getElementById("built").textContent = res.built;
-  renderExample(ex);
+  const res = await loadJSON("data/results.json");
+  document.querySelectorAll("[data-built]").forEach((n) => { n.textContent = res.built; });
   res.grounding ? renderGrounding(res.grounding, res.sources.grounding) : pending("chart-grounding", "Not measured yet.");
   res.survival ? renderSurvival(res.survival, res.sources.survival) : pending("chart-survival", "Not measured yet.");
   res.test_set ? renderTestSet(res.test_set, res.sources.test_set) : pending("table-testset", "Not built yet.");
 }
 main().catch((err) => {
-  document.getElementById("results").prepend(el("p", { class: "note" }, `Could not load the results data (${err.message}).`));
+  document.querySelector("main").prepend(el("p", { class: "note" }, `Could not load the results data (${err.message}).`));
 });

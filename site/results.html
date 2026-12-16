@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results · Ayamra Bilingual Notes</title>
+<meta name="description" content="How often the grounding check catches planted mistakes, and how facts disappear as speech recognition gets worse.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Ayamra Bilingual Notes</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="explore.html">Explore the notes</a>
+      <a href="results.html">Results</a>
+      <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-demo" data-demo-link href="#" hidden>Live demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<section id="results" class="wrap page-head">
+  <h1>Results</h1>
+  <p class="intro">Every number below is read from an evidence file in the repository by
+    <code>src/demo/site_data.py</code>. Results that do not exist yet say so.</p>
+
+  <article class="result">
+    <h3>Does the grounding check catch planted mistakes?</h3>
+    <p>47 notes, each with one planted mistake (wrong dose, wrong drug, wrong finding, flipped "no", or an added
+      sentence), and 84 correct sentences. Transcripts are perfect here; recognition errors come later.
+      The stress test is the realistic one: a note-writing model cites a turn even when it invents, so "citations
+      only" looks good here just because our planted sentences had no citation. The check is weakest where the
+      patient spoke Twi: those sentences can only be marked "needs a Twi reader".</p>
+    <div id="chart-grounding" class="chart" role="img" aria-label="Recall and precision of the grounding check per setting"></div>
+    <details><summary>Table view</summary><div id="table-grounding"></div></details>
+    <p class="source" id="source-grounding"></p>
+  </article>
+
+  <article class="result">
+    <h3>How fast do facts disappear as recognition gets worse?</h3>
+    <p>We damaged the perfect transcripts on purpose, at a chosen word error rate, and counted how many of the facts
+      a note needs are still readable. This is a ceiling: a note cannot report a fact that is no longer there.</p>
+    <div id="chart-survival" class="chart" role="img" aria-label="Share of facts still readable at each word error rate"></div>
+    <details><summary>Table view</summary><div id="table-survival"></div></details>
+    <p class="source" id="source-survival"></p>
+  </article>
+
+  <article class="result">
+    <h3>Test set for speech recognition</h3>
+    <p>Clips from the AfriSpeech-200 test split, chosen with a fixed seed: every Ghanaian (Twi and Akan) clip, six
+      well-represented accents, and 36 accents the model never heard in training.</p>
+    <div id="table-testset"></div>
+    <p class="source" id="source-testset"></p>
+  </article>
+
+  <article class="result pending">
+    <h3>Speech recognition accuracy by accent</h3>
+    <p>Not measured yet. This appears once the zero-shot and fine-tuned runs are in the experiment log.</p>
+  </article>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>ICS4554 Natural Language Processing · Group 2 · Ashesi University. All consultations on this site are fictional;
+      no patient data is used.</p>
+    <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
+      and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
+  </div>
+</footer>
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
