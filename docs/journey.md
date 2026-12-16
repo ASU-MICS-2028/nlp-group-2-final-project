@@ -26,3 +26,13 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Opei (Evaluation) · Grounding check on the planted notes
+I helped Nana with N2 while we wait for the note generator. The check reads only the transcript: does each note
+sentence cite a real turn, and do its numbers, drug names and "no"/"not" agree with that turn? On our 47 planted
+mistakes it catches most wrong doses, drugs and findings. What went wrong: almost a third of the true sentences
+could not be checked at all, because the patient said them in Twi. Giving the checker the English translation fixed
+that, which tells us the Twi side needs translation, not a cleverer checker. A trick that helped without any
+translation: when the patient answers "daabi" (no) to "any fever?", we know there is no fever. We also learned
+that citations alone prove little: when an invented sentence cites a plausible turn, recall drops.
+

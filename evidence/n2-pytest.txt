@@ -1,0 +1,6 @@
+# N2/V4 pytest, run 2026-12-15 on branch n2-grounding (first: the two new files; then: the whole suite)
+......................                                                   [100%]
+22 passed in 0.05s
+....s................................................................... [ 64%]
+........................................                                 [100%]
+111 passed, 1 skipped in 2.49s
