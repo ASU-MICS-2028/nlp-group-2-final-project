@@ -102,6 +102,12 @@ that, which tells us the Twi side needs translation, not a cleverer checker. A t
 translation: when the patient answers "daabi" (no) to "any fever?", we know there is no fever. We also learned
 that citations alone prove little: when an invented sentence cites a plausible turn, recall drops.
 
+### 2026-12-15 · Opei (Evaluation) · Note generator code, before the model choice
+I helped Nana get N1 ready so that the moment ADR-3 names a model, notes can be written. The generator asks for an
+English SOAP note where every sentence names the transcript turns it came from, which is what the grounding check
+needs. We kept the model behind one small function so changing models changes nothing else. What we have not done:
+call a real model. The tests use a fake one, so we still do not know how well any model follows the format.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -152,3 +158,10 @@ looked good only because our planted invented sentences had no citation at all; 
 So the headline is the harder "stress" test, we always show the precision both ways, and we say plainly that a third
 of the note cannot be checked when the patient spoke Twi, and that every negation the check misses is a Twi one.
 The evidence file now prints these reading rules with the numbers, so nobody quotes the flattering row by accident.
+
+### 2026-12-16 · Opei (Evaluation) · Making the note generator safe to run
+Nana reviewed the note generator before its first real run and found two things that would have spoiled it. The
+prompt told the model to keep numbers "exactly as said", so a perfect note could say "four tablets" while our gold
+fact and checker look for "4". Worse, if Gemini's safety filter blocked one consultation (symptoms and drugs can
+trigger it), the whole batch would have crashed. Now numbers are asked for as digits, and a blocked, empty or
+timed-out answer becomes one failed note that we count, while the rest of the batch carries on.
