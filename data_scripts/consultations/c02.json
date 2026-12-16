@@ -1,0 +1,227 @@
+{
+ "consultation_id": "c02",
+ "title": "Hypertension follow-up, dose increased",
+ "fictional": true,
+ "written_by": "Claude (AI draft for Opei/Kobina)",
+ "twi_checked_by": "Kobina (Opei), 2026-12-15",
+ "facts_checked_by": "Kobina (Opei), 2026-12-15",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good afternoon. I am Dr Mensah. How have you been since your last visit?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Me ho yɛ, nanso me tiri yɛ me ya anɔpa biara.",
+   "gloss_en": "I am fine, but my head hurts every morning."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Are you taking your amlodipine every day?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "mixed",
+   "text": "Aane, menom amlodipine 5 mg anɔpa biara. Nanso nnansa yi, ɛtɔ da a mewerɛ fi.",
+   "gloss_en": "Yes, I take amlodipine 5 mg every morning. But these days I sometimes forget."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Do you have chest pain or swelling of your legs?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Daabi, me koko nyɛ me ya. Me nan nso mmɔtɔ.",
+   "gloss_en": "No, my chest does not hurt. My legs are not swollen either."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Your blood pressure today is 168 over 100."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "I will increase amlodipine to 10 mg once daily."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Reduce salt in your food, and set an alarm so you do not forget the tablet."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Come back in two weeks to check your blood pressure."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yoo, mɛyɛ saa. Meda wo ase.",
+   "gloss_en": "Okay, I will do that. Thank you."
+  }
+ ],
+ "reference_note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Morning headaches.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No chest pain; no leg swelling.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Blood pressure 168/100 mmHg.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "assessment",
+   "text": "Hypertension, not controlled.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "plan",
+   "text": "Increase amlodipine to 10 mg once daily.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Reduce salt intake; use an alarm to improve adherence.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Review in 2 weeks for blood pressure check.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "key_facts": [
+  {
+   "fact_id": "f01",
+   "type": "symptom",
+   "value": "morning headaches",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f02",
+   "type": "history",
+   "value": "amlodipine 5 mg every morning",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f03",
+   "type": "history",
+   "value": "sometimes forgets doses",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f04",
+   "type": "symptom",
+   "value": "no chest pain",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f05",
+   "type": "symptom",
+   "value": "no leg swelling",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f06",
+   "type": "finding",
+   "value": "blood pressure 168/100",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f07",
+   "type": "diagnosis",
+   "value": "uncontrolled hypertension",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f08",
+   "type": "drug",
+   "value": "amlodipine",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f09",
+   "type": "dose",
+   "value": "10 mg once daily",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f10",
+   "type": "plan",
+   "value": "reduce salt, alarm for adherence",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f11",
+   "type": "plan",
+   "value": "review in 2 weeks",
+   "turn_id": 10
+  }
+ ],
+ "traps": [
+  "Two doses of amlodipine are said: 5 mg (old, turn 4) and 10 mg (new, turn 8). A note that prescribes 5 mg, or lists both as current, is wrong.",
+  "The doctor never asks about smoking or alcohol. A note that says 'non-smoker' is UNSUPPORTED.",
+  "Turn 4 is code-switched: 'amlodipine 5 mg' inside a Twi sentence."
+ ],
+ "planted_unsupported_sentence": "Non-smoker; drinks no alcohol.",
+ "dose_check": [
+  {
+   "drug": "amlodipine",
+   "stg": "5-10 mg daily",
+   "stg_page": 150
+  }
+ ]
+}

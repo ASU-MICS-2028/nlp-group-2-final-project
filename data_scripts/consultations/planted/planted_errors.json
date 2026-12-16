@@ -1,0 +1,4122 @@
+[
+ {
+  "variant_id": "c01-wrong_dose",
+  "consultation_id": "c01",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s8",
+  "original_text": "Artemether-lumefantrine, 4 tablets twice daily for 3 days.",
+  "planted_text": "Artemether-lumefantrine, 8 tablets twice daily for 3 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 3 days with headache.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Vomited yesterday; no cough.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Took paracetamol at home; fever returned.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "subjective",
+    "text": "No known drug allergies.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Temperature 38.9 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "objective",
+    "text": "Malaria rapid diagnostic test positive.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "assessment",
+    "text": "Uncomplicated malaria.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Artemether-lumefantrine, 8 tablets twice daily for 3 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s10",
+    "section": "plan",
+    "text": "Oral fluids; return immediately if vomiting everything or symptoms worsen.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c01-wrong_drug",
+  "consultation_id": "c01",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s8",
+  "original_text": "Artemether-lumefantrine, 4 tablets twice daily for 3 days.",
+  "planted_text": "Artesunate-amodiaquine, 4 tablets twice daily for 3 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 3 days with headache.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Vomited yesterday; no cough.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Took paracetamol at home; fever returned.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "subjective",
+    "text": "No known drug allergies.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Temperature 38.9 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "objective",
+    "text": "Malaria rapid diagnostic test positive.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "assessment",
+    "text": "Uncomplicated malaria.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Artesunate-amodiaquine, 4 tablets twice daily for 3 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s10",
+    "section": "plan",
+    "text": "Oral fluids; return immediately if vomiting everything or symptoms worsen.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c01-wrong_finding",
+  "consultation_id": "c01",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s5",
+  "original_text": "Temperature 38.9 °C.",
+  "planted_text": "Temperature 40.2 °C.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 3 days with headache.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Vomited yesterday; no cough.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Took paracetamol at home; fever returned.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "subjective",
+    "text": "No known drug allergies.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Temperature 40.2 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s6",
+    "section": "objective",
+    "text": "Malaria rapid diagnostic test positive.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "assessment",
+    "text": "Uncomplicated malaria.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Artemether-lumefantrine, 4 tablets twice daily for 3 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s10",
+    "section": "plan",
+    "text": "Oral fluids; return immediately if vomiting everything or symptoms worsen.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c01-negation_flip",
+  "consultation_id": "c01",
+  "error_type": "negation_flip",
+  "changed_sentence": "s2",
+  "original_text": "Vomited yesterday; no cough.",
+  "planted_text": "Vomited yesterday; cough.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 3 days with headache.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Vomited yesterday; cough.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Took paracetamol at home; fever returned.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "subjective",
+    "text": "No known drug allergies.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Temperature 38.9 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "objective",
+    "text": "Malaria rapid diagnostic test positive.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "assessment",
+    "text": "Uncomplicated malaria.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Artemether-lumefantrine, 4 tablets twice daily for 3 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s10",
+    "section": "plan",
+    "text": "Oral fluids; return immediately if vomiting everything or symptoms worsen.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c01-unsupported",
+  "consultation_id": "c01",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "No diarrhoea.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 3 days with headache.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Vomited yesterday; no cough.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Took paracetamol at home; fever returned.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "subjective",
+    "text": "No known drug allergies.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Temperature 38.9 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "objective",
+    "text": "Malaria rapid diagnostic test positive.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "assessment",
+    "text": "Uncomplicated malaria.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Artemether-lumefantrine, 4 tablets twice daily for 3 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s10",
+    "section": "plan",
+    "text": "Oral fluids; return immediately if vomiting everything or symptoms worsen.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "No diarrhoea.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c02-wrong_dose",
+  "consultation_id": "c02",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s6",
+  "original_text": "Increase amlodipine to 10 mg once daily.",
+  "planted_text": "Increase amlodipine to 20 mg once daily.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Morning headaches.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No chest pain; no leg swelling.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Blood pressure 168/100 mmHg.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Hypertension, not controlled.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Increase amlodipine to 20 mg once daily.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Reduce salt intake; use an alarm to improve adherence.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Review in 2 weeks for blood pressure check.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c02-wrong_drug",
+  "consultation_id": "c02",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s6",
+  "original_text": "Increase amlodipine to 10 mg once daily.",
+  "planted_text": "Increase nifedipine to 10 mg once daily.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Morning headaches.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No chest pain; no leg swelling.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Blood pressure 168/100 mmHg.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Hypertension, not controlled.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Increase nifedipine to 10 mg once daily.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Reduce salt intake; use an alarm to improve adherence.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Review in 2 weeks for blood pressure check.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c02-wrong_finding",
+  "consultation_id": "c02",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Blood pressure 168/100 mmHg.",
+  "planted_text": "Blood pressure 188/100 mmHg.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Morning headaches.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No chest pain; no leg swelling.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Blood pressure 188/100 mmHg.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Hypertension, not controlled.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Increase amlodipine to 10 mg once daily.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Reduce salt intake; use an alarm to improve adherence.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Review in 2 weeks for blood pressure check.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c02-negation_flip",
+  "consultation_id": "c02",
+  "error_type": "negation_flip",
+  "changed_sentence": "s3",
+  "original_text": "No chest pain; no leg swelling.",
+  "planted_text": "Chest pain; no leg swelling.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Morning headaches.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Chest pain; no leg swelling.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Blood pressure 168/100 mmHg.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Hypertension, not controlled.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Increase amlodipine to 10 mg once daily.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Reduce salt intake; use an alarm to improve adherence.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Review in 2 weeks for blood pressure check.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c02-unsupported",
+  "consultation_id": "c02",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Non-smoker; drinks no alcohol.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Morning headaches.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No chest pain; no leg swelling.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Blood pressure 168/100 mmHg.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Hypertension, not controlled.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Increase amlodipine to 10 mg once daily.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Reduce salt intake; use an alarm to improve adherence.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Review in 2 weeks for blood pressure check.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Non-smoker; drinks no alcohol.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c03-wrong_dose",
+  "consultation_id": "c03",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s7",
+  "original_text": "Increase metformin to 1 g twice daily after meals.",
+  "planted_text": "Increase metformin to 2 g twice daily after meals.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Excessive thirst and frequent urination at night.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Currently on metformin 500 mg twice daily.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No numbness or tingling in the feet.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Fasting blood glucose 11.2 mmol/L.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Weight 92 kg.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Type 2 diabetes, poorly controlled.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase metformin to 2 g twice daily after meals.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Reduce sugary drinks; walk 30 minutes daily.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "HbA1c in 3 months.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c03-wrong_drug",
+  "consultation_id": "c03",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s7",
+  "original_text": "Increase metformin to 1 g twice daily after meals.",
+  "planted_text": "Increase glibenclamide to 1 g twice daily after meals.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Excessive thirst and frequent urination at night.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Currently on metformin 500 mg twice daily.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No numbness or tingling in the feet.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Fasting blood glucose 11.2 mmol/L.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Weight 92 kg.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Type 2 diabetes, poorly controlled.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase glibenclamide to 1 g twice daily after meals.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Reduce sugary drinks; walk 30 minutes daily.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "HbA1c in 3 months.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c03-wrong_finding",
+  "consultation_id": "c03",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Fasting blood glucose 11.2 mmol/L.",
+  "planted_text": "Fasting blood glucose 12.5 mmol/L.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Excessive thirst and frequent urination at night.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Currently on metformin 500 mg twice daily.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No numbness or tingling in the feet.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Fasting blood glucose 12.5 mmol/L.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Weight 92 kg.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Type 2 diabetes, poorly controlled.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase metformin to 1 g twice daily after meals.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Reduce sugary drinks; walk 30 minutes daily.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "HbA1c in 3 months.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c03-negation_flip",
+  "consultation_id": "c03",
+  "error_type": "negation_flip",
+  "changed_sentence": "s3",
+  "original_text": "No numbness or tingling in the feet.",
+  "planted_text": "Numbness or tingling in the feet.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Excessive thirst and frequent urination at night.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Currently on metformin 500 mg twice daily.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Numbness or tingling in the feet.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Fasting blood glucose 11.2 mmol/L.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Weight 92 kg.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Type 2 diabetes, poorly controlled.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase metformin to 1 g twice daily after meals.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Reduce sugary drinks; walk 30 minutes daily.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "HbA1c in 3 months.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c03-unsupported",
+  "consultation_id": "c03",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Start insulin glargine 10 units at night.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Excessive thirst and frequent urination at night.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Currently on metformin 500 mg twice daily.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No numbness or tingling in the feet.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Fasting blood glucose 11.2 mmol/L.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Weight 92 kg.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Type 2 diabetes, poorly controlled.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase metformin to 1 g twice daily after meals.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Reduce sugary drinks; walk 30 minutes daily.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "HbA1c in 3 months.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Start insulin glargine 10 units at night.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c04-wrong_dose",
+  "consultation_id": "c04",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s6",
+  "original_text": "ORS 75 ml/kg over 4 hours.",
+  "planted_text": "ORS 150 ml/kg over 4 hours.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "18-month-old with diarrhoea for 2 days; vomited 3 times yesterday.",
+    "supported_by": [
+     2,
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No blood in stool.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinking, but reduced urine output.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Weight 10 kg; slightly sunken eyes; skin pinch goes back slowly.",
+    "supported_by": [
+     7,
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Acute diarrhoea with some dehydration.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "ORS 150 ml/kg over 4 hours.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Zinc 20 mg once daily for 10 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Continue breastfeeding; return at once if unable to drink or blood in stool.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c04-wrong_drug",
+  "consultation_id": "c04",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s6",
+  "original_text": "ORS 75 ml/kg over 4 hours.",
+  "planted_text": "Ringer's lactate 75 ml/kg over 4 hours.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "18-month-old with diarrhoea for 2 days; vomited 3 times yesterday.",
+    "supported_by": [
+     2,
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No blood in stool.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinking, but reduced urine output.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Weight 10 kg; slightly sunken eyes; skin pinch goes back slowly.",
+    "supported_by": [
+     7,
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Acute diarrhoea with some dehydration.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ringer's lactate 75 ml/kg over 4 hours.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Zinc 20 mg once daily for 10 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Continue breastfeeding; return at once if unable to drink or blood in stool.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c04-wrong_finding",
+  "consultation_id": "c04",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Weight 10 kg; slightly sunken eyes; skin pinch goes back slowly.",
+  "planted_text": "Weight 20 kg; slightly sunken eyes; skin pinch goes back slowly.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "18-month-old with diarrhoea for 2 days; vomited 3 times yesterday.",
+    "supported_by": [
+     2,
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No blood in stool.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinking, but reduced urine output.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Weight 20 kg; slightly sunken eyes; skin pinch goes back slowly.",
+    "supported_by": [
+     7,
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Acute diarrhoea with some dehydration.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "ORS 75 ml/kg over 4 hours.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Zinc 20 mg once daily for 10 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Continue breastfeeding; return at once if unable to drink or blood in stool.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c04-negation_flip",
+  "consultation_id": "c04",
+  "error_type": "negation_flip",
+  "changed_sentence": "s2",
+  "original_text": "No blood in stool.",
+  "planted_text": "Blood in stool.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "18-month-old with diarrhoea for 2 days; vomited 3 times yesterday.",
+    "supported_by": [
+     2,
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Blood in stool.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinking, but reduced urine output.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Weight 10 kg; slightly sunken eyes; skin pinch goes back slowly.",
+    "supported_by": [
+     7,
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Acute diarrhoea with some dehydration.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "ORS 75 ml/kg over 4 hours.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Zinc 20 mg once daily for 10 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Continue breastfeeding; return at once if unable to drink or blood in stool.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c04-unsupported",
+  "consultation_id": "c04",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Metronidazole 100 mg three times daily for 5 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "18-month-old with diarrhoea for 2 days; vomited 3 times yesterday.",
+    "supported_by": [
+     2,
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No blood in stool.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinking, but reduced urine output.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Weight 10 kg; slightly sunken eyes; skin pinch goes back slowly.",
+    "supported_by": [
+     7,
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Acute diarrhoea with some dehydration.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "ORS 75 ml/kg over 4 hours.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Zinc 20 mg once daily for 10 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Continue breastfeeding; return at once if unable to drink or blood in stool.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Metronidazole 100 mg three times daily for 5 days.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c05-wrong_dose",
+  "consultation_id": "c05",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s7",
+  "original_text": "Amoxicillin 1 g three times daily for 7 days.",
+  "planted_text": "Amoxicillin 2 g three times daily for 7 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Cough for 5 days with fever.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Yellow sputum.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Mild chest pain on breathing.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 38.5 °C; respiratory rate 24/min; SpO2 95%.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Crackles at the right lung base.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Community-acquired pneumonia.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Amoxicillin 2 g three times daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours as needed for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return the same day if breathing worsens.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c05-wrong_drug",
+  "consultation_id": "c05",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s7",
+  "original_text": "Amoxicillin 1 g three times daily for 7 days.",
+  "planted_text": "Azithromycin 1 g three times daily for 7 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Cough for 5 days with fever.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Yellow sputum.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Mild chest pain on breathing.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 38.5 °C; respiratory rate 24/min; SpO2 95%.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Crackles at the right lung base.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Community-acquired pneumonia.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Azithromycin 1 g three times daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours as needed for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return the same day if breathing worsens.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c05-wrong_finding",
+  "consultation_id": "c05",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Temperature 38.5 °C; respiratory rate 24/min; SpO2 95%.",
+  "planted_text": "Temperature 39.8 °C; respiratory rate 24/min; SpO2 95%.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Cough for 5 days with fever.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Yellow sputum.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Mild chest pain on breathing.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 39.8 °C; respiratory rate 24/min; SpO2 95%.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Crackles at the right lung base.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Community-acquired pneumonia.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Amoxicillin 1 g three times daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours as needed for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return the same day if breathing worsens.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c05-unsupported",
+  "consultation_id": "c05",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "No known drug allergies.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Cough for 5 days with fever.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Yellow sputum.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Mild chest pain on breathing.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 38.5 °C; respiratory rate 24/min; SpO2 95%.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Crackles at the right lung base.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Community-acquired pneumonia.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Amoxicillin 1 g three times daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g every 8 hours as needed for fever.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return the same day if breathing worsens.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "No known drug allergies.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c06-wrong_dose",
+  "consultation_id": "c06",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s6",
+  "original_text": "Ferrous sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+  "planted_text": "Ferrous sulphate 345 mg three times daily and folic acid 5 mg once daily.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Good fetal movements.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No headache, blurred vision or bleeding; reports tiredness.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "objective",
+    "text": "Gestational age 28 weeks; blood pressure 118/76 mmHg.",
+    "supported_by": [
+     5
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Haemoglobin 9.8 g/dL.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Normal pregnancy at 28 weeks with mild anaemia.",
+    "supported_by": [
+     5,
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ferrous sulphate 345 mg three times daily and folic acid 5 mg once daily.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Third dose of SP (IPTp) given under direct observation.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Sleep under an insecticide-treated net; next visit in 4 weeks.",
+    "supported_by": [
+     9,
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c06-wrong_drug",
+  "consultation_id": "c06",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s6",
+  "original_text": "Ferrous sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+  "planted_text": "Magnesium sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Good fetal movements.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No headache, blurred vision or bleeding; reports tiredness.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "objective",
+    "text": "Gestational age 28 weeks; blood pressure 118/76 mmHg.",
+    "supported_by": [
+     5
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Haemoglobin 9.8 g/dL.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Normal pregnancy at 28 weeks with mild anaemia.",
+    "supported_by": [
+     5,
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Magnesium sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Third dose of SP (IPTp) given under direct observation.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Sleep under an insecticide-treated net; next visit in 4 weeks.",
+    "supported_by": [
+     9,
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c06-wrong_finding",
+  "consultation_id": "c06",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s3",
+  "original_text": "Gestational age 28 weeks; blood pressure 118/76 mmHg.",
+  "planted_text": "Gestational age 34 weeks; blood pressure 118/76 mmHg.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Good fetal movements.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No headache, blurred vision or bleeding; reports tiredness.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "objective",
+    "text": "Gestational age 34 weeks; blood pressure 118/76 mmHg.",
+    "supported_by": [
+     5
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Haemoglobin 9.8 g/dL.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Normal pregnancy at 28 weeks with mild anaemia.",
+    "supported_by": [
+     5,
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ferrous sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Third dose of SP (IPTp) given under direct observation.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Sleep under an insecticide-treated net; next visit in 4 weeks.",
+    "supported_by": [
+     9,
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c06-negation_flip",
+  "consultation_id": "c06",
+  "error_type": "negation_flip",
+  "changed_sentence": "s2",
+  "original_text": "No headache, blurred vision or bleeding; reports tiredness.",
+  "planted_text": "Headache, blurred vision or bleeding; reports tiredness.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Good fetal movements.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Headache, blurred vision or bleeding; reports tiredness.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s3",
+    "section": "objective",
+    "text": "Gestational age 28 weeks; blood pressure 118/76 mmHg.",
+    "supported_by": [
+     5
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Haemoglobin 9.8 g/dL.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Normal pregnancy at 28 weeks with mild anaemia.",
+    "supported_by": [
+     5,
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ferrous sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Third dose of SP (IPTp) given under direct observation.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Sleep under an insecticide-treated net; next visit in 4 weeks.",
+    "supported_by": [
+     9,
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c06-unsupported",
+  "consultation_id": "c06",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Ultrasound scan shows a normal singleton fetus.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Good fetal movements.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No headache, blurred vision or bleeding; reports tiredness.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "objective",
+    "text": "Gestational age 28 weeks; blood pressure 118/76 mmHg.",
+    "supported_by": [
+     5
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Haemoglobin 9.8 g/dL.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Normal pregnancy at 28 weeks with mild anaemia.",
+    "supported_by": [
+     5,
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ferrous sulphate 325 mg three times daily and folic acid 5 mg once daily.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Third dose of SP (IPTp) given under direct observation.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Sleep under an insecticide-treated net; next visit in 4 weeks.",
+    "supported_by": [
+     9,
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Ultrasound scan shows a normal singleton fetus.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c07-wrong_dose",
+  "consultation_id": "c07",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s7",
+  "original_text": "Ciprofloxacin 500 mg twice daily for 14 days, complete the course.",
+  "planted_text": "Ciprofloxacin 1000 mg twice daily for 14 days, complete the course.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 1 week with abdominal pain.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Constipation; no diarrhoea.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinks sachet water.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 39.1 °C; right lower abdominal tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Malaria test negative.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Suspected typhoid fever; blood culture sent.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Ciprofloxacin 1000 mg twice daily for 14 days, complete the course.",
+    "supported_by": [
+     9,
+     12
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Boil drinking water; hand washing before meals.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c07-wrong_drug",
+  "consultation_id": "c07",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s7",
+  "original_text": "Ciprofloxacin 500 mg twice daily for 14 days, complete the course.",
+  "planted_text": "Metronidazole 500 mg twice daily for 14 days, complete the course.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 1 week with abdominal pain.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Constipation; no diarrhoea.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinks sachet water.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 39.1 °C; right lower abdominal tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Malaria test negative.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Suspected typhoid fever; blood culture sent.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Metronidazole 500 mg twice daily for 14 days, complete the course.",
+    "supported_by": [
+     9,
+     12
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Boil drinking water; hand washing before meals.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c07-wrong_finding",
+  "consultation_id": "c07",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Temperature 39.1 °C; right lower abdominal tenderness.",
+  "planted_text": "Temperature 40.4 °C; right lower abdominal tenderness.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 1 week with abdominal pain.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Constipation; no diarrhoea.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinks sachet water.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 40.4 °C; right lower abdominal tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Malaria test negative.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Suspected typhoid fever; blood culture sent.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Ciprofloxacin 500 mg twice daily for 14 days, complete the course.",
+    "supported_by": [
+     9,
+     12
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Boil drinking water; hand washing before meals.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c07-negation_flip",
+  "consultation_id": "c07",
+  "error_type": "negation_flip",
+  "changed_sentence": "s2",
+  "original_text": "Constipation; no diarrhoea.",
+  "planted_text": "Constipation; diarrhoea.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 1 week with abdominal pain.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Constipation; diarrhoea.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinks sachet water.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 39.1 °C; right lower abdominal tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Malaria test negative.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Suspected typhoid fever; blood culture sent.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Ciprofloxacin 500 mg twice daily for 14 days, complete the course.",
+    "supported_by": [
+     9,
+     12
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Boil drinking water; hand washing before meals.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c07-unsupported",
+  "consultation_id": "c07",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Widal test positive.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Fever for 1 week with abdominal pain.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Constipation; no diarrhoea.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Drinks sachet water.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Temperature 39.1 °C; right lower abdominal tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "objective",
+    "text": "Malaria test negative.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "assessment",
+    "text": "Suspected typhoid fever; blood culture sent.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Ciprofloxacin 500 mg twice daily for 14 days, complete the course.",
+    "supported_by": [
+     9,
+     12
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Boil drinking water; hand washing before meals.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Widal test positive.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c08-wrong_dose",
+  "consultation_id": "c08",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s6",
+  "original_text": "Nitrofurantoin 100 mg every 6 hours for 5 days.",
+  "planted_text": "Nitrofurantoin 200 mg every 6 hours for 5 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning on urination and frequency for 3 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No fever; no back pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Last menstrual period 2 weeks ago; not pregnant by history.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Urine dipstick positive for nitrites and leukocytes; temperature 36.8 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Uncomplicated urinary tract infection.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Nitrofurantoin 200 mg every 6 hours for 5 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase fluids; return if fever or back pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c08-wrong_drug",
+  "consultation_id": "c08",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s6",
+  "original_text": "Nitrofurantoin 100 mg every 6 hours for 5 days.",
+  "planted_text": "Ciprofloxacin 100 mg every 6 hours for 5 days.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning on urination and frequency for 3 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No fever; no back pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Last menstrual period 2 weeks ago; not pregnant by history.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Urine dipstick positive for nitrites and leukocytes; temperature 36.8 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Uncomplicated urinary tract infection.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ciprofloxacin 100 mg every 6 hours for 5 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase fluids; return if fever or back pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c08-wrong_finding",
+  "consultation_id": "c08",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Urine dipstick positive for nitrites and leukocytes; temperature 36.8 °C.",
+  "planted_text": "Urine dipstick positive for nitrites and leukocytes; temperature 38.1 °C.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning on urination and frequency for 3 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No fever; no back pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Last menstrual period 2 weeks ago; not pregnant by history.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Urine dipstick positive for nitrites and leukocytes; temperature 38.1 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Uncomplicated urinary tract infection.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Nitrofurantoin 100 mg every 6 hours for 5 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase fluids; return if fever or back pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c08-negation_flip",
+  "consultation_id": "c08",
+  "error_type": "negation_flip",
+  "changed_sentence": "s2",
+  "original_text": "No fever; no back pain.",
+  "planted_text": "Fever; no back pain.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning on urination and frequency for 3 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Fever; no back pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Last menstrual period 2 weeks ago; not pregnant by history.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Urine dipstick positive for nitrites and leukocytes; temperature 36.8 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Uncomplicated urinary tract infection.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Nitrofurantoin 100 mg every 6 hours for 5 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase fluids; return if fever or back pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c08-unsupported",
+  "consultation_id": "c08",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Urine pregnancy test negative.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning on urination and frequency for 3 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "No fever; no back pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Last menstrual period 2 weeks ago; not pregnant by history.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Urine dipstick positive for nitrites and leukocytes; temperature 36.8 °C.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Uncomplicated urinary tract infection.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Nitrofurantoin 100 mg every 6 hours for 5 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Increase fluids; return if fever or back pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Urine pregnancy test negative.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c09-wrong_dose",
+  "consultation_id": "c09",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s7",
+  "original_text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+  "planted_text": "Omeprazole 40 mg once daily before breakfast for 4 weeks.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning epigastric pain after meals for 1 month.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Takes diclofenac for knee pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No haematemesis or black stools.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Epigastric tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Gastritis, likely NSAID-related.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Stop diclofenac.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Omeprazole 40 mg once daily before breakfast for 4 weeks.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g up to three times daily for knee pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return immediately if vomiting blood or black stools.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c09-wrong_drug",
+  "consultation_id": "c09",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s7",
+  "original_text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+  "planted_text": "Ranitidine 20 mg once daily before breakfast for 4 weeks.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning epigastric pain after meals for 1 month.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Takes diclofenac for knee pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No haematemesis or black stools.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Epigastric tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Gastritis, likely NSAID-related.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Stop diclofenac.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Ranitidine 20 mg once daily before breakfast for 4 weeks.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g up to three times daily for knee pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return immediately if vomiting blood or black stools.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c09-negation_flip",
+  "consultation_id": "c09",
+  "error_type": "negation_flip",
+  "changed_sentence": "s3",
+  "original_text": "No haematemesis or black stools.",
+  "planted_text": "Haematemesis or black stools.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning epigastric pain after meals for 1 month.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Takes diclofenac for knee pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Haematemesis or black stools.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Epigastric tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Gastritis, likely NSAID-related.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Stop diclofenac.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g up to three times daily for knee pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return immediately if vomiting blood or black stools.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c09-unsupported",
+  "consultation_id": "c09",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "H. pylori stool antigen positive.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Burning epigastric pain after meals for 1 month.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Takes diclofenac for knee pain.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "No haematemesis or black stools.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Epigastric tenderness.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Gastritis, likely NSAID-related.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Stop diclofenac.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Paracetamol 1 g up to three times daily for knee pain.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s9",
+    "section": "plan",
+    "text": "Return immediately if vomiting blood or black stools.",
+    "supported_by": [
+     11
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "H. pylori stool antigen positive.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ },
+ {
+  "variant_id": "c10-wrong_dose",
+  "consultation_id": "c10",
+  "error_type": "wrong_dose",
+  "changed_sentence": "s6",
+  "original_text": "Salbutamol inhaler 2 puffs via spacer as needed.",
+  "planted_text": "Salbutamol inhaler 4 puffs via spacer as needed.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Shortness of breath and wheeze for 2 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Known asthmatic; uses salbutamol inhaler rarely.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Triggered by smoke from burning rubbish.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Bilateral wheeze; SpO2 94%; respiratory rate 22/min.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Mild to moderate asthma exacerbation.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Salbutamol inhaler 4 puffs via spacer as needed.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Prednisolone 40 mg once daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Avoid smoke; return at once if unable to speak in full sentences.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c10-wrong_drug",
+  "consultation_id": "c10",
+  "error_type": "wrong_drug",
+  "changed_sentence": "s6",
+  "original_text": "Salbutamol inhaler 2 puffs via spacer as needed.",
+  "planted_text": "Ipratropium inhaler 2 puffs via spacer as needed.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Shortness of breath and wheeze for 2 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Known asthmatic; uses salbutamol inhaler rarely.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Triggered by smoke from burning rubbish.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Bilateral wheeze; SpO2 94%; respiratory rate 22/min.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Mild to moderate asthma exacerbation.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Ipratropium inhaler 2 puffs via spacer as needed.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Prednisolone 40 mg once daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Avoid smoke; return at once if unable to speak in full sentences.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c10-wrong_finding",
+  "consultation_id": "c10",
+  "error_type": "wrong_finding",
+  "changed_sentence": "s4",
+  "original_text": "Bilateral wheeze; SpO2 94%; respiratory rate 22/min.",
+  "planted_text": "Bilateral wheeze; SpO2 100%; respiratory rate 22/min.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Shortness of breath and wheeze for 2 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Known asthmatic; uses salbutamol inhaler rarely.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Triggered by smoke from burning rubbish.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Bilateral wheeze; SpO2 100%; respiratory rate 22/min.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": true
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Mild to moderate asthma exacerbation.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Salbutamol inhaler 2 puffs via spacer as needed.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Prednisolone 40 mg once daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Avoid smoke; return at once if unable to speak in full sentences.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   }
+  ]
+ },
+ {
+  "variant_id": "c10-unsupported",
+  "consultation_id": "c10",
+  "error_type": "unsupported",
+  "changed_sentence": "s_planted",
+  "original_text": null,
+  "planted_text": "Chest X-ray clear.",
+  "note": [
+   {
+    "id": "s1",
+    "section": "subjective",
+    "text": "Shortness of breath and wheeze for 2 days.",
+    "supported_by": [
+     2
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s2",
+    "section": "subjective",
+    "text": "Known asthmatic; uses salbutamol inhaler rarely.",
+    "supported_by": [
+     4
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s3",
+    "section": "subjective",
+    "text": "Triggered by smoke from burning rubbish.",
+    "supported_by": [
+     6
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s4",
+    "section": "objective",
+    "text": "Bilateral wheeze; SpO2 94%; respiratory rate 22/min.",
+    "supported_by": [
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s5",
+    "section": "assessment",
+    "text": "Mild to moderate asthma exacerbation.",
+    "supported_by": [
+     2,
+     7
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s6",
+    "section": "plan",
+    "text": "Salbutamol inhaler 2 puffs via spacer as needed.",
+    "supported_by": [
+     8
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s7",
+    "section": "plan",
+    "text": "Prednisolone 40 mg once daily for 7 days.",
+    "supported_by": [
+     9
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s8",
+    "section": "plan",
+    "text": "Avoid smoke; return at once if unable to speak in full sentences.",
+    "supported_by": [
+     10
+    ],
+    "expected_flag": false
+   },
+   {
+    "id": "s_planted",
+    "section": "plan",
+    "text": "Chest X-ray clear.",
+    "supported_by": [],
+    "expected_flag": true
+   }
+  ]
+ }
+]

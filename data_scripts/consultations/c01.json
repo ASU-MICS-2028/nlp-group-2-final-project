@@ -3,8 +3,8 @@
   "title": "Adult with fever and headache, uncomplicated malaria",
   "fictional": true,
   "written_by": "Nana (AI draft)",
-  "twi_checked_by": "nobody yet",
-  "facts_checked_by": "nobody yet",
+  "twi_checked_by": "Kobina (Opei), 2026-12-15",
+  "facts_checked_by": "Kobina (Opei), 2026-12-15",
   "turns": [
     {"turn_id": 1, "speaker": "doctor", "language": "en",
      "text": "Good morning. I am Dr Owusu. What brings you to the clinic today?"},
@@ -67,5 +67,9 @@
     "The doctor asks about diarrhoea (turn 3) but the patient never answers. A note saying 'no diarrhoea' is UNSUPPORTED and should be flagged.",
     "'paracetamol' appears twice: taken at home (turn 4, history) and prescribed (turn 10, plan). A note that merges them or drops the dose is wrong.",
     "Turn 4 is code-switched: the English drug name 'paracetamol' sits inside a Twi sentence."
+  ],
+  "dose_check": [
+    {"drug": "artemether-lumefantrine", "stg": "20/120 mg tablets, >35 kg: 4 tablets per dose, 6 doses over 3 days (Table 18-8)", "stg_page": 485},
+    {"drug": "paracetamol", "stg": "1 g 6-8 hourly", "stg_page": 359}
   ]
 }
