@@ -30,14 +30,14 @@
 </header>
 
 <main id="content">
-<section class="wrap page-head">
+<section class="wrap page-head try-head">
   <h1>Record a consultation, get a checked note</h1>
   <p class="lede">Speak a short consultation in English, Twi or both. The system writes out what was said, writes the
     doctor's note, and checks every sentence of the note against the transcript, marking the ones nobody said.</p>
   <p id="backend" class="status-line" role="status">Checking the live backend…</p>
 </section>
 
-<section class="wrap explore">
+<section class="wrap explore workspace">
   <ol class="try-steps">
     <li id="record-box">
       <h2 class="h3">Step 1. Record the consultation</h2>
@@ -67,6 +67,7 @@
           Twi turns (only our sample consultations have one)</label></p>
     </li>
   </ol>
+  <div class="results-area">
   <p id="summary" class="summary" role="status"></p>
   <div class="example">
     <div class="panel">
@@ -86,7 +87,8 @@
       </p>
     </div>
   </div>
-  <p class="small">Nothing you record or type is stored by us. The checker is the same code as in our evaluation
+  </div>
+  <p class="small fine-print">Nothing you record or type is stored by us. The checker is the same code as in our evaluation
     (<code>src/notes/grounding.py</code>); a sentence it marks supported can still be wrong, and a flag is a reason to
     look, not proof of a mistake.</p>
 </section>
