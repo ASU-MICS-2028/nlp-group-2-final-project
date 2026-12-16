@@ -69,3 +69,10 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · The accent gap leans high
+Nana's review of the metrics pointed out a trap in our best-to-worst accent gap: we chose the best and the worst
+accent on the same data we then measured, so luck alone makes the gap look bigger, most of all for accents with only
+a few clips. Now every bootstrap round re-scores all the groups and picks the best and worst again, and we report how
+often the same two came out on top and bottom. She also found that a note which swaps salbutamol for another drug
+still "finds" the salbutamol fact; we wrote that down as the first thing to check by hand.

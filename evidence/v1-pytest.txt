@@ -1,10 +1,9 @@
 # Command: python -m pytest -q -rs (whole suite) on branch v1-metrics
-# Date: 2026-12-15T22:54Z; Linux, Python 3.13, fresh venv from requirements.txt (+jiwer), ffmpeg installed, gradio not installed
-....s................................................................... [ 56%]
-.......................................................                  [100%]
+# Date: 2026-12-16T15:32Z; Linux, Python 3.13, jiwer installed, gradio not installed; re-run after the group-gap change (review on PR #9)
+...........................................................              [100%]
 =========================== short test summary info ============================
 SKIPPED [1] tests/test_app.py:46: could not import 'gradio': No module named 'gradio'
-126 passed, 1 skipped in 3.26s
+130 passed, 1 skipped in 3.95s
 # V1 tests only:
 tests/test_cer.py::test_worked_example_from_docstring PASSED
 tests/test_cer.py::test_space_between_words_counts PASSED
@@ -43,4 +42,6 @@ tests/test_stats.py::test_bootstrap_needs_two_items PASSED
 tests/test_stats.py::test_paired_same_system_is_not_significant PASSED
 tests/test_stats.py::test_paired_clear_improvement_is_significant PASSED
 tests/test_stats.py::test_group_gap_error_rate_and_recall PASSED
-============================== 37 passed in 0.10s ==============================
+tests/test_stats.py::test_group_gap_resamples_the_choice_of_best_and_worst PASSED
+tests/test_stats.py::test_all_zero_denominators_give_a_clear_error PASSED
+============================== 39 passed in 0.14s ==============================

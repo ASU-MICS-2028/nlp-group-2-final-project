@@ -3,13 +3,17 @@
 Owner: Opei   Backup: Nana
 
 ## What was done
-- 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (37 tests):
+- 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (39 tests):
   - `src/evaluation/cer.py`: CER = WER on characters, same normalisation as WER (ADR-6), spaces count.
   - `src/evaluation/term_recall.py`: medical-term, drug and dose recall of ASR output (dose = number + unit).
   - `src/evaluation/note_metrics.py`: the note EVALUATOR. Fact recall against the gold `key_facts`, and which note
     sentences are unsupported (no fact matched, a number not in the matched fact, an unknown drug, or a
     contradiction such as "cough" against the gold "no cough"). Also precision/recall/F1 for flags (X5).
   - `src/evaluation/stats.py`: bootstrap 95% intervals, the paired bootstrap test, and the best-to-worst group gap.
+    The gap has a winner's curse: we pick the best and worst group on the same data we measure, so the observed gap
+    leans high, most of all with small accent groups. After Nana's review on #9 (2026-12-16) every resample redraws
+    all groups and picks best and worst again, and `same_pair_share` says how often the real pair came out again.
+    Report the gap with that interval and say it leans high.
   - `src/evaluation/validate_note_metrics.py`: checks the evaluator on our 10 scripts and 47 planted notes.
 - What went wrong and what we did: the first version marked only 37 of 47 planted errors, and it missed every
   "negation flip" where the gold fact said "no cough" and the note said "cough". We added the contradiction rule,
@@ -19,6 +23,9 @@ Owner: Opei   Backup: Nana
   term list. On correct reference notes 3 of 84 sentences are wrongly marked, all paraphrases ("not controlled"
   for "uncontrolled", "SP" for the full drug name, "vomiting blood" for "bleeding signs").
   Evidence: evidence/v1-note-metrics-validation.txt.
+- A blind spot Nana found (review on #9): in c10-wrong_drug the evaluator misses the swap AND fact recall does not
+  drop, so the salbutamol fact still counts as found in a note where salbutamol was replaced. A fact can match on its
+  other words (dose, "inhaler") without its drug word. Check this case first in the 20-sentence hand check (V3).
 - Honest limit: the rules were tuned on the same 10 scripts they are checked on, so the numbers above are a sanity
   check, not an unbiased accuracy. V3 therefore includes a hand check of the evaluator on real LLM notes (PLAN.md).
 - 2026-12-15 · Error injector for the WER curve (V3, X3): `src/evaluation/error_injector.py`. It damages a script's
@@ -41,7 +48,7 @@ Owner: Opei   Backup: Nana
 ## How to check it
 (exact commands or files)
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
-  (evidence/v1-pytest.txt: 37 passed; whole suite 126 passed, 1 skipped for gradio)
+  (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
 - `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 23 passed)
 - `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
