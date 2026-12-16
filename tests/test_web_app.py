@@ -131,3 +131,19 @@ def test_try_page_is_linked_from_every_page_and_its_script_exists():
     for page in ("index.html", "how-it-works.html", "explore.html", "results.html", "about.html", "try.html"):
         assert 'href="try.html"' in (public / page).read_text(encoding="utf-8"), page
     assert (public / "try.js").exists()
+
+
+def test_pages_follow_the_design_rules_we_can_check_by_machine():
+    """Unvibe house rules (PLAN I4): no gradients, middot labels, thick side borders, infinite animations or the
+    banned default fonts; reduced motion respected; a 404 page exists."""
+    import re
+    public = WEB / "public"
+    css = (public / "style.css").read_text(encoding="utf-8")
+    text = css + "".join(p.read_text(encoding="utf-8") for p in [*public.glob("*.html"), *public.glob("*.js")])
+    assert not re.search(r"(linear|radial)-gradient|background-clip:\s*text|border-left:\s*[3-9]px|infinite", text)
+    assert "·" not in text and "•" not in text
+    assert not re.search(r"\b(Inter|Roboto|Poppins|Montserrat|DM Sans|Space Grotesk|Playfair|Fraunces)\b", css)
+    assert "prefers-reduced-motion" in css and ":focus-visible" in css
+    assert (public / "404.html").exists() and (public / "favicon.svg").exists()
+    for font in re.findall(r"url\((fonts/[^)]+)\)", css):
+        assert (public / font).exists(), font

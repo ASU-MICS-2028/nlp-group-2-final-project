@@ -121,3 +121,10 @@ dose did not raise a flag, because that sentence cited a turn that is partly Twi
 could not read it. We kept that behaviour and changed the page text to point people at English-cited sentences.
 We picked Vercel's free plan because it runs Python and stays on; the deploy itself still has to be done with
 Kobina's account, and the real Gemini call waits for the model choice.
+
+### 2026-12-16 · Opei (Evaluation) · Making the site look like ours
+Kobina shared a design kit whose point is that AI-built sites all look the same. We went through our pages with
+its checklist and found most of the tells: small labels over headings, rows joined with dots, coloured side bars
+on every note sentence, identical boxes. We replaced them with plain type and space, picked fonts made by SIL for
+African-language readers (the first font we tried could not draw the Twi letters ɛ and ɔ), and kept one visual
+idea from the project itself: a wavy proofreading line under any sentence the checker flags.

@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it works · Ayamra Bilingual Notes</title>
+<title>How it works | Ayamra Bilingual Notes</title>
 <meta name="description" content="The pipeline: speech recognition, note writing and the grounding check, and how each is evaluated.">
+<link rel="preload" href="fonts/andika-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gentium-book-plus-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -42,7 +47,7 @@
 
 <section class="wrap steps">
   <article id="data">
-    <h2>0 · The test material</h2>
+    <h2>The test material</h2>
     <p><strong>Consultations.</strong> We wrote 10 fictional consultations (malaria, hypertension, diabetes, a child with
       diarrhoea, pneumonia, antenatal care, typhoid, a urine infection, gastritis, asthma). The doctor speaks English;
       the patient answers in Twi, English or a mix. Each script has a correct reference note and a list of gold facts.
@@ -52,7 +57,7 @@
       English, clinical and general) and UGSpeechData (Akan/Twi). We did not record anyone ourselves.</p>
   </article>
   <article>
-    <h2>1 · Speech recognition</h2>
+    <h2>Speech recognition</h2>
     <p>English turns go to Whisper. We measure it as it comes (zero-shot) and after fine-tuning with LoRA on
       African-accented clinical speech, on a fixed test set: every Ghanaian clip, six well-represented accents, and 36
       accents the model never heard in training. Twi turns take a separate route, fine-tuned on Akan speech. We score
@@ -60,14 +65,14 @@
       which of these runs are finished.</p>
   </article>
   <article>
-    <h2>2 · Writing the note</h2>
+    <h2>Writing the note</h2>
     <p>A language model reads the transcript, with each turn numbered and labelled by speaker and language, and writes
       a SOAP note (subjective, objective, assessment, plan). Two rules matter most: use only what was said, and cite
       the turn numbers behind every sentence. Twi turns are given to the model as Twi; the model never sees our English
       glosses. Temperature is 0, and the exact prompt is saved with each note.</p>
   </article>
   <article>
-    <h2>3 · The grounding check</h2>
+    <h2>The grounding check</h2>
     <p>Our own code, not another language model, checks each sentence against the turns it cites:</p>
     <ul>
       <li><strong>Citations:</strong> does the sentence cite turns that exist?</li>
@@ -82,7 +87,7 @@
       read them. A flag asks the doctor to look; it is not a verdict.</p>
   </article>
   <article>
-    <h2>4 · How we evaluate it</h2>
+    <h2>How we evaluate it</h2>
     <ul>
       <li><strong>Planted mistakes:</strong> 47 copies of our correct notes, each with exactly one mistake (wrong dose,
         wrong drug, wrong finding, a removed "no", or a sentence nobody said), plus the correct sentences, measure how
@@ -99,7 +104,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>ICS4554 Natural Language Processing · Group 2 · Ashesi University. All consultations on this site are fictional;
+    <p>ICS4554 Natural Language Processing, Group 2, Ashesi University. All consultations on this site are fictional;
       no patient data is used.</p>
     <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
       and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>

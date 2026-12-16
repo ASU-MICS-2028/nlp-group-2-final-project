@@ -28,3 +28,4 @@ first. Never put the key in a file in this repo or in a chat.
 - No live speech recognition: the app starts from the transcript; recognition errors are simulated by X3.
 - `/api/note` allows 4 notes a minute per visitor, counted in memory per server instance (a brake, not a hard cap).
 - Inputs are capped (60 turns, 1,500 characters a turn, 80 note sentences, word error rate at most 50%).
+- Fonts: Andika and Gentium Book Plus by SIL International, under the SIL Open Font License (`public/fonts/OFL-*.txt`).

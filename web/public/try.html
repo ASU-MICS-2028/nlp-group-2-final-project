@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Try it live · Ayamra Bilingual Notes</title>
+<title>Try it live | Ayamra Bilingual Notes</title>
 <meta name="description" content="Run the pipeline live: damage a transcript like speech recognition would, write the note, and check every sentence.">
+<link rel="preload" href="fonts/andika-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gentium-book-plus-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -36,7 +41,7 @@
 <section class="wrap explore">
   <ol class="try-steps">
     <li>
-      <h2 class="h3">1 · Pick a consultation and an error level</h2>
+      <h2 class="h3">Step 1. Pick a consultation and an error level</h2>
       <div class="picker">
         <label>Consultation <select id="pick-script"></select></label>
         <label>Speech recognition errors (word error rate)
@@ -53,19 +58,19 @@
         names and numbers hit more often), not made by a real recogniser. Same choice, same errors every time.</p>
     </li>
     <li>
-      <h2 class="h3">2 · Write the note</h2>
-      <p><button class="button" id="write-note" type="button">Write the note</button>
-        <button class="button ghost" id="saved-note" type="button">Use our hand-written note instead</button></p>
+      <h2 class="h3">Step 2. Write the note</h2>
+      <p class="actions"><button class="button" id="write-note" type="button">Write the note</button>
+        <button class="button ghost" id="saved-note" type="button">Use our hand-written note</button></p>
       <p class="small">"Write the note" asks a language model (Gemini) to write it from the transcript on the left. The
         hand-written note is the correct note we wrote for this consultation; it needs no model.</p>
     </li>
     <li>
-      <h2 class="h3">3 · Change a sentence and check again</h2>
+      <h2 class="h3">Step 3. Change a sentence and check again</h2>
       <p class="small">Click into any sentence of the note and change it: alter a dose, swap a drug, remove a "no". Sentences that
         cite an English turn are the ones the checker can read fully; one that cites a Twi turn stays "needs a Twi
         reader".
         Then press <b>Check again</b>.</p>
-      <p><button class="button" id="recheck" type="button" disabled>Check again</button>
+      <p class="actions"><button class="button" id="recheck" type="button" disabled>Check again</button>
         <label class="toggle"><input type="checkbox" id="gloss-toggle"> Let the checker read the English meaning of
           Twi turns (a perfect translator, which we do not have)</label></p>
     </li>
@@ -97,7 +102,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>ICS4554 Natural Language Processing · Group 2 · Ashesi University. All consultations on this site are fictional;
+    <p>ICS4554 Natural Language Processing, Group 2, Ashesi University. All consultations on this site are fictional;
       no patient data is used.</p>
     <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
       and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>

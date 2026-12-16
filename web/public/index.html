@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayamra Bilingual Notes</title>
 <meta name="description" content="Clinical notes from English and Twi consultations, with every sentence checked against what was said.">
+<link rel="preload" href="fonts/andika-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/gentium-book-plus-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1217" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -27,25 +32,25 @@
 <main id="content">
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">ICS4554 Natural Language Processing · Group 2 · Ashesi University</p>
-    <h1>Ayamra Bilingual Notes</h1>
-    <p class="lede">A doctor speaks English. The patient answers in Twi, English, or both. We turn the conversation into an
-      English clinical note, and then check every sentence of that note against what was actually said.</p>
+    <h1>Clinic notes that show what <span class="squiggle">nobody said</span></h1>
+    <p class="lede">A doctor speaks English. The patient answers in Twi, English, or both. Ayamra Bilingual Notes turns
+      the conversation into an English clinical note, then checks every sentence of that note against what was
+      actually said.</p>
     <p class="actions">
-      <a class="button" href="explore.html">Explore the checked notes</a>
-      <a class="button ghost" href="results.html">See the results</a>
-      <a class="button ghost" href="try.html">Try it live</a>
+      <a class="button" href="try.html">Check a note yourself</a>
+      <a class="button ghost" href="explore.html">Read the 57 checked notes</a>
     </p>
-    <p class="note">All consultations on this site are fictional. No patient data is used.</p>
+    <p class="note">A group project for ICS4554 Natural Language Processing at Ashesi University. All consultations
+      on this site are fictional; no patient data is used.</p>
   </div>
 </section>
 
 <section class="wrap" aria-labelledby="numbers-h">
-  <h2 id="numbers-h">In three numbers</h2>
-  <div class="tiles" id="tiles">
-    <div class="tile"><p class="tile-label">Planted mistakes caught when invented sentences cite a turn (stress test)</p><p class="tile-value" id="tile-recall">…</p><p class="tile-sub" id="tile-recall-sub"></p></div>
-    <div class="tile"><p class="tile-label">Facts still readable in the transcript at 10% word errors</p><p class="tile-value" id="tile-survival">…</p><p class="tile-sub" id="tile-survival-sub"></p></div>
-    <div class="tile"><p class="tile-label">Accented test clips, including every Ghanaian (Twi and Akan) clip</p><p class="tile-value" id="tile-clips">…</p><p class="tile-sub" id="tile-clips-sub"></p></div>
+  <h2 id="numbers-h">What we measured so far</h2>
+  <div class="figures" id="tiles">
+    <div class="figure"><p class="figure-value" id="tile-recall">…</p><p class="figure-label">of planted mistakes caught, even when the invented sentence cites a real turn</p><p class="figure-sub" id="tile-recall-sub"></p></div>
+    <div class="figure"><p class="figure-value" id="tile-survival">…</p><p class="figure-label">of facts still readable when 1 word in 10 is misheard</p><p class="figure-sub" id="tile-survival-sub"></p></div>
+    <div class="figure"><p class="figure-value" id="tile-clips">…</p><p class="figure-label">accented test clips, every Ghanaian (Twi and Akan) clip among them</p><p class="figure-sub" id="tile-clips-sub"></p></div>
   </div>
   <p class="small">Read from our evidence files when the site was built (<span data-built></span>). Details and
     caveats on the <a href="results.html">results page</a>.</p>
@@ -66,18 +71,19 @@
 
 <section class="wrap">
   <h2>On this site</h2>
-  <div class="cards">
-    <a class="card" href="how-it-works.html"><strong>How it works</strong><span>Speech recognition, note writing, and the grounding check, step by step.</span></a>
-    <a class="card" href="explore.html"><strong>Explore the notes</strong><span>All 10 consultations and 57 checked notes. Click a sentence to see the turns behind it.</span></a>
-    <a class="card" href="results.html"><strong>Results</strong><span>How often the check catches planted mistakes, and how facts vanish as recognition gets worse.</span></a>
-    <a class="card" href="about.html"><strong>Data, ethics &amp; team</strong><span>Where the data comes from, what this does not show, and who built it.</span></a>
-  </div>
+  <ul class="site-map">
+    <li><a href="try.html">Try it live</a><p>Damage a transcript like speech recognition would, have the note written, change a dose, and watch the check react.</p></li>
+    <li><a href="explore.html">Explore the notes</a><p>All 10 consultations and 57 checked notes. Click a sentence to see the turns behind it.</p></li>
+    <li><a href="how-it-works.html">How it works</a><p>Speech recognition, note writing and the grounding check, in order.</p></li>
+    <li><a href="results.html">Results</a><p>How often the check catches planted mistakes, and how facts vanish as recognition gets worse.</p></li>
+    <li><a href="about.html">Data, ethics &amp; team</a><p>Where the data comes from, what this does not show, and who built it.</p></li>
+  </ul>
 </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>ICS4554 Natural Language Processing · Group 2 · Ashesi University. All consultations on this site are fictional;
+    <p>ICS4554 Natural Language Processing, Group 2, Ashesi University. All consultations on this site are fictional;
       no patient data is used.</p>
     <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0), UGSpeechData (see <a href="about.html#data">licences</a>). Source code
       and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>

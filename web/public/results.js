@@ -22,7 +22,7 @@ function renderGrounding(rows, src) {
       const y = y0 + j * (barH + gap), w = Math.max(1, x(r[k]) - left);
       const bar = el("svg:rect", { x: left, y, width: w, height: barH, rx: 3, fill: color });
       const hit = el("svg:rect", { x: left, y: y - 1, width: W - left - right, height: barH + 2, fill: "transparent" });
-      const html = `<b>${LABELS[r.setting]}</b><br>${k}: ${pct(r[k])}<br>caught ${r.tp} of ${r.tp + r.fn} planted · ${r.fp} false flags of ${r.fp + r.tn} correct`;
+      const html = `<b>${LABELS[r.setting]}</b><br>${k}: ${pct(r[k])}<br>caught ${r.tp} of ${r.tp + r.fn} planted, ${r.fp} false flags of ${r.fp + r.tn} correct`;
       hit.addEventListener("mousemove", (e) => showTip(e, html)); hit.addEventListener("mouseleave", hideTip);
       svg.append(bar, el("svg:text", { x: left + w + 6, y: y + barH - 2, class: "label" }, pct(r[k])), hit);
     });
@@ -69,7 +69,7 @@ function renderSurvival(rows, src) {
 function renderTestSet(ts, src) {
   table(document.getElementById("table-testset"), ["Group", "Accents", "Domain", "Clips", "Speakers", "Minutes"],
     ts.groups.map((g) => [g.group, g.accents.replace(" (listed below)", " never heard in training"), g.domain, g.clips, g.speakers, g.minutes]), [3, 4, 5]);
-  source("source-testset", `${src} · clip-list fingerprint ${ts.fingerprint}`);
+  source("source-testset", `${src}, clip-list fingerprint ${ts.fingerprint}`);
 }
 
 

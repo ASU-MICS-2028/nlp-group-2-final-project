@@ -9,7 +9,7 @@ const LABELS = {
   "stress gloss": "Stress test + perfect translation",
 };
 const VERDICT = { supported: "✓ supported", flagged: "⚠ flagged", unverifiable: "? needs a Twi reader" };
-const LANG = { en: "English", tw: "Twi", mixed: "Twi + English" };
+const LANG = { en: "English", tw: "Twi", mixed: "Twi and English" };
 const SVG = "http://www.w3.org/2000/svg";
 const tip = document.getElementById("tooltip");
 

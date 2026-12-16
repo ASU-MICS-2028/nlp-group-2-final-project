@@ -1,4 +1,4 @@
-# I4 web app tests, 2026-12-16T16:24Z, Python 3.13.18, fastapi 0.168.1
+# I4 web app tests, 2026-12-16T16:36Z, Python 3.13.18, fastapi 0.168.1
 $ pytest -v tests/test_site_data.py tests/test_web_app.py
 tests/test_site_data.py::test_grounding_rows PASSED
 tests/test_site_data.py::test_survival_rows_with_ci PASSED
@@ -23,7 +23,8 @@ tests/test_web_app.py::test_note_is_written_then_checked PASSED
 tests/test_web_app.py::test_unusable_model_answer_is_a_502_not_a_crash PASSED
 tests/test_web_app.py::test_more_than_four_notes_a_minute_from_one_visitor_gets_429 PASSED
 tests/test_web_app.py::test_try_page_is_linked_from_every_page_and_its_script_exists PASSED
-============================== 23 passed in 0.78s ==============================
+tests/test_web_app.py::test_pages_follow_the_design_rules_we_can_check_by_machine PASSED
+============================== 24 passed in 0.82s ==============================
 
 $ pytest -q (whole suite)
-191 passed, 1 skipped in 5.11s
+192 passed, 1 skipped in 5.43s

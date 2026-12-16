@@ -27,6 +27,15 @@ cites a mixed Twi/English turn did not flag it, it stayed "needs a Twi reader"; 
 (it cannot read Twi), so the page now says that English-cited sentences are the ones to edit. Not tested: a real
 Gemini call (tested with a fake model only; needs the ADR-3 model id and a key) and the Vercel deploy itself.
 The GitHub Pages workflow was removed (it needed an org admin).
+2026-12-16, design pass: Kobina shared a design kit (the "Unvibe" house rules by Koladele Olaitan: no gradients,
+no small-capital labels over headings, no middot chips, no thick coloured side bars, no stray lines, fonts with
+character, a cool palette with every text colour checked against WCAG AA, one accent colour). We rebuilt
+style.css on those rules. Fonts: Andika for text and Gentium Book Plus for headings, both by SIL and OFL, saved in
+`web/public/fonts/`; Andika was chosen because it has the Twi letters ɛ and ɔ (checked in the font files), so Twi
+turns no longer fall back to another face. The one highlight idea is the checker's wavy "proofreading" underline
+under flagged words. Every colour pair was computed (light and dark; lowest is 6.0:1, the flagged badge). Added a
+404 page, favicon, focus rings, 44 px tap targets and reduced-motion support; a test checks the rules a machine can
+check. Not checked: real screen readers, and Safari.
 
 ## How to check it
 ```

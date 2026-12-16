@@ -18,7 +18,7 @@ function renderNote(script, item) {
   const showGloss = document.getElementById("gloss-toggle").checked;
   for (const t of script.turns) {
     const li = el("li", { "data-turn": t.turn_id });
-    li.append(el("span", { class: "who" }, `${t.turn_id} · ${t.speaker} · ${LANG[t.language] || t.language}`), el("br"));
+    li.append(el("span", { class: "who" }, `Turn ${t.turn_id}, ${t.speaker}, ${LANG[t.language] || t.language}`), el("br"));
     li.append(el("span", { lang: t.language === "tw" ? "ak" : "en" }, t.text));
     if (t.gloss_en) {
       const g = el("span", { class: "gloss" }, t.gloss_en);
@@ -68,7 +68,7 @@ function renderNote(script, item) {
 async function main() {
   const data = await loadJSON("data/examples.json");
   const scriptSel = document.getElementById("pick-script"), noteSel = document.getElementById("pick-note");
-  for (const [cid, s] of Object.entries(data.scripts)) scriptSel.append(el("option", { value: cid }, `${cid} · ${s.title}`));
+  for (const [cid, s] of Object.entries(data.scripts)) scriptSel.append(el("option", { value: cid }, `${cid}: ${s.title}`));
   const fill = () => {
     noteSel.replaceChildren();
     for (const n of data.notes.filter((n) => n.consultation_id === scriptSel.value)) {
