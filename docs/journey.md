@@ -78,6 +78,13 @@ number does not exist yet the draft has a slot that names the evidence file it m
 (the 0.35 vs 0.19 WER gap, Whisper inventing text in about 1% of transcriptions, clinicians following wrong advice
 more often) was checked against the paper before it went in.
 
+### 2026-12-15 · Kobina (Evaluation) · How sure were we in Prosit 3?
+We built the V2 fairness table: WER per accent with confidence intervals, the gap between the best and worst accent,
+and a paired test between two systems. To test it we ran it on our Prosit 3 results. It reproduced our old numbers
+exactly, which was reassuring, and then showed what we never reported: on 20 clips, Whisper's 0.31 WER could easily
+have been anywhere between about 0.20 and 0.46. That is why E1 needs many more clips per accent, and why every number
+in this report will carry an interval.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -121,3 +128,4 @@ Nana checked every number in the ethics draft. Two of them came from the X3 run,
 the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
 results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
 safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
+

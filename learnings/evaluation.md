@@ -17,6 +17,7 @@ Owner: Opei   Backup: Nana
 - medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
 - Zipf frequency: how common a word is in general English, on a 0-8 log scale (wordfreq); below 3.3 = rare, so likely jargon.
 - datasets-server: Hugging Face's web API that returns a dataset's rows as JSON, so we can read transcripts without downloading audio.
+
 - 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (39 tests):
   - `src/evaluation/cer.py`: CER = WER on characters, same normalisation as WER (ADR-6), spaces count.
   - `src/evaluation/term_recall.py`: medical-term, drug and dose recall of ASR output (dose = number + unit).
@@ -37,6 +38,11 @@ Owner: Opei   Backup: Nana
   term list. On correct reference notes 3 of 84 sentences are wrongly marked, all paraphrases ("not controlled"
   for "uncontrolled", "SP" for the full drug name, "vomiting blood" for "bleeding signs").
   Evidence: evidence/v1-note-metrics-validation.txt.
+- 2026-12-15 · V2 fairness table tool (`src/evaluation/fairness.py`): for one or two ASR runs on the same clips, WER,
+  CER and drug recall per accent with 95% intervals, the best-to-worst gap, seen vs held-out accents, and a paired
+  test between the runs (overall and per accent). Dry run on Prosit 3's 20 clips reproduces our old numbers exactly
+  (Whisper 0.3065, RNN 1.0217) and shows something we never reported: on 20 clips the Whisper WER interval is
+  [0.196, 0.461], so a single 20-clip WER is very uncertain (evidence/v2-fairness-dryrun-prosit3.md).
 - A blind spot Nana found (review on #9): in c10-wrong_drug the evaluator misses the swap AND fact recall does not
   drop, so the salbutamol fact still counts as found in a note where salbutamol was replaced. A fact can match on its
   other words (dose, "inhaler") without its drug word. Check this case first in the 20-sentence hand check (V3).
@@ -45,11 +51,16 @@ Owner: Opei   Backup: Nana
 
 ## How to check it
 (exact commands or files)
+- `pytest tests/test_medical_terms.py` (every term survives our WER normaliser unchanged; no duplicates)
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
   (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
+- `python -m pytest tests/test_fairness.py` (5 tests); `python -m evaluation.fairness --run A=a.csv --run B=b.csv --heldout x,y`
 
 ## Glossary (every technical term in one line)
+- medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
+- Zipf frequency: how common a word is in general English, on a 0-8 log scale (wordfreq); below 3.3 = rare, so likely jargon.
+- datasets-server: Hugging Face's web API that returns a dataset's rows as JSON, so we can read transcripts without downloading audio.
 - CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
 - fact recall: gold facts found in a note / gold facts in the script.
 - unsupported sentence: a note sentence that no gold fact backs up (our measure of invented content).
@@ -88,6 +99,7 @@ Owner: Opei   Backup: Nana
 - S:D:I mix: the share of substitutions, deletions and insertions among the errors.
 - seed: the number that fixes the random choices, so the same command gives the same damage.
 
+
 Viva practice: pending
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)
@@ -107,3 +119,4 @@ Viva practice: pending
 - wordfreq Python package (https://pypi.org/project/wordfreq/): sure
 - Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall (percentile interval): sure it exists; chapter number not checked
 - Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/): sure (paired bootstrap)
+
