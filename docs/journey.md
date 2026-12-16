@@ -36,12 +36,15 @@ audio timestamps, and the test data ADR still used volunteer recordings, both of
 small ADRs instead of quietly working around them. The biggest open question is where audio for the
 "perfect vs ASR transcript" comparison comes from now that we record nobody. c01's Twi was drafted with AI help, so a
 teammate still has to read it before we trust it.
-### 2026-12-16 · Opei (Evaluation) · A wider English test set (E1)
-I helped Perfect with E1 so the zero-shot run can start. Our sandbox cannot download the AfriSpeech parquet files,
-so we read the text columns through Hugging Face's dataset viewer API instead, 100 rows at a time; the train split
-took three tries and one row never came back. The surprise: the train split already has almost a thousand Twi
-clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
-We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.
+
+### 2026-12-15 · Opei (Evaluation) · A list of the words that matter most
+Word error rate counts every word the same, but in a clinic a wrong drug name is far worse than a wrong "the". So we
+want a second score: how many medical words the speech model gets right. For that the code needs a list of which words
+are medical. There was no ready list, so we built one: the drugs and conditions from our first script, the rare,
+clinical-looking words in all 5,051 clinical sentences of AfriSpeech's dev and test splits, and common Ghanaian drugs
+and conditions. The mined words had a lot of junk (typos, words glued together, general biology words), which we took
+out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
+pick are covered. We left the train split out on purpose, because test clips must never come from training data.
 
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
@@ -51,3 +54,18 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Perfect (English ASR) · A wider test set and our first fine-tune
+We built a 205-clip test set with three accents we promised never to train on, ran Whisper-small on it, then fine-tuned
+it on 360 clips. The first training attempt was far too slow (minutes per step), so we put LoRA in the decoder only;
+even then the laptop ran out of memory and swapped. Overall error went down and the accents we trained on improved, but
+a held-out swahili clip made the fine-tuned model repeat one word until it ran out, which turned the held-out average
+from better into worse. We report both, and keep the bad clip in the headline number (evidence/e3-compare.txt).
+Lesson: look at individual transcripts before trusting an average.
+
+### 2026-12-16 · Opei (Evaluation) · A wider English test set (E1)
+I helped Perfect with E1 so the zero-shot run can start. Our sandbox cannot download the AfriSpeech parquet files,
+so we read the text columns through Hugging Face's dataset viewer API instead, 100 rows at a time; the train split
+took three tries and one row never came back. The surprise: the train split already has almost a thousand Twi
+clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
+We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.

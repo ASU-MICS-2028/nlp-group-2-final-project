@@ -126,3 +126,14 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Chose: extend the Prosit 3 Gradio demo (local first; Hugging Face Spaces only if time allows).
 - Why: already built and tested (audio formats, length limits, input checks); we only add the note view and flags.
 - Gave up: a custom web front end (more code for no grade benefit).
+
+---
+
+### ADR-10: E3 puts LoRA in the decoder only and trains on the Mac
+- Status: proposed (adjusts ADR-1, which is still proposed)
+- Date: 2026-12-16
+- Chose: LoRA on q_proj and v_proj of the **decoder** only, encoder frozen, on a 360-clip subset, on an Apple M4 (MPS).
+- Why: with LoRA in the encoder too, a smoke test took about 165 s per step on this machine; decoder-only took about
+  2 s per step in a 3-step test (the full run was slower, because the machine swapped).
+- Gave up: adapting the encoder, which is the part that hears the accent. Results may understate what LoRA can do.
+- Options considered (cost, risk): Colab T4 with encoder+decoder LoRA (ADR-1's plan; not tried); fewer clips.

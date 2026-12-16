@@ -22,3 +22,6 @@ The reference transcripts in `evidence/d1-manifest.csv` and in the result CSVs c
   no redistribution of the data. Whether a model fine-tuned on it may be shared publicly is unclear under
   "NoDerivatives"; we flag this in the report. Our reading, not legal advice.
 - Details and what is still unchecked: evidence/f0-feasibility-checks.md (Check 1 update).
+
+The E2 and E3 result CSVs in `evidence/` also contain AfriSpeech-200 reference transcripts (205 clips) and our model
+outputs, under the same attribution and terms as above.
