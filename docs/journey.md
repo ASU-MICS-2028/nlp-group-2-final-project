@@ -61,6 +61,15 @@ in the real mix from E2. A small surprise: the WER alignment sometimes counts tw
 out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
 the thing you meant to create.
 
+### 2026-12-15 · Opei (Evaluation) · Grounding check on the planted notes
+I helped Nana with N2 while we wait for the note generator. The check reads only the transcript: does each note
+sentence cite a real turn, and do its numbers, drug names and "no"/"not" agree with that turn? On our 47 planted
+mistakes it catches most wrong doses, drugs and findings. What went wrong: almost a third of the true sentences
+could not be checked at all, because the patient said them in Twi. Giving the checker the English translation fixed
+that, which tells us the Twi side needs translation, not a cleverer checker. A trick that helped without any
+translation: when the patient answers "daabi" (no) to "any fever?", we know there is no fever. We also learned
+that citations alone prove little: when an invented sentence cites a plausible turn, recall drops.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -82,3 +91,10 @@ it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence end
 number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
 full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
 on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
+
+### 2026-12-16 · Opei (Evaluation) · Which grounding numbers to put in the report
+Nana reproduced every V4 table and then asked us to be careful about which ones we quote. The citation-only check
+looked good only because our planted invented sentences had no citation at all; a real model would cite something.
+So the headline is the harder "stress" test, we always show the precision both ways, and we say plainly that a third
+of the note cannot be checked when the patient spoke Twi, and that every negation the check misses is a Twi one.
+The evidence file now prints these reading rules with the numbers, so nobody quotes the flattering row by accident.
