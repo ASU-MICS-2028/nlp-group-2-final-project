@@ -1,12 +1,14 @@
 # V4: grounding check (N2) on the planted-error notes
 
-Inputs (not on main yet when this was run, 2026-12-15): c01 from PR #4 (branch n3-scripts, 7b57469); c02-c10 and
-planted_errors.json from PR #6 (n3-scripts-c02-c10, 44ec50c); medical_terms.csv from PR #5 (v1-medical-terms, 3f0e957).
+Inputs (re-run 2026-12-16 after review on #14): c01-c10 and planted_errors.json as on main after PR #6 merged
+(25529f8); medical_terms.csv identical to PR #5. Every table matches the first run (2026-12-15, same files from the PR
+branches); the only addition is the "How to report" section.
 Honesty note: the rules in src/notes/grounding.py were revised after looking at results on all 10 scripts, so c06-c10
 is NOT a clean held-out set. Only MIN_COVERAGE was chosen by a fixed procedure on c01-c05. The real test is V4 on N1's
-LLM notes.
+LLM notes. PR #19 moves the invented sentences out of "plan" into their own SOAP section. With that planted set the
+stress a+b recall is 0.766 and unsupported under stress 4/10 (same command, run 2026-12-16); this file uses main's set.
 
-Scripts: c01, c02, c03, c04, c05, c06, c07, c08, c09, c10 (47 planted notes). Drug words: 263 from medical_terms.csv.
+Scripts: c01, c02, c03, c04, c05, c06, c07, c08, c09, c10 (47 planted notes). Drug words: 263 from terms5.csv.
 Command: `python -m evaluation.run_v4 <scripts_dir> <planted_errors.json> --terms <terms.csv> --out <this file>`
 Transcripts are the script text (perfect transcripts), not ASR output.
 
@@ -78,6 +80,13 @@ Chosen: **0.10** (best F1; ties go to the lower threshold).
 | a+b gloss | 10/10 | 8/10 | 9/9 | 8/8 | 10/10 |
 | stress a+b | 10/10 | 8/10 | 9/9 | 5/8 | 6/10 |
 | stress gloss | 10/10 | 8/10 | 9/9 | 8/8 | 8/10 |
+
+## How to report these numbers (agreed in review on PR #14)
+
+- **Tier a is an artefact of the planted set, not a skill.** Tier a catches 10 of 47 planted errors; 10 planted sentences have no citation at all (`supported_by: []`), and those are the ones it catches. N1's prompt makes every sentence cite a turn, so invented sentences in real notes will carry citations.
+- **Headline = the stress setting** (every invented sentence gets a plausible citation, as an LLM would give it): a+b recall 0.809, precision 0.974 when unverifiable counts as pass. Report the other row too: with unverifiable = flag, precision is 0.620.
+- **Unverifiable hides part of the note:** 26 of 84 true sentences (31%) get no verdict because the turn they cite is Twi. A doctor would see that share of the note as "can't check".
+- **This is a fairness result, not only a limitation:** 3 of 8 negation flips are missed in a+b, 3 of those 3 cite Twi or mixed turns, and the gloss ablation catches 8 of 8. The safety check is weakest exactly for Twi-speaking patients; this belongs in the ethics section (V5/R4).
 
 ## Every miss and false flag: a+b
 

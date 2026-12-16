@@ -53,3 +53,10 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · Which grounding numbers to put in the report
+Nana reproduced every V4 table and then asked us to be careful about which ones we quote. The citation-only check
+looked good only because our planted invented sentences had no citation at all; a real model would cite something.
+So the headline is the harder "stress" test, we always show the precision both ways, and we say plainly that a third
+of the note cannot be checked when the patient spoke Twi, and that every negation the check misses is a Twi one.
+The evidence file now prints these reading rules with the numbers, so nobody quotes the flattering row by accident.

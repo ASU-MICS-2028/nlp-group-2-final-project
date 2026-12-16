@@ -111,6 +111,45 @@ def choose_threshold(planted, scripts, drugs) -> tuple[float, list[str]]:
     return best[0], lines
 
 
+def how_to_report(planted, scripts, drugs, th) -> list[str]:
+    """Reading rules agreed in review on PR #14 (Nana, 2026-12-16), with the numbers filled in from this run."""
+    def run(tiers, gloss, stress):
+        return run_setting(planted, scripts, tiers=tiers, gloss=gloss, stress=stress, drugs=drugs, min_coverage=th)
+
+    pos_a, neg_a = run("a", False, False)
+    empty = sum(1 for p in planted for s in p["note"] if s["expected_flag"] and not s["supported_by"])
+    caught_a = score(pos_a, neg_a, False)["tp"]
+    pos_s, neg_s = run("ab", False, True)
+    s_pass, s_flag = score(pos_s, neg_s, False), score(pos_s, neg_s, True)
+    unv_true = sum(v.verdict == "unverifiable" for *_, v in neg_s)
+
+    def twi_cited(cid, s):
+        langs = {t["turn_id"]: t.get("language") for t in scripts[cid]["turns"]}
+        return any(langs.get(t) in ("tw", "mixed") for t in s["supported_by"])
+
+    pos_ab, _ = run("ab", False, False)
+    pos_gl, _ = run("ab", True, False)
+    flips = [(w, s, v) for w, e, s, v in pos_ab if e == "negation_flip"]
+    missed = [(w, s) for w, s, v in flips if v.verdict != "flagged"]
+    missed_twi = sum(twi_cited(w.split("-")[0], s) for w, s in missed)
+    gloss_caught = sum(v.verdict == "flagged" for w, e, s, v in pos_gl if e == "negation_flip")
+    return ["## How to report these numbers (agreed in review on PR #14)", "",
+            f"- **Tier a is an artefact of the planted set, not a skill.** Tier a catches {caught_a} of {len(planted)} "
+            f"planted errors; {empty} planted sentences have no citation at all (`supported_by: []`), and those are "
+            "the ones it catches. N1's prompt makes every sentence cite a turn, so invented sentences in real notes will carry citations.",
+            f"- **Headline = the stress setting** (every invented sentence gets a plausible citation, as an LLM would "
+            f"give it): a+b recall {s_pass['recall']:.3f}, precision {s_pass['precision']:.3f} when unverifiable "
+            f"counts as pass. Report the other row too: with unverifiable = flag, precision is "
+            f"{s_flag['precision']:.3f}.",
+            f"- **Unverifiable hides part of the note:** {unv_true} of {len(neg_s)} true sentences "
+            f"({unv_true / len(neg_s):.0%}) get no verdict because the turn they cite is Twi. A doctor would see "
+            "that share of the note as \"can't check\".",
+            f"- **This is a fairness result, not only a limitation:** {len(missed)} of {len(flips)} negation flips are "
+            f"missed in a+b, {missed_twi} of those {len(missed)} cite Twi or mixed turns, and the gloss ablation "
+            f"catches {gloss_caught} of {len(flips)}. The safety check is weakest exactly for Twi-speaking patients; "
+            "this belongs in the ethics section (V5/R4).", ""]
+
+
 def build(scripts_dir: Path, planted_path: Path, terms_path: Path) -> str:
     planted = json.loads(planted_path.read_text(encoding="utf-8"))
     ids = sorted({p["consultation_id"] for p in planted})
@@ -149,6 +188,8 @@ def build(scripts_dir: Path, planted_path: Path, terms_path: Path) -> str:
         r = score(pos, neg, False)
         out.append(f"| {name} | " + " | ".join(f"{r['by_type'][e][0]}/{r['by_type'][e][1]}" if e in present else "-" for e in ERROR_TYPES) + " |")
     out.append("")
+
+    out += how_to_report(planted, scripts, drugs, th)
 
     for name, tiers, gloss, stress in (("a+b", "ab", False, False), ("a+b gloss", "ab", True, False),
                                        ("stress a+b", "ab", False, True)):

@@ -1,6 +1,7 @@
 """Tests for the V4 runner (src/evaluation/run_v4.py) on a two-sentence fictional script."""
 
 import json
+from pathlib import Path
 
 from evaluation.run_v4 import build, fake_citation, run_setting, score
 
@@ -39,4 +40,12 @@ def test_build_writes_a_report(tmp_path):
     (tmp_path / "planted.json").write_text(json.dumps(PLANTED))
     (tmp_path / "terms.csv").write_text("term,category,source\nparacetamol,drug,test\n")
     text = build(tmp_path, tmp_path / "planted.json", tmp_path / "terms.csv")
-    assert "Chosen:" in text and "| a+b | pass |" in text
+    assert "Chosen:" in text and "| a+b | pass |" in text and "## How to report these numbers" in text
+
+
+def test_evidence_says_how_to_report_the_numbers():
+    # review on #14: tier a's score comes from empty citations; the headline is the stress setting; Twi is a fairness result
+    text = (Path(__file__).resolve().parents[1] / "evidence" / "v4-grounding-planted.md").read_text(encoding="utf-8")
+    section = text.split("## How to report these numbers")[1].split("## Every miss")[0]
+    for must in ("Tier a is an artefact", "Headline = the stress setting", "unverifiable = flag", "fairness result"):
+        assert must in section

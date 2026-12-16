@@ -34,6 +34,12 @@ Result (evidence/v4-grounding-planted.md, 47 planted notes, 84 true sentences, p
   all 3 missed negation flips cite Twi turns without a "no" answer.
 - Stress test (invented sentences cite a plausible turn, as an LLM might): recall falls to 0.809; "Widal test
   positive" citing the malaria-test turn passes (shares "test").
+- How we report it (agreed with Nana in review on #14, 2026-12-16; written into the evidence file by run_v4): tier
+  a's 0.213 is an artefact of the uncited planted sentences, not a skill; the headline is the stress setting
+  (recall 0.809, precision 0.974, and 0.620 if unverifiable counts as a flag); 31% of true sentences get no verdict
+  because their turn is Twi; and the 3 missed negation flips are all Twi turns, which the gloss recovers. That last
+  point is a fairness finding in the safety layer and goes into the ethics section. With PR #19's planted set
+  (invented sentences in their own SOAP section) the stress recall is 0.766.
 - Misses we know: "Ringer's lactate" and "ipratropium" are not in the term list. False flags: inferred diagnoses
   ("Hypertension, not controlled." from a BP reading), "Type 2", "18-month-old" vs "one and a half years".
 - Not tested: ASR transcripts (errors in the turn text), real LLM notes, English answers with "yes".
