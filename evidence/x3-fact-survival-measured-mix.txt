@@ -1,0 +1,49 @@
+# X3 re-run with the error mix MEASURED on our own ASR output (replaces the 60/20/20 guess as the headline).
+# Date: 2026-12-16T20:40Z; branch x3-measured-mix off main c524b8b (after #13); Linux, Python 3.13.
+# Inputs: c01-c10 (data_scripts/consultations), src/evaluation/medical_terms.csv, E2/E3 transcripts in evidence/.
+# Commands (from src/):
+#   python -m evaluation.error_injector --scripts ../data_scripts/consultations --out /tmp/x3runs/measured \
+#     --levels 0 0.05 0.1 0.2 0.28 0.3 0.31 0.4 --seeds 1 2 3 --terms evaluation/medical_terms.csv \
+#     --mix-from ../evidence/e2-whisper-small-zeroshot.csv
+#   python -m evaluation.error_injector ... --out /tmp/x3runs/e3mix --levels 0.28 --seeds 1 2 3 \
+#     --mix-from ../evidence/e3-whisper-small-lora.csv
+#   python -m evaluation.run_x3 survival --scripts ../data_scripts/consultations --transcripts <out> \
+#     --terms evaluation/medical_terms.csv
+# The damaged transcripts are NOT committed: the same commands and seeds rebuild them exactly.
+#
+# Error mix (mix_from_csv; spoken punctuation such as "full stop" left out, because it is not a lost or invented word):
+#   E2 whisper-small zero-shot: S 493, D 60, I 281 -> 0.591 / 0.072 / 0.337 (220 more errors were spoken punctuation:
+#     30 substitutions + 190 insertions; with them the summary file's S523 D60 I471 is about 50/6/45)
+#   E3 decoder LoRA:            S 552, D 92, I 290 -> 0.591 / 0.099 / 0.310 (no spoken punctuation)
+#   Old assumption:             0.60 / 0.20 / 0.20
+# Real anchors added as levels: 0.31 = E2 overall WER 0.3141, 0.28 = E3 overall WER 0.2783 (evidence/e3-compare.txt).
+# Measured WER of the damaged transcripts (10 scripts x 3 seeds): every level within 0.0091 of target;
+#   0.28 -> mean 0.2801 [min 0.2756, max 0.2844]; 0.31 -> mean 0.3098 [0.3056, 0.3150].
+# Items, CI, 'not checkable' exactly as in evidence/x3-fact-survival.txt (57 of 124 facts; 41 from Twi or mixed turns).
+
+## E2 mix (headline)
+target WER | items | facts readable (gold) | still readable | survival [95% CI] | not checkable
+---|---|---|---|---|---
+0.00 | 30 | 201 | 201 | 1.0000 [1.0000, 1.0000] | 171
+0.05 | 30 | 201 | 191 | 0.9502 [0.9196, 0.9769] | 171
+0.10 | 30 | 201 | 165 | 0.8209 [0.7716, 0.8657] | 171
+0.20 | 30 | 201 | 143 | 0.7114 [0.6450, 0.7732] | 171
+0.28 | 30 | 201 | 124 | 0.6169 [0.5545, 0.6762] | 171
+0.30 | 30 | 201 | 120 | 0.5970 [0.5419, 0.6540] | 171
+0.31 | 30 | 201 | 114 | 0.5672 [0.5194, 0.6162] | 171
+0.40 | 30 | 201 | 98 | 0.4876 [0.4256, 0.5492] | 171
+
+## E3 mix at E3's WER
+target WER | items | facts readable (gold) | still readable | survival [95% CI] | not checkable
+---|---|---|---|---|---
+0.28 | 30 | 201 | 121 | 0.6020 [0.5477, 0.6536] | 171
+
+## Reading it
+- With the measured mix fewer facts are lost than with 60/20/20 at the same WER (10%: 0.8209 vs 0.7711; 40%: 0.4876
+  vs 0.3881), because our Whisper deletes words far less often (7% of errors, not 20%); a deleted word is always a
+  lost word, an inserted one usually is not.
+- At the WERs our models really reach on AfriSpeech, a bit over half of the checkable facts stay readable:
+  0.5672 [0.5194, 0.6162] at E2's 0.31 and 0.6020 [0.5477, 0.6536] at E3's 0.28 (E3 mix).
+  The two intervals overlap, so this run does NOT show that E3's lower WER keeps more facts.
+- Limits: the injector damages Twi turns like English ones (real Twi ASR errors are not modelled); AfriSpeech WER is
+  read speech of single sentences, not our conversations; survival is a ceiling for the note, not note quality.

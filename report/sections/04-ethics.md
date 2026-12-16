@@ -12,8 +12,8 @@ Black American speakers as for white speakers (average WER 0.35 vs 0.19; Koeneck
 carries the same risk along accent and language lines, so we measured it rather than assumed it: the best-to-worst
 accent gap is [V2 gap with 95% CI, evidence/v2-fairness.md], accents the model never saw in training score
 [held-out vs seen WER, evidence/v2-fairness.md], and Twi turns score [Twi WER/CER, T2]. A further gap sits in the
-evaluation itself: [X3 count of gold facts from Twi or mixed turns that an English word match cannot check,
-evidence/x3-fact-survival.txt]. The same gap appears in our safety layer: [X5 share of true note sentences the
+evaluation itself: 41 of our 124 gold facts come from Twi or mixed turns, and an English word match cannot check
+them at all (evidence/x3-fact-survival.txt). The same gap appears in our safety layer: [X5 share of true note sentences the
 grounding check cannot verify because the cited turn is Twi, and how many of the missed negation flips are Twi turns,
 evidence/v4-grounding-planted.md]. A system that looks fair on English measures can still fail the patients who
 speak Twi, so we report Twi results separately and never fold them into one average.
@@ -23,8 +23,8 @@ speak Twi, so we report Twi results separately and never fold them into one aver
 We argue that a note which states something the patient never said is worse than a note with a gap. Whisper itself invented whole
 phrases in roughly 1% of transcriptions in one study, and 38% of those inventions were judged harmful (Koenecke et
 al., 2024). Our pipeline adds a second source of invention, the note-writing LLM. We therefore measure both: how many
-gold facts survive as transcription gets worse [X3 fact survival at 10% WER with 95% CI,
-evidence/x3-fact-survival.txt], how many note sentences nothing supports [X3, X4], and how many planted errors the
+gold facts survive as transcription gets worse (at the 0.31 WER our zero-shot Whisper reached on AfriSpeech, with the
+error mix it really makes, only 57% [52%, 62%] of the checkable facts are still readable; evidence/x3-fact-survival-measured-mix.txt), how many note sentences nothing supports [X3, X4], and how many planted errors the
 grounding check catches when every invented sentence carries a plausible citation [X5 stress-setting recall and
 false-flag rate, both unverifiable rows, evidence/v4-grounding-planted.md]. A flag that misses wrong doses, or flags
 so many true sentences that doctors stop reading flags, does not make the system safe.

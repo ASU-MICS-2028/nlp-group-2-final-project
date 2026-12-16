@@ -1,6 +1,7 @@
 """Tests for evaluation.error_injector (PLAN V3, X3). Hand-worked counts in the comments."""
 
 import random
+from pathlib import Path
 
 import pytest
 
@@ -109,3 +110,12 @@ def test_mix_from_csv_ignores_spoken_punctuation(tmp_path):
     path = tmp_path / "t.csv"
     path.write_text("id,reference,hypothesis\na,take two tablets daily,take tablets daily now full stop\n", encoding="utf-8")
     assert mix_from_csv(path) == (0.0, 0.5, 0.5)
+
+
+def test_mix_measured_on_e2_and_e3_matches_the_evidence():
+    """The X3 headline mix (evidence/x3-fact-survival-measured-mix.txt) comes from our own E2/E3 transcripts."""
+    root = Path(__file__).resolve().parents[1] / "evidence"
+    s, d, i = mix_from_csv(root / "e2-whisper-small-zeroshot.csv")
+    assert (round(s, 3), round(d, 3), round(i, 3)) == (0.591, 0.072, 0.337)
+    s, d, i = mix_from_csv(root / "e3-whisper-small-lora.csv")
+    assert (round(s, 3), round(d, 3), round(i, 3)) == (0.591, 0.099, 0.310)

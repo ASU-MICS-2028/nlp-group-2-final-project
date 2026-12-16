@@ -20,6 +20,7 @@ Owner: Opei   Backup: Nana
 - `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
 - `python -m evaluation.run_x3 survival --scripts data_scripts/consultations --transcripts runs/x3` (evidence/x3-fact-survival.txt)
 - `python -m pytest tests/test_run_x3.py` (4 tests)
+- same survival command on transcripts made with `--mix-from evidence/e2-whisper-small-zeroshot.csv` (evidence/x3-fact-survival-measured-mix.txt has the exact commands)
 
 ## Glossary (every technical term in one line)
 - medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
@@ -93,6 +94,11 @@ Owner: Opei   Backup: Nana
   runs as soon as N1 writes notes. 57 of 124 facts cannot be checked this way: 41 are spoken in Twi or mixed turns,
   16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and
   everyday phrases ("twice a day" -> "twice daily", "percent" -> %); its results on the planted notes did not change.
+- 2026-12-16 · X3 re-run with the error mix our own Whisper makes (evidence/x3-fact-survival-measured-mix.txt). E2's
+  errors are 59% substitutions, 7% deletions, 34% insertions once spoken punctuation ("full stop") is left out, not the
+  60/20/20 we had guessed. Fewer deletions means fewer lost facts: at 10% WER 82% survive (was 77%). At the WERs our
+  models really reach, 57% [52%, 62%] survive at E2's 0.31 and 60% [55%, 65%] at E3's 0.28; those intervals overlap,
+  so we cannot say the fine-tuned model keeps more facts. Lesson: an assumed error mix moved the headline by 5 points.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
 Viva practice: pending
 

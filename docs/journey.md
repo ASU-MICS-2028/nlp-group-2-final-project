@@ -218,3 +218,11 @@ transcripts on purpose (the error injector we already have) and to read the resu
 really reach on real audio: AfriSpeech clinical clips for English and UGSpeechData Akan for Twi. What we lose is real
 mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
 separate error rates for English and Twi turns.
+
+### 2026-12-16 · Opei (Evaluation) · The error mix we guessed was wrong
+Perfect's Whisper results gave us real transcripts, so we stopped guessing how speech recognition goes wrong and
+measured it. Our Whisper hardly ever drops a word; it mostly swaps or adds words, and many of the added ones are
+spoken punctuation like "full stop". With the real mix more facts survive the same error rate than our guess said,
+and at the error rate our models really reach, a bit over half of the facts we can check are still in the transcript.
+The fine-tuned model is not clearly better here: the intervals overlap, so we say so instead of claiming a win.
+
