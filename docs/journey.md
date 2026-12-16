@@ -36,6 +36,15 @@ audio timestamps, and the test data ADR still used volunteer recordings, both of
 small ADRs instead of quietly working around them. The biggest open question is where audio for the
 "perfect vs ASR transcript" comparison comes from now that we record nobody. c01's Twi was drafted with AI help, so a
 teammate still has to read it before we trust it.
+### 2026-12-15 · Opei (Evaluation) · A list of the words that matter most
+Word error rate counts every word the same, but in a clinic a wrong drug name is far worse than a wrong "the". So we
+want a second score: how many medical words the speech model gets right. For that the code needs a list of which words
+are medical. There was no ready list, so we built one: the drugs and conditions from our first script, the rare,
+clinical-looking words in all 5,051 clinical sentences of AfriSpeech's dev and test splits, and common Ghanaian drugs
+and conditions. The mined words had a lot of junk (typos, words glued together, general biology words), which we took
+out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
+pick are covered. We left the train split out on purpose, because test clips must never come from training data.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
