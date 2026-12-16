@@ -110,7 +110,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 |---|---|---|---|---|---|
 | N1 | Note generator: transcript in, SOAP note out, fixed template (model choice in ADR-3) | Nana | P0.3 | works on 3 scripts; output saved in evidence/ | todo |
 | N2 | Grounding check: link each note sentence to the transcript turns that support it (no audio timestamps, E5 is cut); flag sentences with no support | Nana | N1 | pytest with a planted invented sentence that gets flagged | todo |
-| N3 | Fictional consultation scripts (doctor in English, patient in Twi/English) + reference SOAP note + **gold key facts** per script. Sprint size: as many as fit on 16 Dec (target 20, minimum 10; say the real count in the report) | Nana + Twi speaker (Opei reviews facts) | none | scripts in `data_scripts/consultations/` | todo (Must) |
+| N3 | Fictional consultation scripts (doctor in English, patient in Twi/English) + reference SOAP note + **gold key facts** per script. Sprint size: as many as fit on 16 Dec (target 20, minimum 10; say the real count in the report) | Nana + Twi speaker (Opei reviews facts) | none | scripts in `data_scripts/consultations/` | doing (Must). 2026-12-15: format guide in data_scripts/README.md; c01 drafted by AI, its Twi and facts not yet checked by a person |
 | N4 | Twi route comparison: translate Twi turns to English first, vs give the Twi transcript directly to the note generator | Nana | N1, T3 | both routes scored on the same scripts | cut |
 
 ## Phase 4 — Integration and demo (weeks 4–5) · Nana
