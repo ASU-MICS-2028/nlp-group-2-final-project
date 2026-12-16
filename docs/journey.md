@@ -46,6 +46,14 @@ and conditions. The mined words had a lot of junk (typos, words glued together, 
 out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
 pick are covered. We left the train split out on purpose, because test clips must never come from training data.
 
+### 2026-12-15 · Kobina (Evaluation) · A day-by-day sprint plan
+I asked Claude to turn our reset PLAN.md and the five additions we agreed on (modality comparison, WER curve,
+grounding baselines, per-accent results, ablations) into one step-by-step plan with owners and the rubric item each
+step feeds. The first version lived only in a shared doc and drifted from the repo within hours (it still listed the
+scripts as not started), so we moved it into docs/sprint-plan.md and took all status out of it: status stays in
+PLAN.md. We also wrote down that anyone can work on anyone's task, because two days is too short to wait for one
+person. Lesson: a plan outside the repo goes stale fast.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
