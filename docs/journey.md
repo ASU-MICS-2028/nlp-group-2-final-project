@@ -36,6 +36,7 @@ audio timestamps, and the test data ADR still used volunteer recordings, both of
 small ADRs instead of quietly working around them. The biggest open question is where audio for the
 "perfect vs ASR transcript" comparison comes from now that we record nobody. c01's Twi was drafted with AI help, so a
 teammate still has to read it before we trust it.
+
 ### 2026-12-15 · Opei (Evaluation) · A list of the words that matter most
 Word error rate counts every word the same, but in a clinic a wrong drug name is far worse than a wrong "the". So we
 want a second score: how many medical words the speech model gets right. For that the code needs a list of which words
@@ -61,3 +62,10 @@ even then the laptop ran out of memory and swapped. Overall error went down and 
 a held-out swahili clip made the fine-tuned model repeat one word until it ran out, which turned the held-out average
 from better into worse. We report both, and keep the bad clip in the headline number (evidence/e3-compare.txt).
 Lesson: look at individual transcripts before trusting an average.
+
+### 2026-12-16 · Opei (Evaluation) · A wider English test set (E1)
+I helped Perfect with E1 so the zero-shot run can start. Our sandbox cannot download the AfriSpeech parquet files,
+so we read the text columns through Hugging Face's dataset viewer API instead, 100 rows at a time; the train split
+took three tries and one row never came back. The surprise: the train split already has almost a thousand Twi
+clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
+We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.

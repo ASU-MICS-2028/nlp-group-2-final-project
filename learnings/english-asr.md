@@ -3,6 +3,21 @@
 Owner: Perfect   Backup: Opei
 
 ## What was done
+2026-12-16, E1 test set (Opei helping Perfect). 640 AfriSpeech-200 **test-split** clips (109 min), chosen with seed 42:
+- ghana: every Twi, Akan and Akan (Fante) clip (76 clinical from 9 speakers, 40 general);
+- the 6 accents with most train clinical clips (yoruba, igbo, hausa, swahili, idoma, ijaw): 30 clinical + 15 general;
+- held-out: 36 accents with no train clips at all, up to 10 clinical clips each (257 clips, 62 speakers).
+At most 5 clips per speaker in a seen/held-out cell. Dev is left free for E3's checkpoint choice; D1 (Prosit 3) lives
+in dev, so E1 and D1 never share a clip. The indexes come from the dataset viewer API, so no audio is needed to
+choose clips; `server_index.download_audio` fetches one clip's WAV by row number when E2/E3 need it (44.1 kHz as
+served; `models.transcribe.decode_audio` resamples to 16 kHz). Mixed labels ("igbo and yoruba"), variant labels
+("ijaw(nembe)"), "english" and "delta" are in no group. Train has 971 Twi clinical clips, so Twi is a seen accent
+for E3. Not tested: the download on Colab, and whether 640 clips fit one T4 session for E2 + E3.
+
+The 640-clip set above is now E1. Models still need re-scoring on it. Our E3 training clips come from `train`, so none of
+them are in this test set. Note that swahili, idoma and ijaw are "seen" in the dataset but were NOT in our E3 subset.
+
+### Pilot run on 205 dev clips (2026-12-16, before the 640-clip set)
 - **E1:** a test set of 205 clips from AfriSpeech-200 `dev`: 9 accents, 15 clinical clips each, plus 10 general clips for
   the 7 accents that have them. Three accents (swahili, shona, siswati) are **held out**: never used in training.
 - **E2:** zero-shot Whisper-small on those clips: WER 0.3141.
@@ -30,13 +45,23 @@ Setup: `pip install -r requirements.txt -r requirements-model.txt`, then from th
 The E3 row groups come from `data_scripts/map_train_rowgroups.py` then `pick_e3_rowgroups.py` (already saved in
 `evidence/e3-train-rowgroups.json`). Training on MPS may not give bit-identical numbers on a re-run.
 
+### The 640-clip E1 set
+```
+pytest tests/test_make_test_set.py tests/test_server_index.py
+cd src && python -m manifest.server_index test ../data/index/test.csv && python -m manifest.server_index train ../data/index/train.csv
+python -m manifest.make_test_set ../data/index/test.csv ../data/index/train.csv --out ../data/e1/manifest.csv
+```
+Same fingerprint as evidence/e1-test-set-counts.md = same 640 clips.
+
 ## Glossary
 - WER: (substitutions + deletions + insertions) / words in the reference. Above 1 is possible.
 - Zero-shot: using the model as downloaded, with no training by us.
 - LoRA: freeze the model's weights and train small add-on matrices instead.
 - Encoder / decoder: the encoder turns audio into features; the decoder writes the text from them.
-- Held-out accent: an accent used only for testing.
+- Held-out accent: in E1, an accent with zero clips in the training split; in the pilot, one we chose not to train on.
 - Repetition loop: the model repeats the same word over and over, which adds many insertions.
+- Fingerprint: sha256 of the sorted clip ids; equal fingerprints mean the same test set.
+- Speaker cap: at most 5 clips per speaker per cell, so one voice cannot decide a group's WER.
 
 ## Viva practice
 Viva practice: pending
