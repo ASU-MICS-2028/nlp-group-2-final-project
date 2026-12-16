@@ -50,3 +50,10 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · Making the note generator safe to run
+Nana reviewed the note generator before its first real run and found two things that would have spoiled it. The
+prompt told the model to keep numbers "exactly as said", so a perfect note could say "four tablets" while our gold
+fact and checker look for "4". Worse, if Gemini's safety filter blocked one consultation (symptoms and drugs can
+trigger it), the whole batch would have crashed. Now numbers are asked for as digits, and a blocked, empty or
+timed-out answer becomes one failed note that we count, while the rest of the batch carries on.

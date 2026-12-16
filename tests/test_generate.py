@@ -115,3 +115,42 @@ def test_cli_with_echo_backend(tmp_path):
     g.main([str(path), "--backend", "echo", "--out-dir", str(tmp_path / "out")])
     rec = json.loads((tmp_path / "out" / "c99_note.json").read_text())
     assert rec["problems"] and (tmp_path / "out" / "c99_prompt.txt").exists()
+
+
+def test_prompt_asks_for_digits():
+    # review on #15: the gold facts and note_metrics anchor on digits ("4 tablets"), so "four" must become 4
+    assert "four -> 4" in g.build_prompt([{"turn_id": 1, "speaker": "doctor", "language": "en", "text": "Hi."}])
+
+
+@pytest.mark.parametrize("answer, reason", [
+    ({"promptFeedback": {"blockReason": "SAFETY"}}, "SAFETY"),
+    ({"candidates": [{"finishReason": "SAFETY", "content": {"parts": []}}]}, "SAFETY"),
+    ({"candidates": [{}]}, "unknown"),
+])
+def test_blocked_or_empty_gemini_answer_is_a_failed_note_not_a_crash(monkeypatch, answer, reason):
+    monkeypatch.setattr(g.urllib.request, "urlopen", lambda req, timeout: io.BytesIO(json.dumps(answer).encode()))
+    record = g.generate(SCRIPT, g.GeminiBackend("m", api_key="k"))
+    assert record["note"] == [] and record["problems"][0].startswith("parse failed") and reason in record["problems"][0]
+
+
+def test_timeouts_are_retried_then_recorded(monkeypatch):
+    calls, waits = [], []
+
+    def fake_urlopen(req, timeout):
+        calls.append(1)
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(g.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(g.time, "sleep", waits.append)
+    record = g.generate(SCRIPT, g.GeminiBackend("m", api_key="k"))
+    assert len(calls) == 4 and waits == [5, 15, 60]
+    assert record["problems"][0].startswith("parse failed: no answer after 4 tries")
+
+
+def test_a_bad_key_still_stops_the_whole_run(monkeypatch):
+    def fake_urlopen(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 403, "forbidden", {}, None)
+
+    monkeypatch.setattr(g.urllib.request, "urlopen", fake_urlopen)
+    with pytest.raises(urllib.error.HTTPError):
+        g.generate(SCRIPT, g.GeminiBackend("m", api_key="k"))

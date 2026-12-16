@@ -22,6 +22,13 @@ the format N2 checks. Backends: `gemini` (REST, key from GEMINI_API_KEY), `trans
 `echo` (tests). Twi turns go in as Twi (direct route); glosses are never sent. Temperature 0; the prompt and its
 sha256 are saved with each note. A bad answer is recorded as a failed note, never skipped. Citations to turns that
 do not exist are kept (and reported) so N2 can flag them. Not run on a real model yet: ADR-3 must pin the model.
+2026-12-16, after Nana's review on #15: the prompt now asks for numbers as digits ("four tablets" -> "4 tablets"),
+because the gold facts and the evaluator anchor on digits, and the old rule ("keep every number exactly as said")
+contradicted the worked example. A blocked or empty Gemini answer (safety filter), a timeout or a network error is
+now retried (waits 5, 15, 60 s) and then recorded as a failed note instead of stopping the batch; a bad key or a
+wrong model id (HTTP 400/401/403/404) still stops the run, because every script would fail the same way.
+Ethics: the gemini route sends transcripts to Google's free tier, which may use inputs to improve its products. That
+is acceptable only because every script is fictional; real consultations could not use this route.
 
 ## How to check it
 - Open `data_scripts/consultations/c01.json` and read the turns, reference note and key facts side by side.

@@ -43,7 +43,8 @@ Write an English SOAP note: subjective, objective, assessment, plan.
 Rules:
 1. Write short sentences, one fact or a few closely related facts per sentence.
 2. Use only what was said in the transcript. Do not add tests, drugs, doses, history or advice that nobody said.
-3. Keep every number exactly as said (doses, durations, temperatures, blood pressure).
+3. Write numbers as digits (four -> 4, one week -> 1 week) and keep their value exactly as said (doses, durations,
+   temperatures, blood pressure).
 4. Keep negatives: if the patient says they do NOT have something, write "No ...".
 5. Every sentence must cite the turn number(s) it comes from in "supported_by".
 6. Answer with JSON only, in this shape:
@@ -149,6 +150,15 @@ class EchoBackend:
         return self.answer
 
 
+class BackendError(RuntimeError):
+    """The model gave no usable answer for this one script (blocked, empty, or no reply after retries)."""
+
+
+# waits between retries in seconds; free-tier limits are per minute, so the last wait is a full minute
+RETRY_WAITS = (5, 15, 60)
+CONFIG_ERRORS = (400, 401, 403, 404)  # bad request, bad key, no access, wrong model id: stop the whole run
+
+
 @dataclass
 class GeminiBackend:
     """Gemini REST generateContent (https://ai.google.dev/api/generate-content). temperature 0, JSON answer."""
@@ -176,13 +186,32 @@ class GeminiBackend:
             try:
                 with urllib.request.urlopen(self.request(prompt), timeout=self.timeout) as response:
                     data = json.load(response)
-                return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
+                return self.answer_text(data)
             except urllib.error.HTTPError as exc:
-                # 429 = free-tier rate limit, 5xx = server busy: wait 5, 10, 20 s and retry. Other errors stop.
+                # 429 = free-tier rate limit, 5xx = server busy: wait and retry. Other HTTP errors stop.
                 if exc.code not in (429, 500, 503) or attempt == self.retries - 1:
                     raise
-                time.sleep(5 * 2 ** attempt)
+                time.sleep(RETRY_WAITS[min(attempt, len(RETRY_WAITS) - 1)])
+            except (urllib.error.URLError, TimeoutError) as exc:  # network down or no answer in time: also retry
+                if attempt == self.retries - 1:
+                    raise BackendError(f"no answer after {self.retries} tries: {exc}") from exc
+                time.sleep(RETRY_WAITS[min(attempt, len(RETRY_WAITS) - 1)])
         raise RuntimeError("unreachable")
+
+    @staticmethod
+    def answer_text(data: dict) -> str:
+        """The text of the first candidate. No candidate (prompt blocked, e.g. by the safety filter) or no text
+        (answer stopped, e.g. finishReason SAFETY) raises BackendError with Gemini's reason, so the note is
+        recorded as failed instead of stopping the batch."""
+        candidates = data.get("candidates") or []
+        if not candidates:
+            reason = (data.get("promptFeedback") or {}).get("blockReason", "no candidates")
+            raise BackendError(f"no answer from the model (prompt blocked: {reason})")
+        parts = (candidates[0].get("content") or {}).get("parts") or []
+        text = "".join(p.get("text", "") for p in parts)
+        if not text.strip():
+            raise BackendError(f"empty answer (finishReason: {candidates[0].get('finishReason', 'unknown')})")
+        return text
 
 
 @dataclass
@@ -199,7 +228,10 @@ class TransformersBackend:
             self._pipe = pipeline("text-generation", model=self.model, device_map="auto")
         out = self._pipe([{"role": "user", "content": prompt}], max_new_tokens=self.max_new_tokens,
                          do_sample=False, return_full_text=False)
-        return out[0]["generated_text"]
+        text = out[0]["generated_text"]
+        if isinstance(text, list):  # some versions return the whole chat; the answer is the last message
+            text = text[-1].get("content", "") if text else ""
+        return str(text)
 
 
 def make_backend(name: str, model: str | None) -> Backend:
@@ -215,11 +247,22 @@ def generate(script: dict, backend: Backend) -> dict:
     turns = script["turns"]
     prompt = build_prompt(turns)
     started = time.time()
-    raw = backend.complete(prompt)
+    failure = None
+    try:
+        raw = backend.complete(prompt)
+    except urllib.error.HTTPError as exc:
+        if exc.code in CONFIG_ERRORS:
+            raise  # every script would fail the same way: stop and fix the key or model id
+        raw, failure = "", f"HTTP {exc.code} after retries"
+    except (BackendError, urllib.error.URLError, TimeoutError) as exc:
+        raw, failure = "", str(exc)
     seconds = round(time.time() - started, 2)
     record = {"consultation_id": script.get("consultation_id"), "backend": backend.name, "model": backend.model,
               "date": date.today().isoformat(), "temperature": 0, "seconds": seconds,
               "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()[:16], "raw_answer": raw}
+    if failure:  # counted like a bad JSON answer: a failed note, not a skipped one
+        record["note"], record["problems"] = [], [f"parse failed: {failure}"]
+        return record
     try:
         record["note"], record["problems"] = parse_note(raw, {t["turn_id"] for t in turns})
     except NoteParseError as exc:  # keep the failure visible: it counts as a failed note, not a skipped one
