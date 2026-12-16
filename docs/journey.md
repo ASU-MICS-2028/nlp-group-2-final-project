@@ -44,3 +44,12 @@ dataset's references and dictated punctuation, not mishearings, so we used a sim
 in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
 out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
 the thing you meant to create.
+
+### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
+Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
+blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
+gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guidelines caught five that were off
+(for example amoxicillin is 7 days, not 5, and typhoid needs 10 to 14 days of ciprofloxacin), so we fixed them and
+wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
+then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
+sentence nobody said), so we can measure how many mistakes the grounding check really catches.
