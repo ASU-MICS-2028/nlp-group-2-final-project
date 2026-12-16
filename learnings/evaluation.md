@@ -3,7 +3,7 @@
 Owner: Opei   Backup: Nana
 
 ## What was done
-- 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (37 tests):
+- 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (39 tests):
   - `src/evaluation/cer.py`: CER = WER on characters, same normalisation as WER (ADR-6), spaces count.
   - `src/evaluation/term_recall.py`: medical-term, drug and dose recall of ASR output (dose = number + unit).
   - `src/evaluation/note_metrics.py`: the note EVALUATOR. Fact recall against the gold `key_facts`, and which note
@@ -32,7 +32,7 @@ Owner: Opei   Backup: Nana
 ## How to check it
 (exact commands or files)
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
-  (evidence/v1-pytest.txt: 37 passed; whole suite 126 passed, 1 skipped for gradio)
+  (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
 
 ## Glossary (every technical term in one line)
