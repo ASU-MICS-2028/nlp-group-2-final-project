@@ -1,0 +1,47 @@
+# E1 input: clips per accent and domain in the dev split of evie-8/afrispeech-200, counted 2026-12-15 (text columns only; script: index_split in src/manifest/make_manifest.py)
+dev 3227 clips; hours 8.72
+  afrikaans            clinical=   82 general=    0
+  akan (fante)         clinical=    1 general=   32
+  anaang               clinical=    0 general=   14
+  bassa-nge/nupe       clinical=   12 general=    0
+  berom                clinical=   20 general=    0
+  ebira                clinical=    1 general=   15
+  edo                  clinical=   18 general=    0
+  efik                 clinical=   12 general=    0
+  english              clinical=   44 general=    0
+  esan                 clinical=   13 general=    0
+  hausa                clinical=   85 general=   31
+  ibibio               clinical=    1 general=   28
+  idoma                clinical=   21 general=   29
+  igbo                 clinical=  116 general=  100
+  ijaw                 clinical=   16 general=   32
+  ika                  clinical=   22 general=    0
+  ikwere               clinical=    0 general=   40
+  isixhosa             clinical=   26 general=    6
+  isizulu              clinical=   76 general=   93
+  isoko                clinical=    0 general=   20
+  itsekiri             clinical=    0 general=   28
+  izon                 clinical=    0 general=   34
+  kanuri               clinical=    0 general=   20
+  kikuyu               clinical=   39 general=    0
+  kinyarwanda          clinical=   12 general=    2
+  luganda              clinical=   14 general=  135
+  luo                  clinical=    6 general=   34
+  nembe                clinical=   16 general=    0
+  nupe                 clinical=   25 general=   14
+  ogbia                clinical=    8 general=    1
+  pidgin               clinical=   26 general=    0
+  sepedi               clinical=   74 general=    7
+  sesotho              clinical=   11 general=   19
+  setswana             clinical=  147 general=   68
+  shona                clinical=   54 general=    0
+  siswati              clinical=   62 general=    0
+  sotho                clinical=    1 general=   34
+  swahili              clinical=  177 general=  136
+  tiv                  clinical=   20 general=   12
+  tswana               clinical=   23 general=   33
+  twi                  clinical=   90 general=   96
+  urhobo               clinical=   25 general=   19
+  xhosa                clinical=   27 general=    1
+  yoruba               clinical=  202 general=  159
+  zulu                 clinical=  195 general=  115
