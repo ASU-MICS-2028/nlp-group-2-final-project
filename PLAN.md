@@ -17,6 +17,9 @@ that day is done. **Cut** = dropped for the 2-day sprint (kept in the tables as 
 | Thu 17 Dec | V2 evaluation table; V3 error propagation (reduced); V5/R4 ethics; R1-R3, R5 drafts; R6 integrator checks; R8 repo check | Per-accent split and English vs Twi table |
 | Fri 18 Dec (morning) | Report PDF with GitHub link on page 1, upload to Canvas | |
 
+**How and why, day by day:** [docs/sprint-plan.md](docs/sprint-plan.md) (proposed 2026-12-15 by Opei, team to
+confirm under P0.2). It holds no status; status stays in this file.
+
 **Twi fallback:** if UGSpeechData is not downloadable (and its licence not read) by the morning of Wed 16 Dec, we
 fine-tune English only, report Twi zero-shot, and say so in the report.
 
@@ -44,6 +47,9 @@ generated from the transcript only" is **proposed, team to confirm** (P0.2).
 
 Rotation rule (kept from Prosit 3): everyone runs the whole pipeline once on 5 consultations and writes one report
 paragraph about a stage they don't own.
+
+Help rule (sprint, 2026-12-15): anyone may work on anyone's task. The owner answers for it and reviews it; the
+helper says so in the team chat first and writes "(X helping Y)" in the PR title. Details: docs/sprint-plan.md.
 
 Cover rule (kept from Prosit 3): if someone can't work, their backup covers. Add a dated cover note here, keep the
 absent person's name in brackets on their rows, and write "(X covering Y)" in the PR title. How we work together:
@@ -75,7 +81,7 @@ Phases 1, 2 and 3 run **in parallel**, each against fallback inputs until the ot
 | P0.2 | Team confirms roles (table above) and the proposed idea (who speaks Twi is settled: everyone) | all | none | names confirmed in this file | todo |
 | P0.3 | Decision spike (2 h max): ADR-1 to ADR-5 in docs/decisions.md | all | none | 5 ADRs marked accepted | todo |
 | P0.4 | Recording-consent question: does recording volunteers need ethics approval, and a consent form? (Lecturer approval of the *topic* is no longer needed, relayed by Perfect, not in writing.) Still open; only matters if we record anyone (T4 is cut for the sprint) | Elise | none | written answer saved in docs/ethics-and-data.md, or a note that we recorded nobody | todo |
-| P0.5 | Carry over Prosit 3 code we reuse (WER, manifest, demo, Whisper adapter) with a link back | Opei | P0.1 | tests pass in the new repo | doing (2026-12-15: code and tests are copied, file headers link back; nobody has run `pytest` in this repo yet) |
+| P0.5 | Carry over Prosit 3 code we reuse (WER, manifest, demo, Whisper adapter) with a link back | Opei | P0.1 | tests pass in the new repo | done (2026-12-15): tests pass (evidence/p0.5-pytest.txt from #2; Opei's re-run on Linux with ffmpeg: 89 passed, 1 skipped for gradio); each copied file's first line links back to Prosit 3; README map lists every carried-over folder |
 | P0.6 | Literature review starter: read and log the core papers in knowledge/reading-list.md | all (2 papers each) | none | each paper has a "read by" name | todo |
 | P0.7 | Report skeleton on day 1: report/outline.md + one file per section with TBD slots | Nana | none | files exist, owners named | done (2026-12-15, AI draft; Nana to review) |
 | P0.8 | Request dataset access early (AfriSpeech-200 already used; UGSpeechData; check terms), with a fallback source. Feasibility notes: evidence/f0-feasibility-checks.md (web-search summaries only, unverified). Someone opens the UGSpeechData page, reads the licence, then adds it to evidence/DATA-LICENCE.md and signs the feasibility file | Elise | none | licence recorded or Twi fallback chosen by the morning of 16 Dec | todo |
@@ -88,9 +94,9 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | todo |
-| E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | todo |
-| E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | todo |
+| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | done (Opei helping Perfect): `src/manifest/make_test_set.py` + `server_index.py`, evidence/e1-test-set-counts.md (640 clips, fingerprint 736a43bc49a91110), evidence/e1-pytest.txt. This is the E1 set; an earlier 205-clip dev-split set (PR #22) is kept as a pilot |
+| E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | doing (pilot on 205 clips measured, experiments/log.md E2; still to re-score on the 640-clip set) |
+| E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | doing (model trained; pilot result in log row E3; still to re-score on the 640-clip set and upload to Hugging Face) |
 | E4 | Accent-balanced training variant (rare accents sampled more) | Perfect | E3 | WER on held-out accents compared with E3 | cut |
 | E5 | Word-level timestamps from the English ASR (needed for grounding) | Perfect | E3 | timestamps saved for 5 test clips and checked by ear | cut (the sprint flag links to transcript turns, not audio time) |
 
