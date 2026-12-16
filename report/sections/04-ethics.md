@@ -12,18 +12,21 @@ Black American speakers as for white speakers (average WER 0.35 vs 0.19; Koeneck
 carries the same risk along accent and language lines, so we measured it rather than assumed it: the best-to-worst
 accent gap is [V2 gap with 95% CI, evidence/v2-fairness.md], accents the model never saw in training score
 [held-out vs seen WER, evidence/v2-fairness.md], and Twi turns score [Twi WER/CER, T2]. A further gap sits in the
-evaluation itself: 41 of our 124 gold facts come from Twi or mixed turns, which an English word match cannot check
-at all (evidence/x3-fact-survival.txt). A system that looks fair on English measures can still fail the patients who
+evaluation itself: [X3 count of gold facts from Twi or mixed turns that an English word match cannot check,
+evidence/x3-fact-survival.txt]. The same gap appears in our safety layer: [X5 share of true note sentences the
+grounding check cannot verify because the cited turn is Twi, and how many of the missed negation flips are Twi turns,
+evidence/v4-grounding-planted.md]. A system that looks fair on English measures can still fail the patients who
 speak Twi, so we report Twi results separately and never fold them into one average.
 
 ## Invented content and patient safety
 
-A note that states something the patient never said is worse than a note with a gap. Whisper itself invented whole
+We argue that a note which states something the patient never said is worse than a note with a gap. Whisper itself invented whole
 phrases in roughly 1% of transcriptions in one study, and 38% of those inventions were judged harmful (Koenecke et
 al., 2024). Our pipeline adds a second source of invention, the note-writing LLM. We therefore measure both: how many
-gold facts survive as transcription gets worse (at 10% WER, 79% [74%, 83%] of the checkable facts are still readable
-in the transcript; evidence/x3-fact-survival.txt), how many note sentences nothing supports [X3, X4], and how many
-planted errors the grounding check catches [X5 recall and false-flag rate]. A flag that misses wrong doses, or flags
+gold facts survive as transcription gets worse [X3 fact survival at 10% WER with 95% CI,
+evidence/x3-fact-survival.txt], how many note sentences nothing supports [X3, X4], and how many planted errors the
+grounding check catches when every invented sentence carries a plausible citation [X5 stress-setting recall and
+false-flag rate, both unverifiable rows, evidence/v4-grounding-planted.md]. A flag that misses wrong doses, or flags
 so many true sentences that doctors stop reading flags, does not make the system safe.
 
 ## Accountability and automation bias
@@ -38,8 +41,9 @@ system, signs the note.
 
 All consultations are fictional scripts we wrote; no patient data was used. Any audio of our own voices stays off
 GitHub and is covered by a written self-consent note [ADR-9 outcome]. If the note model is a free cloud API, the
-provider may use its inputs (Google's pricing page says so for the free Gemini tier), so real patient audio must
-never be sent to it. The training data carries conditions we respect: AfriSpeech-200 is CC BY-NC-SA 4.0
+provider may use its inputs (Google's pricing page says so for the free Gemini tier). Our note generator sends
+transcripts to that tier, which is acceptable only because every script is fictional: real consultations, as audio
+or as transcripts, could not use this route. The training data carries conditions we respect: AfriSpeech-200 is CC BY-NC-SA 4.0
 (evidence/DATA-LICENCE.md), and the two official UGSpeechData records disagree (CC BY 4.0 vs CC BY-NC-ND 4.0), so we
 follow the stricter one, which makes sharing a fine-tuned Twi model a grey area [P0.8]. Finally, Twi speech
 technology should be built with Twi-speaking communities, not only about them; participatory projects such as

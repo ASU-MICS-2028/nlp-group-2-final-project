@@ -51,3 +51,9 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · Ethics draft waits for its own numbers
+Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after she found
+the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
+results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
+safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
