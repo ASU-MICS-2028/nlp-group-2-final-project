@@ -17,6 +17,9 @@ that day is done. **Cut** = dropped for the 2-day sprint (kept in the tables as 
 | Thu 17 Dec | V2 evaluation table; V3 error propagation (reduced); V5/R4 ethics; R1-R3, R5 drafts; R6 integrator checks; R8 repo check | Per-accent split and English vs Twi table |
 | Fri 18 Dec (morning) | Report PDF with GitHub link on page 1, upload to Canvas | |
 
+**How and why, day by day:** [docs/sprint-plan.md](docs/sprint-plan.md) (proposed 2026-12-15 by Opei, team to
+confirm under P0.2). It holds no status; status stays in this file.
+
 **Twi fallback:** if UGSpeechData is not downloadable (and its licence not read) by the morning of Wed 16 Dec, we
 fine-tune English only, report Twi zero-shot, and say so in the report.
 
@@ -44,6 +47,9 @@ generated from the transcript only" is **proposed, team to confirm** (P0.2).
 
 Rotation rule (kept from Prosit 3): everyone runs the whole pipeline once on 5 consultations and writes one report
 paragraph about a stage they don't own.
+
+Help rule (sprint, 2026-12-15): anyone may work on anyone's task. The owner answers for it and reviews it; the
+helper says so in the team chat first and writes "(X helping Y)" in the PR title. Details: docs/sprint-plan.md.
 
 Cover rule (kept from Prosit 3): if someone can't work, their backup covers. Add a dated cover note here, keep the
 absent person's name in brackets on their rows, and write "(X covering Y)" in the PR title. How we work together:
@@ -88,9 +94,9 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | todo |
-| E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | todo |
-| E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | todo |
+| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | done (Opei helping Perfect): `src/manifest/make_test_set.py` + `server_index.py`, evidence/e1-test-set-counts.md (640 clips, fingerprint 736a43bc49a91110), evidence/e1-pytest.txt. This is the E1 set; an earlier 205-clip dev-split set (PR #22) is kept as a pilot |
+| E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | doing (pilot on 205 clips measured, experiments/log.md E2; still to re-score on the 640-clip set) |
+| E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | doing (model trained; pilot result in log row E3; still to re-score on the 640-clip set and upload to Hugging Face) |
 | E4 | Accent-balanced training variant (rare accents sampled more) | Perfect | E3 | WER on held-out accents compared with E3 | cut |
 | E5 | Word-level timestamps from the English ASR (needed for grounding) | Perfect | E3 | timestamps saved for 5 test clips and checked by ear | cut (the sprint flag links to transcript turns, not audio time) |
 
@@ -110,7 +116,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 |---|---|---|---|---|---|
 | N1 | Note generator: transcript in, SOAP note out, fixed template (model choice in ADR-3) | Nana | P0.3 | works on 3 scripts; output saved in evidence/ | todo |
 | N2 | Grounding check: link each note sentence to the transcript turns that support it (no audio timestamps, E5 is cut); flag sentences with no support | Nana | N1 | pytest with a planted invented sentence that gets flagged | todo |
-| N3 | Fictional consultation scripts (doctor in English, patient in Twi/English) + reference SOAP note + **gold key facts** per script. Sprint size: as many as fit on 16 Dec (target 20, minimum 10; say the real count in the report) | Nana + Twi speaker (Opei reviews facts) | none | scripts in `data_scripts/consultations/` | doing (Must). 2026-12-15: format guide in data_scripts/README.md; c01 drafted by AI, its Twi and facts not yet checked by a person |
+| N3 | Fictional consultation scripts (doctor in English, patient in Twi/English) + reference SOAP note + **gold key facts** per script. Sprint size: as many as fit on 16 Dec (target 20, minimum 10; say the real count in the report) | Nana + Twi speaker (Opei reviews facts) | none | scripts in `data_scripts/consultations/` | doing (Must). 2026-12-15: format guide in data_scripts/README.md; c01 drafted by AI; c01-c10 Twi and facts checked by Kobina (Opei) 2026-12-15, doses against the Ghana STG (`dose_check` in each script) |
 | N4 | Twi route comparison: translate Twi turns to English first, vs give the Twi transcript directly to the note generator | Nana | N1, T3 | both routes scored on the same scripts | cut |
 
 ## Phase 4 — Integration and demo (weeks 4–5) · Nana
@@ -125,10 +131,10 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| V1 | Metrics code with pytest: WER/CER (from Prosit 3), medical-term recall, accent gap, note fact recall/precision, unsupported-sentence rate | Opei | P0.5 | tests pass on hand-worked examples | todo |
+| V1 | Metrics code with pytest: WER/CER (from Prosit 3), medical-term recall, accent gap, note fact recall/precision, unsupported-sentence rate | Opei | P0.5 | tests pass on hand-worked examples | doing (2026-12-15: medical term list done, 1,325 terms in src/evaluation/medical_terms.txt, rebuild scripts in data_scripts/medical_terms/; metric functions still todo) |
 | V2 | Fairness table: per-accent and English-vs-Twi error rates, held-out accents, best-worst gap, with bootstrap confidence intervals | Opei | E2, E3, T2 (and T3 unless the Twi fallback is used) | table + plot in evidence/ | todo |
 | V3 | Error propagation: notes from **perfect** transcripts vs from **ASR** transcripts, same 20 scripts | Opei | N1, I1 | fact recall and invented-sentence counts for both | todo |
-| V4 | Grounding check quality: plant known invented sentences; measure how many are caught and how many true sentences are wrongly flagged | Opei + Nana | N2 | precision/recall of the flag | todo |
+| V4 | Grounding check quality: plant known invented sentences; measure how many are caught and how many true sentences are wrongly flagged | Opei + Nana | N2 | precision/recall of the flag | doing (2026-12-15: planted-error set ready, 47 notes in data_scripts/consultations/planted/; scoring waits for N2) |
 | V5 | Ethics analysis with our own numbers (fairness gaps, invented-sentence rate) plus NLP ethics literature | Opei (all contribute) | V2, V3 | report section drafted | todo |
 
 ## Phase 6 — Report and presentation (weeks 5–7) · Nana (integrator)

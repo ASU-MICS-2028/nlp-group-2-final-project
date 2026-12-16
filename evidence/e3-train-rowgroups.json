@@ -1,0 +1,38 @@
+{
+ "data/train-00019-of-00028.parquet": [
+  4,
+  5,
+  11,
+  16
+ ],
+ "data/train-00009-of-00028.parquet": [
+  13
+ ],
+ "data/train-00013-of-00028.parquet": [
+  3
+ ],
+ "data/train-00016-of-00028.parquet": [
+  11,
+  12
+ ],
+ "data/train-00004-of-00028.parquet": [
+  9,
+  11,
+  17
+ ],
+ "data/train-00005-of-00028.parquet": [
+  2
+ ],
+ "data/train-00000-of-00028.parquet": [
+  0,
+  5,
+  9,
+  12
+ ],
+ "data/train-00002-of-00028.parquet": [
+  10
+ ],
+ "data/train-00017-of-00028.parquet": [
+  18
+ ]
+}
