@@ -94,9 +94,9 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | todo |
-| E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | todo |
-| E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | todo |
+| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | done (Opei helping Perfect): `src/manifest/make_test_set.py` + `server_index.py`, evidence/e1-test-set-counts.md (640 clips, fingerprint 736a43bc49a91110), evidence/e1-pytest.txt. This is the E1 set; an earlier 205-clip dev-split set (PR #22) is kept as a pilot |
+| E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | doing (pilot on 205 clips measured, experiments/log.md E2; still to re-score on the 640-clip set) |
+| E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | doing (model trained; pilot result in log row E3; still to re-score on the 640-clip set and upload to Hugging Face) |
 | E4 | Accent-balanced training variant (rare accents sampled more) | Perfect | E3 | WER on held-out accents compared with E3 | cut |
 | E5 | Word-level timestamps from the English ASR (needed for grounding) | Perfect | E3 | timestamps saved for 5 test clips and checked by ear | cut (the sprint flag links to transcript turns, not audio time) |
 
@@ -131,7 +131,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| V1 | Metrics code with pytest: WER/CER (from Prosit 3), medical-term recall, accent gap, note fact recall/precision, unsupported-sentence rate | Opei | P0.5 | tests pass on hand-worked examples | todo |
+| V1 | Metrics code with pytest: WER/CER (from Prosit 3), medical-term recall, accent gap, note fact recall/precision, unsupported-sentence rate | Opei | P0.5 | tests pass on hand-worked examples | doing (2026-12-15: medical term list done, 1,325 terms in src/evaluation/medical_terms.txt, rebuild scripts in data_scripts/medical_terms/; metric functions still todo) |
 | V2 | Fairness table: per-accent and English-vs-Twi error rates, held-out accents, best-worst gap, with bootstrap confidence intervals | Opei | E2, E3, T2 (and T3 unless the Twi fallback is used) | table + plot in evidence/ | todo |
 | V3 | Error propagation: notes from **perfect** transcripts vs from **ASR** transcripts, same 20 scripts | Opei | N1, I1 | fact recall and invented-sentence counts for both | todo |
 | V4 | Grounding check quality: plant known invented sentences; measure how many are caught and how many true sentences are wrongly flagged | Opei + Nana | N2 | precision/recall of the flag | doing (2026-12-15: planted-error set ready, 47 notes in data_scripts/consultations/planted/; scoring waits for N2) |
