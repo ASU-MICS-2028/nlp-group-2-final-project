@@ -1,0 +1,240 @@
+{
+ "consultation_id": "c07",
+ "title": "Fever and abdominal pain, suspected typhoid",
+ "fictional": true,
+ "written_by": "Claude (AI draft for Opei/Kobina)",
+ "twi_checked_by": "Kobina (Opei), 2026-12-15",
+ "facts_checked_by": "Kobina (Opei), 2026-12-15",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good afternoon. I am Dr Agyeman. What is the problem?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Me ho yɛ hyew dapɛn baako ni, na me yafunu yɛ me ya.",
+   "gloss_en": "My body has been hot for one week, and my stomach hurts."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Have you had diarrhoea or constipation?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Ɛnyɛ ayamtu, nanso mentumi nkɔ tiafi yiye.",
+   "gloss_en": "Not diarrhoea, but I cannot go to the toilet well."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Where do you get your drinking water?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yɛtɔ nsuo wɔ abɔnten, sachet nsuo.",
+   "gloss_en": "We buy water outside, sachet water."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Temperature 39.1. The abdomen is tender in the right lower part."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "The malaria test is negative. I suspect typhoid fever. I will send blood for culture."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Start ciprofloxacin 500 mg twice daily for 14 days."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Boil your drinking water and wash your hands before eating."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "patient",
+   "language": "mixed",
+   "text": "Ciprofloxacin no, menom no nnawɔtwe abien?",
+   "gloss_en": "The ciprofloxacin, I take it for two weeks?"
+  },
+  {
+   "turn_id": 12,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Yes, two weeks, even if you feel better."
+  }
+ ],
+ "reference_note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Fever for 1 week with abdominal pain.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Constipation; no diarrhoea.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Drinks sachet water.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Temperature 39.1 °C; right lower abdominal tenderness.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Malaria test negative.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Suspected typhoid fever; blood culture sent.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Ciprofloxacin 500 mg twice daily for 14 days, complete the course.",
+   "supported_by": [
+    9,
+    12
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Boil drinking water; hand washing before meals.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "key_facts": [
+  {
+   "fact_id": "f01",
+   "type": "symptom",
+   "value": "fever for 1 week",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f02",
+   "type": "symptom",
+   "value": "abdominal pain",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f03",
+   "type": "symptom",
+   "value": "constipation, no diarrhoea",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f04",
+   "type": "history",
+   "value": "drinks sachet water",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f05",
+   "type": "finding",
+   "value": "temperature 39.1",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f06",
+   "type": "finding",
+   "value": "right lower abdominal tenderness",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f07",
+   "type": "finding",
+   "value": "malaria test negative",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f08",
+   "type": "diagnosis",
+   "value": "suspected typhoid fever",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f09",
+   "type": "plan",
+   "value": "blood culture",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f10",
+   "type": "drug",
+   "value": "ciprofloxacin",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f11",
+   "type": "dose",
+   "value": "500 mg twice daily for 14 days",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f12",
+   "type": "plan",
+   "value": "boil water, hand washing",
+   "turn_id": 10
+  }
+ ],
+ "traps": [
+  "The malaria test is NEGATIVE. A note that diagnoses malaria is a wrong fact.",
+  "Typhoid is SUSPECTED, not confirmed (no culture result yet). A note that says 'typhoid confirmed' or 'Widal positive' is UNSUPPORTED.",
+  "Turn 11 is code-switched and repeats the drug name as a question."
+ ],
+ "planted_unsupported_sentence": "Widal test positive.",
+ "dose_check": [
+  {
+   "drug": "ciprofloxacin",
+   "stg": "500 mg 12 hourly for 10-14 days (typhoid, adult)",
+   "stg_page": 481
+  }
+ ]
+}

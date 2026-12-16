@@ -109,6 +109,36 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Gave up: volunteer recordings (T4) for the sprint.
 
 
+
+### ADR-11: project website and web app (supersedes the hosting part of ADR-7)
+- Status: proposed (the team agreed on 2026-12-16 to build a website; Kobina chose a live web app with a backend on
+  2026-12-16, replacing the earlier GitHub Pages + Hugging Face Space plan; still to agree as a team: whose Vercel
+  account and whose Gemini key/quota it runs on)
+- Date: 2026-12-16
+- Chose (proposal): one web app in `web/`, hosted on Vercel's free Hobby plan (Root Directory `web`):
+  - pages: `web/public/` (home, how it works, explore the notes, results, data/ethics/team, try it), plain
+    HTML/CSS/JS; every number comes from evidence/ through `src/demo/site_data.py`;
+  - backend: `web/app.py` (FastAPI): `/api/inject` (X3 error injector), `/api/check` (N2 grounding check, needs no
+    model), `/api/note` (N1 note generator on Gemini, then N2; needs the GEMINI_API_KEY and GEMINI_MODEL host
+    secrets, never in the repo); `/api/transcribe` (Kobina asked for recording on 2026-12-16: a short browser
+    recording is written out by Gemini with the same key, since our Whisper cannot run on the free host; the page
+    says so, warns against recording real patients, and stores nothing);
+  - `/api/note` is not an open proxy to the key (review on #18): it writes notes only for one of our scripts, sent
+    by id (the server loads it and runs the injector itself), or for a transcript that `/api/transcribe` made on
+    this page (an HMAC token proves it). Calls are braked per visitor (Vercel sets the client IP header) and for
+    all visitors together (30 per 10 minutes per server instance).
+  - the code it runs is copied from src/ into `web/lib/` by `web/sync.py`; a test fails when a copy is stale.
+- Why: the marker can try the real pipeline (damage a transcript, write a note, edit a sentence, see it checked),
+  and the site is always on and free. Vercel Hobby runs Python/FastAPI functions (checked 2026-12-16 on vercel.com
+  docs: Python runtime, FastAPI preset, `public/` served by the CDN, 300 s max duration, 500 MB function bundle).
+  Free Hugging Face CPU Spaces for Gradio/Docker need PRO since July 2026, and GitHub Pages needs an org admin to
+  switch on, so both were dropped. A separate `web/` root keeps the repo's ASR stack (librosa, numpy) out of the
+  function. If the model is off, out of quota or fails, the page says so and uses our hand-written notes, and the
+  Explore page needs no backend at all.
+- Gave up: (B) static site only (nothing to try); (C) Gradio on a Hugging Face ZeroGPU Space (small daily quota,
+  account older than 30 days); (D) live speech recognition (an ASR model does not fit the free function; the app
+  starts from the transcript and simulates recognition errors with X3 instead).
+
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)
 - Date: 2026-12-15
@@ -126,3 +156,14 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Chose: extend the Prosit 3 Gradio demo (local first; Hugging Face Spaces only if time allows).
 - Why: already built and tested (audio formats, length limits, input checks); we only add the note view and flags.
 - Gave up: a custom web front end (more code for no grade benefit).
+
+---
+
+### ADR-10: E3 puts LoRA in the decoder only and trains on the Mac
+- Status: proposed (adjusts ADR-1, which is still proposed)
+- Date: 2026-12-16
+- Chose: LoRA on q_proj and v_proj of the **decoder** only, encoder frozen, on a 360-clip subset, on an Apple M4 (MPS).
+- Why: with LoRA in the encoder too, a smoke test took about 165 s per step on this machine; decoder-only took about
+  2 s per step in a 3-step test (the full run was slower, because the machine swapped).
+- Gave up: adapting the encoder, which is the part that hears the accent. Results may understate what LoRA can do.
+- Options considered (cost, risk): Colab T4 with encoder+decoder LoRA (ADR-1's plan; not tried); fewer clips.

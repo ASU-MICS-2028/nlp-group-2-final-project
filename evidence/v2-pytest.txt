@@ -1,0 +1,9 @@
+# Command: python -m pytest -v tests/test_fairness.py; then whole suite. Date: 2026-12-15T23:15Z; Linux, Python 3.13, ffmpeg, no gradio
+tests/test_fairness.py::test_clip_items_hand_example PASSED
+tests/test_fairness.py::test_groups_are_lower_cased PASSED
+tests/test_fairness.py::test_table_gap_heldout_and_paired PASSED
+tests/test_fairness.py::test_small_groups_are_marked_and_left_out_of_the_gap PASSED
+tests/test_fairness.py::test_unknown_heldout_and_different_clips_raise PASSED
+============================== 5 passed in 0.22s ===============================
+# whole suite:
+131 passed, 1 skipped in 3.04s
