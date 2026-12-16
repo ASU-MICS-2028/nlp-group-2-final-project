@@ -52,9 +52,9 @@ Treat every line as "reported, check it" until someone opens the source and writ
   | images.zip | 178.94 MB | 83b012f84d51478113efdb997a2d4073 |
 - We need only **Akan.zip (7.13 GB)**. Zip plus unzipped copy is roughly 15 GB, which should fit a free Colab disk
   (inference, not measured). After download, check the MD5 above before using the file.
-- Each file has its own download button; whether it asks for a login is still unconfirmed (first download attempt
-  will tell).
-- Status: **likely GO for Twi** (licence recorded, Akan downloadable as one 7.13 GB file). Final GO once the download
+- Each file has its own download button. **No login needed** (Elise tried the download in a browser, 2026-12-15).
+- **Update 2026-12-16: GO.** Akan.zip downloaded, MD5 matches; contents in evidence/t1-akan-data-card.md.
+- Previous status: **likely GO for Twi** (licence recorded, Akan downloadable as one 7.13 GB file). Final GO once the download
   works and the MD5 matches. Variety, format and sample rate: read from the first files.
 
 ## Check 2: does LoRA fine-tuning of Whisper fit a free Colab T4 (16 GB)?
@@ -75,3 +75,21 @@ Treat every line as "reported, check it" until someone opens the source and writ
 
 ## Check 4: lecturer approval
 - The team reports the lecturer said approval is no longer needed (relayed by Perfect, 2026-12-15, not in writing).
+
+## Check 5: which Twi/Akan ASR models can T2 test? (ADR-2 candidates)
+Method: Hugging Face model API and config files, read 2026-12-15 by Elise with AI. No model was run.
+- **openai/whisper-small:** `generation_config.json` lists 99 languages, with **no Akan or Twi token**
+  (`<|ak|>`, `<|tw|>` absent; Hausa, Yoruba, Swahili, Lingala present). So zero-shot Whisper can't be told to
+  transcribe Twi, and it will learn Twi only from our fine-tuning. A zero-shot run is only a "floor" number.
+- **facebook/mms-1b-all:** licence **cc-by-nc-4.0**, not gated. The repo has an **Akan adapter**
+  (`adapter.aka.safetensors`, ISO 639-3 code `aka`), so it can do zero-shot Akan out of the box. No separate
+  `twi` adapter found.
+- **facebook/mms-300m:** pretrained only, no Akan adapter. Not a zero-shot candidate.
+- **Community Akan models** (HF search "akan"/"twi", ASR, sorted by downloads), e.g.:
+  - `asr-africa/wav2vec2-xls-r-akan-50-hours`: apache-2.0, base wav2vec2-xls-r-300m, **training data not stated**.
+  - `GiftMark/akan-whisper-model`: no licence tag, trained on `Lagyamfi/akan_audio_processed`.
+  - Risk: if one was trained on UGSpeechData, testing it on UGSpeechData would be unfair (it has seen the test
+    data). Use one only if its card names its training data, and say so in the report.
+- **UG HCI Lab Akan models** (named in ADR-2): not found on Hugging Face by this search. Not checked further.
+- Status: **candidates confirmed for T2:** MMS-1b-all + `aka` adapter (real zero-shot baseline), Whisper-small
+  (floor; also the fine-tune base shared with E3). Community model: optional, only with known training data.
