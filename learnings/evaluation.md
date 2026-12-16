@@ -34,8 +34,17 @@ Owner: Opei   Backup: Nana
   in Prosit 3 (laxative -> lexative), or swap in another word; drug names are hit 3 times as often. The S:D:I mix is
   an assumption (60/20/20) until Perfect's E2 output gives a real one (`--mix-from`). What went wrong: the WER
   alignment sometimes counts two neighbouring edits as one, so the first version came out up to 0.03 below target;
-  it now adds errors until the measured WER reaches the target. All 180 transcripts are within 0.01 of target
-  (evidence/x3-injector-check.txt). We first tried to learn the error pattern from Prosit 3's 20 Whisper clips, but
+  it now adds errors until the measured WER reaches the target. All 180 transcripts are within 0.014 of target
+  (evidence/x3-injector-check.txt). Second thing that went wrong (found by Nana in review, 2026-12-16): the first
+  version also normalised the transcript the note generator sees, so "38.9" became "38 9" and sentence ends
+  disappeared even at 0%. Real Whisper output keeps both, and the fact checker reads "38.9" as one number, so the
+  whole curve was pushed down. Now the generator gets the text with case, punctuation and decimals, and only the
+  WER is measured on the ADR-6 normalised form. A word such as "38.9" is never deleted and is changed on one side
+  only, so it costs exactly one counted error.
+- Limits to state with X3: Twi turns get the same kind of damage as English (one-letter near misses, and English
+  filler insertions such as "the" and "and" inside Twi sentences, at the same rate). Real Twi ASR errors will look
+  different, so the curve is an English-error model applied to a mixed transcript; X7 checks real recordings
+  against it. We first tried to learn the error pattern from Prosit 3's 20 Whisper clips, but
   most of those errors are glued reference words ("loopdiuretic") and dictated punctuation ("full stop"), which a
   spoken consultation does not have, so we did not use them.
 - 2026-12-15 · X3 scoring (`src/evaluation/run_x3.py`) and a first X3 result: how many gold facts can still be read
@@ -50,7 +59,7 @@ Owner: Opei   Backup: Nana
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
   (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
-- `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 23 passed)
+- `python -m pytest tests/test_error_injector.py` (evidence/x3-injector-pytest.txt: 25 passed)
 - `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
 - `python -m evaluation.run_x3 survival --scripts data_scripts/consultations --transcripts runs/x3` (evidence/x3-fact-survival.txt)
 - `python -m pytest tests/test_run_x3.py` (4 tests)

@@ -48,11 +48,25 @@ def test_near_miss_changes_one_letter():
     assert sum(a != b for a, b in zip(new, "laxative")) == 1
 
 
-def test_zero_wer_gives_the_normalised_gold_text():
+def test_zero_wer_gives_the_gold_text_unchanged():
     result = inject(TURNS, 0.0, seed=1)
-    assert result.turns == result.reference_turns
-    assert result.turns[0] == "good morning what brings you here today"
+    assert result.turns == TURNS  # case and punctuation kept: real ASR output has them too
     assert result.measured_wer == 0.0
+
+
+def test_decimal_survives_at_level_zero_and_counts_as_one_error_when_hit():
+    # review on PR #10: "38.9" must reach the note generator as one number, not "38 9"
+    assert "38.9" in inject(TURNS, 0.0, seed=1).turns[2]
+    for seed in range(50):
+        result = inject(TURNS, 0.3, seed=seed)
+        token = next(w for w in result.turns[2].split() if w[:1].isdigit())
+        assert token.count(".") == 1  # never split, never deleted
+        assert abs(result.measured_wer - 0.3) <= 0.02
+
+
+def test_sentence_ends_are_kept_for_the_note_generator():
+    result = inject(TURNS, 0.2, seed=3)
+    assert sum(t.count(".") + t.count("?") for t in result.turns) >= 6
 
 
 @pytest.mark.parametrize("target", [0.05, 0.1, 0.2, 0.3, 0.4])
@@ -75,7 +89,7 @@ def test_drug_words_are_hit_more_often_when_weighted():
         hits = 0
         for seed in range(200):
             result = inject(TURNS, 0.1, seed=seed, drug_words=drugs, drug_weight=weight)
-            text = " ".join(result.turns).split()
+            text = words(" ".join(result.turns))
             hits += sum(1 for d in drugs if d not in text)
         return hits / (200 * len(drugs))
 

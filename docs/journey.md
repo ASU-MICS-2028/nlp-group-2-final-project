@@ -76,3 +76,10 @@ accent on the same data we then measured, so luck alone makes the gap look bigge
 a few clips. Now every bootstrap round re-scores all the groups and picks the best and worst again, and we report how
 often the same two came out on top and bottom. She also found that a note which swaps salbutamol for another drug
 still "finds" the salbutamol fact; we wrote that down as the first thing to check by hand.
+
+### 2026-12-16 · Opei (Evaluation) · Error injector keeps "38.9" in one piece
+Nana's review caught a real bug: the injector lower-cased the transcript and removed all punctuation before damaging
+it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence ends. Our fact checker reads 38.9 as one
+number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
+full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
+on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
