@@ -75,7 +75,39 @@ Prosit 3 (2026-12-01). They stay proposed until the team records acceptance here
 
 ---
 
-## Carried over from Prosit 3
+## Sprint adjustments (proposed 2026-12-15, after the PLAN reset)
+
+ADR-4 and ADR-5 above were written for the 7-week plan. The sprint cut E5 (word timestamps) and T4 (volunteer
+recordings), so parts of them no longer fit. ADR-8 and ADR-9 are proposals to replace those parts; if the team accepts
+them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
+
+### ADR-8: grounding links to transcript turns, not audio time (sprint)
+- Status: proposed
+- Date: 2026-12-15
+- Chose (proposal): keep ADR-4's method (the generator cites turn IDs; our code verifies each citation by checking the
+  sentence's key facts appear in the cited turns, by string/fuzzy match), but `supported_by` holds **turn IDs only**,
+  with no start/end times. The second LLM yes/no check is optional, only if time allows.
+- Why: E5 (word timestamps) is cut, and the scripts have no audio. A turn ID is enough to show a doctor where a
+  sentence came from and to measure the flag (V4).
+- Gave up: "click a sentence to hear the audio" (it was in I2, also cut).
+- Options considered (cost, risk): embedding similarity only (cheap, but a sentence with the wrong dose can still look
+  similar); LLM-only check (easy, but the checker can also be wrong, and costs quota).
+
+### ADR-9: test consultations in the sprint are text scripts; audio source for I1/V3 is open
+- Status: proposed (needs a team choice on the open point)
+- Date: 2026-12-15
+- Chose (proposal): the test consultations are N3's fictional text scripts (format: data_scripts/README.md). Their
+  turns are the **perfect transcripts** for N1, N2, V3 and V4.
+- Open: V3 compares notes from perfect vs ASR transcripts, so it needs ASR output for the scripts, but T4 (recordings)
+  is cut. Options:
+  1. Teammates read a few scripts aloud and we run our ASR on them (real ASR errors; needs the P0.4 consent answer,
+     even though the readers are teammates and the content is fictional).
+  2. Inject ASR-style errors into the perfect transcripts, using error patterns measured in E2/E3 on AfriSpeech
+     (no recording needed; less realistic; the report must say the errors are simulated).
+  3. Skip V3 audio and run error propagation on AfriSpeech clinical clips only (no Twi, no consultation structure).
+- Why: without this choice, I1 and V3 cannot start, and V3 is a "never cut" task.
+- Gave up: volunteer recordings (T4) for the sprint.
+
 
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)
