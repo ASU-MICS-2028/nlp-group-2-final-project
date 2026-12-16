@@ -64,3 +64,23 @@ def test_group_gap_error_rate_and_recall():
     r = group_gap(groups, lower_is_better=False, n_resamples=200)  # treat the scores as recall
     assert (r.best_group, r.worst_group) == ("kenya", "ghana")
     assert r.gap == pytest.approx(0.4)
+
+
+def test_group_gap_resamples_the_choice_of_best_and_worst():
+    # 6 groups with the SAME true error rate; any observed gap is luck. If the pair were fixed, the resampled gap
+    # could go negative or near 0; picking best and worst again in each resample keeps every resampled gap >= 0.
+    rng = __import__("random").Random(0)
+    groups = {f"g{k}": [(rng.randint(0, 4), 10) for _ in range(4)] for k in range(6)}
+    g = group_gap(groups, n_resamples=300)
+    assert g.low >= 0
+    assert 0 <= g.same_pair_share < 0.5  # with equal groups the "best" and "worst" change between resamples
+    clear = {"a": [(1, 10)] * 5, "b": [(5, 10)] * 5}
+    assert group_gap(clear, n_resamples=100).same_pair_share == 1.0
+
+
+def test_all_zero_denominators_give_a_clear_error():
+    zero = [(0, 0), (0, 0)]
+    with pytest.raises(ValueError, match="denominator"):
+        paired_bootstrap(zero, zero, n_resamples=10)
+    with pytest.raises(ValueError, match="denominator"):
+        group_gap({"a": zero, "b": zero}, n_resamples=10)

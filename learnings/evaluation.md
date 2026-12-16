@@ -3,13 +3,17 @@
 Owner: Opei   Backup: Nana
 
 ## What was done
-- 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (37 tests):
+- 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (39 tests):
   - `src/evaluation/cer.py`: CER = WER on characters, same normalisation as WER (ADR-6), spaces count.
   - `src/evaluation/term_recall.py`: medical-term, drug and dose recall of ASR output (dose = number + unit).
   - `src/evaluation/note_metrics.py`: the note EVALUATOR. Fact recall against the gold `key_facts`, and which note
     sentences are unsupported (no fact matched, a number not in the matched fact, an unknown drug, or a
     contradiction such as "cough" against the gold "no cough"). Also precision/recall/F1 for flags (X5).
   - `src/evaluation/stats.py`: bootstrap 95% intervals, the paired bootstrap test, and the best-to-worst group gap.
+    The gap has a winner's curse: we pick the best and worst group on the same data we measure, so the observed gap
+    leans high, most of all with small accent groups. After Nana's review on #9 (2026-12-16) every resample redraws
+    all groups and picks best and worst again, and `same_pair_share` says how often the real pair came out again.
+    Report the gap with that interval and say it leans high.
   - `src/evaluation/validate_note_metrics.py`: checks the evaluator on our 10 scripts and 47 planted notes.
 - What went wrong and what we did: the first version marked only 37 of 47 planted errors, and it missed every
   "negation flip" where the gold fact said "no cough" and the note said "cough". We added the contradiction rule,
@@ -24,13 +28,16 @@ Owner: Opei   Backup: Nana
   test between the runs (overall and per accent). Dry run on Prosit 3's 20 clips reproduces our old numbers exactly
   (Whisper 0.3065, RNN 1.0217) and shows something we never reported: on 20 clips the Whisper WER interval is
   [0.196, 0.461], so a single 20-clip WER is very uncertain (evidence/v2-fairness-dryrun-prosit3.md).
+- A blind spot Nana found (review on #9): in c10-wrong_drug the evaluator misses the swap AND fact recall does not
+  drop, so the salbutamol fact still counts as found in a note where salbutamol was replaced. A fact can match on its
+  other words (dose, "inhaler") without its drug word. Check this case first in the 20-sentence hand check (V3).
 - Honest limit: the rules were tuned on the same 10 scripts they are checked on, so the numbers above are a sanity
   check, not an unbiased accuracy. V3 therefore includes a hand check of the evaluator on real LLM notes (PLAN.md).
 
 ## How to check it
 (exact commands or files)
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
-  (evidence/v1-pytest.txt: 37 passed; whole suite 126 passed, 1 skipped for gradio)
+  (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
 - `python -m pytest tests/test_fairness.py` (5 tests); `python -m evaluation.fairness --run A=a.csv --run B=b.csv --heldout x,y`
 

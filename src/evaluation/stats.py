@@ -132,6 +132,8 @@ def paired_bootstrap(
         if den_a == 0 or den_b == 0:
             continue
         diffs.append(sum(items_b[i][0] for i in idx) / den_b - sum(items_a[i][0] for i in idx) / den_a)
+    if not diffs:
+        raise ValueError("every resample had a zero denominator")
     diffs.sort()
     a, b = ratio(items_a), ratio(items_b)
     observed = b - a
@@ -157,6 +159,7 @@ class GapResult:
     high: float
     n_resamples: int
     seed: int
+    same_pair_share: float = 1.0  # share of resamples that chose the same best and worst groups
 
 
 def group_gap(
@@ -168,8 +171,13 @@ def group_gap(
 ) -> GapResult:
     """Best-to-worst gap between groups (e.g. accents), with a bootstrap interval.
 
-    The best and worst groups are chosen ONCE on the real data. Each resample redraws the items inside each of those two
-    groups separately (the groups are independent sets of speakers), and recomputes worst - best.
+    Winner's curse: picking the best and the worst group on the same data we measure them on pushes the observed gap
+    UP, most of all with small groups (a small group is more often extreme just by chance). So the interval does NOT
+    fix the best and worst groups: each resample redraws the items inside EVERY group separately (the groups are
+    independent sets of speakers), then picks that resample's best and worst groups again and records their gap.
+    The estimate is still the gap on the real data; report it with this interval and the note that it leans high.
+    `same_pair_share` = share of resamples that picked the same best and worst groups as the real data (low = the
+    ranking itself is unstable). Changed after review on PR #9 (Nana, 2026-12-16): the first version fixed the pair.
     """
     if len(groups) < 2:
         raise ValueError("need at least 2 groups")
@@ -178,21 +186,26 @@ def group_gap(
     best, worst = ordered[0], ordered[-1]
     rng = random.Random(seed)
     gaps = []
+    same = 0
     for _ in range(n_resamples):
         sampled = {}
-        for name in (best, worst):
+        for name in sorted(groups):
             items = groups[name]
             draw = [items[rng.randrange(len(items))] for _ in range(len(items))]
             den = sum(d for _, d in draw)
-            sampled[name] = sum(n for n, _ in draw) / den if den else None
-        if None in sampled.values():
-            continue
-        diff = sampled[worst] - sampled[best]
-        gaps.append(diff if lower_is_better else -diff)
+            if den:
+                sampled[name] = sum(n for n, _ in draw) / den
+        if len(sampled) < len(groups):
+            continue  # a group with no reference words in this resample has no score; skip the resample
+        r_order = sorted(sampled, key=sampled.get, reverse=not lower_is_better)
+        same += (r_order[0], r_order[-1]) == (best, worst)
+        gaps.append(abs(sampled[r_order[-1]] - sampled[r_order[0]]))
+    if not gaps:
+        raise ValueError("every resample had a zero denominator")
     gaps.sort()
     tail = (100 - level) / 2
     return GapResult(
         best, worst, scores[best], scores[worst],
         (scores[worst] - scores[best]) if lower_is_better else (scores[best] - scores[worst]),
-        percentile(gaps, tail), percentile(gaps, 100 - tail), n_resamples, seed,
+        percentile(gaps, tail), percentile(gaps, 100 - tail), n_resamples, seed, same / len(gaps),
     )
