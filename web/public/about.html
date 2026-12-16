@@ -56,6 +56,8 @@
     <li>We changed the check's rules after looking at our own test notes, so its scores here are optimistic. The real
       test is on notes written by the language model.</li>
     <li>A flag is a prompt for the doctor to look, not a verdict. The doctor stays responsible for the note.</li>
+    <li>The Record button on the Try it page uses Gemini for speech-to-text, not our fine-tuned Whisper, which is too
+      big for this free website. Its mistakes are not the ones our results measure.</li>
   </ul>
 </section>
 
@@ -68,8 +70,9 @@
       every sentence must cite its source and why we measure how many invented sentences get through.</li>
     <li><strong>Automation bias:</strong> busy clinicians tend to trust a machine's draft. Every note here is a draft;
       flags are shown, not hidden, and the doctor signs the note.</li>
-    <li><strong>Privacy:</strong> the note model is a free cloud service that may use its inputs, so we only ever send
-      it our fictional scripts. Real consultations could not use this route.</li>
+    <li><strong>Privacy:</strong> the note model is a free cloud service that may use its inputs, so the site sends it
+      only our fictional scripts and the short practice recordings visitors choose to make, with a warning not to
+      record real patients. We store none of it. Real consultations could not use this route.</li>
   </ul>
 </section>
 

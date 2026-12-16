@@ -147,3 +147,27 @@ def test_pages_follow_the_design_rules_we_can_check_by_machine():
     assert (public / "404.html").exists() and (public / "favicon.svg").exists()
     for font in re.findall(r"url\((fonts/[^)]+)\)", css):
         assert (public / font).exists(), font
+
+
+AUDIO = {"audio_b64": "A" * 200, "mime": "audio/webm"}
+
+
+def test_transcribe_without_a_key_answers_503():
+    assert client.post("/api/transcribe", json=AUDIO).status_code == 503
+
+
+def test_transcribe_returns_turns_the_checker_can_use(monkeypatch):
+    fake_model(monkeypatch, "{}")
+    turns_out = [{"turn_id": 1, "speaker": "doctor", "language": "en", "text": "Take paracetamol 1 g."}]
+    monkeypatch.setattr(web.stt, "transcribe", lambda backend, b64, mime: turns_out)
+    data = client.post("/api/transcribe", json=AUDIO).json()
+    assert data["turns"] == turns_out
+    note = [{"section": "plan", "text": "Paracetamol 1 g.", "supported_by": [1]}]
+    assert client.post("/api/check", json={"turns": data["turns"], "note": note}).json()["note"][0]["verdict"] == "supported"
+
+
+def test_transcribe_refuses_audio_over_two_minutes_and_bad_types(monkeypatch):
+    fake_model(monkeypatch, "{}")
+    too_long = {"audio_b64": "A" * (web.MAX_AUDIO_B64 + 1), "mime": "audio/webm"}
+    assert client.post("/api/transcribe", json=too_long).status_code == 422
+    assert client.post("/api/transcribe", json={**AUDIO, "mime": "video/mp4"}).status_code == 422

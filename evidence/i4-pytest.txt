@@ -1,5 +1,5 @@
-# I4 web app tests, 2026-12-16T16:36Z, Python 3.13.18, fastapi 0.168.1
-$ pytest -v tests/test_site_data.py tests/test_web_app.py
+# I4 web app tests, 2026-12-16T16:48Z, Python 3.13.18, fastapi 0.168.1
+$ pytest -v tests/test_site_data.py tests/test_web_app.py tests/test_transcribe.py
 tests/test_site_data.py::test_grounding_rows PASSED
 tests/test_site_data.py::test_survival_rows_with_ci PASSED
 tests/test_site_data.py::test_test_set_skips_total_and_reads_fingerprint PASSED
@@ -24,7 +24,15 @@ tests/test_web_app.py::test_unusable_model_answer_is_a_502_not_a_crash PASSED
 tests/test_web_app.py::test_more_than_four_notes_a_minute_from_one_visitor_gets_429 PASSED
 tests/test_web_app.py::test_try_page_is_linked_from_every_page_and_its_script_exists PASSED
 tests/test_web_app.py::test_pages_follow_the_design_rules_we_can_check_by_machine PASSED
-============================== 24 passed in 0.82s ==============================
+tests/test_web_app.py::test_transcribe_without_a_key_answers_503 PASSED
+tests/test_web_app.py::test_transcribe_returns_turns_the_checker_can_use PASSED
+tests/test_web_app.py::test_transcribe_refuses_audio_over_two_minutes_and_bad_types PASSED
+tests/test_transcribe.py::test_turns_are_numbered_and_odd_labels_are_made_safe PASSED
+tests/test_transcribe.py::test_answer_without_turns_is_an_error PASSED
+tests/test_transcribe.py::test_request_sends_the_audio_inline_with_the_key_in_a_header_not_the_url PASSED
+tests/test_transcribe.py::test_transcribe_reads_gemini_and_strips_the_codec_from_the_type PASSED
+tests/test_transcribe.py::test_silence_and_unsupported_audio_are_refused PASSED
+============================== 32 passed in 0.88s ==============================
 
 $ pytest -q (whole suite)
-192 passed, 1 skipped in 5.43s
+194 passed, 1 skipped in 5.16s

@@ -4,6 +4,8 @@ The pages in public/ are plain HTML/CSS/JS. This backend adds the live part of t
   GET  /api/health   is the backend up, and is the note generator configured?
   POST /api/inject   damage a transcript to a chosen word error rate (X3 error injector, same seed = same output)
   POST /api/check    check a note against its transcript, sentence by sentence (N2 grounding check, no key needed)
+  POST /api/transcribe  turn a short browser recording into transcript turns (Gemini speech-to-text, not our
+                     Whisper: the free host cannot run a speech model; same key as /api/note; audio is not stored)
   POST /api/note     write a note with the N1 note generator (Gemini), then check it (needs GEMINI_API_KEY and
                      GEMINI_MODEL set as host secrets; never in code, never in chat)
 
@@ -28,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "lib"))
 
 from evaluation.error_injector import drug_words_from_terms, inject  # noqa: E402
+from demo import transcribe as stt  # noqa: E402
 from notes import generate as n1  # noqa: E402
 from notes.grounding import check_note, load_drugs  # noqa: E402
 
@@ -73,6 +76,14 @@ class InjectRequest(Transcript):
 class CheckRequest(Transcript):
     note: list[Sentence] = Field(min_length=1, max_length=MAX_SENTENCES)
     use_gloss: bool = False  # oracle ablation: read the Twi turns through their English glosses
+
+
+MAX_AUDIO_B64 = 3_000_000  # about 2 minutes of browser audio (Opus); the host's request limit is a little higher
+
+
+class TranscribeRequest(BaseModel):
+    audio_b64: str = Field(min_length=100, max_length=MAX_AUDIO_B64)
+    mime: str = Field(max_length=60)
 
 
 class NoteRequest(Transcript):
@@ -147,6 +158,22 @@ def api_check(req: CheckRequest) -> dict:
     note = [s.model_dump() for s in req.note]
     checked = _check(note, turns, req.use_gloss)
     return {"note": checked, "summary": _summary(checked), "use_gloss": req.use_gloss}
+
+
+@app.post("/api/transcribe")
+def api_transcribe(req: TranscribeRequest, request: Request) -> dict:
+    backend = make_backend()
+    _rate_limit(request)
+    try:
+        turns = stt.transcribe(backend, req.audio_b64, req.mime)
+    except ValueError as exc:
+        raise HTTPException(422, f"Could not use this recording: {exc}") from None
+    except n1.BackendError as exc:
+        raise HTTPException(502, f"Speech-to-text gave no transcript: {exc}") from None
+    except Exception as exc:  # HTTP or network failure: say so plainly
+        code = getattr(exc, "code", None)
+        raise HTTPException(502, f"Speech-to-text failed ({'HTTP ' + str(code) if code else type(exc).__name__}).") from None
+    return {"turns": turns, "model": backend.model}
 
 
 @app.post("/api/note")

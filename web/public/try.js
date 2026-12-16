@@ -6,7 +6,8 @@
 // useful when the model is switched off or the backend cannot be reached.
 "use strict";
 
-const state = { data: null, script: null, turns: [], note: [], wer: 0 };
+const state = { data: null, script: null, turns: [], note: [], wer: 0, recorded: false };
+const MAX_SECONDS = 120;
 const $ = (id) => document.getElementById(id);
 
 function say(text, kind = "") { const s = $("summary"); s.textContent = text; s.className = `summary ${kind}`; }
@@ -56,6 +57,8 @@ function summarise(summary, how) {
 }
 
 async function loadTranscript() {
+  if ($("pick-script").value === "recording") { renderTurns(); return; }
+  state.recorded = false; $("saved-note").disabled = false; $("pick-wer").disabled = false;
   state.script = state.data.scripts[$("pick-script").value];
   state.wer = Number($("pick-wer").value);
   state.note = []; renderNote(); $("recheck").disabled = true;
@@ -104,6 +107,58 @@ async function writeNote() {
   summarise(res.data.summary, `Written by ${res.data.model} in ${res.data.seconds} s`);
 }
 
+// ---- recording: browser microphone -> /api/transcribe -> transcript turns ----
+const rec = { media: null, chunks: [], timer: null, started: 0 };
+
+function setRecordStatus(text) { $("record-status").textContent = text; }
+
+async function startRecording() {
+  if (!navigator.mediaDevices || !window.MediaRecorder) { setRecordStatus("This browser cannot record audio."); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (err) { setRecordStatus("The microphone was not allowed. Allow it in the address bar and try again."); return; }
+  rec.chunks = [];
+  rec.media = new MediaRecorder(stream);
+  rec.media.addEventListener("dataavailable", (e) => { if (e.data.size) rec.chunks.push(e.data); });
+  rec.media.addEventListener("stop", () => { stream.getTracks().forEach((t) => t.stop()); sendRecording(); });
+  rec.media.start();
+  rec.started = Date.now();
+  $("record").textContent = "Stop and write it out"; $("record").setAttribute("aria-pressed", "true");
+  rec.timer = setInterval(() => {
+    const s = Math.round((Date.now() - rec.started) / 1000);
+    setRecordStatus(`Recording… ${s} s of ${MAX_SECONDS}`);
+    if (s >= MAX_SECONDS) stopRecording();
+  }, 500);
+}
+
+function stopRecording() {
+  clearInterval(rec.timer);
+  if (rec.media && rec.media.state !== "inactive") rec.media.stop();
+  $("record").textContent = "Record your own consultation"; $("record").setAttribute("aria-pressed", "false");
+}
+
+async function sendRecording() {
+  const blob = new Blob(rec.chunks, { type: rec.media.mimeType || "audio/webm" });
+  const b64 = await new Promise((resolve) => {
+    const r = new FileReader(); r.onload = () => resolve(String(r.result).split(",")[1] || ""); r.readAsDataURL(blob);
+  });
+  $("record").disabled = true; setRecordStatus("Writing out what was said…");
+  const res = await api("/api/transcribe", { audio_b64: b64, mime: blob.type });
+  $("record").disabled = false;
+  if (!res.ok) { setRecordStatus(apiError(res)); return; }
+  state.recorded = true;
+  state.turns = res.data.turns; state.note = []; renderNote(); $("recheck").disabled = true;
+  const pick = $("pick-script");
+  if (!pick.querySelector('option[value="recording"]')) pick.prepend(el("option", { value: "recording" }, "Your recording"));
+  pick.value = "recording";
+  $("pick-wer").value = "0"; $("pick-wer").disabled = true;   // real speech-to-text made its own errors
+  $("saved-note").disabled = true;                            // there is no hand-written note for a recording
+  $("wer-note").textContent = `(written out by ${res.data.model})`;
+  setRecordStatus(`Done: ${state.turns.length} turns. Now write the note.`);
+  say("");
+  renderTurns();
+}
+
 async function backendStatus() {
   const res = await api("/api/health");
   const line = $("backend");
@@ -112,13 +167,14 @@ async function backendStatus() {
     line.append(el("a", { href: "explore.html" }, "Explore the saved notes"), ".");
     line.classList.add("warn");
     ["write-note", "saved-note", "recheck"].forEach((id) => { $(id).disabled = true; });
+    $("record-box").hidden = true;
     $("pick-wer").disabled = true;
     return;
   }
   line.textContent = res.data.note_generator
     ? `Live: the note generator (${res.data.model}) and the grounding check are running.`
     : "Live: the grounding check is running. The note generator is switched off here, so notes come from our hand-written set.";
-  if (!res.data.note_generator) $("write-note").disabled = true;
+  if (!res.data.note_generator) { $("write-note").disabled = true; $("record-box").hidden = true; }
 }
 
 async function main() {
@@ -134,6 +190,7 @@ async function main() {
   $("recheck").addEventListener("click", () => check("Checked again"));
   $("gloss-toggle").addEventListener("change", () => { if (state.note.length) check("Checked again"); });
   $("show-gloss").addEventListener("change", renderTurns);
+  $("record").addEventListener("click", () => (rec.media && rec.media.state === "recording" ? stopRecording() : startRecording()));
   await backendStatus();
   await loadTranscript();
 }

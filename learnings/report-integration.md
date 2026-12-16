@@ -36,6 +36,12 @@ turns no longer fall back to another face. The one highlight idea is the checker
 under flagged words. Every colour pair was computed (light and dark; lowest is 6.0:1, the flagged badge). Added a
 404 page, favicon, focus rings, 44 px tap targets and reduced-motion support; a test checks the rules a machine can
 check. Not checked: real screen readers, and Safari.
+2026-12-16, recording: Kobina asked where the recording feature is. The Try it page now has a Record button
+(browser microphone, up to 2 minutes). The audio goes to `/api/transcribe`, which asks Gemini to write it out as
+turns (speaker, language, text; Twi kept as Twi), then the note and the check run as before. It is Gemini, not our
+Whisper, because a speech model does not fit the free host; the page and the About page say so, and warn not to
+record real patients. Tested with a faked Gemini answer and Chromium's fake microphone only; a real recording
+needs the key. `src/demo/transcribe.py`, 5 tests in tests/test_transcribe.py and 3 in tests/test_web_app.py.
 
 ## How to check it
 ```

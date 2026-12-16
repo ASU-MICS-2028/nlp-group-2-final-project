@@ -32,16 +32,16 @@
 <main id="content">
 <section class="wrap page-head">
   <h1>Try it live</h1>
-  <p class="lede">Run our system on a fictional consultation. Choose how many words the speech recogniser gets wrong,
-    have the note written, and watch the grounding check judge every sentence. Then change a sentence yourself and
-    check it again.</p>
+  <p class="lede">Record a short consultation, or pick one of our fictional ones, and watch the system write
+    the doctor's note and check every sentence against what was said. Then change a sentence yourself and check it
+    again.</p>
   <p id="backend" class="status-line" role="status">Checking the live backend…</p>
 </section>
 
 <section class="wrap explore">
   <ol class="try-steps">
     <li>
-      <h2 class="h3">Step 1. Pick a consultation and an error level</h2>
+      <h2 class="h3">Step 1. Record a consultation, or pick one of ours</h2>
       <div class="picker">
         <label>Consultation <select id="pick-script"></select></label>
         <label>Speech recognition errors (word error rate)
@@ -53,6 +53,14 @@
             <option value="0.3">30%</option>
           </select>
         </label>
+      </div>
+      <div class="record" id="record-box">
+        <p class="actions"><button class="button ghost" id="record" type="button" aria-pressed="false">Record your own consultation</button>
+          <span id="record-status" class="small" role="status"></span></p>
+        <p class="small">Up to 2 minutes, in English, Twi or both; play doctor and patient with a friend. Your recording
+          is sent once to Google's Gemini to be written out, then thrown away; we store nothing. This speech-to-text is
+          Gemini, not our own fine-tuned Whisper, which is too big for this free website. Please do not record real
+          patients.</p>
       </div>
       <p class="small">The errors are simulated by our error injector (wrong words, dropped words, extra words, drug
         names and numbers hit more often), not made by a real recogniser. Same choice, same errors every time.</p>
@@ -94,7 +102,7 @@
       </p>
     </div>
   </div>
-  <p class="small">All consultations are fictional. Nothing you type is stored. The checker is the same code as in
+  <p class="small">Our consultations are fictional. Nothing you type or record is stored by us. The checker is the same code as in
     our evaluation (<code>src/notes/grounding.py</code>); a sentence it marks supported can still be wrong, and a
     flag is a reason to look, not proof of a mistake.</p>
 </section>

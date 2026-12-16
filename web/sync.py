@@ -22,6 +22,7 @@ FILES = {
     "src/evaluation/wer.py": "evaluation/wer.py",
     "src/evaluation/error_injector.py": "evaluation/error_injector.py",
     "src/evaluation/medical_terms.csv": "medical_terms.csv",
+    "src/demo/transcribe.py": "demo/transcribe.py",
 }
 
 
@@ -31,7 +32,7 @@ def main() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / src, target)
         print(f"copied {src} -> web/lib/{dst}")
-    for package in ("notes", "evaluation"):
+    for package in ("notes", "evaluation", "demo"):
         (LIB / package / "__init__.py").write_text("", encoding="utf-8")
 
 

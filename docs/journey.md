@@ -128,3 +128,10 @@ its checklist and found most of the tells: small labels over headings, rows join
 on every note sentence, identical boxes. We replaced them with plain type and space, picked fonts made by SIL for
 African-language readers (the first font we tried could not draw the Twi letters ɛ and ɔ), and kept one visual
 idea from the project itself: a wavy proofreading line under any sentence the checker flags.
+
+### 2026-12-16 · Opei (Evaluation) · A record button, and saying whose ears it uses
+Looking at the web page, Kobina asked the obvious question: where do you speak? The page only started from our
+written scripts. We added a Record button, but our own Whisper is far too big for a free website, so the speech is
+written out by Gemini, the same service that writes the note. We made the page say that plainly, because a visitor
+could easily think they were testing our fine-tuned model, and we added a warning not to record real patients,
+since the audio goes to Google.

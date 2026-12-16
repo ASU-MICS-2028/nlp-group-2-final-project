@@ -119,7 +119,9 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
     HTML/CSS/JS; every number comes from evidence/ through `src/demo/site_data.py`;
   - backend: `web/app.py` (FastAPI): `/api/inject` (X3 error injector), `/api/check` (N2 grounding check, needs no
     model), `/api/note` (N1 note generator on Gemini, then N2; needs the GEMINI_API_KEY and GEMINI_MODEL host
-    secrets, never in the repo);
+    secrets, never in the repo); `/api/transcribe` (Kobina asked for recording on 2026-12-16: a short browser
+    recording is written out by Gemini with the same key, since our Whisper cannot run on the free host; the page
+    says so, warns against recording real patients, and stores nothing);
   - the code it runs is copied from src/ into `web/lib/` by `web/sync.py`; a test fails when a copy is stale.
 - Why: the marker can try the real pipeline (damage a transcript, write a note, edit a sentence, see it checked),
   and the site is always on and free. Vercel Hobby runs Python/FastAPI functions (checked 2026-12-16 on vercel.com
