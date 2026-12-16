@@ -126,6 +126,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 | I1 | One pipeline command: consultation audio + turn list (speaker, language) → transcript → note → flags | Nana (Opei backup) | E3, T3, N2 | runs end to end on 3 consultations. **Open:** T4 is cut, so the team must decide which audio to use here and in V3 | todo |
 | I2 | Demo: extend the Prosit 3 Gradio app to show the note with flagged sentences and click-to-hear audio | Nana | I1 | screenshot + short screen recording in evidence/ | cut |
 | I3 | Automatic language detection per turn instead of a given turn list | Nana | I1 | accuracy on T4 turns | cut |
+| I4 | Project web app: pages + FastAPI backend in `web/` on Vercel (numbers generated from evidence/; live grounding check, error injector, Gemini note and a Record button (Gemini speech-to-text) on the Try it page) (ADR-11) | Nana (Opei helping) | V-results as they land; Gemini note needs N1 + ADR-3 model id | app tests pass, deployed URL on page 1 of the report | doing: 6 pages + backend + recording built and tested locally (Gemini paths tested with a fake model and a fake microphone only); Vercel deploy not done |
 
 ## Phase 5 — Evaluation and ethics (weeks 3–6) · Opei
 

@@ -126,6 +126,7 @@ Owner: Opei   Backup: Nana
 - best-to-worst gap: worst group score minus best group score (e.g. accents), with its own interval.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
 
+
 Viva practice: pending
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)

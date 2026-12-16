@@ -73,6 +73,10 @@ is acceptable only because every script is fictional; real consultations could n
 pytest tests/test_grounding.py tests/test_run_v4.py
 cd src && python -m evaluation.run_v4 <scripts_dir> <planted_errors.json> --terms <medical_terms.csv> --out ../evidence/v4-grounding-planted.md
 - N1:
+
+```
+pytest tests/test_generate.py
+cd src && python -m notes.generate ../data_scripts/consultations/c01.json --backend gemini --model <ADR-3 id> --out-dir ../evidence/n1
 ```
 pytest tests/test_generate.py
 cd src && python -m notes.generate ../data_scripts/consultations/c01.json --backend gemini --model <ADR-3 id> --out-dir ../evidence/n1

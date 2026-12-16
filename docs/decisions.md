@@ -109,6 +109,36 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Gave up: volunteer recordings (T4) for the sprint.
 
 
+
+### ADR-11: project website and web app (supersedes the hosting part of ADR-7)
+- Status: proposed (the team agreed on 2026-12-16 to build a website; Kobina chose a live web app with a backend on
+  2026-12-16, replacing the earlier GitHub Pages + Hugging Face Space plan; still to agree as a team: whose Vercel
+  account and whose Gemini key/quota it runs on)
+- Date: 2026-12-16
+- Chose (proposal): one web app in `web/`, hosted on Vercel's free Hobby plan (Root Directory `web`):
+  - pages: `web/public/` (home, how it works, explore the notes, results, data/ethics/team, try it), plain
+    HTML/CSS/JS; every number comes from evidence/ through `src/demo/site_data.py`;
+  - backend: `web/app.py` (FastAPI): `/api/inject` (X3 error injector), `/api/check` (N2 grounding check, needs no
+    model), `/api/note` (N1 note generator on Gemini, then N2; needs the GEMINI_API_KEY and GEMINI_MODEL host
+    secrets, never in the repo); `/api/transcribe` (Kobina asked for recording on 2026-12-16: a short browser
+    recording is written out by Gemini with the same key, since our Whisper cannot run on the free host; the page
+    says so, warns against recording real patients, and stores nothing);
+  - `/api/note` is not an open proxy to the key (review on #18): it writes notes only for one of our scripts, sent
+    by id (the server loads it and runs the injector itself), or for a transcript that `/api/transcribe` made on
+    this page (an HMAC token proves it). Calls are braked per visitor (Vercel sets the client IP header) and for
+    all visitors together (30 per 10 minutes per server instance).
+  - the code it runs is copied from src/ into `web/lib/` by `web/sync.py`; a test fails when a copy is stale.
+- Why: the marker can try the real pipeline (damage a transcript, write a note, edit a sentence, see it checked),
+  and the site is always on and free. Vercel Hobby runs Python/FastAPI functions (checked 2026-12-16 on vercel.com
+  docs: Python runtime, FastAPI preset, `public/` served by the CDN, 300 s max duration, 500 MB function bundle).
+  Free Hugging Face CPU Spaces for Gradio/Docker need PRO since July 2026, and GitHub Pages needs an org admin to
+  switch on, so both were dropped. A separate `web/` root keeps the repo's ASR stack (librosa, numpy) out of the
+  function. If the model is off, out of quota or fails, the page says so and uses our hand-written notes, and the
+  Explore page needs no backend at all.
+- Gave up: (B) static site only (nothing to try); (C) Gradio on a Hugging Face ZeroGPU Space (small daily quota,
+  account older than 30 days); (D) live speech recognition (an ASR model does not fit the free function; the app
+  starts from the transcript and simulates recognition errors with X3 instead).
+
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)
 - Date: 2026-12-15
