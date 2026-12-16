@@ -62,6 +62,15 @@ it on our own planted-error notes, and it failed in an instructive way: it never
 if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
 wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
 
+### 2026-12-15 · Kobina (Evaluation) · Breaking transcripts on purpose
+For the WER curve we need notes written from transcripts with 5%, 10%, 20% ... errors, but we have no audio at those
+levels. So we wrote an error injector that damages the correct script turns to a chosen WER. We first wanted to copy
+the error pattern of Whisper in Prosit 3, but when we looked closely most of those errors were glued words in the
+dataset's references and dictated punctuation, not mishearings, so we used a simple stated mix instead and will swap
+in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
+out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
+the thing you meant to create.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -92,3 +101,10 @@ accent on the same data we then measured, so luck alone makes the gap look bigge
 a few clips. Now every bootstrap round re-scores all the groups and picks the best and worst again, and we report how
 often the same two came out on top and bottom. She also found that a note which swaps salbutamol for another drug
 still "finds" the salbutamol fact; we wrote that down as the first thing to check by hand.
+
+### 2026-12-16 · Opei (Evaluation) · Error injector keeps "38.9" in one piece
+Nana's review caught a real bug: the injector lower-cased the transcript and removed all punctuation before damaging
+it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence ends. Our fact checker reads 38.9 as one
+number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
+full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
+on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
