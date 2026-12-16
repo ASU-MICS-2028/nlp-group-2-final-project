@@ -1,0 +1,53 @@
+# Command: PYTHONPATH=src python -m evaluation.validate_note_metrics --scripts <c01-c10> --planted <planted_errors.json> --terms <medical_terms.csv>
+# Date: 2026-12-15T23:13Z; branch x3-scoring (re-run after number words and PHRASES were added to the tokeniser); Linux, Python 3.13
+# Inputs: c02-c10 and planted_errors.json byte-identical to PR #6; medical_terms.csv byte-identical to PR #5;
+#   c01 = PR #4's c01 (key facts and reference note identical; only sign-off fields added). Once #4-#6 merge, the
+#   defaults point at the repo copies and the command is just: python -m evaluation.validate_note_metrics
+# Settings were chosen on these same scripts (no held-out set exists yet): read part 1 and 2 as a sanity check,
+#   not as an unbiased accuracy figure.
+# V1 note evaluator validation
+# scripts: 10 (c01, c02, c03, c04, c05, c06, c07, c08, c09, c10); planted variants: 47; terms: 1325
+# settings: MIN_COVERAGE=0.6, NEGATION_WINDOW=3, STEM_LETTERS=5
+
+## 1. Reference notes (should be recall 1.0, 0 unsupported)
+c01: facts 14/14, unsupported 0/10
+c02: facts 10/11, unsupported 1/8
+    missed f07 (diagnosis): 'uncontrolled hypertension'
+    unsupported s5: 'Hypertension, not controlled.' -> matches no gold fact
+c03: facts 11/11, unsupported 0/9
+c04: facts 13/13, unsupported 0/8
+c05: facts 14/14, unsupported 0/9
+c06: facts 12/14, unsupported 1/8
+    missed f12 (drug): 'SP (sulfadoxine-pyrimethamine)'
+    missed f13 (dose): 'third dose, 3 tablets observed'
+    unsupported s7: 'Third dose of SP (IPTp) given under direct observation.' -> matches no gold fact
+c07: facts 12/12, unsupported 0/8
+c08: facts 11/11, unsupported 0/7
+c09: facts 10/11, unsupported 1/9
+    missed f11 (plan): 'return if bleeding signs'
+    unsupported s9: 'Return immediately if vomiting blood or black stools.' -> matches no gold fact
+c10: facts 13/13, unsupported 0/8
+TOTAL: fact recall 120/124 = 0.968; unsupported 3/84 = 0.036
+
+## 2. Planted errors: is the one wrong sentence marked unsupported? does fact recall drop?
+    NOT marked: c04-wrong_drug: "Ringer's lactate 75 ml/kg over 4 hours." (fact recall drop: 1)
+    NOT marked: c10-wrong_drug: 'Ipratropium inhaler 2 puffs via spacer as needed.' (fact recall drop: 0)
+error_type | n | marked unsupported | fact recall drops | either
+---|---|---|---|---
+negation_flip | 8 | 8 | 8 | 8
+unsupported | 10 | 10 | 0 | 10
+wrong_dose | 10 | 10 | 10 | 10
+wrong_drug | 10 | 8 | 7 | 9
+wrong_finding | 9 | 9 | 8 | 9
+ALL | 47 | 45 | 33 | 46
+Recall of the evaluator on planted sentences: 45/47 = 0.957
+False marks on true sentences: 3/84 = 0.036 (part 1)
+('unsupported' sentences with an invented statement: the 'unsupported' type has no fact to lose, so its
+ recall drop is expected to be 0.)
+
+## 3. Negative control: note of script A scored against the facts of script B
+pairs: 90; mean fact recall 0.022; highest 0.286 (note c01 vs facts c05)
+    'found' f02: 'fever'
+    'found' f12: 'paracetamol'
+    'found' f13: '1 g every 8 hours as needed'
+    'found' f14: 'return if breathing worsens'

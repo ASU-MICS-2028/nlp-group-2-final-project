@@ -1,10 +1,61 @@
 # 4. Ethical analysis
 
-Owner: Opei · Page budget: 0.75 · Status: skeleton
+Owner: Opei · Page budget: 0.75 · Status: draft 1 (2026-12-15). Result slots in [square brackets] are filled only
+from the evidence/ files named next to them.
 
 Every claim cites a source we read or an evidence file. Results stay TBD until they exist.
 
-## Fairness across accents and languages (our numbers: TBD)
-## Invented content and patient safety (our numbers: TBD)
-## Privacy, consent and data sovereignty
+## Fairness across accents and languages
+
+Speech recognition is not equally good for everyone: five commercial systems made almost twice as many errors for
+Black American speakers as for white speakers (average WER 0.35 vs 0.19; Koenecke et al., 2020). Our setting
+carries the same risk along accent and language lines, so we measured it rather than assumed it: the best-to-worst
+accent gap is [V2 gap with 95% CI, evidence/v2-fairness.md], accents the model never saw in training score
+[held-out vs seen WER, evidence/v2-fairness.md], and Twi turns score [Twi WER/CER, T2]. A further gap sits in the
+evaluation itself: [X3 count of gold facts from Twi or mixed turns that an English word match cannot check,
+evidence/x3-fact-survival.txt]. The same gap appears in our safety layer: [X5 share of true note sentences the
+grounding check cannot verify because the cited turn is Twi, and how many of the missed negation flips are Twi turns,
+evidence/v4-grounding-planted.md]. A system that looks fair on English measures can still fail the patients who
+speak Twi, so we report Twi results separately and never fold them into one average.
+
+## Invented content and patient safety
+
+We argue that a note which states something the patient never said is worse than a note with a gap. Whisper itself invented whole
+phrases in roughly 1% of transcriptions in one study, and 38% of those inventions were judged harmful (Koenecke et
+al., 2024). Our pipeline adds a second source of invention, the note-writing LLM. We therefore measure both: how many
+gold facts survive as transcription gets worse [X3 fact survival at 10% WER with 95% CI,
+evidence/x3-fact-survival.txt], how many note sentences nothing supports [X3, X4], and how many planted errors the
+grounding check catches when every invented sentence carries a plausible citation [X5 stress-setting recall and
+false-flag rate, both unverifiable rows, evidence/v4-grounding-planted.md]. A flag that misses wrong doses, or flags
+so many true sentences that doctors stop reading flags, does not make the system safe.
+
 ## Accountability and automation bias
+
+Clinicians using decision support followed its wrong advice more often than those without it (risk ratio 1.26), and
+workload and time pressure made this worse (Goddard, Roudsari and Wyatt, 2012). A busy outpatient clinic is exactly
+that setting. Our design response is limited and we say so: every note is a draft, unsupported sentences are shown,
+not hidden, and each sentence links to the turns behind it so a doctor can check it quickly. The doctor, not the
+system, signs the note.
+
+## Privacy, consent, licences and data sovereignty
+
+All consultations are fictional scripts we wrote; no patient data was used. We recorded no one: the test transcripts
+are our fictional scripts with simulated recognition errors (ADR-9). The project website's Record button sends a
+visitor's short practice recording to the same free Gemini tier to be written out; the page warns against recording
+real patients, and we store nothing. If the note model is a free cloud API, the
+provider may use its inputs (Google's pricing page says so for the free Gemini tier). Our note generator sends
+transcripts to that tier, which is acceptable only because every script is fictional: real consultations, as audio
+or as transcripts, could not use this route. The training data carries conditions we respect: AfriSpeech-200 is CC BY-NC-SA 4.0
+(evidence/DATA-LICENCE.md), and the two official UGSpeechData records disagree (CC BY 4.0 vs CC BY-NC-ND 4.0), so we
+follow the stricter one, which makes sharing a fine-tuned Twi model a grey area [P0.8]. Finally, Twi speech
+technology should be built with Twi-speaking communities, not only about them; participatory projects such as
+Masakhane show this is practical for African languages (Nekoto et al., 2020).
+
+## Sources for this section (opened and checked 2026-12-15, abstract or relevant passage)
+- Koenecke et al. (2020), Racial disparities in automated speech recognition, PNAS 117(14).
+- Koenecke et al. (2024), Careless Whisper: Speech-to-Text Hallucination Harms, ACM FAccT (arXiv:2402.08021).
+- Goddard, Roudsari and Wyatt (2012), Automation bias: a systematic review of frequency, effect mediators, and
+  mitigators, JAMIA 19(1):121-127 (https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751).
+- Nekoto et al. (2020), Participatory Research for Low-resourced Machine Translation: A Case Study in African
+  Languages, Findings of EMNLP (https://aclanthology.org/2020.findings-emnlp.195).
+- Google AI for Developers, Gemini API pricing page (free tier: "Used to improve our products: Yes"), read 2026-12-15.

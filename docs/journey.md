@@ -37,12 +37,13 @@ small ADRs instead of quietly working around them. The biggest open question is 
 "perfect vs ASR transcript" comparison comes from now that we record nobody. c01's Twi was drafted with AI help, so a
 teammate still has to read it before we trust it.
 
+
+
 ### 2026-12-16 · Opei (Evaluation) · A website that cannot go stale
 The team agreed to build a website. We chose a plain static site that GitHub hosts for free, so it stays up while
 we are being marked, and we will link a live demo once the pipeline runs end to end. The rule we set: the site never
 holds a typed number. A small script reads our evidence files and writes the data the pages show, so when a result
 changes, the site changes with it. Results we do not have yet say "not measured yet" instead of a placeholder number.
-
 ### 2026-12-15 · Opei (Evaluation) · A list of the words that matter most
 Word error rate counts every word the same, but in a clinic a wrong drug name is far worse than a wrong "the". So we
 want a second score: how many medical words the speech model gets right. For that the code needs a list of which words
@@ -52,6 +53,22 @@ and conditions. The mined words had a lot of junk (typos, words glued together, 
 out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
 pick are covered. We left the train split out on purpose, because test clips must never come from training data.
 
+### 2026-12-15 · Kobina (Evaluation) · A day-by-day sprint plan
+I asked Claude to turn our reset PLAN.md and the five additions we agreed on (modality comparison, WER curve,
+grounding baselines, per-accent results, ablations) into one step-by-step plan with owners and the rubric item each
+step feeds. The first version lived only in a shared doc and drifted from the repo within hours (it still listed the
+scripts as not started), so we moved it into docs/sprint-plan.md and took all status out of it: status stays in
+PLAN.md. We also wrote down that anyone can work on anyone's task, because two days is too short to wait for one
+person. Lesson: a plan outside the repo goes stale fast.
+
+### 2026-12-15 · Kobina (Evaluation) · Teaching the evaluator to read "no"
+We wrote the V1 scoring code: character error rate, how many drug names and doses the ASR keeps, and a note
+evaluator that checks a generated note against the gold facts of each script. Before trusting the evaluator we ran
+it on our own planted-error notes, and it failed in an instructive way: it never noticed when "no cough" had become
+"cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
+if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
+wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
+
 ### 2026-12-15 · Kobina (Evaluation) · Breaking transcripts on purpose
 For the WER curve we need notes written from transcripts with 5%, 10%, 20% ... errors, but we have no audio at those
 levels. So we wrote an error injector that damages the correct script turns to a chosen WER. We first wanted to copy
@@ -60,6 +77,28 @@ dataset's references and dictated punctuation, not mishearings, so we used a sim
 in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
 out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
 the thing you meant to create.
+
+### 2026-12-15 · Kobina (Evaluation) · A first ethics draft that waits for our numbers
+We drafted the ethical analysis early, so that it argues from our own measurements instead of general worries: the
+accent gap, how many facts survive transcription errors, how many invented sentences the check catches. Where a
+number does not exist yet the draft has a slot that names the evidence file it must come from. Every outside claim
+(the 0.35 vs 0.19 WER gap, Whisper inventing text in about 1% of transcriptions, clinicians following wrong advice
+more often) was checked against the paper before it went in.
+
+### 2026-12-15 · Kobina (Evaluation) · How sure were we in Prosit 3?
+We built the V2 fairness table: WER per accent with confidence intervals, the gap between the best and worst accent,
+and a paired test between two systems. To test it we ran it on our Prosit 3 results. It reproduced our old numbers
+exactly, which was reassuring, and then showed what we never reported: on 20 clips, Whisper's 0.31 WER could easily
+have been anywhere between about 0.20 and 0.46. That is why E1 needs many more clips per accent, and why every number
+in this report will carry an interval.
+
+### 2026-12-15 · Kobina (Evaluation) · The first point on the curve
+Before any LLM note exists we could already ask: when the transcript is damaged, how many of the gold facts can a
+reader still find in it? At 10% WER about one fact in four or five is already gone, and at 40% more than half. The surprise
+was how many facts we could not check at all: almost half, mostly because the patient said them in Twi, which an
+English word match cannot see. That is the bilingual problem in one number, and it tells us the note step and the
+Twi ASR matter as much as the English WER. We also found the evaluator missed "four tablets" against "4 tablets", so
+it now reads number words.
 
 ### 2026-12-15 · Opei (Evaluation) · Grounding check on the planted notes
 I helped Nana with N2 while we wait for the note generator. The check reads only the transcript: does each note
@@ -85,6 +124,28 @@ wrote the guideline page into each script. Kobina read every Twi line and every 
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
 
+### 2026-12-16 · Perfect (English ASR) · A wider test set and our first fine-tune
+We built a 205-clip test set with three accents we promised never to train on, ran Whisper-small on it, then fine-tuned
+it on 360 clips. The first training attempt was far too slow (minutes per step), so we put LoRA in the decoder only;
+even then the laptop ran out of memory and swapped. Overall error went down and the accents we trained on improved, but
+a held-out swahili clip made the fine-tuned model repeat one word until it ran out, which turned the held-out average
+from better into worse. We report both, and keep the bad clip in the headline number (evidence/e3-compare.txt).
+Lesson: look at individual transcripts before trusting an average.
+
+### 2026-12-16 · Opei (Evaluation) · A wider English test set (E1)
+I helped Perfect with E1 so the zero-shot run can start. Our sandbox cannot download the AfriSpeech parquet files,
+so we read the text columns through Hugging Face's dataset viewer API instead, 100 rows at a time; the train split
+took three tries and one row never came back. The surprise: the train split already has almost a thousand Twi
+clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
+We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.
+
+### 2026-12-16 · Opei (Evaluation) · The accent gap leans high
+Nana's review of the metrics pointed out a trap in our best-to-worst accent gap: we chose the best and the worst
+accent on the same data we then measured, so luck alone makes the gap look bigger, most of all for accents with only
+a few clips. Now every bootstrap round re-scores all the groups and picks the best and worst again, and we report how
+often the same two came out on top and bottom. She also found that a note which swaps salbutamol for another drug
+still "finds" the salbutamol fact; we wrote that down as the first thing to check by hand.
+
 ### 2026-12-16 · Opei (Evaluation) · From one page to a project website
 Kobina wanted a full website the lecturer can open any time, so the one-page results site became five pages: a home
 page with three headline numbers, how the pipeline works, an explorer with all ten consultations and every checked
@@ -97,6 +158,12 @@ it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence end
 number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
 full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
 on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
+
+### 2026-12-16 · Opei (Evaluation) · Ethics draft waits for its own numbers
+Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after she found
+the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
+results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
+safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
 
 ### 2026-12-16 · Opei (Evaluation) · Which grounding numbers to put in the report
 Nana reproduced every V4 table and then asked us to be careful about which ones we quote. The citation-only check
@@ -111,6 +178,7 @@ prompt told the model to keep numbers "exactly as said", so a perfect note could
 fact and checker look for "4". Worse, if Gemini's safety filter blocked one consultation (symptoms and drugs can
 trigger it), the whole batch would have crashed. Now numbers are asked for as digits, and a blocked, empty or
 timed-out answer becomes one failed note that we count, while the rest of the batch carries on.
+
 
 ### 2026-12-16 · Opei (Evaluation) · From a website to a web app
 Kobina asked for a live page with a backend rather than a static site, so the marker can actually try the system.

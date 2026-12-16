@@ -18,7 +18,7 @@ Data, ethics & team (first names only). Shared helpers in `common.js`; one small
 Chromium at 1280 px light and iPhone 13 dark, including the phone menu; no console errors. examples.json was built
 with the grounding code from PR #14; it must be rebuilt when real LLM notes exist.
 2026-12-16, later still: Kobina asked for a live web app with a backend, so the site moved to `web/public/` and got
-a FastAPI backend, `web/app.py` (ADR-10), meant for Vercel's free plan. The new Try it page lets a visitor pick a
+a FastAPI backend, `web/app.py` (ADR-11), meant for Vercel's free plan. The new Try it page lets a visitor pick a
 script, choose a word error rate (our X3 injector damages the transcript, same seed same errors), have the note
 written by Gemini (N1) or take our hand-written note, then edit any sentence and check it again with N2. The backend
 runs copies of our src/ code in `web/lib/` (Vercel builds from `web/` only, so the repo's ASR libraries stay out);

@@ -1,4 +1,4 @@
-"""Web app recording feature (PLAN I4, ADR-10): a short consultation recorded in the browser -> transcript turns.
+"""Web app recording feature (PLAN I4, ADR-11): a short consultation recorded in the browser -> transcript turns.
 
 Speech-to-text here is Gemini (the same key and model as the N1 note generator), NOT our fine-tuned Whisper: the free
 web host cannot run a speech model. The page says so. The answer must be turns in the shape every other part of the

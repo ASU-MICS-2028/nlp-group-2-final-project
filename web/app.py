@@ -1,4 +1,4 @@
-"""Ayamra Bilingual Notes web app (PLAN I4, ADR-10): FastAPI backend for the project website.
+"""Ayamra Bilingual Notes web app (PLAN I4, ADR-11): FastAPI backend for the project website.
 
 The pages in public/ are plain HTML/CSS/JS. This backend adds the live part of the "Try it" page:
   GET  /api/health   is the backend up, and is the note generator configured?

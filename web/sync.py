@@ -1,4 +1,4 @@
-"""Copy the project code the web app runs into web/lib/ (PLAN I4, ADR-10).
+"""Copy the project code the web app runs into web/lib/ (PLAN I4, ADR-11).
 
 Why copies: Vercel builds this app from the web/ folder only (Root Directory = web), so that it installs web's small
 requirements.txt (FastAPI) and not the repo's ASR stack (librosa, numpy ...). The copies are never edited by hand:

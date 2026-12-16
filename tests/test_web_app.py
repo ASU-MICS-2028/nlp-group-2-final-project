@@ -1,4 +1,4 @@
-"""Tests for the web app backend (web/app.py, PLAN I4, ADR-10). No network: the note generator is replaced by a fake."""
+"""Tests for the web app backend (web/app.py, PLAN I4, ADR-11). No network: the note generator is replaced by a fake."""
 
 from __future__ import annotations
 
