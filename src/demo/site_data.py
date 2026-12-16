@@ -4,7 +4,7 @@ The website never contains a hand-typed number: every figure on it is read here 
 to web/public/data/results.json together with the file it came from. Re-run this after a new evidence file lands.
 
 Run (from src/):
-  python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival.txt \
+  python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival-measured-mix.txt \
       --e1 ../evidence/e1-test-set-counts.md --example ../web/public/data/examples.json --out ../web/public/data/results.json
 Any input can be left out; its section then shows "not measured yet" on the site.
 """
@@ -54,6 +54,8 @@ def survival(text: str) -> list[dict]:
     out = []
     for line in text.splitlines():
         m = re.match(r"\s*(\d\.\d+)\s*\|\s*\d+\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\[([\d.]+),\s*([\d.]+)\]", line)
+        if not m and out and not line.strip():
+            break  # first table only: later tables (e.g. the E3 mix row) are sensitivity runs
         if m:
             wer, gold, kept, value, low, high = m.groups()
             out.append({"wer": float(wer), "facts": int(gold), "still_readable": int(kept),
