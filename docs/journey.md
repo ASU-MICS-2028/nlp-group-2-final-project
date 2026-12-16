@@ -203,3 +203,10 @@ written scripts. We added a Record button, but our own Whisper is far too big fo
 written out by Gemini, the same service that writes the note. We made the page say that plainly, because a visitor
 could easily think they were testing our fine-tuned model, and we added a warning not to record real patients,
 since the audio goes to Google.
+
+### 2026-12-16 · Opei (Evaluation) · Invented sentences now sit where they belong
+Nana's review of the planted notes noticed that every invented sentence was added at the end of the plan, even ones
+like "No known drug allergies." that belong in the history. A checker could learn "an extra plan sentence is
+suspicious" instead of checking what the sentence says. Each one now goes into its own SOAP section. Only the
+position and section of 8 of the 47 planted notes changed; every other sentence is the same. This makes the
+grounding check's hard "stress" test harder: a fake citation now points at the history turns, which are often Twi.
