@@ -55,7 +55,7 @@ the thing you meant to create.
 
 ### 2026-12-15 · Kobina (Evaluation) · The first point on the curve
 Before any LLM note exists we could already ask: when the transcript is damaged, how many of the gold facts can a
-reader still find in it? At 10% WER about one fact in five is already gone, and at 40% more than half. The surprise
+reader still find in it? At 10% WER about one fact in four or five is already gone, and at 40% more than half. The surprise
 was how many facts we could not check at all: almost half, mostly because the patient said them in Twi, which an
 English word match cannot see. That is the bilingual problem in one number, and it tells us the note step and the
 Twi ASR matter as much as the English WER. We also found the evaluator missed "four tablets" against "4 tablets", so

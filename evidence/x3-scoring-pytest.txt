@@ -1,20 +1,5 @@
-# Command: python -m pytest -v tests/test_run_x3.py tests/test_note_metrics.py; then whole suite. Date: 2026-12-15T23:15Z; Linux, Python 3.13, ffmpeg, no gradio
-tests/test_run_x3.py::test_number_words_and_phrases_become_note_wording PASSED
-tests/test_run_x3.py::test_fact_survival_counts_readable_lost_and_twi PASSED
-tests/test_run_x3.py::test_parse_name PASSED
-tests/test_run_x3.py::test_tables_from_files PASSED
-tests/test_note_metrics.py::test_tokens_split_numbers_units_and_expand_abbreviations PASSED
-tests/test_note_metrics.py::test_worked_example_from_docstring PASSED
-tests/test_note_metrics.py::test_negation_flip_is_a_contradiction PASSED
-tests/test_note_metrics.py::test_negation_stops_at_but_and_punctuation PASSED
-tests/test_note_metrics.py::test_if_clause_is_not_a_contradiction PASSED
-tests/test_note_metrics.py::test_five_letter_stems_join_word_forms PASSED
-tests/test_note_metrics.py::test_coverage_below_60_percent_fails PASSED
-tests/test_note_metrics.py::test_reference_note_scores_perfectly PASSED
-tests/test_note_metrics.py::test_wrong_dose_loses_the_fact_and_is_unsupported PASSED
-tests/test_note_metrics.py::test_unknown_drug_and_invented_sentence PASSED
-tests/test_note_metrics.py::test_note_formats_and_bad_input PASSED
-tests/test_note_metrics.py::test_flag_counts_hand_example PASSED
-============================== 16 passed in 0.08s ==============================
-# whole suite:
-153 passed, 1 skipped in 3.12s
+# Command: python -m pytest -q (whole suite) on branch x3-scoring
+# Date: 2026-12-16T15:36Z; Linux, Python 3.13, jiwer installed, gradio not installed; after merging the review fixes for #9 and #10
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_app.py:46: could not import 'gradio': No module named 'gradio'
+159 passed, 1 skipped in 4.87s

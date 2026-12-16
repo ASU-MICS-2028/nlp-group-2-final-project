@@ -48,7 +48,7 @@ Owner: Opei   Backup: Nana
   most of those errors are glued reference words ("loopdiuretic") and dictated punctuation ("full stop"), which a
   spoken consultation does not have, so we did not use them.
 - 2026-12-15 · X3 scoring (`src/evaluation/run_x3.py`) and a first X3 result: how many gold facts can still be read
-  in the damaged transcript at each WER (fact survival). At 10% WER 79% survive [74%, 83%], at 20% 66%, at 40% 41%
+  in the damaged transcript at each WER (fact survival). At 10% WER 77% survive [71%, 83%], at 20% 64%, at 40% 39% (re-run after the decimal fix on #10)
   (evidence/x3-fact-survival.txt). This is a ceiling for the note, not note quality: the note part of the same script
   runs as soon as N1 writes notes. 57 of 124 facts cannot be checked this way: 41 are spoken in Twi or mixed turns,
   16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and

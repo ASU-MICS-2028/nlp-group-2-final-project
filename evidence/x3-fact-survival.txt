@@ -1,6 +1,7 @@
 # Command: python -m evaluation.run_x3 survival --scripts <c01-c10> --transcripts <runs/x3> --terms <medical_terms.csv>
 # Transcripts: the 180 from evidence/x3-injector-check.txt (same command and seeds; mix 60/20/20; drug words weighted x3).
-# Inputs identical to PRs #4 (c01 turns/facts), #5 (terms), #6 (c02-c10). Date: 2026-12-15T23:12Z; Linux, Python 3.13.
+# Inputs: c01-c10 as on main after PR #6; terms identical to PR #5. Re-run 2026-12-16T15:36Z; Linux, Python 3.13, after the review fix on #10 (transcripts keep case, punctuation and decimals such as 38.9; WER scored on ADR-6 form).
+# First run (2026-12-15, transcripts fully normalised) gave 0.7861 [0.7356, 0.8341] at 10% WER; this run replaces it.
 # Items = 10 scripts x 3 seeds per level; 95% CI = percentile bootstrap over items, 2000 resamples, seed 42.
 # 'not checkable' = facts a string rule cannot find even in the gold turn: 57 of the 124 facts. 34 come from Twi
 #   turns and 7 from mixed turns (the fact is English, the words spoken are Twi), 16 from English turns where the
@@ -12,8 +13,8 @@
 target WER | items | facts readable (gold) | still readable | survival [95% CI] | not checkable
 ---|---|---|---|---|---
 0.00 | 30 | 201 | 201 | 1.0000 [1.0000, 1.0000] | 171
-0.05 | 30 | 201 | 180 | 0.8955 [0.8601, 0.9297] | 171
-0.10 | 30 | 201 | 158 | 0.7861 [0.7356, 0.8341] | 171
-0.20 | 30 | 201 | 132 | 0.6567 [0.6089, 0.7010] | 171
-0.30 | 30 | 201 | 105 | 0.5224 [0.4575, 0.5867] | 171
-0.40 | 30 | 201 | 82 | 0.4080 [0.3491, 0.4706] | 171
+0.05 | 30 | 201 | 181 | 0.9005 [0.8593, 0.9384] | 171
+0.10 | 30 | 201 | 155 | 0.7711 [0.7101, 0.8257] | 171
+0.20 | 30 | 201 | 128 | 0.6368 [0.5800, 0.6919] | 171
+0.30 | 30 | 201 | 100 | 0.4975 [0.4360, 0.5604] | 171
+0.40 | 30 | 201 | 78 | 0.3881 [0.3266, 0.4523] | 171
