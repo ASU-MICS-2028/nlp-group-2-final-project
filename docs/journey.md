@@ -52,6 +52,15 @@ and conditions. The mined words had a lot of junk (typos, words glued together, 
 out by hand. We first read only part of the test split, then went back and read all of it, so whatever test clips we
 pick are covered. We left the train split out on purpose, because test clips must never come from training data.
 
+### 2026-12-15 · Kobina (Evaluation) · Breaking transcripts on purpose
+For the WER curve we need notes written from transcripts with 5%, 10%, 20% ... errors, but we have no audio at those
+levels. So we wrote an error injector that damages the correct script turns to a chosen WER. We first wanted to copy
+the error pattern of Whisper in Prosit 3, but when we looked closely most of those errors were glued words in the
+dataset's references and dictated punctuation, not mishearings, so we used a simple stated mix instead and will swap
+in the real mix from E2. A small surprise: the WER alignment sometimes counts two of our edits as one, so the WER came
+out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
+the thing you meant to create.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -66,3 +75,10 @@ Kobina wanted a full website the lecturer can open any time, so the one-page res
 page with three headline numbers, how the pipeline works, an explorer with all ten consultations and every checked
 note, the results charts, and a page on data, ethics and the team. The explorer is computed in advance, so it never
 depends on a model being awake or a quota being left. We kept the rule that no number on the site is typed by hand.
+
+### 2026-12-16 · Opei (Evaluation) · Error injector keeps "38.9" in one piece
+Nana's review caught a real bug: the injector lower-cased the transcript and removed all punctuation before damaging
+it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence ends. Our fact checker reads 38.9 as one
+number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
+full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
+on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
