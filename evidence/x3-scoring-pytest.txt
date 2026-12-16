@@ -1,0 +1,5 @@
+# Command: python -m pytest -q (whole suite) on branch x3-scoring
+# Date: 2026-12-16T15:36Z; Linux, Python 3.13, jiwer installed, gradio not installed; after merging the review fixes for #9 and #10
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_app.py:46: could not import 'gradio': No module named 'gradio'
+159 passed, 1 skipped in 4.87s

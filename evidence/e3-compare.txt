@@ -1,0 +1,23 @@
+group | clips | N | WER zero-shot | WER LoRA | change
+---|---|---|---|---|---
+ALL | 205 | 3356 | 0.3141 | 0.2783 | -0.0358
+seen accents | 150 | 2386 | 0.3181 | 0.2347 | -0.0834
+held-out accents | 55 | 970 | 0.3041 | 0.3856 | +0.0814
+clinical | 135 | 2049 | 0.3255 | 0.2455 | -0.0800
+general | 70 | 1307 | 0.2961 | 0.3298 | +0.0337
+twi (seen) | 25 | 371 | 0.2884 | 0.1806 | -0.1078
+yoruba (seen) | 25 | 324 | 0.3796 | 0.3241 | -0.0556
+zulu (seen) | 25 | 498 | 0.2671 | 0.1968 | -0.0703
+setswana (seen) | 25 | 427 | 0.2295 | 0.1569 | -0.0726
+igbo (seen) | 25 | 436 | 0.3555 | 0.2523 | -0.1032
+hausa (seen) | 25 | 330 | 0.4333 | 0.3424 | -0.0909
+swahili (held out) | 25 | 441 | 0.2789 | 0.5329 | +0.2540
+shona (held out) | 15 | 254 | 0.3110 | 0.1811 | -0.1299
+siswati (held out) | 15 | 275 | 0.3382 | 0.3382 | +0.0000
+
+repetition-loop clips, zero-shot: c222676c (hausa)
+repetition-loop clips, LoRA: c1b34b63 (swahili)
+sensitivity only, loop clips (from either run) removed from BOTH runs:
+ALL without loop clips | 203 | 3328 | 0.3071 | 0.2356 | -0.0715
+held-out without loop clips | 54 | 947 | 0.2967 | 0.2386 | -0.0581
+swahili without loop clips | 24 | 418 | 0.2608 | 0.2081 | -0.0526

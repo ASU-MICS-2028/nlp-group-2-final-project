@@ -1,0 +1,16 @@
+model: openai/whisper-small   manifest: data/e1/manifest.csv   seconds: 362.6
+python 3.12.13 on macOS-27.0-arm64-arm-64bit (arm)
+clips: 205   failed input/model checks: 0
+
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 3356 | 523 | 60 | 471 | 0.3141
+accent=twi | 371 | 51 | 1 | 55 | 0.2884
+accent=yoruba | 324 | 64 | 3 | 56 | 0.3796
+accent=zulu | 498 | 63 | 4 | 66 | 0.2671
+accent=setswana | 427 | 36 | 3 | 59 | 0.2295
+accent=igbo | 436 | 79 | 13 | 63 | 0.3555
+accent=hausa | 330 | 74 | 22 | 47 | 0.4333
+accent=swahili | 441 | 74 | 6 | 43 | 0.2789
+accent=shona | 254 | 37 | 1 | 41 | 0.3110
+accent=siswati | 275 | 45 | 7 | 41 | 0.3382
