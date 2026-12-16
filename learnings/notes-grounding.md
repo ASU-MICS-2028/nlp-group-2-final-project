@@ -14,6 +14,12 @@ Owner: Nana   Backup: Opei
 
 Not done or not tested yet: no validator script with a pytest, and
 only 1 of at least 10 scripts exists.
+- 2026-12-16: script checker `src/notes/scripts.py` with 16 tests (tests/test_scripts.py). It reads each script and
+  returns a list of problems in plain words instead of crashing, so a teammate can fix their own file. Opei later
+  checked c01's Twi and key facts by hand (review of PR #4, 2026-12-16). Opei's PR #6 has an overlapping test file
+  (tests/test_consultations.py); the team still has to choose which one to keep.
+
+Not done or not tested yet: no note generator (N1), no grounding code (N2).
 
 2026-12-15, N2 tiers a and b (Opei helping Nana). `src/notes/grounding.py` checks each note sentence against the
 transcript only (never the gold facts; the V1 evaluator is separate code). Input format N1 must produce:
@@ -71,6 +77,8 @@ cd src && python -m evaluation.run_v4 <scripts_dir> <planted_errors.json> --term
 pytest tests/test_generate.py
 cd src && python -m notes.generate ../data_scripts/consultations/c01.json --backend gemini --model <ADR-3 id> --out-dir ../evidence/n1
 ```
+- Run the checker (command in data_scripts/README.md): it prints `ok` per file, or each problem in plain words.
+- `pytest tests/test_scripts.py`; output saved in evidence/n3-check-scripts-pytest.txt.
 
 ## Glossary (every technical term in one line)
 - SOAP note: the standard note layout. Subjective (what the patient says), Objective (what the doctor measures),
