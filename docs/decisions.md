@@ -64,7 +64,7 @@ Prosit 3 (2026-12-01). They stay proposed until the team records acceptance here
 - Gave up: embedding-similarity only (simpler, but similar-sounding sentences with a wrong dose would pass).
 
 ### ADR-5: test data and consent
-- Status: proposed
+- Status: superseded by ADR-9 (2026-12-16)
 - Date: 2026-12-15
 - Chose (proposal): 20 fictional consultation scripts written by the team (doctor in English, patient in Twi or
   mixed), recorded by consenting adult volunteers. Audio kept off GitHub in a shared drive with restricted access;
@@ -93,21 +93,26 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Options considered (cost, risk): embedding similarity only (cheap, but a sentence with the wrong dose can still look
   similar); LLM-only check (easy, but the checker can also be wrong, and costs quota).
 
-### ADR-9: test consultations in the sprint are text scripts; audio source for I1/V3 is open
-- Status: proposed (needs a team choice on the open point)
-- Date: 2026-12-15
-- Chose (proposal): the test consultations are N3's fictional text scripts (format: data_scripts/README.md). Their
-  turns are the **perfect transcripts** for N1, N2, V3 and V4.
-- Open: V3 compares notes from perfect vs ASR transcripts, so it needs ASR output for the scripts, but T4 (recordings)
-  is cut. Options:
-  1. Teammates read a few scripts aloud and we run our ASR on them (real ASR errors; needs the P0.4 consent answer,
-     even though the readers are teammates and the content is fictional).
-  2. Inject ASR-style errors into the perfect transcripts, using error patterns measured in E2/E3 on AfriSpeech
-     (no recording needed; less realistic; the report must say the errors are simulated).
-  3. Skip V3 audio and run error propagation on AfriSpeech clinical clips only (no Twi, no consultation structure).
-- Why: without this choice, I1 and V3 cannot start, and V3 is a "never cut" task.
-- Gave up: volunteer recordings (T4) for the sprint.
-
+### ADR-9: test consultations are text scripts; no recordings, ASR errors are injected (sprint)
+- Status: accepted (2026-12-16, option 2; proposed by Opei, chosen by Kobina for the team)
+- Date: 2026-12-15, decided 2026-12-16
+- Chose: the test consultations are N3's fictional text scripts (format: data_scripts/README.md). Their turns are the
+  **perfect transcripts** for N1, N2, V3 and V4. For the **ASR transcripts** in V3 we inject ASR-style errors into
+  those turns (`src/evaluation/error_injector.py`, X3) at a range of WERs, and we **anchor the curve with real WERs
+  measured on real audio we already have**: English on the AfriSpeech clinical test set (E2/E3), Twi on UGSpeechData
+  Akan (T2/T3). The report reads the curve at those measured WERs ("at our measured English WER and Twi WER, this
+  share of the facts survives") and says plainly that the consultation errors are simulated.
+- Why: no recording, so no consent process, no audio storage and no recording time in a 3-day sprint; the curve covers
+  every WER, not just the one our system happens to reach; the real-audio WERs keep it tied to our actual systems.
+- Gave up: real code-switched consultation audio (a doctor and a Twi-speaking patient in one recording), so we cannot
+  show how ASR errors fall in a real mixed conversation; option 1 (teammates read 2-3 scripts aloud, real errors,
+  needs the self-consent note) and option 3 (AfriSpeech clips only: no Twi, no consultation structure). Synthetic
+  speech (text-to-speech, e.g. Meta MMS Akan) was also considered for an end-to-end demo and not chosen: it is cleaner
+  than real speakers, so its ASR errors would look too small.
+- Follow-ups this creates: the injector applies one error rate to every turn; reading the curve at separate English and
+  Twi WERs needs a per-language target (English turns at the E2 WER, Twi and mixed turns at the T2 WER). I1 runs from
+  transcripts (perfect or injected) to note and flags; the speech step is shown on real AfriSpeech / UGSpeechData clips.
+- Since nobody is recorded, P0.4 (recording consent) is closed: see docs/ethics-and-data.md.
 
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)

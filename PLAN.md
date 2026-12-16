@@ -74,7 +74,7 @@ Phases 1, 2 and 3 run **in parallel**, each against fallback inputs until the ot
 | P0.1 | Repo created, docs added, branch protection on `main` | Elise | none | this file merged | doing (sprint reset on branch `final-sprint-reset`, not pushed) |
 | P0.2 | Team confirms roles (table above) and the proposed idea (who speaks Twi is settled: everyone) | all | none | names confirmed in this file | todo |
 | P0.3 | Decision spike (2 h max): ADR-1 to ADR-5 in docs/decisions.md | all | none | 5 ADRs marked accepted | todo |
-| P0.4 | Recording-consent question: does recording volunteers need ethics approval, and a consent form? (Lecturer approval of the *topic* is no longer needed, relayed by Perfect, not in writing.) Still open; only matters if we record anyone (T4 is cut for the sprint) | Elise | none | written answer saved in docs/ethics-and-data.md, or a note that we recorded nobody | todo |
+| P0.4 | Recording-consent question: does recording volunteers need ethics approval, and a consent form? (Lecturer approval of the *topic* is no longer needed, relayed by Perfect, not in writing.) Still open; only matters if we record anyone (T4 is cut for the sprint) | Elise | none | written answer saved in docs/ethics-and-data.md, or a note that we recorded nobody | done (2026-12-16: we recorded nobody, ADR-9 option 2; note in docs/ethics-and-data.md) |
 | P0.5 | Carry over Prosit 3 code we reuse (WER, manifest, demo, Whisper adapter) with a link back | Opei | P0.1 | tests pass in the new repo | doing (2026-12-15: code and tests are copied, file headers link back; nobody has run `pytest` in this repo yet) |
 | P0.6 | Literature review starter: read and log the core papers in knowledge/reading-list.md | all (2 papers each) | none | each paper has a "read by" name | todo |
 | P0.7 | Report skeleton on day 1: report/outline.md + one file per section with TBD slots | Nana | none | files exist, owners named | done (2026-12-15, AI draft; Nana to review) |
@@ -117,7 +117,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| I1 | One pipeline command: consultation audio + turn list (speaker, language) → transcript → note → flags | Nana (Opei backup) | E3, T3, N2 | runs end to end on 3 consultations. **Open:** T4 is cut, so the team must decide which audio to use here and in V3 | todo |
+| I1 | One pipeline command: consultation audio + turn list (speaker, language) → transcript → note → flags | Nana (Opei backup) | E3, T3, N2 | runs end to end on 3 consultations. Input: transcripts (perfect or injected, ADR-9); the speech step is shown on real AfriSpeech / UGSpeechData clips | todo |
 | I2 | Demo: extend the Prosit 3 Gradio app to show the note with flagged sentences and click-to-hear audio | Nana | I1 | screenshot + short screen recording in evidence/ | cut |
 | I3 | Automatic language detection per turn instead of a given turn list | Nana | I1 | accuracy on T4 turns | cut |
 
@@ -127,7 +127,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 |---|---|---|---|---|---|
 | V1 | Metrics code with pytest: WER/CER (from Prosit 3), medical-term recall, accent gap, note fact recall/precision, unsupported-sentence rate | Opei | P0.5 | tests pass on hand-worked examples | todo |
 | V2 | Fairness table: per-accent and English-vs-Twi error rates, held-out accents, best-worst gap, with bootstrap confidence intervals | Opei | E2, E3, T2 (and T3 unless the Twi fallback is used) | table + plot in evidence/ | todo |
-| V3 | Error propagation: notes from **perfect** transcripts vs from **ASR** transcripts, same 20 scripts | Opei | N1, I1 | fact recall and invented-sentence counts for both | todo |
+| V3 | Error propagation: notes from **perfect** transcripts vs from **ASR** transcripts, same 20 scripts (ASR transcripts = injected errors, read at the WERs measured in E2/T2, ADR-9) | Opei | N1, I1 | fact recall and invented-sentence counts for both | todo |
 | V4 | Grounding check quality: plant known invented sentences; measure how many are caught and how many true sentences are wrongly flagged | Opei + Nana | N2 | precision/recall of the flag | doing (2026-12-15: planted-error set ready, 47 notes in data_scripts/consultations/planted/; scoring waits for N2) |
 | V5 | Ethics analysis with our own numbers (fairness gaps, invented-sentence rate) plus NLP ethics literature | Opei (all contribute) | V2, V3 | report section drafted | todo |
 
