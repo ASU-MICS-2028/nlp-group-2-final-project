@@ -53,3 +53,10 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · Error injector keeps "38.9" in one piece
+Nana's review caught a real bug: the injector lower-cased the transcript and removed all punctuation before damaging
+it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence ends. Our fact checker reads 38.9 as one
+number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
+full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
+on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.

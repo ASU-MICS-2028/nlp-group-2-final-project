@@ -8,8 +8,12 @@ injected errors give a whole curve, with the gold facts known. ADR-9 option 2 (p
 errors are simulated, and X7 checks real recorded consultations against the curve.
 
 How (all choices are parameters, so a sensitivity run can vary them):
-1. Normalise the turns like WER does (ADR-6: lower case, no punctuation), because ASR output looks like that. So the
-   0% level is the normalised gold text, and every level is compared fairly.
+1. The note generator sees the transcript the way real ASR writes it: case, punctuation and decimals such as "38.9"
+   are kept (Whisper keeps them). Only the WER is measured on the ADR-6 normalised form (lower case, no
+   punctuation), so the 0% level is the gold text itself. We damage whole space-separated words; a word like
+   "38.9" or "co-amoxiclav" counts as 2 words after ADR-6 normalising, so it is only ever substituted in one part
+   (one counted error), never deleted (that would count 2). Fixed after review on PR #10 (Nana, 2026-12-16): the
+   first version normalised the generator's transcript too, which split "38.9" into "38 9" at 0%.
 2. Number of errors E = round(target_wer x N), N = words in the transcript. E is split into substitutions,
    deletions and insertions by MIX (default 60/20/20 %, an assumption; replace it with the mix measured in E2 with
    --mix-from, see below).
@@ -40,6 +44,7 @@ import argparse
 import csv
 import json
 import random
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -57,8 +62,8 @@ CONSONANT_SWAPS = {"b": "p", "p": "b", "d": "t", "t": "d", "g": "k", "k": "g", "
 
 @dataclass
 class Injected:
-    turns: list[str]  # damaged text per turn, normalised
-    reference_turns: list[str]  # gold text per turn, normalised
+    turns: list[str]  # damaged text per turn, as the note generator sees it (case, punctuation, decimals kept)
+    reference_turns: list[str]  # gold text per turn, unchanged
     planned: tuple[int, int, int]  # S, D, I we tried to make
     measured_wer: float
     n_words: int
@@ -103,9 +108,17 @@ def near_miss(token: str, rng: random.Random) -> str:
     return token[:i] + new + token[i + 1 :]
 
 
+_DECIMAL = re.compile(r"^\d+\.\d+$")
+
+
 def substitute(token: str, vocabulary: list[str], rng: random.Random) -> str:
     if token.isdigit():
         return change_number(token, rng)
+    if _DECIMAL.match(token):  # "38.9": change one side only, so ADR-6 scoring counts one error
+        whole, frac = token.split(".")
+        if rng.random() < 0.5:
+            return change_number(whole, rng) + "." + frac
+        return whole + "." + change_number(frac, rng)
     if rng.random() < NEAR_MISS or len(set(vocabulary) - {token}) == 0:
         new = near_miss(token, rng)
     else:
@@ -166,41 +179,73 @@ def _inject_once(
     if not 0 <= target_wer <= 1:
         raise ValueError("target WER must be between 0 and 1")
     rng = random.Random(seed)
-    tokens: list[tuple[int, str]] = [(t, w) for t, text in enumerate(turn_texts) for w in words(text)]
-    n = len(tokens)
+    # display tokens: (turn, raw word, its ADR-6 scoring words)
+    tokens = [(t, raw, words(raw)) for t, text in enumerate(turn_texts) for raw in text.split()]
+    n = sum(len(ws) for _, _, ws in tokens)  # N as ADR-6 WER counts it
     if n == 0:
         raise ValueError("the transcript has no words")
     n_sub, n_del, n_ins = split_errors(max(0, round(target_wer * n) + extra), mix)
-    if n_sub + n_del > n:
+    hittable = [i for i, (_, _, ws) in enumerate(tokens) if ws]
+    deletable = {i for i, (_, _, ws) in enumerate(tokens) if len(ws) == 1}
+    if n_sub + n_del > len(hittable) or n_del > len(deletable):
         raise ValueError(f"cannot make {n_sub + n_del} substitutions and deletions in {n} words")
 
     drug_words = drug_words or set()
-    weights = [drug_weight if w in drug_words else 1.0 for _, w in tokens]
-    hit = _weighted_sample(weights, n_sub + n_del, rng)
+    weights = [drug_weight if any(w in drug_words for w in tokens[i][2]) else 1.0 for i in hittable]
+    hit = [hittable[k] for k in _weighted_sample(weights, n_sub + n_del, rng)]
     rng.shuffle(hit)
-    sub_at, del_at = set(hit[:n_sub]), set(hit[n_sub:])
+    # deletions only on one-word tokens; if a multi-word token landed in the deletion share, swap it out
+    del_at = [i for i in hit if i in deletable][:n_del]
+    sub_at = set(i for i in hit if i not in del_at)
+    if len(del_at) < n_del:
+        spare = [i for i in hittable if i in deletable and i not in sub_at and i not in del_at]
+        del_at += rng.sample(spare, n_del - len(del_at))
+        while len(sub_at) > n_sub:
+            sub_at.discard(max(sub_at, key=lambda i: (i in deletable, i)))
+    del_at = set(del_at)
 
-    # insertion slots: before word i (0..n), never touching a deleted word
-    slots = [i for i in range(n + 1) if i not in del_at and (i - 1) not in del_at]
+    # insertion slots: before token i (0..len), never touching a deleted token
+    slots = [i for i in range(len(tokens) + 1) if i not in del_at and (i - 1) not in del_at]
     if n_ins and not slots:
         raise ValueError("no place left for insertions")
     ins_before = [rng.choice(slots) for _ in range(n_ins)]
 
-    vocabulary = sorted({w for _, w in tokens if not w.isdigit()})
+    vocabulary = sorted({ws[0] for _, _, ws in tokens if len(ws) == 1 and not ws[0].isdigit()})
     out: list[list[str]] = [[] for _ in turn_texts]
-    for i, (turn, word) in enumerate(tokens):
+    for i, (turn, raw, ws) in enumerate(tokens):
         for _ in range(ins_before.count(i)):
             out[turn].append(rng.choice(INSERT_WORDS))
         if i in del_at:
             continue
-        out[turn].append(substitute(word, vocabulary, rng) if i in sub_at else word)
-    for _ in range(ins_before.count(n)):
+        out[turn].append(_substitute_raw(raw, ws, vocabulary, rng) if i in sub_at else raw)
+    for _ in range(ins_before.count(len(tokens))):
         out[tokens[-1][0]].append(rng.choice(INSERT_WORDS))
 
-    reference = [" ".join(words(t)) for t in turn_texts]
+    reference = list(turn_texts)
     damaged = [" ".join(ws) for ws in out]
-    measured = align(" ".join(reference).split(), " ".join(damaged).split()).wer
+    measured = align(words(" ".join(reference)), words(" ".join(damaged))).wer
     return Injected(damaged, reference, (n_sub, n_del, n_ins), measured, n)
+
+
+_CORE = re.compile(r"^(\W*)(.*?)(\W*)$", re.S)
+
+
+def _substitute_raw(raw: str, scoring: list[str], vocabulary: list[str], rng: random.Random) -> str:
+    """Substitute inside the punctuation around a word ("38.9," -> "38.5,"; "Paracetamol." -> "Paracetamal.")."""
+    lead, core, trail = _CORE.match(raw).groups()
+    if len(scoring) == 1:
+        new = substitute(core.lower() if not core.isdigit() else core, vocabulary, rng)
+        if core[:1].isupper() and not new[:1].isdigit():
+            new = new[:1].upper() + new[1:]
+    elif _DECIMAL.match(core):
+        new = substitute(core, vocabulary, rng)
+    else:  # e.g. "co-amoxiclav": one-letter change in one part only, so it stays one counted error
+        new = core
+        for _ in range(10):
+            new = near_miss(core, rng)
+            if len(words(new)) == len(scoring) and sum(a != b for a, b in zip(words(new), scoring)) == 1:
+                break
+    return lead + new + trail
 
 
 def mix_from_csv(csv_path: str | Path) -> tuple[float, float, float]:
