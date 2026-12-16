@@ -210,3 +210,11 @@ like "No known drug allergies." that belong in the history. A checker could lear
 suspicious" instead of checking what the sentence says. Each one now goes into its own SOAP section. Only the
 position and section of 8 of the 47 planted notes changed; every other sentence is the same. This makes the
 grounding check's hard "stress" test harder: a fake citation now points at the history turns, which are often Twi.
+
+### 2026-12-16 · Opei (Evaluation) · No recordings after all
+We had planned to read a few of our scripts aloud so the speech recogniser would make real mistakes on them, but in
+a three-day sprint that meant consent notes, audio storage and recording time. We chose instead to damage the perfect
+transcripts on purpose (the error injector we already have) and to read the result at the error rates our systems
+really reach on real audio: AfriSpeech clinical clips for English and UGSpeechData Akan for Twi. What we lose is real
+mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
+separate error rates for English and Twi turns.
