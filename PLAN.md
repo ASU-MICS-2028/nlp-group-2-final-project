@@ -88,7 +88,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | todo |
+| E1 | Wider English test set: several accents, clinical + general, plus a set of **held-out accents** never used in training | Perfect (Opei reviews) | P0.3 | manifest script reproduces it from a seed; counts per accent in evidence/ | done (Opei helping Perfect): `src/manifest/make_test_set.py` + `server_index.py`, evidence/e1-test-set-counts.md (640 clips, fingerprint 736a43bc49a91110), evidence/e1-pytest.txt |
 | E2 | Zero-shot baseline on the wider test set (reuse Prosit 3 adapter) | Perfect | E1 | row in experiments/log.md; per-accent table | todo |
 | E3 | Fine-tune Whisper-small with LoRA on the AfriSpeech clinical train split (Colab T4) | Perfect | E1 | WER change measured on the same test set; model on Hugging Face | todo |
 | E4 | Accent-balanced training variant (rare accents sampled more) | Perfect | E3 | WER on held-out accents compared with E3 | cut |

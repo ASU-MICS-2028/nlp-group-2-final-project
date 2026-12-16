@@ -26,3 +26,11 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-16 · Opei (Evaluation) · A wider English test set (E1)
+I helped Perfect with E1 so the zero-shot run can start. Our sandbox cannot download the AfriSpeech parquet files,
+so we read the text columns through Hugging Face's dataset viewer API instead, 100 rows at a time; the train split
+took three tries and one row never came back. The surprise: the train split already has almost a thousand Twi
+clinical clips, so after fine-tuning, our Ghana row is a seen accent. The real held-out test is 36 other accents.
+We also saw how few speakers some accents have, which means our confidence intervals must resample speakers.
+
