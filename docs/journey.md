@@ -44,3 +44,10 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Opei (Evaluation) · Invented sentences now sit where they belong
+Nana's review of the planted notes noticed that every invented sentence was added at the end of the plan, even ones
+like "No known drug allergies." that belong in the history. A checker could learn "an extra plan sentence is
+suspicious" instead of checking what the sentence says. Each one now goes into its own SOAP section. Only the
+position and section of 8 of the 47 planted notes changed; every other sentence is the same. This makes the
+grounding check's hard "stress" test harder: a fake citation now points at the history turns, which are often Twi.

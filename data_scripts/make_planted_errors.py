@@ -17,6 +17,12 @@ DRUG_SWAP = {"artemether-lumefantrine": "artesunate-amodiaquine", "paracetamol":
              "ferrous sulphate": "magnesium sulphate", "folic acid": "vitamin c", "sp": "quinine", "ciprofloxacin": "metronidazole",
              "nitrofurantoin": "ciprofloxacin", "omeprazole": "ranitidine", "salbutamol": "ipratropium", "prednisolone": "dexamethasone"}
 C01_UNSUPPORTED = "No diarrhoea."  # c01 trap: asked in turn 3, never answered
+# SOAP section each invented sentence belongs in, by its content (history -> subjective, test result -> objective,
+# treatment -> plan). The first version put all 10 in "plan" (review on PR #6, Nana 2026-12-16), so a checker could
+# have learned "an extra plan sentence is suspicious" instead of checking the content.
+UNSUPPORTED_SECTION = {"c01": "subjective", "c02": "subjective", "c03": "plan", "c04": "plan", "c05": "subjective",
+                       "c06": "objective", "c07": "objective", "c08": "objective", "c09": "objective",
+                       "c10": "objective"}
 
 
 def bump(match: re.Match) -> str:
@@ -42,8 +48,11 @@ def variants(script: dict) -> list[dict]:
         for s in sents:
             s["expected_flag"] = False
         if insert:
-            sents.append({"id": "s_planted", "section": "plan" if kind == "unsupported" else "subjective",
-                          "text": new_text, "supported_by": [], "expected_flag": True})
+            section = UNSUPPORTED_SECTION.get(script["consultation_id"], "plan")
+            planted = {"id": "s_planted", "section": section, "text": new_text, "supported_by": [], "expected_flag": True}
+            # put it after the last sentence of its section, so the note keeps its S-O-A-P order
+            last = max((i for i, s in enumerate(sents) if s["section"] == section), default=len(sents) - 1)
+            sents.insert(last + 1, planted)
             original = None
         else:
             target = next(s for s in sents if s["id"] == sid)
