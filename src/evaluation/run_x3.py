@@ -10,7 +10,8 @@ errors (b above a) or adds damage of its own (b below a).
 (a) Fact survival, per WER level:
   For every gold fact, look at the turn it comes from (`turn_id`). A fact is READABLE in a turn if the V1 evaluator's
   rule (note_metrics.match_fact: anchors, 60% coverage, polarity) finds it there. Facts and turns are first
-  normalised the same way as WER (ADR-6), because the injected transcripts look like ASR output.
+  normalised the same way as WER (ADR-6) on both sides, so case and punctuation never decide a match
+  (the injected transcripts keep them, like real ASR output; "38.9" becomes "38 9" on both sides).
   Only facts readable in the GOLD turn count (a fact said in Twi, e.g. "atiridii" for fever, is not readable
   in English words even at 0% WER; that is the bilingual problem, reported separately as "not checkable").
   survival = facts still readable in the damaged turn / facts readable in the gold turn
