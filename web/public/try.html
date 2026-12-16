@@ -31,56 +31,40 @@
 
 <main id="content">
 <section class="wrap page-head">
-  <h1>Try it live</h1>
-  <p class="lede">Record a short consultation, or pick one of our fictional ones, and watch the system write
-    the doctor's note and check every sentence against what was said. Then change a sentence yourself and check it
-    again.</p>
+  <h1>Record a consultation, get a checked note</h1>
+  <p class="lede">Speak a short consultation in English, Twi or both. The system writes out what was said, writes the
+    doctor's note, and checks every sentence of the note against the transcript, marking the ones nobody said.</p>
   <p id="backend" class="status-line" role="status">Checking the live backend…</p>
 </section>
 
 <section class="wrap explore">
   <ol class="try-steps">
-    <li>
-      <h2 class="h3">Step 1. Record a consultation, or pick one of ours</h2>
-      <div class="picker">
-        <label>Consultation <select id="pick-script"></select></label>
-        <label>Speech recognition errors (word error rate)
-          <select id="pick-wer">
-            <option value="0">0% (perfect transcript)</option>
-            <option value="0.05">5%</option>
-            <option value="0.1">10%</option>
-            <option value="0.2">20%</option>
-            <option value="0.3">30%</option>
-          </select>
-        </label>
-      </div>
-      <div class="record" id="record-box">
-        <p class="actions"><button class="button ghost" id="record" type="button" aria-pressed="false">Record your own consultation</button>
-          <span id="record-status" class="small" role="status"></span></p>
-        <p class="small">Up to 2 minutes, in English, Twi or both; play doctor and patient with a friend. Your recording
-          is sent once to Google's Gemini to be written out, then thrown away; we store nothing. This speech-to-text is
-          Gemini, not our own fine-tuned Whisper, which is too big for this free website. Please do not record real
-          patients.</p>
-      </div>
-      <p class="small">The errors are simulated by our error injector (wrong words, dropped words, extra words, drug
-        names and numbers hit more often), not made by a real recogniser. Same choice, same errors every time.</p>
+    <li id="record-box">
+      <h2 class="h3">Step 1. Record the consultation</h2>
+      <p class="actions">
+        <button class="button" id="record" type="button" aria-pressed="false">Start recording</button>
+        <button class="button ghost" id="upload-btn" type="button">Upload an audio file</button>
+        <input id="upload" type="file" accept="audio/*" hidden>
+        <span id="record-status" class="small" role="status"></span>
+      </p>
+      <p class="small">Up to 2 minutes; play doctor and patient with a friend. Do not record real patients. The audio is
+        sent once to Google's Gemini to be written out and is not stored by us. This speech-to-text is Gemini, not our
+        own fine-tuned Whisper, which is too big for this free website.</p>
     </li>
     <li>
-      <h2 class="h3">Step 2. Write the note</h2>
-      <p class="actions"><button class="button" id="write-note" type="button">Write the note</button>
-        <button class="button ghost" id="saved-note" type="button">Use our hand-written note</button></p>
-      <p class="small">"Write the note" asks a language model (Gemini) to write it from the transcript on the left. The
-        hand-written note is the correct note we wrote for this consultation; it needs no model.</p>
+      <h2 class="h3">Step 2. Read the checked note</h2>
+      <p class="small">The note is written and checked as soon as the transcript is ready. Each sentence is marked
+        supported, flagged (a wavy red line, with the reason), or "needs a Twi reader" when it rests on Twi that the
+        checker cannot read.</p>
+      <p class="actions"><button class="button ghost" id="write-note" type="button" disabled>Write the note again</button></p>
     </li>
     <li>
-      <h2 class="h3">Step 3. Change a sentence and check again</h2>
-      <p class="small">Click into any sentence of the note and change it: alter a dose, swap a drug, remove a "no". Sentences that
-        cite an English turn are the ones the checker can read fully; one that cites a Twi turn stays "needs a Twi
-        reader".
-        Then press <b>Check again</b>.</p>
-      <p class="actions"><button class="button" id="recheck" type="button" disabled>Check again</button>
+      <h2 class="h3">Step 3. Correct the note</h2>
+      <p class="small">Click into any sentence and change it, then press <b>Check again</b>. Try changing a dose or
+        removing a "no" to see the checker react.</p>
+      <p class="actions"><button class="button ghost" id="recheck" type="button" disabled>Check again</button>
         <label class="toggle"><input type="checkbox" id="gloss-toggle"> Let the checker read the English meaning of
-          Twi turns (a perfect translator, which we do not have)</label></p>
+          Twi turns (only our sample consultations have one)</label></p>
     </li>
   </ol>
   <p id="summary" class="summary" role="status"></p>
@@ -90,11 +74,11 @@
         <h2 class="h3">Transcript <span id="wer-note" class="small"></span></h2>
         <label class="toggle"><input type="checkbox" id="show-gloss"> Show English meaning of Twi turns</label>
       </div>
-      <ol id="turns" class="turns"></ol>
+      <ol id="turns" class="turns"><li class="small">Nothing yet: record a consultation, or load a sample below.</li></ol>
     </div>
     <div class="panel">
       <div class="panel-head"><h2 class="h3">Note, as checked</h2></div>
-      <ol id="note" class="note-list"><li class="empty">No note yet: use step 2.</li></ol>
+      <ol id="note" class="note-list"><li class="empty">No note yet.</li></ol>
       <p class="legend-row">
         <span class="badge supported">✓ supported</span>
         <span class="badge flagged">⚠ flagged</span>
@@ -102,9 +86,31 @@
       </p>
     </div>
   </div>
-  <p class="small">Our consultations are fictional. Nothing you type or record is stored by us. The checker is the same code as in
-    our evaluation (<code>src/notes/grounding.py</code>); a sentence it marks supported can still be wrong, and a
-    flag is a reason to look, not proof of a mistake.</p>
+  <p class="small">Nothing you record or type is stored by us. The checker is the same code as in our evaluation
+    (<code>src/notes/grounding.py</code>); a sentence it marks supported can still be wrong, and a flag is a reason to
+    look, not proof of a mistake.</p>
+</section>
+
+<section class="wrap" id="samples" aria-labelledby="samples-h">
+  <h2 id="samples-h">No microphone? Use one of our sample consultations</h2>
+  <p>Our 10 fictional consultations, with the speech recognition errors simulated by our error injector (wrong,
+    dropped and extra words; drug names and numbers hit more often). Same choice, same errors every time.</p>
+  <div class="picker">
+    <label>Consultation <select id="pick-script"></select></label>
+    <label>Speech recognition errors (word error rate)
+      <select id="pick-wer">
+        <option value="0">0% (perfect transcript)</option>
+        <option value="0.05">5%</option>
+        <option value="0.1">10%</option>
+        <option value="0.2">20%</option>
+        <option value="0.3">30%</option>
+      </select>
+    </label>
+  </div>
+  <p class="actions"><button class="button ghost" id="load-sample" type="button">Load and write the note</button>
+    <button class="button ghost" id="saved-note" type="button">Load with our hand-written note</button></p>
+  <p class="small">"Load with our hand-written note" uses the correct note we wrote for that consultation and needs no
+    language model, so it works even when note writing is switched off.</p>
 </section>
 </main>
 

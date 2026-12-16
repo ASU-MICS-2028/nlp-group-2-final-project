@@ -42,6 +42,11 @@ turns (speaker, language, text; Twi kept as Twi), then the note and the check ru
 Whisper, because a speech model does not fit the free host; the page and the About page say so, and warn not to
 record real patients. Tested with a faked Gemini answer and Chromium's fake microphone only; a real recording
 needs the key. `src/demo/transcribe.py`, 5 tests in tests/test_transcribe.py and 3 in tests/test_web_app.py.
+Then Kobina said the main purpose must come first and everything else is an add-on, so the Try it page now leads
+with it: record (or upload an audio file), and the transcript, the note and the check follow on their own; the
+visitor corrects sentences and checks again. The 10 samples with simulated errors moved to a section below
+("No microphone?"). Without a Gemini key the page says recording is off and points to the samples with our
+hand-written notes. Browser-tested with a fake microphone and a fake model (record, upload, sample, no-key).
 
 ## How to check it
 ```

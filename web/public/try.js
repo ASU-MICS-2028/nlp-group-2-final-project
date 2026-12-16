@@ -1,20 +1,20 @@
-// Try it page: the live part of the web app. Talks to the backend (web/app.py):
-//   /api/inject  damage the transcript to the chosen word error rate (X3 error injector)
-//   /api/note    write the note with Gemini (N1) and check it (N2)
-//   /api/check   check a note, e.g. after the visitor edited a sentence (N2; needs no model)
-// The consultations and our hand-written notes come from data/examples.json, so the page still shows something
-// useful when the model is switched off or the backend cannot be reached.
+// Try it page: the system end to end. Main flow: record (or upload) a consultation -> /api/transcribe (Gemini
+// speech-to-text) -> /api/note (N1 note) -> grounding check (N2) -> the visitor corrects sentences -> /api/check.
+// Add-on: our 10 sample consultations from data/examples.json, damaged by /api/inject (X3) to a chosen error rate,
+// with our hand-written notes as a fallback that needs no model.
 "use strict";
 
-const state = { data: null, script: null, turns: [], note: [], wer: 0, recorded: false };
+const state = { data: null, turns: [], note: [], source: null, generator: false };
 const MAX_SECONDS = 120;
 const $ = (id) => document.getElementById(id);
 
 function say(text, kind = "") { const s = $("summary"); s.textContent = text; s.className = `summary ${kind}`; }
+function setRecordStatus(text) { $("record-status").textContent = text; }
 
 function renderTurns() {
   const list = $("turns"), showGloss = $("show-gloss").checked;
   list.replaceChildren();
+  if (!state.turns.length) { list.append(el("li", { class: "small" }, "Nothing yet: record a consultation, or load a sample below.")); return; }
   for (const t of state.turns) {
     const li = el("li", { "data-turn": t.turn_id });
     li.append(el("span", { class: "who" }, `Turn ${t.turn_id}, ${t.speaker}, ${LANG[t.language] || t.language}`), el("br"));
@@ -31,7 +31,8 @@ function highlight(cited) {
 function renderNote() {
   const list = $("note");
   list.replaceChildren();
-  if (!state.note.length) { list.append(el("li", { class: "empty" }, "No note yet: use step 2.")); return; }
+  $("recheck").disabled = !state.note.length;
+  if (!state.note.length) { list.append(el("li", { class: "empty" }, "No note yet.")); return; }
   let section = "";
   state.note.forEach((s, i) => {
     if (s.section !== section) { section = s.section; list.append(el("li", { class: "section" }, section)); }
@@ -47,36 +48,18 @@ function renderNote() {
     li.addEventListener("mouseenter", () => highlight(s.supported_by));
     list.append(li);
   });
-  $("recheck").disabled = false;
 }
 
 function summarise(summary, how) {
-  const n = state.note.length;
-  say(`${how}: ${n} sentences, ${summary.supported} supported, ${summary.flagged} flagged, ` +
+  say(`${how}: ${state.note.length} sentences, ${summary.supported} supported, ${summary.flagged} flagged, ` +
       `${summary.unverifiable} need a Twi reader.`, summary.flagged ? "warn" : "");
 }
 
-async function loadTranscript() {
-  if ($("pick-script").value === "recording") { renderTurns(); return; }
-  state.recorded = false; $("saved-note").disabled = false; $("pick-wer").disabled = false;
-  state.script = state.data.scripts[$("pick-script").value];
-  state.wer = Number($("pick-wer").value);
-  state.note = []; renderNote(); $("recheck").disabled = true;
-  state.turns = state.script.turns.map((t) => ({ ...t }));
-  $("wer-note").textContent = "";
-  if (state.wer > 0) {
-    say("Adding speech recognition errors…");
-    const res = await api("/api/inject", { turns: state.turns, wer: state.wer, seed: 0 });
-    if (res.ok) {
-      state.turns = res.data.turns;
-      $("wer-note").textContent = `(${pct(res.data.measured_wer)} of ${res.data.n_words} words changed)`;
-      say("");
-    } else {
-      $("pick-wer").value = "0"; state.wer = 0;
-      say(`${apiError(res)} Showing the perfect transcript instead.`, "warn");
-    }
-  } else { say(""); }
-  renderTurns();
+function setTranscript(turns, label) {
+  state.turns = turns; state.note = [];
+  $("wer-note").textContent = label ? `(${label})` : "";
+  renderTurns(); renderNote();
+  $("write-note").disabled = !(state.generator && turns.length);
 }
 
 function cleanNote() {
@@ -89,41 +72,38 @@ async function check(how) {
   state.note = res.data.note; renderNote(); summarise(res.data.summary, how);
 }
 
-function useSavedNote(reason) {
-  const saved = state.data.notes.find((n) => n.id === `${$("pick-script").value}-reference`);
-  state.note = saved.note.map((s) => ({ ...s, verdict: undefined, reasons: [] }));
-  renderNote();
-  const how = reason ? `${reason} Our hand-written note instead` : "Our hand-written note";
-  return check(state.wer > 0 ? `${how} (written from the perfect transcript, so flags here come from the recognition errors)` : how);
-}
-
 async function writeNote() {
+  if (!state.turns.length) return;
   const btn = $("write-note");
   btn.disabled = true; say("Writing the note… this can take up to a minute on the free tier.");
   const res = await api("/api/note", { turns: state.turns, use_gloss: $("gloss-toggle").checked });
   btn.disabled = false;
-  if (!res.ok) { await useSavedNote(apiError(res)); return; }
+  if (!res.ok) {
+    if (state.source && state.source !== "recording") { await useSavedNote(apiError(res)); return; }
+    say(`${apiError(res)} Press "Write the note again" to retry.`, "warn"); return;
+  }
   state.note = res.data.note; renderNote();
   summarise(res.data.summary, `Written by ${res.data.model} in ${res.data.seconds} s`);
 }
 
-// ---- recording: browser microphone -> /api/transcribe -> transcript turns ----
+// ---- main flow: recording or audio file -> transcript -> note -> check ----
 const rec = { media: null, chunks: [], timer: null, started: 0 };
 
-function setRecordStatus(text) { $("record-status").textContent = text; }
-
 async function startRecording() {
-  if (!navigator.mediaDevices || !window.MediaRecorder) { setRecordStatus("This browser cannot record audio."); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { setRecordStatus("This browser cannot record audio; upload a file instead."); return; }
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch (err) { setRecordStatus("The microphone was not allowed. Allow it in the address bar and try again."); return; }
   rec.chunks = [];
   rec.media = new MediaRecorder(stream);
   rec.media.addEventListener("dataavailable", (e) => { if (e.data.size) rec.chunks.push(e.data); });
-  rec.media.addEventListener("stop", () => { stream.getTracks().forEach((t) => t.stop()); sendRecording(); });
+  rec.media.addEventListener("stop", () => {
+    stream.getTracks().forEach((t) => t.stop());
+    transcribe(new Blob(rec.chunks, { type: rec.media.mimeType || "audio/webm" }), "your recording");
+  });
   rec.media.start();
   rec.started = Date.now();
-  $("record").textContent = "Stop and write it out"; $("record").setAttribute("aria-pressed", "true");
+  $("record").textContent = "Stop and make the note"; $("record").setAttribute("aria-pressed", "true");
   rec.timer = setInterval(() => {
     const s = Math.round((Date.now() - rec.started) / 1000);
     setRecordStatus(`Recording… ${s} s of ${MAX_SECONDS}`);
@@ -134,65 +114,86 @@ async function startRecording() {
 function stopRecording() {
   clearInterval(rec.timer);
   if (rec.media && rec.media.state !== "inactive") rec.media.stop();
-  $("record").textContent = "Record your own consultation"; $("record").setAttribute("aria-pressed", "false");
+  $("record").textContent = "Start recording"; $("record").setAttribute("aria-pressed", "false");
 }
 
-async function sendRecording() {
-  const blob = new Blob(rec.chunks, { type: rec.media.mimeType || "audio/webm" });
+async function transcribe(blob, what) {
+  if (blob.size > 2_200_000) { setRecordStatus("That file is too big: keep it under about 2 minutes (2 MB)."); return; }
   const b64 = await new Promise((resolve) => {
     const r = new FileReader(); r.onload = () => resolve(String(r.result).split(",")[1] || ""); r.readAsDataURL(blob);
   });
-  $("record").disabled = true; setRecordStatus("Writing out what was said…");
-  const res = await api("/api/transcribe", { audio_b64: b64, mime: blob.type });
-  $("record").disabled = false;
+  $("record").disabled = true; $("upload-btn").disabled = true; setRecordStatus(`Writing out ${what}…`); say("");
+  const res = await api("/api/transcribe", { audio_b64: b64, mime: blob.type || "audio/webm" });
+  $("record").disabled = false; $("upload-btn").disabled = false;
   if (!res.ok) { setRecordStatus(apiError(res)); return; }
-  state.recorded = true;
-  state.turns = res.data.turns; state.note = []; renderNote(); $("recheck").disabled = true;
-  const pick = $("pick-script");
-  if (!pick.querySelector('option[value="recording"]')) pick.prepend(el("option", { value: "recording" }, "Your recording"));
-  pick.value = "recording";
-  $("pick-wer").value = "0"; $("pick-wer").disabled = true;   // real speech-to-text made its own errors
-  $("saved-note").disabled = true;                            // there is no hand-written note for a recording
-  $("wer-note").textContent = `(written out by ${res.data.model})`;
-  setRecordStatus(`Done: ${state.turns.length} turns. Now write the note.`);
-  say("");
-  renderTurns();
+  state.source = "recording";
+  setTranscript(res.data.turns, `written out by ${res.data.model}`);
+  setRecordStatus(`Done: ${res.data.turns.length} turns.`);
+  await writeNote();
+}
+
+// ---- add-on: sample consultations ----
+async function loadSample() {
+  const id = $("pick-script").value, wer = Number($("pick-wer").value);
+  state.source = id;
+  let turns = state.data.scripts[id].turns.map((t) => ({ ...t })), label = `sample ${id}, perfect transcript`;
+  if (wer > 0) {
+    say("Adding speech recognition errors…");
+    const res = await api("/api/inject", { turns, wer, seed: 0 });
+    if (res.ok) { turns = res.data.turns; label = `sample ${id}, ${pct(res.data.measured_wer)} of ${res.data.n_words} words changed`; say(""); }
+    else { $("pick-wer").value = "0"; say(`${apiError(res)} Showing the perfect transcript instead.`, "warn"); }
+  } else say("");
+  setTranscript(turns, label);
+  document.getElementById("content").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+async function useSavedNote(reason) {
+  const saved = state.data.notes.find((n) => n.id === `${state.source}-reference`);
+  if (!saved) return;
+  state.note = saved.note.map((s) => ({ ...s, verdict: undefined, reasons: [] }));
+  renderNote();
+  const how = reason ? `${reason} Our hand-written note instead` : "Our hand-written note";
+  const damaged = Number($("pick-wer").value) > 0;
+  return check(damaged ? `${how} (written from the perfect transcript, so flags here come from the recognition errors)` : how);
 }
 
 async function backendStatus() {
   const res = await api("/api/health");
   const line = $("backend");
   if (!res.ok) {
-    line.textContent = "The live backend is not reachable from this copy of the site, so only our saved notes can be shown. ";
-    line.append(el("a", { href: "explore.html" }, "Explore the saved notes"), ".");
+    line.textContent = "The live system cannot be reached from this copy of the site, so recording and checking are off. ";
+    line.append(el("a", { href: "explore.html" }, "Read the 57 checked notes"), " instead.");
     line.classList.add("warn");
-    ["write-note", "saved-note", "recheck"].forEach((id) => { $(id).disabled = true; });
-    $("record-box").hidden = true;
-    $("pick-wer").disabled = true;
+    ["record", "write-note", "recheck", "load-sample", "saved-note", "pick-wer", "pick-script"].forEach((id) => { $(id).disabled = true; });
+    $("upload-btn").disabled = true;
     return;
   }
-  line.textContent = res.data.note_generator
-    ? `Live: the note generator (${res.data.model}) and the grounding check are running.`
-    : "Live: the grounding check is running. The note generator is switched off here, so notes come from our hand-written set.";
-  if (!res.data.note_generator) { $("write-note").disabled = true; $("record-box").hidden = true; }
+  state.generator = res.data.note_generator;
+  if (state.generator) {
+    line.textContent = `Live: speech-to-text and note writing (${res.data.model}) and the grounding check are running.`;
+  } else {
+    line.textContent = "The grounding check is live, but recording and note writing are switched off on this copy " +
+      "(no Gemini key yet). Load a sample below with our hand-written note to see the check work.";
+    line.classList.add("warn");
+    $("record").disabled = true; $("upload-btn").disabled = true; $("load-sample").disabled = true;
+  }
 }
 
 async function main() {
   state.data = await loadJSON("data/examples.json");
   const pick = $("pick-script");
   for (const [id, s] of Object.entries(state.data.scripts)) pick.append(el("option", { value: id }, `${id}: ${s.title}`));
-  const start = location.hash.slice(1);
-  if (state.data.scripts[start]) pick.value = start;
-  pick.addEventListener("change", () => { history.replaceState(null, "", `#${pick.value}`); loadTranscript(); });
-  $("pick-wer").addEventListener("change", loadTranscript);
+  if (state.data.scripts[location.hash.slice(1)]) pick.value = location.hash.slice(1);
+  $("record").addEventListener("click", () => (rec.media && rec.media.state === "recording" ? stopRecording() : startRecording()));
+  $("upload-btn").addEventListener("click", () => $("upload").click());
+  $("upload").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) transcribe(f, f.name); e.target.value = ""; });
   $("write-note").addEventListener("click", writeNote);
-  $("saved-note").addEventListener("click", () => useSavedNote(""));
   $("recheck").addEventListener("click", () => check("Checked again"));
   $("gloss-toggle").addEventListener("change", () => { if (state.note.length) check("Checked again"); });
   $("show-gloss").addEventListener("change", renderTurns);
-  $("record").addEventListener("click", () => (rec.media && rec.media.state === "recording" ? stopRecording() : startRecording()));
+  $("load-sample").addEventListener("click", async () => { await loadSample(); await writeNote(); });
+  $("saved-note").addEventListener("click", async () => { await loadSample(); await useSavedNote(""); });
   await backendStatus();
-  await loadTranscript();
 }
 
-main().catch((err) => say(`Could not load the consultations: ${err.message}`, "warn"));
+main().catch((err) => say(`Could not load the page data: ${err.message}`, "warn"));
