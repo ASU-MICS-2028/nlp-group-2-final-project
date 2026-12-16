@@ -80,7 +80,10 @@
   <article class="result">
     <h3>Does the grounding check catch planted mistakes?</h3>
     <p>47 notes, each with one planted mistake (wrong dose, wrong drug, wrong finding, flipped "no", or an added
-      sentence), and 84 correct sentences. Transcripts are perfect here; recognition errors come later.</p>
+      sentence), and 84 correct sentences. Transcripts are perfect here; recognition errors come later.
+      The stress test is the realistic one: a note-writing model cites a turn even when it invents, so "citations
+      only" looks good here just because our planted sentences had no citation. The check is weakest where the
+      patient spoke Twi: those sentences can only be marked "needs a Twi reader".</p>
     <div id="chart-grounding" class="chart" role="img" aria-label="Recall and precision of the grounding check per setting"></div>
     <details><summary>Table view</summary><div id="table-grounding"></div></details>
     <p class="source" id="source-grounding"></p>

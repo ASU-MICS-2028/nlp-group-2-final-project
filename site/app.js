@@ -2,10 +2,10 @@
 "use strict";
 
 const LABELS = {
-  "a": "Citations only",
+  "a": "Citations only (finds uncited ones only)",
   "a+b": "Citations + content check",
   "a+b gloss": "…with a perfect Twi translation",
-  "stress a+b": "Stress test: invented sentences cite a turn",
+  "stress a+b": "Stress test (headline): fakes cite a turn",
   "stress gloss": "Stress test + perfect translation",
 };
 const VERDICT = { supported: "✓ supported", flagged: "⚠ flagged", unverifiable: "? needs a Twi reader" };
