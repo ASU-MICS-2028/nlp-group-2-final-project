@@ -36,3 +36,10 @@ audio timestamps, and the test data ADR still used volunteer recordings, both of
 small ADRs instead of quietly working around them. The biggest open question is where audio for the
 "perfect vs ASR transcript" comparison comes from now that we record nobody. c01's Twi was drafted with AI help, so a
 teammate still has to read it before we trust it.
+
+### 2026-12-16 · Opei (Evaluation) · A website that cannot go stale
+The team agreed to build a website. We chose a plain static site that GitHub hosts for free, so it stays up while
+we are being marked, and we will link a live demo once the pipeline runs end to end. The rule we set: the site never
+holds a typed number. A small script reads our evidence files and writes the data the pages show, so when a result
+changes, the site changes with it. Results we do not have yet say "not measured yet" instead of a placeholder number.
+

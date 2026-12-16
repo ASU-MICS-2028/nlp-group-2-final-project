@@ -109,6 +109,18 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 - Gave up: volunteer recordings (T4) for the sprint.
 
 
+
+### ADR-10: project website (supersedes the hosting part of ADR-7)
+- Status: proposed (the team agreed on 2026-12-16 to build a website; Opei chose option A below on the team's behalf)
+- Date: 2026-12-16
+- Chose (proposal): (A) an always-on static results site in `site/`, published by GitHub Pages from `main`, whose numbers
+  are generated from evidence/ by `src/demo/site_data.py`; plus a small live demo on a Hugging Face ZeroGPU Space,
+  linked from the site only once it works.
+- Why: the static site cannot go down before marking and costs nothing; the live demo shows the pipeline running.
+  Since July 2026, free Hugging Face CPU Spaces for Gradio/Docker need PRO, so the live part uses ZeroGPU (free, a
+  small daily GPU quota, account older than 30 days) (checked 2026-12-15 on huggingface.co docs).
+- Gave up: (B) static only (no way to try it); (C) live app only (can be down or out of quota when the marker visits).
+
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)
 - Date: 2026-12-15

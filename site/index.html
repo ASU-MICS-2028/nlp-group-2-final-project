@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayamra Bilingual Notes</title>
+<meta name="description" content="Clinical notes from English and Twi consultations, with every sentence checked against what was said.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">ICS4554 Natural Language Processing · Group 2 · Ashesi University</p>
+    <h1>Ayamra Bilingual Notes</h1>
+    <p class="lede">A doctor speaks English. The patient answers in Twi, English, or both. We turn the conversation into an
+      English clinical note, and then check every sentence of that note against what was actually said.</p>
+    <p class="actions">
+      <a class="button" href="#example">See a worked example</a>
+      <a class="button ghost" id="demo-link" href="#" hidden>Try the live demo</a>
+      <a class="button ghost" href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">Code on GitHub</a>
+    </p>
+    <p class="note">All consultations on this site are fictional. No patient data is used.</p>
+  </div>
+</header>
+
+<main>
+<section id="problem" class="wrap">
+  <h2>The problem</h2>
+  <div class="cols">
+    <p>Doctors in Ghanaian clinics spend a large part of each visit writing notes. Speech recognition and language
+      models could write a first draft, but two things stand in the way. Most speech systems are trained on accents
+      from elsewhere, and many patients answer in Twi. And a language model can write a fluent sentence that nobody
+      said, such as a drug or a dose that never came up.</p>
+    <p>So we ask three questions. How much does speech recognition lose on Ghanaian and other African accents, and
+      does fine-tuning help? How do recognition errors turn into missing or wrong facts in the note? And can a simple,
+      transparent check catch the sentences that the transcript does not support?</p>
+  </div>
+</section>
+
+<section id="pipeline" class="wrap">
+  <h2>How it works</h2>
+  <ol class="pipeline">
+    <li><span class="step">1</span><strong>Speech</strong><span>Each turn of the consultation, labelled with who spoke and in which language.</span></li>
+    <li><span class="step">2</span><strong>Speech recognition</strong><span>Whisper for English, fine-tuned on African-accented clinical speech; a separate route for Twi.</span></li>
+    <li><span class="step">3</span><strong>Note</strong><span>A language model writes a SOAP note. Every sentence must name the turns it came from.</span></li>
+    <li><span class="step">4</span><strong>Grounding check</strong><span>Our own code reads the cited turns and flags sentences whose numbers, drugs or "no"s do not match.</span></li>
+  </ol>
+</section>
+
+<section id="example" class="wrap">
+  <h2>Worked example</h2>
+  <p class="intro" id="example-intro"></p>
+  <div class="example">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Transcript</h3>
+        <label class="toggle"><input type="checkbox" id="gloss-toggle"> Show English meaning of Twi turns</label>
+      </div>
+      <ol id="turns" class="turns"></ol>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Note, as checked</h3></div>
+      <ol id="note" class="note-list"></ol>
+      <p class="legend-row">
+        <span class="badge supported">✓ supported</span>
+        <span class="badge flagged">⚠ flagged</span>
+        <span class="badge unverifiable">? needs a Twi reader</span>
+      </p>
+    </div>
+  </div>
+  <p class="small">Select a sentence to highlight the turns it cites. This note is one of our 47 test notes with one
+    planted mistake; the planted sentence is marked "planted".</p>
+</section>
+
+<section id="results" class="wrap">
+  <h2>Results so far</h2>
+  <p class="intro">Every number below is read from an evidence file in the repository by
+    <code>src/demo/site_data.py</code>. Results that do not exist yet say so.</p>
+
+  <article class="result">
+    <h3>Does the grounding check catch planted mistakes?</h3>
+    <p>47 notes, each with one planted mistake (wrong dose, wrong drug, wrong finding, flipped "no", or an added
+      sentence), and 84 correct sentences. Transcripts are perfect here; recognition errors come later.</p>
+    <div id="chart-grounding" class="chart" role="img" aria-label="Recall and precision of the grounding check per setting"></div>
+    <details><summary>Table view</summary><div id="table-grounding"></div></details>
+    <p class="source" id="source-grounding"></p>
+  </article>
+
+  <article class="result">
+    <h3>How fast do facts disappear as recognition gets worse?</h3>
+    <p>We damaged the perfect transcripts on purpose, at a chosen word error rate, and counted how many of the facts
+      a note needs are still readable. This is a ceiling: a note cannot report a fact that is no longer there.</p>
+    <div id="chart-survival" class="chart" role="img" aria-label="Share of facts still readable at each word error rate"></div>
+    <details><summary>Table view</summary><div id="table-survival"></div></details>
+    <p class="source" id="source-survival"></p>
+  </article>
+
+  <article class="result">
+    <h3>Test set for speech recognition</h3>
+    <p>Clips from the AfriSpeech-200 test split, chosen with a fixed seed: every Ghanaian (Twi and Akan) clip, six
+      well-represented accents, and 36 accents the model never heard in training.</p>
+    <div id="table-testset"></div>
+    <p class="source" id="source-testset"></p>
+  </article>
+
+  <article class="result pending">
+    <h3>Speech recognition accuracy by accent</h3>
+    <p>Not measured yet. This appears once the zero-shot and fine-tuned runs are in the experiment log.</p>
+  </article>
+</section>
+
+<section id="limits" class="wrap">
+  <h2>What this does not show</h2>
+  <ul>
+    <li>All consultations are written by us. Real clinics are noisier, longer and less tidy.</li>
+    <li>The grounding check reads English. Sentences that come only from Twi turns are marked "needs a Twi reader"
+      instead of being trusted.</li>
+    <li>We changed the check's rules after looking at our own test notes, so its scores here are optimistic. The real
+      test is on notes written by the language model.</li>
+    <li>A flag is a prompt for the doctor to look, not a verdict. The doctor stays responsible for the note.</li>
+  </ul>
+</section>
+
+<section id="team" class="wrap">
+  <h2>Team</h2>
+  <ul class="team">
+    <li><strong>Perfect Elorm Avugla</strong><span>English speech recognition</span></li>
+    <li><strong>Elise Oyilonye Kenndy-Angbo</strong><span>Twi data and speech recognition</span></li>
+    <li><strong>Isaac Ansah Amoah</strong><span>Notes, grounding, integration</span></li>
+    <li><strong>Kobina Adzeyena Opei Junior</strong><span>Evaluation and ethics</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0). Built <span id="built"></span>. Source and evidence:
+    <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

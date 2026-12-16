@@ -1,0 +1,106 @@
+"""Build the data file for the results website (site/, PLAN I4) from our evidence files.
+
+The website never contains a hand-typed number: every figure on it is read here from an evidence file and written
+to site/data/results.json together with the file it came from. Re-run this after a new evidence file lands.
+
+Run (from src/):
+  python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival.txt \
+      --e1 ../evidence/e1-test-set-counts.md --example ../site/data/example.json --out ../site/data/results.json
+Any input can be left out; its section then shows "not measured yet" on the site.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+
+def md_table(text: str, heading: str) -> list[dict[str, str]]:
+    """Rows of the first markdown table after the line that starts with `heading` (e.g. '## All scripts')."""
+    lines = text.splitlines()
+    try:
+        start = next(i for i, line in enumerate(lines) if line.startswith(heading))
+    except StopIteration:
+        raise ValueError(f"heading {heading!r} not found") from None
+    table = []
+    first = start if lines[start].startswith("|") else start + 1   # the heading may be the table's own header
+    for line in lines[first:]:
+        if line.startswith("|"):
+            table.append([c.strip() for c in line.strip().strip("|").split("|")])
+        elif table:
+            break
+    if len(table) < 3:
+        raise ValueError(f"no table under {heading!r}")
+    header = table[0]
+    return [dict(zip(header, row)) for row in table[2:]]
+
+
+def grounding(text: str) -> list[dict]:
+    """V4: one row per setting, 'unverifiable counts as pass' (the system as it would be used), plus 'flag'."""
+    out = []
+    for row in md_table(text, "## All scripts"):
+        out.append({"setting": row["setting"], "unverifiable_as": row["unverifiable counts as"],
+                    "precision": float(row["precision"]), "recall": float(row["recall"]),
+                    "tp": int(row["TP"]), "fp": int(row["FP"]), "fn": int(row["FN"]), "tn": int(row["TN"]),
+                    "unverifiable": row["unverifiable (true / planted)"]})
+    return out
+
+
+def survival(text: str) -> list[dict]:
+    """X3: fact survival per target WER, with its bootstrap CI ('0.7861 [0.7356, 0.8341]')."""
+    out = []
+    for line in text.splitlines():
+        m = re.match(r"\s*(\d\.\d+)\s*\|\s*\d+\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\[([\d.]+),\s*([\d.]+)\]", line)
+        if m:
+            wer, gold, kept, value, low, high = m.groups()
+            out.append({"wer": float(wer), "facts": int(gold), "still_readable": int(kept),
+                        "survival": float(value), "ci_low": float(low), "ci_high": float(high)})
+    if not out:
+        raise ValueError("no survival rows found")
+    return out
+
+
+def test_set(text: str) -> dict:
+    rows = [r for r in md_table(text, "| group |") if r["group"] != "**total**"]
+    fingerprint = re.search(r"`([0-9a-f]{16})`", text)
+    groups = [{"group": r["group"], "accents": r["accents"], "domain": r["domain"], "clips": r["clips"].strip("*"),
+               "speakers": r["speakers"], "minutes": r["minutes"]} for r in rows]
+    return {"groups": groups, "fingerprint": fingerprint.group(1) if fingerprint else None}
+
+
+def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | None) -> dict:
+    data: dict = {"built": date.today().isoformat(), "sources": {}}
+    if v4:
+        data["grounding"] = grounding(v4.read_text(encoding="utf-8"))
+        data["sources"]["grounding"] = f"evidence/{v4.name}"
+    if x3:
+        data["survival"] = survival(x3.read_text(encoding="utf-8"))
+        data["sources"]["survival"] = f"evidence/{x3.name}"
+    if e1:
+        data["test_set"] = test_set(e1.read_text(encoding="utf-8"))
+        data["sources"]["test_set"] = f"evidence/{e1.name}"
+    if example:
+        ex = json.loads(example.read_text(encoding="utf-8"))
+        if not ex.get("note") or not ex.get("turns"):
+            raise ValueError("example needs 'turns' and 'note'")
+        data["sources"]["example"] = f"site/data/{example.name}"
+    return data
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    for name in ("v4", "x3", "e1", "example"):
+        ap.add_argument(f"--{name}", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args(argv)
+    data = build(args.v4, args.x3, args.e1, args.example)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {args.out}: {', '.join(k for k in data if k not in ('built', 'sources'))}")
+
+
+if __name__ == "__main__":
+    main()

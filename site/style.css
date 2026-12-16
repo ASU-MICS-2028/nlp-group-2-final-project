@@ -1,0 +1,109 @@
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-2: #f5f6f7;
+  --border: #dfe1e4;
+  --text: #191919;
+  --text-2: #5c5f66;
+  --accent: #1d6fc7;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --ok: #1f7a34;
+  --ok-bg: #e7f4ea;
+  --warn: #a23b00;
+  --warn-bg: #fdece3;
+  --unk: #5a4fb8;
+  --unk-bg: #eeecfa;
+  --grid: #e6e7e9;
+  --cite: #fff4c2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #191919;
+    --surface-2: #222326;
+    --border: #3a3c40;
+    --text: #efefef;
+    --text-2: #a4a7ad;
+    --accent: #6aa9f0;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --ok: #6fd08a;
+    --ok-bg: #1d3324;
+    --warn: #ff9a66;
+    --warn-bg: #3b2218;
+    --unk: #b3a9f5;
+    --unk-bg: #2a2640;
+    --grid: #2e3034;
+    --cite: #4a4120;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); }
+code { font-size: 0.9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0.2em 0 0.3em; }
+h2 { font-size: 1.6rem; margin: 0 0 0.6em; }
+h3 { font-size: 1.1rem; margin: 0 0 0.4em; }
+section { padding: 48px 0 8px; }
+.hero { background: var(--surface-2); border-bottom: 1px solid var(--border); padding: 56px 0 40px; }
+.kicker { color: var(--text-2); font-size: 0.9rem; margin: 0; }
+.lede { font-size: 1.2rem; max-width: 720px; }
+.note, .small, .source { color: var(--text-2); font-size: 0.9rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 12px; }
+.button { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pipeline { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.pipeline li { border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; background: var(--surface); }
+.pipeline span:last-child { color: var(--text-2); font-size: 0.92rem; }
+.step { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; }
+.example { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.toggle { font-size: 0.85rem; color: var(--text-2); }
+.turns, .note-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.turns li { padding: 6px 8px; border-radius: 6px; margin-bottom: 4px; }
+.turns li.cited { background: var(--cite); }
+.turns .who { font-size: 0.78rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.turns .gloss { display: block; color: var(--text-2); font-style: italic; font-size: 0.92rem; }
+.note-list li { padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; border-left: 4px solid var(--border); cursor: pointer; }
+.note-list li:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.note-list li.supported { border-left-color: var(--ok); }
+.note-list li.flagged { border-left-color: var(--warn); background: var(--warn-bg); }
+.note-list li.unverifiable { border-left-color: var(--unk); background: var(--unk-bg); }
+.note-list li.active { outline: 2px solid var(--accent); }
+.note-list .section { font-size: 0.75rem; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.note-list .why { display: block; font-size: 0.85rem; color: var(--text-2); }
+.badge { display: inline-block; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; margin-right: 6px; font-weight: 600; }
+.badge.supported { color: var(--ok); background: var(--ok-bg); }
+.badge.flagged { color: var(--warn); background: var(--warn-bg); }
+.badge.unverifiable { color: var(--unk); background: var(--unk-bg); }
+.badge.planted { color: var(--text); background: var(--surface-2); border: 1px dashed var(--text-2); }
+.legend-row { margin-top: 10px; }
+.result { border-top: 1px solid var(--border); padding: 24px 0; }
+.result.pending { color: var(--text-2); }
+.chart { width: 100%; margin: 12px 0; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--text-2); font-size: 12px; }
+.chart .label { fill: var(--text); font-size: 12px; }
+.legend { display: flex; gap: 16px; font-size: 0.85rem; color: var(--text-2); margin: 4px 0; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 8px 0; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+details summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+.team { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.team li { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.team span { color: var(--text-2); font-size: 0.92rem; }
+footer { padding: 40px 20px 56px; color: var(--text-2); font-size: 0.88rem; }
+.tooltip { position: fixed; pointer-events: none; background: var(--text); color: var(--surface); padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; max-width: 260px; z-index: 10; }
+@media (max-width: 760px) {
+  .cols, .example, .pipeline, .team { grid-template-columns: 1fr; }
+}
+@media (forced-colors: active) {
+  .note-list li { border-left-width: 6px; }
+}
