@@ -12,13 +12,17 @@ Owner: Nana   Backup: Opei
 - Proposed ADR-8 (grounding links to turns, not audio time) and ADR-9 (scripts are text; audio for V3 is an open
   team choice), because the sprint cut timestamps (E5) and recordings (T4).
 
-Not done or not tested yet: no note generator (N1), no grounding code (N2), no validator script with a pytest, and
-only 1 of at least 10 scripts exists.
+- 2026-12-16: script checker `src/notes/scripts.py` with 16 tests (tests/test_scripts.py). It reads each script and
+  returns a list of problems in plain words instead of crashing, so a teammate can fix their own file. Opei later
+  checked c01's Twi and key facts by hand (review of PR #4, 2026-12-16). Opei's PR #6 has an overlapping test file
+  (tests/test_consultations.py); the team still has to choose which one to keep.
+
+Not done or not tested yet: no note generator (N1), no grounding code (N2).
 
 ## How to check it
 - Open `data_scripts/consultations/c01.json` and read the turns, reference note and key facts side by side.
-- Run the check command in data_scripts/README.md on it: it prints `ok` when every `supported_by` and `turn_id`
-  points to a real turn (ran 2026-12-15: `ok`).
+- Run the checker (command in data_scripts/README.md): it prints `ok` per file, or each problem in plain words.
+- `pytest tests/test_scripts.py`; output saved in evidence/n3-check-scripts-pytest.txt.
 
 ## Glossary (every technical term in one line)
 - SOAP note: the standard note layout. Subjective (what the patient says), Objective (what the doctor measures),

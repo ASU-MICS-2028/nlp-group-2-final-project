@@ -1,4 +1,4 @@
-# n3-check-scripts: pytest output, 2026-12-15, branch n3-check-scripts
+# n3-check-scripts: test output, 2026-12-16, branch n3-check-scripts (main merged in, so c01 is present)
 # machine: Windows 11, Python 3.15.2, local .venv from requirements.txt
 
 $ python -m pytest -rs tests/test_scripts.py
@@ -6,11 +6,9 @@ $ python -m pytest -rs tests/test_scripts.py
 plugins: platformdirs-4.15.1
 collected 16 items
 
-tests\test_scripts.py ...............s                                   [100%]
+tests\test_scripts.py ................                                   [100%]
 
-=========================== short test summary info ===========================
-SKIPPED [1] tests\test_scripts.py:126: got empty parameter set for (path)
-======================== 15 passed, 1 skipped in 0.08s ========================
+============================= 16 passed in 0.10s ==============================
 
 $ python -m pytest -q -rs   (whole suite)
 =========================== short test summary info ===========================
@@ -19,9 +17,20 @@ SKIPPED [1] tests\test_app.py:46: could not import 'gradio': No module named 'gr
 SKIPPED [5] tests\test_audio_checks.py:141: ffmpeg is not installed
 SKIPPED [1] tests\test_audio_checks.py:163: ffmpeg is not installed
 SKIPPED [1] tests\test_audio_checks.py:173: ffmpeg is not installed
-SKIPPED [1] tests\test_scripts.py:126: got empty parameter set for (path)
-96 passed, 10 skipped in 1.18s
+97 passed, 9 skipped in 1.91s
 
-$ python -m notes.scripts c01.json   (c01 taken from branch n3-scripts)
+$ python -m notes.scripts data_scripts/consultations
 c01.json: ok
 1 script(s) checked, 0 problem(s)
+
+$ python -m notes.scripts <c02-c10 copied from branch n3-scripts-c02-c10, PR #6>
+c02.json: ok
+c03.json: ok
+c04.json: ok
+c05.json: ok
+c06.json: ok
+c07.json: ok
+c08.json: ok
+c09.json: ok
+c10.json: ok
+9 script(s) checked, 0 problem(s)
