@@ -26,3 +26,10 @@ accent-balanced training, volunteer recordings) and added a Twi fallback: if the
 morning of the 16th, we fine-tune English only and report Twi zero-shot. We also copied the Prosit 3 feasibility notes
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
+
+### 2026-12-15 · Opei (Evaluation) · Note generator code, before the model choice
+I helped Nana get N1 ready so that the moment ADR-3 names a model, notes can be written. The generator asks for an
+English SOAP note where every sentence names the transcript turns it came from, which is what the grounding check
+needs. We kept the model behind one small function so changing models changes nothing else. What we have not done:
+call a real model. The tests use a fake one, so we still do not know how well any model follows the format.
+
