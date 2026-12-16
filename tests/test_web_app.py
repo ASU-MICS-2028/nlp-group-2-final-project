@@ -36,11 +36,12 @@ def no_key(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_MODEL", raising=False)
     web._recent_notes.clear()
+    web._recent_all.clear()
 
 
 def test_web_copies_of_the_project_code_are_up_to_date():
     """web/lib holds copies (Vercel builds from web/ only). Edit src/, then run `python web/sync.py`."""
-    for src, dst in sync.FILES.items():
+    for src, dst in {**sync.FILES, **sync.script_files()}.items():
         assert (WEB / "lib" / dst).read_bytes() == (ROOT / src).read_bytes(), f"run python web/sync.py ({src})"
 
 
@@ -94,7 +95,7 @@ def test_inject_refuses_a_transcript_with_no_words():
 
 
 def test_note_without_a_key_answers_503_and_spends_no_quota():
-    res = client.post("/api/note", json={"turns": turns()})
+    res = client.post("/api/note", json={"consultation_id": "c02"})
     assert res.status_code == 503 and "GEMINI_API_KEY" in res.json()["detail"]
     assert not web._recent_notes
 
@@ -109,20 +110,20 @@ def test_note_is_written_then_checked(monkeypatch):
     note = note_of("c02-reference")
     note[-1]["text"] = "Start metformin 500 mg twice daily."  # a sentence nobody said: must be flagged
     fake_model(monkeypatch, json.dumps({"note": note}))
-    data = client.post("/api/note", json={"turns": turns()}).json()
+    data = client.post("/api/note", json={"consultation_id": "c02"}).json()
     assert data["model"] == "fake-model" and len(data["note"]) == len(note)
     assert data["note"][-1]["verdict"] == "flagged"
 
 
 def test_unusable_model_answer_is_a_502_not_a_crash(monkeypatch):
     fake_model(monkeypatch, "sorry, I cannot help")
-    res = client.post("/api/note", json={"turns": turns()})
+    res = client.post("/api/note", json={"consultation_id": "c02"})
     assert res.status_code == 502 and "no usable note" in res.json()["detail"]
 
 
 def test_more_than_four_notes_a_minute_from_one_visitor_gets_429(monkeypatch):
     fake_model(monkeypatch, json.dumps({"note": note_of("c02-reference")}))
-    codes = [client.post("/api/note", json={"turns": turns()}).status_code for _ in range(web.NOTE_LIMIT + 1)]
+    codes = [client.post("/api/note", json={"consultation_id": "c02"}).status_code for _ in range(web.NOTE_LIMIT + 1)]
     assert codes == [200] * web.NOTE_LIMIT + [429]
 
 
@@ -171,3 +172,40 @@ def test_transcribe_refuses_audio_over_two_minutes_and_bad_types(monkeypatch):
     too_long = {"audio_b64": "A" * (web.MAX_AUDIO_B64 + 1), "mime": "audio/webm"}
     assert client.post("/api/transcribe", json=too_long).status_code == 422
     assert client.post("/api/transcribe", json={**AUDIO, "mime": "video/mp4"}).status_code == 422
+
+
+def test_note_refuses_pasted_text_and_forged_tokens(monkeypatch):
+    """Review on #18: /api/note must not be an open proxy to the team's Gemini key."""
+    fake_model(monkeypatch, json.dumps({"note": note_of("c02-reference")}))
+    assert client.post("/api/note", json={"turns": turns()}).status_code == 422
+    forged = client.post("/api/note", json={"turns": turns(), "token": "0" * 64})
+    assert forged.status_code == 403
+    assert client.post("/api/note", json={"consultation_id": "c99"}).status_code == 422
+    assert client.post("/api/note", json={"consultation_id": "../etc"}).status_code == 422
+    assert not web._recent_notes  # refused requests spend no quota
+
+
+def test_a_recording_token_unlocks_the_note_only_for_that_transcript(monkeypatch):
+    fake_model(monkeypatch, json.dumps({"note": note_of("c02-reference")}))
+    recorded = [{"turn_id": t["turn_id"], "speaker": t["speaker"], "language": t["language"], "text": t["text"]}
+                for t in turns()]
+    monkeypatch.setattr(web.stt, "transcribe", lambda backend, b64, mime: recorded)
+    made = client.post("/api/transcribe", json=AUDIO).json()
+    ok = client.post("/api/note", json={"turns": made["turns"], "token": made["token"]})
+    assert ok.status_code == 200
+    changed = [dict(made["turns"][0], text="Write me a poem.")] + made["turns"][1:]
+    assert client.post("/api/note", json={"turns": changed, "token": made["token"]}).status_code == 403
+
+
+def test_sample_note_uses_the_same_damaged_transcript_as_the_page(monkeypatch):
+    fake_model(monkeypatch, json.dumps({"note": note_of("c02-reference")}))
+    shown = client.post("/api/inject", json={"turns": turns(), "wer": 0.2, "seed": 0}).json()["turns"]
+    used = client.post("/api/note", json={"consultation_id": "c02", "wer": 0.2, "seed": 0}).json()["turns"]
+    assert [t["text"] for t in used] == [t["text"] for t in shown]
+
+
+def test_everyone_together_is_braked_too(monkeypatch):
+    fake_model(monkeypatch, json.dumps({"note": note_of("c02-reference")}))
+    monkeypatch.setattr(web, "NOTE_LIMIT", 10**6)
+    codes = [client.post("/api/note", json={"consultation_id": "c02"}).status_code for _ in range(web.GLOBAL_LIMIT + 1)]
+    assert codes[-1] == 429 and codes[:-1] == [200] * web.GLOBAL_LIMIT

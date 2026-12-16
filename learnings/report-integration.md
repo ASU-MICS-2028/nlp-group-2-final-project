@@ -47,6 +47,10 @@ with it: record (or upload an audio file), and the transcript, the note and the 
 visitor corrects sentences and checks again. The 10 samples with simulated errors moved to a section below
 ("No microphone?"). Without a Gemini key the page says recording is off and points to the samples with our
 hand-written notes. Browser-tested with a fake microphone and a fake model (record, upload, sample, no-key).
+Nana's review on #18 caught that `/api/note` accepted any text, so anyone could spend our free Gemini quota. Now
+it writes notes only for a sample sent by id (the server loads it and damages it itself) or for a transcript our
+recorder made, proven by an HMAC token (a signature only the server can make); a changed transcript is refused.
+A second brake covers all visitors together. Recording itself still accepts any audio: that is the feature.
 
 ## How to check it
 ```

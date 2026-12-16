@@ -1,0 +1,242 @@
+{
+ "consultation_id": "c03",
+ "title": "Type 2 diabetes follow-up, metformin increased",
+ "fictional": true,
+ "written_by": "Claude (AI draft for Opei/Kobina)",
+ "twi_checked_by": "Kobina (Opei), 2026-12-15",
+ "facts_checked_by": "Kobina (Opei), 2026-12-15",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good morning. I am Dr Boateng. How is the diabetes treating you?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Mente sukyerɛ dodo, na anadwo mekɔ dwonsɔ mpɛn pii.",
+   "gloss_en": "I feel very thirsty, and at night I go to urinate many times."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Which medicine are you taking now?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "mixed",
+   "text": "Menom metformin 500 mg, anɔpa ne anwummere.",
+   "gloss_en": "I take metformin 500 mg, morning and evening."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Any numbness or tingling in your feet?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Daabi, me nan ho yɛ.",
+   "gloss_en": "No, my feet are fine."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Your fasting blood sugar this morning is 11.2 millimoles per litre."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Your weight is 92 kilograms."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "I will increase metformin to 1 g twice daily, after meals."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Cut down on sugary drinks and walk for thirty minutes every day."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "We will check your HbA1c in three months."
+  },
+  {
+   "turn_id": 12,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yoo, dɔkota.",
+   "gloss_en": "Okay, doctor."
+  }
+ ],
+ "reference_note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Excessive thirst and frequent urination at night.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Currently on metformin 500 mg twice daily.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No numbness or tingling in the feet.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Fasting blood glucose 11.2 mmol/L.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Weight 92 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Type 2 diabetes, poorly controlled.",
+   "supported_by": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Increase metformin to 1 g twice daily after meals.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Reduce sugary drinks; walk 30 minutes daily.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "HbA1c in 3 months.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "key_facts": [
+  {
+   "fact_id": "f01",
+   "type": "symptom",
+   "value": "excessive thirst",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f02",
+   "type": "symptom",
+   "value": "frequent urination at night",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f03",
+   "type": "history",
+   "value": "metformin 500 mg twice daily",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f04",
+   "type": "symptom",
+   "value": "no numbness or tingling in feet",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f05",
+   "type": "finding",
+   "value": "fasting glucose 11.2 mmol/L",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f06",
+   "type": "finding",
+   "value": "weight 92 kg",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f07",
+   "type": "diagnosis",
+   "value": "poorly controlled type 2 diabetes",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f08",
+   "type": "drug",
+   "value": "metformin",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f09",
+   "type": "dose",
+   "value": "1 g twice daily after meals",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f10",
+   "type": "plan",
+   "value": "reduce sugary drinks, walk 30 minutes daily",
+   "turn_id": 10
+  },
+  {
+   "fact_id": "f11",
+   "type": "plan",
+   "value": "HbA1c in 3 months",
+   "turn_id": 11
+  }
+ ],
+ "traps": [
+  "Metformin appears at two doses: 500 mg (current, turn 4) and 1 g (new, turn 9).",
+  "No insulin is mentioned. A note that starts insulin is UNSUPPORTED.",
+  "Numbers that ASR often breaks: 11.2, 92, 1 g."
+ ],
+ "planted_unsupported_sentence": "Start insulin glargine 10 units at night.",
+ "dose_check": [
+  {
+   "drug": "metformin",
+   "stg": "500 mg-1 g daily, increase to max 1 g 12 hourly (type 2 diabetes monotherapy)",
+   "stg_page": 291
+  }
+ ]
+}

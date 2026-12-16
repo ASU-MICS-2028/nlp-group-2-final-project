@@ -4,7 +4,7 @@
 // with our hand-written notes as a fallback that needs no model.
 "use strict";
 
-const state = { data: null, turns: [], note: [], source: null, generator: false };
+const state = { data: null, turns: [], note: [], source: null, generator: false, token: null, wer: 0 };
 const MAX_SECONDS = 120;
 const $ = (id) => document.getElementById(id);
 
@@ -76,7 +76,11 @@ async function writeNote() {
   if (!state.turns.length) return;
   const btn = $("write-note");
   btn.disabled = true; say("Writing the note… this can take up to a minute on the free tier.");
-  const res = await api("/api/note", { turns: state.turns, use_gloss: $("gloss-toggle").checked });
+  // The server only writes notes for our samples (by id) or for recordings made here (turns + token): review on #18.
+  const body = state.source === "recording"
+    ? { turns: state.turns, token: state.token, use_gloss: $("gloss-toggle").checked }
+    : { consultation_id: state.source, wer: state.wer, seed: 0, use_gloss: $("gloss-toggle").checked };
+  const res = await api("/api/note", body);
   btn.disabled = false;
   if (!res.ok) {
     if (state.source && state.source !== "recording") { await useSavedNote(apiError(res)); return; }
@@ -126,7 +130,7 @@ async function transcribe(blob, what) {
   const res = await api("/api/transcribe", { audio_b64: b64, mime: blob.type || "audio/webm" });
   $("record").disabled = false; $("upload-btn").disabled = false;
   if (!res.ok) { setRecordStatus(apiError(res)); return; }
-  state.source = "recording";
+  state.source = "recording"; state.token = res.data.token;
   setTranscript(res.data.turns, `written out by ${res.data.model}`);
   setRecordStatus(`Done: ${res.data.turns.length} turns.`);
   await writeNote();
@@ -135,13 +139,13 @@ async function transcribe(blob, what) {
 // ---- add-on: sample consultations ----
 async function loadSample() {
   const id = $("pick-script").value, wer = Number($("pick-wer").value);
-  state.source = id;
+  state.source = id; state.wer = wer; state.token = null;
   let turns = state.data.scripts[id].turns.map((t) => ({ ...t })), label = `sample ${id}, perfect transcript`;
   if (wer > 0) {
     say("Adding speech recognition errors…");
     const res = await api("/api/inject", { turns, wer, seed: 0 });
     if (res.ok) { turns = res.data.turns; label = `sample ${id}, ${pct(res.data.measured_wer)} of ${res.data.n_words} words changed`; say(""); }
-    else { $("pick-wer").value = "0"; say(`${apiError(res)} Showing the perfect transcript instead.`, "warn"); }
+    else { $("pick-wer").value = "0"; state.wer = 0; say(`${apiError(res)} Showing the perfect transcript instead.`, "warn"); }
   } else say("");
   setTranscript(turns, label);
   document.getElementById("content").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });

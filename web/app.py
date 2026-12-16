@@ -15,7 +15,11 @@ Run locally (from web/):  uvicorn app:app --reload   then open http://127.0.0.1:
 
 from __future__ import annotations
 
+import hashlib
+import hmac
+import json
 import os
+import re
 import sys
 import time
 from collections import defaultdict, deque
@@ -35,6 +39,7 @@ from notes import generate as n1  # noqa: E402
 from notes.grounding import check_note, load_drugs  # noqa: E402
 
 TERMS = HERE / "lib" / "medical_terms.csv"
+SCRIPTS = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "lib" / "consultations").glob("c*.json"))}
 DRUGS = load_drugs(TERMS)
 INJECT_DRUGS = drug_words_from_terms(TERMS)
 
@@ -45,6 +50,9 @@ MAX_WER = 0.5
 # it is per server instance (a serverless host may run several): a brake for one visitor, not a hard global cap.
 NOTE_LIMIT, NOTE_WINDOW_SECONDS = 4, 60
 _recent_notes: dict[str, deque] = defaultdict(deque)
+# A second brake for all visitors together (also per instance): protects the shared free quota before marking.
+GLOBAL_LIMIT, GLOBAL_WINDOW_SECONDS = 30, 600
+_recent_all: deque = deque()
 
 app = FastAPI(title="Ayamra Bilingual Notes", docs_url="/api/docs", openapi_url="/api/openapi.json")
 
@@ -86,7 +94,15 @@ class TranscribeRequest(BaseModel):
     mime: str = Field(max_length=60)
 
 
-class NoteRequest(Transcript):
+class NoteRequest(BaseModel):
+    """Two ways in, so no arbitrary text reaches Gemini (review on #18):
+    - consultation_id (+ wer, seed): one of our fictional scripts; the server loads it and runs the injector itself;
+    - turns + token: a transcript that /api/transcribe made from a recording; the token proves it came from there."""
+    consultation_id: str | None = Field(default=None, pattern=r"^c\d{2}$")
+    wer: float = Field(default=0, ge=0, le=MAX_WER)
+    seed: int = Field(default=0, ge=0, le=10**6)
+    turns: list[Turn] | None = Field(default=None, min_length=1, max_length=MAX_TURNS)
+    token: str | None = Field(default=None, max_length=128)
     use_gloss: bool = False
 
 
@@ -123,14 +139,35 @@ def make_backend() -> n1.Backend:
     return n1.GeminiBackend(model, api_key=key, retries=2, timeout=50)
 
 
+def _signing_key() -> bytes:
+    key, _ = note_settings()
+    return hashlib.sha256(b"ayamra-transcript-token:" + (key or "").encode()).digest()
+
+
+def sign_turns(turns: list[dict]) -> str:
+    """HMAC of the transcript, so /api/note can tell a transcript made by /api/transcribe from pasted text."""
+    body = json.dumps(turns, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    return hmac.new(_signing_key(), body, hashlib.sha256).hexdigest()
+
+
 def _rate_limit(request: Request) -> None:
-    who = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0]
-    now, recent = time.monotonic(), _recent_notes[who.strip()]
+    # On Vercel, x-forwarded-for / x-vercel-forwarded-for are set by Vercel and a client's own value is overwritten
+    # (vercel.com/docs/headers/request-headers, checked 2026-12-16); locally we fall back to the socket address.
+    who = (request.headers.get("x-vercel-forwarded-for") or request.headers.get("x-forwarded-for")
+           or (request.client.host if request.client else "?")).split(",")[0]
+    now = time.monotonic()
+    while _recent_all and now - _recent_all[0] > GLOBAL_WINDOW_SECONDS:
+        _recent_all.popleft()
+    if len(_recent_all) >= GLOBAL_LIMIT:
+        raise HTTPException(429, "The live demo is busy (shared free quota). Please try again in a few minutes, or "
+                                 "load a sample with our hand-written note.")
+    recent = _recent_notes[who.strip()]
     while recent and now - recent[0] > NOTE_WINDOW_SECONDS:
         recent.popleft()
     if len(recent) >= NOTE_LIMIT:
         raise HTTPException(429, f"At most {NOTE_LIMIT} notes a minute per visitor; please wait a moment.")
     recent.append(now)
+    _recent_all.append(now)
 
 
 @app.get("/api/health")
@@ -173,12 +210,26 @@ def api_transcribe(req: TranscribeRequest, request: Request) -> dict:
     except Exception as exc:  # HTTP or network failure: say so plainly
         code = getattr(exc, "code", None)
         raise HTTPException(502, f"Speech-to-text failed ({'HTTP ' + str(code) if code else type(exc).__name__}).") from None
-    return {"turns": turns, "model": backend.model}
+    return {"turns": turns, "model": backend.model, "token": sign_turns(turns)}
 
 
 @app.post("/api/note")
 def api_note(req: NoteRequest, request: Request) -> dict:
-    turns = _turns(req)
+    if req.consultation_id is not None:
+        script = SCRIPTS.get(req.consultation_id)
+        if script is None:
+            raise HTTPException(422, f"unknown consultation {req.consultation_id}")
+        turns = [dict(t) for t in script["turns"]]
+        if req.wer > 0:
+            damaged = inject([t["text"] for t in turns], req.wer, req.seed, drug_words=INJECT_DRUGS)
+            turns = [{**t, "text": text} for t, text in zip(turns, damaged.turns)]
+    elif req.turns is not None and req.token:
+        turns = [t.model_dump(exclude_none=True) for t in req.turns]
+        if not hmac.compare_digest(sign_turns(turns), req.token):
+            raise HTTPException(403, "This transcript was not made by our recorder here; notes are written only for "
+                                     "our sample consultations and for recordings made on this page.")
+    else:
+        raise HTTPException(422, "send a consultation_id, or the turns and token from /api/transcribe")
     backend = make_backend()
     _rate_limit(request)
     try:
@@ -190,7 +241,7 @@ def api_note(req: NoteRequest, request: Request) -> dict:
     if not record["note"]:
         raise HTTPException(502, "The model gave no usable note: " + "; ".join(record["problems"]))
     checked = _check(record["note"], turns, req.use_gloss)
-    return {"note": checked, "summary": _summary(checked), "problems": record["problems"],
+    return {"note": checked, "summary": _summary(checked), "problems": record["problems"], "turns": turns,
             "model": record["model"], "seconds": record["seconds"], "prompt_sha256": record["prompt_sha256"]}
 
 

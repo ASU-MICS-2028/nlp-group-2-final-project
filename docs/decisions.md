@@ -112,7 +112,8 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 
 ### ADR-10: project website and web app (supersedes the hosting part of ADR-7)
 - Status: proposed (the team agreed on 2026-12-16 to build a website; Kobina chose a live web app with a backend on
-  2026-12-16, replacing the earlier GitHub Pages + Hugging Face Space plan)
+  2026-12-16, replacing the earlier GitHub Pages + Hugging Face Space plan; still to agree as a team: whose Vercel
+  account and whose Gemini key/quota it runs on)
 - Date: 2026-12-16
 - Chose (proposal): one web app in `web/`, hosted on Vercel's free Hobby plan (Root Directory `web`):
   - pages: `web/public/` (home, how it works, explore the notes, results, data/ethics/team, try it), plain
@@ -122,6 +123,10 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
     secrets, never in the repo); `/api/transcribe` (Kobina asked for recording on 2026-12-16: a short browser
     recording is written out by Gemini with the same key, since our Whisper cannot run on the free host; the page
     says so, warns against recording real patients, and stores nothing);
+  - `/api/note` is not an open proxy to the key (review on #18): it writes notes only for one of our scripts, sent
+    by id (the server loads it and runs the injector itself), or for a transcript that `/api/transcribe` made on
+    this page (an HMAC token proves it). Calls are braked per visitor (Vercel sets the client IP header) and for
+    all visitors together (30 per 10 minutes per server instance).
   - the code it runs is copied from src/ into `web/lib/` by `web/sync.py`; a test fails when a copy is stale.
 - Why: the marker can try the real pipeline (damage a transcript, write a note, edit a sentence, see it checked),
   and the site is always on and free. Vercel Hobby runs Python/FastAPI functions (checked 2026-12-16 on vercel.com

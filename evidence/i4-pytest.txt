@@ -1,4 +1,4 @@
-# I4 web app tests, 2026-12-16T16:48Z, Python 3.13.18, fastapi 0.168.1
+# I4 web app tests, 2026-12-16T17:04Z, Python 3.13.18, fastapi 0.168.1
 $ pytest -v tests/test_site_data.py tests/test_web_app.py tests/test_transcribe.py
 tests/test_site_data.py::test_grounding_rows PASSED
 tests/test_site_data.py::test_survival_rows_with_ci PASSED
@@ -27,12 +27,16 @@ tests/test_web_app.py::test_pages_follow_the_design_rules_we_can_check_by_machin
 tests/test_web_app.py::test_transcribe_without_a_key_answers_503 PASSED
 tests/test_web_app.py::test_transcribe_returns_turns_the_checker_can_use PASSED
 tests/test_web_app.py::test_transcribe_refuses_audio_over_two_minutes_and_bad_types PASSED
+tests/test_web_app.py::test_note_refuses_pasted_text_and_forged_tokens PASSED
+tests/test_web_app.py::test_a_recording_token_unlocks_the_note_only_for_that_transcript PASSED
+tests/test_web_app.py::test_sample_note_uses_the_same_damaged_transcript_as_the_page PASSED
+tests/test_web_app.py::test_everyone_together_is_braked_too PASSED
 tests/test_transcribe.py::test_turns_are_numbered_and_odd_labels_are_made_safe PASSED
 tests/test_transcribe.py::test_answer_without_turns_is_an_error PASSED
 tests/test_transcribe.py::test_request_sends_the_audio_inline_with_the_key_in_a_header_not_the_url PASSED
 tests/test_transcribe.py::test_transcribe_reads_gemini_and_strips_the_codec_from_the_type PASSED
 tests/test_transcribe.py::test_silence_and_unsupported_audio_are_refused PASSED
-============================== 32 passed in 0.88s ==============================
+============================== 36 passed in 1.00s ==============================
 
 $ pytest -q (whole suite)
-194 passed, 1 skipped in 5.16s
+198 passed, 1 skipped in 4.78s

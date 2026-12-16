@@ -26,8 +26,15 @@ FILES = {
 }
 
 
+SCRIPT_DIR = "data_scripts/consultations"  # our 10 fictional scripts: /api/note writes notes only for these (or recordings)
+
+
+def script_files() -> dict[str, str]:
+    return {f"{SCRIPT_DIR}/{p.name}": f"consultations/{p.name}" for p in sorted((ROOT / SCRIPT_DIR).glob("c*.json"))}
+
+
 def main() -> None:
-    for src, dst in FILES.items():
+    for src, dst in {**FILES, **script_files()}.items():
         target = LIB / dst
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / src, target)
