@@ -1,0 +1,47 @@
+# Command: python -m pytest -q -rs (whole suite) on branch v1-metrics
+# Date: 2026-12-16T15:32Z; Linux, Python 3.13, jiwer installed, gradio not installed; re-run after the group-gap change (review on PR #9)
+...........................................................              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_app.py:46: could not import 'gradio': No module named 'gradio'
+130 passed, 1 skipped in 3.95s
+# V1 tests only:
+tests/test_cer.py::test_worked_example_from_docstring PASSED
+tests/test_cer.py::test_space_between_words_counts PASSED
+tests/test_cer.py::test_same_normalisation_as_wer PASSED
+tests/test_cer.py::test_twi_letters_are_different_characters PASSED
+tests/test_cer.py::test_empty_hypothesis_is_all_deletions PASSED
+tests/test_cer.py::test_empty_reference_raises PASSED
+tests/test_cer.py::test_corpus_cer_adds_before_dividing PASSED
+tests/test_cer.py::test_matches_jiwer_on_random_pairs PASSED
+tests/test_term_recall.py::test_worked_example_from_docstring PASSED
+tests/test_term_recall.py::test_longest_match_wins PASSED
+tests/test_term_recall.py::test_a_term_said_twice_must_be_heard_twice PASSED
+tests/test_term_recall.py::test_hyphen_and_space_are_the_same PASSED
+tests/test_term_recall.py::test_category_filter_drug_only PASSED
+tests/test_term_recall.py::test_dose_needs_number_and_unit PASSED
+tests/test_term_recall.py::test_corpus_recall_adds_before_dividing PASSED
+tests/test_term_recall.py::test_no_terms_in_reference_raises PASSED
+tests/test_term_recall.py::test_missing_file_and_bad_columns PASSED
+tests/test_note_metrics.py::test_tokens_split_numbers_units_and_expand_abbreviations PASSED
+tests/test_note_metrics.py::test_worked_example_from_docstring PASSED
+tests/test_note_metrics.py::test_negation_flip_is_a_contradiction PASSED
+tests/test_note_metrics.py::test_negation_stops_at_but_and_punctuation PASSED
+tests/test_note_metrics.py::test_if_clause_is_not_a_contradiction PASSED
+tests/test_note_metrics.py::test_five_letter_stems_join_word_forms PASSED
+tests/test_note_metrics.py::test_coverage_below_60_percent_fails PASSED
+tests/test_note_metrics.py::test_reference_note_scores_perfectly PASSED
+tests/test_note_metrics.py::test_wrong_dose_loses_the_fact_and_is_unsupported PASSED
+tests/test_note_metrics.py::test_unknown_drug_and_invented_sentence PASSED
+tests/test_note_metrics.py::test_note_formats_and_bad_input PASSED
+tests/test_note_metrics.py::test_flag_counts_hand_example PASSED
+tests/test_stats.py::test_ratio_worked_example PASSED
+tests/test_stats.py::test_percentile_interpolates_like_numpy PASSED
+tests/test_stats.py::test_bootstrap_is_seeded_and_brackets_the_estimate PASSED
+tests/test_stats.py::test_identical_items_give_a_zero_width_interval PASSED
+tests/test_stats.py::test_bootstrap_needs_two_items PASSED
+tests/test_stats.py::test_paired_same_system_is_not_significant PASSED
+tests/test_stats.py::test_paired_clear_improvement_is_significant PASSED
+tests/test_stats.py::test_group_gap_error_rate_and_recall PASSED
+tests/test_stats.py::test_group_gap_resamples_the_choice_of_best_and_worst PASSED
+tests/test_stats.py::test_all_zero_denominators_give_a_clear_error PASSED
+============================== 39 passed in 0.14s ==============================
