@@ -3,6 +3,11 @@
 Owner: Opei   Backup: Nana
 
 ## What was done
+- 2026-12-15 · Medical term list for medical-term recall (V1). A plain WER treats "the" and "paracetamol" the same,
+  but a wrong drug name is far worse, so we also score how many *medical* words the ASR gets right. The metric needs
+  to know which words count as medical: `src/evaluation/medical_terms.txt` (1,325 terms). Sources: drugs and
+  conditions from script c01, words mined from all 5,051 AfriSpeech-200 clinical transcripts (dev + test), and
+  common Ghanaian drugs and conditions (checked by Kobina). How it was built: data_scripts/medical_terms/README.md.
 - 2026-12-15 · V1 metric functions, each with pytest on hand-worked examples (39 tests):
   - `src/evaluation/cer.py`: CER = WER on characters, same normalisation as WER (ADR-6), spaces count.
   - `src/evaluation/term_recall.py`: medical-term, drug and dose recall of ASR output (dose = number + unit).
@@ -36,12 +41,16 @@ Owner: Opei   Backup: Nana
 
 ## How to check it
 (exact commands or files)
+- `pytest tests/test_medical_terms.py` (every term survives our WER normaliser unchanged; no duplicates)
 - `python -m pytest tests/test_cer.py tests/test_term_recall.py tests/test_note_metrics.py tests/test_stats.py`
   (evidence/v1-pytest.txt: 39 passed; whole suite 130 passed, 1 skipped for gradio)
 - `python -m evaluation.validate_note_metrics` (after #4, #5, #6 merge; evidence/v1-note-metrics-validation.txt)
 - `python -m pytest tests/test_fairness.py` (5 tests); `python -m evaluation.fairness --run A=a.csv --run B=b.csv --heldout x,y`
 
 ## Glossary (every technical term in one line)
+- medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
+- Zipf frequency: how common a word is in general English, on a 0-8 log scale (wordfreq); below 3.3 = rare, so likely jargon.
+- datasets-server: Hugging Face's web API that returns a dataset's rows as JSON, so we can read transcripts without downloading audio.
 - CER: character error rate, (S + D + I) / reference characters; "fever" vs "fiver" = 1 / 5 = 0.20.
 - fact recall: gold facts found in a note / gold facts in the script.
 - unsupported sentence: a note sentence that no gold fact backs up (our measure of invented content).
@@ -68,3 +77,5 @@ Viva practice: pending
 ## Sources used
 - Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall (percentile interval): sure it exists; chapter number not checked
 - Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/): sure (paired bootstrap)
+- Olatunji et al. (2023), AfriSpeech-200, TACL (https://aclanthology.org/2023.tacl-1.93): sure
+- wordfreq Python package (https://pypi.org/project/wordfreq/): sure
