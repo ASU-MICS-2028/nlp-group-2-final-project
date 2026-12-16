@@ -1,0 +1,177 @@
+{
+ "generated_by": "src/notes/grounding.py (PR #14, commit d6e9fb7) with the V1 term list, run on planted note c02-negation_flip from PR #6 (perfect transcript). Regenerate once N1 writes real notes.",
+ "consultation_id": "c02",
+ "title": "Hypertension follow-up, dose increased",
+ "variant": "c02-negation_flip",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good afternoon. I am Dr Mensah. How have you been since your last visit?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Me ho yɛ, nanso me tiri yɛ me ya anɔpa biara.",
+   "gloss_en": "I am fine, but my head hurts every morning."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Are you taking your amlodipine every day?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "mixed",
+   "text": "Aane, menom amlodipine 5 mg anɔpa biara. Nanso nnansa yi, ɛtɔ da a mewerɛ fi.",
+   "gloss_en": "Yes, I take amlodipine 5 mg every morning. But these days I sometimes forget."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Do you have chest pain or swelling of your legs?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Daabi, me koko nyɛ me ya. Me nan nso mmɔtɔ.",
+   "gloss_en": "No, my chest does not hurt. My legs are not swollen either."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Your blood pressure today is 168 over 100."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "I will increase amlodipine to 10 mg once daily."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Reduce salt in your food, and set an alarm so you do not forget the tablet."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Come back in two weeks to check your blood pressure."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yoo, mɛyɛ saa. Meda wo ase.",
+   "gloss_en": "Okay, I will do that. Thank you."
+  }
+ ],
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Morning headaches.",
+   "supported_by": [
+    2
+   ],
+   "planted": false,
+   "verdict": "unverifiable",
+   "reasons": [
+    "Twi turn(s) [2] not readable: only 0% of content words in cited turns"
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Taking amlodipine 5 mg every morning; sometimes forgets doses.",
+   "supported_by": [
+    4
+   ],
+   "planted": false,
+   "verdict": "unverifiable",
+   "reasons": [
+    "Twi turn(s) [4] not readable"
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Chest pain; no leg swelling.",
+   "supported_by": [
+    6
+   ],
+   "planted": true,
+   "verdict": "flagged",
+   "reasons": [
+    "'chest' is positive here but negative in cited turns",
+    "'pain' is positive here but negative in cited turns"
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Blood pressure 168/100 mmHg.",
+   "supported_by": [
+    7
+   ],
+   "planted": false,
+   "verdict": "supported",
+   "reasons": []
+  },
+  {
+   "id": "s5",
+   "section": "assessment",
+   "text": "Hypertension, not controlled.",
+   "supported_by": [
+    7
+   ],
+   "planted": false,
+   "verdict": "flagged",
+   "reasons": [
+    "only 0% of content words in cited turns"
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "plan",
+   "text": "Increase amlodipine to 10 mg once daily.",
+   "supported_by": [
+    8
+   ],
+   "planted": false,
+   "verdict": "supported",
+   "reasons": []
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Reduce salt intake; use an alarm to improve adherence.",
+   "supported_by": [
+    9
+   ],
+   "planted": false,
+   "verdict": "supported",
+   "reasons": []
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Review in 2 weeks for blood pressure check.",
+   "supported_by": [
+    10
+   ],
+   "planted": false,
+   "verdict": "supported",
+   "reasons": []
+  }
+ ]
+}

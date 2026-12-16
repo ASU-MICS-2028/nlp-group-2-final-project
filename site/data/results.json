@@ -1,0 +1,296 @@
+{
+ "built": "2026-12-16",
+ "sources": {
+  "grounding": "evidence/v4-grounding-planted.md",
+  "survival": "evidence/x3-fact-survival.txt",
+  "test_set": "evidence/e1-test-set-counts.md",
+  "example": "site/data/example.json"
+ },
+ "grounding": [
+  {
+   "setting": "a",
+   "unverifiable_as": "flag",
+   "precision": 1.0,
+   "recall": 0.213,
+   "tp": 10,
+   "fp": 0,
+   "fn": 37,
+   "tn": 84,
+   "unverifiable": "0 / 0"
+  },
+  {
+   "setting": "a",
+   "unverifiable_as": "pass",
+   "precision": 1.0,
+   "recall": 0.213,
+   "tp": 10,
+   "fp": 0,
+   "fn": 37,
+   "tn": 84,
+   "unverifiable": "0 / 0"
+  },
+  {
+   "setting": "a+b",
+   "unverifiable_as": "flag",
+   "precision": 0.625,
+   "recall": 0.957,
+   "tp": 45,
+   "fp": 27,
+   "fn": 2,
+   "tn": 57,
+   "unverifiable": "26 / 3"
+  },
+  {
+   "setting": "a+b",
+   "unverifiable_as": "pass",
+   "precision": 0.977,
+   "recall": 0.894,
+   "tp": 42,
+   "fp": 1,
+   "fn": 5,
+   "tn": 83,
+   "unverifiable": "26 / 3"
+  },
+  {
+   "setting": "a+b gloss",
+   "unverifiable_as": "flag",
+   "precision": 0.9,
+   "recall": 0.957,
+   "tp": 45,
+   "fp": 5,
+   "fn": 2,
+   "tn": 79,
+   "unverifiable": "0 / 0"
+  },
+  {
+   "setting": "a+b gloss",
+   "unverifiable_as": "pass",
+   "precision": 0.9,
+   "recall": 0.957,
+   "tp": 45,
+   "fp": 5,
+   "fn": 2,
+   "tn": 79,
+   "unverifiable": "0 / 0"
+  },
+  {
+   "setting": "stress a+b",
+   "unverifiable_as": "flag",
+   "precision": 0.62,
+   "recall": 0.936,
+   "tp": 44,
+   "fp": 27,
+   "fn": 3,
+   "tn": 57,
+   "unverifiable": "26 / 6"
+  },
+  {
+   "setting": "stress a+b",
+   "unverifiable_as": "pass",
+   "precision": 0.974,
+   "recall": 0.809,
+   "tp": 38,
+   "fp": 1,
+   "fn": 9,
+   "tn": 83,
+   "unverifiable": "26 / 6"
+  },
+  {
+   "setting": "stress gloss",
+   "unverifiable_as": "flag",
+   "precision": 0.896,
+   "recall": 0.915,
+   "tp": 43,
+   "fp": 5,
+   "fn": 4,
+   "tn": 79,
+   "unverifiable": "0 / 0"
+  },
+  {
+   "setting": "stress gloss",
+   "unverifiable_as": "pass",
+   "precision": 0.896,
+   "recall": 0.915,
+   "tp": 43,
+   "fp": 5,
+   "fn": 4,
+   "tn": 79,
+   "unverifiable": "0 / 0"
+  }
+ ],
+ "survival": [
+  {
+   "wer": 0.0,
+   "facts": 201,
+   "still_readable": 201,
+   "survival": 1.0,
+   "ci_low": 1.0,
+   "ci_high": 1.0
+  },
+  {
+   "wer": 0.05,
+   "facts": 201,
+   "still_readable": 180,
+   "survival": 0.8955,
+   "ci_low": 0.8601,
+   "ci_high": 0.9297
+  },
+  {
+   "wer": 0.1,
+   "facts": 201,
+   "still_readable": 158,
+   "survival": 0.7861,
+   "ci_low": 0.7356,
+   "ci_high": 0.8341
+  },
+  {
+   "wer": 0.2,
+   "facts": 201,
+   "still_readable": 132,
+   "survival": 0.6567,
+   "ci_low": 0.6089,
+   "ci_high": 0.701
+  },
+  {
+   "wer": 0.3,
+   "facts": 201,
+   "still_readable": 105,
+   "survival": 0.5224,
+   "ci_low": 0.4575,
+   "ci_high": 0.5867
+  },
+  {
+   "wer": 0.4,
+   "facts": 201,
+   "still_readable": 82,
+   "survival": 0.408,
+   "ci_low": 0.3491,
+   "ci_high": 0.4706
+  }
+ ],
+ "test_set": {
+  "groups": [
+   {
+    "group": "ghana",
+    "accents": "akan, akan (fante), twi",
+    "domain": "clinical",
+    "clips": "76",
+    "speakers": "9",
+    "minutes": "12.1"
+   },
+   {
+    "group": "ghana",
+    "accents": "akan, akan (fante), twi",
+    "domain": "general",
+    "clips": "40",
+    "speakers": "7",
+    "minutes": "6.2"
+   },
+   {
+    "group": "seen:yoruba",
+    "accents": "yoruba",
+    "domain": "clinical",
+    "clips": "30",
+    "speakers": "24",
+    "minutes": "3.8"
+   },
+   {
+    "group": "seen:yoruba",
+    "accents": "yoruba",
+    "domain": "general",
+    "clips": "15",
+    "speakers": "15",
+    "minutes": "2.4"
+   },
+   {
+    "group": "seen:igbo",
+    "accents": "igbo",
+    "domain": "clinical",
+    "clips": "30",
+    "speakers": "22",
+    "minutes": "4.5"
+   },
+   {
+    "group": "seen:igbo",
+    "accents": "igbo",
+    "domain": "general",
+    "clips": "15",
+    "speakers": "13",
+    "minutes": "2.3"
+   },
+   {
+    "group": "seen:hausa",
+    "accents": "hausa",
+    "domain": "clinical",
+    "clips": "30",
+    "speakers": "19",
+    "minutes": "4.8"
+   },
+   {
+    "group": "seen:hausa",
+    "accents": "hausa",
+    "domain": "general",
+    "clips": "15",
+    "speakers": "9",
+    "minutes": "2.1"
+   },
+   {
+    "group": "seen:swahili",
+    "accents": "swahili",
+    "domain": "clinical",
+    "clips": "30",
+    "speakers": "16",
+    "minutes": "5.2"
+   },
+   {
+    "group": "seen:swahili",
+    "accents": "swahili",
+    "domain": "general",
+    "clips": "15",
+    "speakers": "13",
+    "minutes": "1.9"
+   },
+   {
+    "group": "seen:idoma",
+    "accents": "idoma",
+    "domain": "clinical",
+    "clips": "30",
+    "speakers": "13",
+    "minutes": "4.4"
+   },
+   {
+    "group": "seen:idoma",
+    "accents": "idoma",
+    "domain": "general",
+    "clips": "12",
+    "speakers": "6",
+    "minutes": "2.3"
+   },
+   {
+    "group": "seen:ijaw",
+    "accents": "ijaw",
+    "domain": "clinical",
+    "clips": "30",
+    "speakers": "10",
+    "minutes": "2.8"
+   },
+   {
+    "group": "seen:ijaw",
+    "accents": "ijaw",
+    "domain": "general",
+    "clips": "15",
+    "speakers": "7",
+    "minutes": "2.0"
+   },
+   {
+    "group": "held-out",
+    "accents": "36 accents (listed below)",
+    "domain": "clinical",
+    "clips": "257",
+    "speakers": "62",
+    "minutes": "52.6"
+   }
+  ],
+  "fingerprint": "736a43bc49a91110"
+ }
+}

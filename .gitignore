@@ -4,6 +4,7 @@
 
 # data and audio
 data/
+!site/data/
 *.wav
 *.flac
 *.mp3
