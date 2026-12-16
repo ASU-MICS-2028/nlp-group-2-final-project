@@ -27,6 +27,15 @@ morning of the 16th, we fine-tune English only and report Twi zero-shot. We also
 into evidence/; they are web-search summaries, so the Twi data licence and the LoRA-on-T4 fit are still unverified.
 Lesson: write the deadline into the plan on day 1.
 
+### 2026-12-15 · Nana (Notes) · Picking up notes and grounding
+I started on the consultation scripts, because notes, grounding and most of the evaluation all wait on them. We
+already had a format for them in docs/architecture.md, so the first script (c01, a fictional malaria case) follows
+it. We only added two fact types, "history" and "finding", because things like drug allergies and a temperature did
+not fit. Looking around the repo, we found that some plans no longer matched the sprint: the grounding ADR still used
+audio timestamps, and the test data ADR still used volunteer recordings, both of which we cut. So I proposed two
+small ADRs instead of quietly working around them. The biggest open question is where audio for the
+"perfect vs ASR transcript" comparison comes from now that we record nobody. c01's Twi was drafted with AI help, so a
+teammate still has to read it before we trust it.
 ### 2026-12-15 · Opei (Evaluation) · Grounding check on the planted notes
 I helped Nana with N2 while we wait for the note generator. The check reads only the transcript: does each note
 sentence cite a real turn, and do its numbers, drug names and "no"/"not" agree with that turn? On our 47 planted
