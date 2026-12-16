@@ -93,6 +93,15 @@ English word match cannot see. That is the bilingual problem in one number, and 
 Twi ASR matter as much as the English WER. We also found the evaluator missed "four tablets" against "4 tablets", so
 it now reads number words.
 
+### 2026-12-15 · Opei (Evaluation) · Grounding check on the planted notes
+I helped Nana with N2 while we wait for the note generator. The check reads only the transcript: does each note
+sentence cite a real turn, and do its numbers, drug names and "no"/"not" agree with that turn? On our 47 planted
+mistakes it catches most wrong doses, drugs and findings. What went wrong: almost a third of the true sentences
+could not be checked at all, because the patient said them in Twi. Giving the checker the English translation fixed
+that, which tells us the Twi side needs translation, not a cleverer checker. A trick that helped without any
+translation: when the patient answers "daabi" (no) to "any fever?", we know there is no fever. We also learned
+that citations alone prove little: when an invented sentence cites a plausible turn, recall drops.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -137,3 +146,9 @@ the decimal bug, so they are now marked slots until the X3 PR is merged. She als
 results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
 safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
 
+### 2026-12-16 · Opei (Evaluation) · Which grounding numbers to put in the report
+Nana reproduced every V4 table and then asked us to be careful about which ones we quote. The citation-only check
+looked good only because our planted invented sentences had no citation at all; a real model would cite something.
+So the headline is the harder "stress" test, we always show the precision both ways, and we say plainly that a third
+of the note cannot be checked when the patient spoke Twi, and that every negation the check misses is a Twi one.
+The evidence file now prints these reading rules with the numbers, so nobody quotes the flattering row by accident.
