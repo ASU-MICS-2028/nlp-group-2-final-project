@@ -85,6 +85,14 @@ exactly, which was reassuring, and then showed what we never reported: on 20 cli
 have been anywhere between about 0.20 and 0.46. That is why E1 needs many more clips per accent, and why every number
 in this report will carry an interval.
 
+### 2026-12-15 · Kobina (Evaluation) · The first point on the curve
+Before any LLM note exists we could already ask: when the transcript is damaged, how many of the gold facts can a
+reader still find in it? At 10% WER about one fact in four or five is already gone, and at 40% more than half. The surprise
+was how many facts we could not check at all: almost half, mostly because the patient said them in Twi, which an
+English word match cannot see. That is the bilingual problem in one number, and it tells us the note step and the
+Twi ASR matter as much as the English WER. We also found the evaluator missed "four tablets" against "4 tablets", so
+it now reads number words.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
