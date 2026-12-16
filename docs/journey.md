@@ -71,6 +71,13 @@ in the real mix from E2. A small surprise: the WER alignment sometimes counts tw
 out lower than planned; the injector now keeps adding errors until the measured WER matches. Lesson: always measure
 the thing you meant to create.
 
+### 2026-12-15 · Kobina (Evaluation) · A first ethics draft that waits for our numbers
+We drafted the ethical analysis early, so that it argues from our own measurements instead of general worries: the
+accent gap, how many facts survive transcription errors, how many invented sentences the check catches. Where a
+number does not exist yet the draft has a slot that names the evidence file it must come from. Every outside claim
+(the 0.35 vs 0.19 WER gap, Whisper inventing text in about 1% of transcriptions, clinicians following wrong advice
+more often) was checked against the paper before it went in.
+
 ### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
 Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
 blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
@@ -108,3 +115,9 @@ it, so even the "perfect" 0% transcript said "38 9 degrees" with no sentence end
 number, so every point on the WER curve would have looked worse than it is. Real speech recognisers keep decimals and
 full stops, so now the note generator gets the text the way a recogniser writes it, and only the WER is worked out
 on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
+
+### 2026-12-16 · Opei (Evaluation) · Ethics draft waits for its own numbers
+Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after she found
+the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
+results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
+safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.

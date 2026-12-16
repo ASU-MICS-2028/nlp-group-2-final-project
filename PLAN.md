@@ -135,7 +135,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 | V2 | Fairness table: per-accent and English-vs-Twi error rates, held-out accents, best-worst gap, with bootstrap confidence intervals | Opei | E2, E3, T2 (and T3 unless the Twi fallback is used) | table + plot in evidence/ | todo |
 | V3 | Error propagation: notes from **perfect** transcripts vs from **ASR** transcripts, same 20 scripts | Opei | N1, I1 | fact recall and invented-sentence counts for both | doing (2026-12-15: error injector for the WER curve, X3 in docs/sprint-plan.md: 10 scripts x 6 levels x 3 seeds, measured WER within 0.014 of target, evidence/x3-injector-check.txt; decimals and punctuation kept for the note generator after review on #10; notes from the damaged transcripts wait for N1) |
 | V4 | Grounding check quality: plant known invented sentences; measure how many are caught and how many true sentences are wrongly flagged | Opei + Nana | N2 | precision/recall of the flag | doing (2026-12-15: planted-error set ready, 47 notes in data_scripts/consultations/planted/; scoring waits for N2) |
-| V5 | Ethics analysis with our own numbers (fairness gaps, invented-sentence rate) plus NLP ethics literature | Opei (all contribute) | V2, V3 | report section drafted | todo |
+| V5 | Ethics analysis with our own numbers (fairness gaps, invented-sentence rate) plus NLP ethics literature | Opei (all contribute) | V2, V3 | report section drafted | doing (2026-12-15: R4 draft 1 in report/sections/04-ethics.md, 4 sources checked; slots for V2, X3-X5 numbers) |
 
 ## Phase 6 — Report and presentation (weeks 5–7) · Nana (integrator)
 
