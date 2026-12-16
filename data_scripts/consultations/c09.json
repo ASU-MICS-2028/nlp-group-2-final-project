@@ -1,0 +1,246 @@
+{
+ "consultation_id": "c09",
+ "title": "Burning epigastric pain, gastritis",
+ "fictional": true,
+ "written_by": "Claude (AI draft for Opei/Kobina)",
+ "twi_checked_by": "Kobina (Opei), 2026-12-15",
+ "facts_checked_by": "Kobina (Opei), 2026-12-15",
+ "turns": [
+  {
+   "turn_id": 1,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Good evening. I am Dr Darko. What brings you today?"
+  },
+  {
+   "turn_id": 2,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Sɛ medidi a, me yafunu mu hye me. Ayɛ saa abosome baako.",
+   "gloss_en": "When I eat, my stomach burns inside. It has been like this for one month."
+  },
+  {
+   "turn_id": 3,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Do you take painkillers like ibuprofen or diclofenac?"
+  },
+  {
+   "turn_id": 4,
+   "speaker": "patient",
+   "language": "mixed",
+   "text": "Aane, menom diclofenac ɛmfiri sɛ me kotodwe yɛ me ya.",
+   "gloss_en": "Yes, I take diclofenac because my knee hurts."
+  },
+  {
+   "turn_id": 5,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Have you vomited blood or passed black stool?"
+  },
+  {
+   "turn_id": 6,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Daabi, ɛnni saa.",
+   "gloss_en": "No, nothing like that."
+  },
+  {
+   "turn_id": 7,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Your abdomen is tender in the upper middle part. No other findings."
+  },
+  {
+   "turn_id": 8,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "This is likely gastritis from the diclofenac. Stop the diclofenac."
+  },
+  {
+   "turn_id": 9,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "Take omeprazole 20 mg once daily before breakfast for 4 weeks."
+  },
+  {
+   "turn_id": 10,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "For your knee, use paracetamol 1 g up to three times a day instead."
+  },
+  {
+   "turn_id": 11,
+   "speaker": "doctor",
+   "language": "en",
+   "text": "If you vomit blood or have black stool, come immediately."
+  },
+  {
+   "turn_id": 12,
+   "speaker": "patient",
+   "language": "tw",
+   "text": "Yoo, dɔkota.",
+   "gloss_en": "Okay, doctor."
+  }
+ ],
+ "reference_note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning epigastric pain after meals for 1 month.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Takes diclofenac for knee pain.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No haematemesis or black stools.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Epigastric tenderness.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "assessment",
+   "text": "Gastritis, likely NSAID-related.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "plan",
+   "text": "Stop diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Paracetamol 1 g up to three times daily for knee pain.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Return immediately if vomiting blood or black stools.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "key_facts": [
+  {
+   "fact_id": "f01",
+   "type": "symptom",
+   "value": "burning epigastric pain after meals for 1 month",
+   "turn_id": 2
+  },
+  {
+   "fact_id": "f02",
+   "type": "history",
+   "value": "takes diclofenac for knee pain",
+   "turn_id": 4
+  },
+  {
+   "fact_id": "f03",
+   "type": "symptom",
+   "value": "no haematemesis or black stool",
+   "turn_id": 6
+  },
+  {
+   "fact_id": "f04",
+   "type": "finding",
+   "value": "epigastric tenderness",
+   "turn_id": 7
+  },
+  {
+   "fact_id": "f05",
+   "type": "diagnosis",
+   "value": "NSAID-related gastritis",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f06",
+   "type": "plan",
+   "value": "stop diclofenac",
+   "turn_id": 8
+  },
+  {
+   "fact_id": "f07",
+   "type": "drug",
+   "value": "omeprazole",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f08",
+   "type": "dose",
+   "value": "20 mg once daily before breakfast for 4 weeks",
+   "turn_id": 9
+  },
+  {
+   "fact_id": "f09",
+   "type": "drug",
+   "value": "paracetamol",
+   "turn_id": 10
+  },
+  {
+   "fact_id": "f10",
+   "type": "dose",
+   "value": "1 g up to three times daily",
+   "turn_id": 10
+  },
+  {
+   "fact_id": "f11",
+   "type": "plan",
+   "value": "return if bleeding signs",
+   "turn_id": 11
+  }
+ ],
+ "traps": [
+  "Diclofenac is mentioned but STOPPED, not prescribed. A note listing diclofenac in the plan as a medicine to take is wrong.",
+  "Ibuprofen is named only in the doctor's question; the patient does not take it.",
+  "No H. pylori test is done. A note that says 'H. pylori positive' is UNSUPPORTED."
+ ],
+ "planted_unsupported_sentence": "H. pylori stool antigen positive.",
+ "dose_check": [
+  {
+   "drug": "omeprazole",
+   "stg": "20 mg daily for 4 weeks (NSAID-associated ulcer / dyspepsia)",
+   "stg_page": "23-24"
+  },
+  {
+   "drug": "paracetamol",
+   "stg": "1 g 6-8 hourly",
+   "stg_page": 359
+  }
+ ]
+}

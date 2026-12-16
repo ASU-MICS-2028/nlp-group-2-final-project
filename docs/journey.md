@@ -43,3 +43,12 @@ it on our own planted-error notes, and it failed in an instructive way: it never
 "cough", because the same words were there. We added a contradiction rule, then found it was now too eager ("return
 if fever" contradicted "no fever"), so "if" clauses count as advice. It now catches 45 of the 47 planted errors and
 wrongly marks 3 of 84 correct sentences. Lesson: test the measuring tool before measuring anything with it.
+
+### 2026-12-15 · Opei (Evaluation) · Nine more consultations and notes with planted mistakes
+Most of our evaluation waits on test conversations, and only c01 existed. So we drafted nine more in c01's format:
+blood pressure, diabetes, a child with diarrhoea, pneumonia, a pregnancy check-up, typhoid, a urine infection,
+gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guidelines caught five that were off
+(for example amoxicillin is 7 days, not 5, and typhoid needs 10 to 14 days of ciprofloxacin), so we fixed them and
+wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
+then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
+sentence nobody said), so we can measure how many mistakes the grounding check really catches.
