@@ -39,8 +39,10 @@ system, signs the note.
 
 ## Privacy, consent, licences and data sovereignty
 
-All consultations are fictional scripts we wrote; no patient data was used. Any audio of our own voices stays off
-GitHub and is covered by a written self-consent note [ADR-9 outcome]. If the note model is a free cloud API, the
+All consultations are fictional scripts we wrote; no patient data was used. We recorded no one: the test transcripts
+are our fictional scripts with simulated recognition errors (ADR-9). The project website's Record button sends a
+visitor's short practice recording to the same free Gemini tier to be written out; the page warns against recording
+real patients, and we store nothing. If the note model is a free cloud API, the
 provider may use its inputs (Google's pricing page says so for the free Gemini tier). Our note generator sends
 transcripts to that tier, which is acceptable only because every script is fictional: real consultations, as audio
 or as transcripts, could not use this route. The training data carries conditions we respect: AfriSpeech-200 is CC BY-NC-SA 4.0
