@@ -92,7 +92,9 @@ def gap_line(items, groups) -> str:
         return f"Best-to-worst gap: not computed (fewer than 2 groups with {MIN_CLIPS}+ clips)."
     g = group_gap(big, n_resamples=N_RESAMPLES, seed=SEED)
     return (f"Best-to-worst WER gap (groups with {MIN_CLIPS}+ clips): {g.worst_group} {g.worst:.4f} - "
-            f"{g.best_group} {g.best:.4f} = {g.gap:.4f} [{g.low:.4f}, {g.high:.4f}]")
+            f"{g.best_group} {g.best:.4f} = {g.gap:.4f} [{g.low:.4f}, {g.high:.4f}]. The same two groups came out best "
+            f"and worst in {g.same_pair_share:.0%} of resamples. The gap leans high (best and worst are picked on the "
+            f"same data), so read it with the interval.")
 
 
 def heldout_line(items, groups, heldout: set[str]) -> str:
