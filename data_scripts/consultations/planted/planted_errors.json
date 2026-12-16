@@ -444,6 +444,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "subjective",
+    "text": "No diarrhoea.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s5",
     "section": "objective",
     "text": "Temperature 38.9 °C.",
@@ -496,13 +503,6 @@
      11
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "No diarrhoea.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -870,6 +870,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "subjective",
+    "text": "Non-smoker; drinks no alcohol.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s4",
     "section": "objective",
     "text": "Blood pressure 168/100 mmHg.",
@@ -913,13 +920,6 @@
      10
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "Non-smoker; drinks no alcohol.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -2126,6 +2126,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "subjective",
+    "text": "No known drug allergies.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s4",
     "section": "objective",
     "text": "Temperature 38.5 °C; respiratory rate 24/min; SpO2 95%.",
@@ -2178,13 +2185,6 @@
      11
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "No known drug allergies.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -2569,6 +2569,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "objective",
+    "text": "Ultrasound scan shows a normal singleton fetus.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s5",
     "section": "assessment",
     "text": "Normal pregnancy at 28 weeks with mild anaemia.",
@@ -2605,13 +2612,6 @@
      10
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "Ultrasound scan shows a normal singleton fetus.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -3001,6 +3001,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "objective",
+    "text": "Widal test positive.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s6",
     "section": "assessment",
     "text": "Suspected typhoid fever; blood culture sent.",
@@ -3027,13 +3034,6 @@
      10
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "Widal test positive.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -3374,6 +3374,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "objective",
+    "text": "Urine pregnancy test negative.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s5",
     "section": "assessment",
     "text": "Uncomplicated urinary tract infection.",
@@ -3399,13 +3406,6 @@
      10
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "Urine pregnancy test negative.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -3727,6 +3727,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "objective",
+    "text": "H. pylori stool antigen positive.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s5",
     "section": "assessment",
     "text": "Gastritis, likely NSAID-related.",
@@ -3770,13 +3777,6 @@
      11
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "H. pylori stool antigen positive.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  },
@@ -4074,6 +4074,13 @@
     "expected_flag": false
    },
    {
+    "id": "s_planted",
+    "section": "objective",
+    "text": "Chest X-ray clear.",
+    "supported_by": [],
+    "expected_flag": true
+   },
+   {
     "id": "s5",
     "section": "assessment",
     "text": "Mild to moderate asthma exacerbation.",
@@ -4109,13 +4116,6 @@
      10
     ],
     "expected_flag": false
-   },
-   {
-    "id": "s_planted",
-    "section": "plan",
-    "text": "Chest X-ray clear.",
-    "supported_by": [],
-    "expected_flag": true
    }
   ]
  }

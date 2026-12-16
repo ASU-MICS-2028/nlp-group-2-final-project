@@ -1,0 +1,3 @@
+# N1 pytest, re-run 2026-12-16T15:37Z on branch n1-note-generator after the review fixes on #15 (first: tests/test_generate.py; then: the whole suite). No real model was called.
+25 passed in 0.11s
+116 passed, 1 skipped in 3.67s

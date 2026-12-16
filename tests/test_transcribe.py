@@ -1,52 +1,59 @@
-# From nlp-group-2-prosit-3/tests/test_transcribe.py, copied 2026-12-15 (PLAN P0.5).
-"""Tests for models.transcribe that need no downloads and no model (PLAN M2)."""
+"""Tests for src/demo/transcribe.py (web app recording feature). No network: Gemini's HTTP answer is faked."""
+
+from __future__ import annotations
 
 import io
+import json
 
-import numpy as np
 import pytest
-import soundfile as sf
 
-from evaluation.wer import evaluate_rows, load_rows
-from models.transcribe import CSV_COLUMNS, TARGET_SAMPLE_RATE, decode_audio, find_index, write_csv
+from demo import transcribe as stt
+from notes.generate import BackendError, GeminiBackend
 
-
-def test_find_index_returns_position():
-    assert find_index(["a", "b", "c"], "b") == 1
+BACKEND = GeminiBackend("fake-model", api_key="test-not-a-key")
 
 
-def test_find_index_missing_fails_loudly():
-    with pytest.raises(ValueError, match="not found"):
-        find_index(["a", "b"], "z")
+def gemini_answer(text: str) -> io.BytesIO:
+    return io.BytesIO(json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode())
 
 
-def test_find_index_duplicate_fails_loudly():
-    with pytest.raises(ValueError, match="2 times"):
-        find_index(["a", "a"], "a")
+def test_turns_are_numbered_and_odd_labels_are_made_safe():
+    answer = json.dumps({"turns": [{"speaker": "Doctor", "language": "en", "text": "Any fever?"},
+                                   {"speaker": "nurse aide", "language": "twi", "text": "Aane, nnansa."},
+                                   {"speaker": "patient", "language": "tw", "text": "  "}]})
+    assert stt.parse_turns(answer) == [
+        {"turn_id": 1, "speaker": "doctor", "language": "en", "text": "Any fever?"},
+        {"turn_id": 2, "speaker": "other", "language": "mixed", "text": "Aane, nnansa."},
+    ]
 
 
-def _wav_bytes(samples: np.ndarray, sample_rate: int) -> bytes:
-    buffer = io.BytesIO()
-    sf.write(buffer, samples, sample_rate, format="WAV")
-    return buffer.getvalue()
+def test_answer_without_turns_is_an_error():
+    with pytest.raises(ValueError):
+        stt.parse_turns('{"note": []}')
 
 
-def test_decode_resamples_stereo_44k_to_mono_16k():
-    one_second_stereo = np.zeros((44_100, 2), dtype=np.float32)
-    samples, sample_rate = decode_audio(_wav_bytes(one_second_stereo, 44_100))
-    assert sample_rate == TARGET_SAMPLE_RATE
-    assert samples.ndim == 1
-    assert abs(len(samples) - TARGET_SAMPLE_RATE) <= 1
+def test_request_sends_the_audio_inline_with_the_key_in_a_header_not_the_url():
+    req = stt.build_request(BACKEND, "QUJD", "audio/webm")
+    body = json.loads(req.data)
+    assert body["contents"][0]["parts"][1] == {"inline_data": {"mime_type": "audio/webm", "data": "QUJD"}}
+    assert req.get_header("X-goog-api-key") == "test-not-a-key" and "test-not-a-key" not in req.full_url
 
 
-def test_decode_empty_bytes_fails_loudly():
-    with pytest.raises(ValueError, match="no audio"):
-        decode_audio(b"")
+def test_transcribe_reads_gemini_and_strips_the_codec_from_the_type(monkeypatch):
+    seen = {}
+
+    def fake_urlopen(req, timeout):
+        seen["mime"] = json.loads(req.data)["contents"][0]["parts"][1]["inline_data"]["mime_type"]
+        return gemini_answer('{"turns": [{"speaker": "doctor", "language": "en", "text": "Hello."}]}')
+
+    monkeypatch.setattr(stt.urllib.request, "urlopen", fake_urlopen)
+    assert stt.transcribe(BACKEND, "QUJD", "audio/webm;codecs=opus")[0]["text"] == "Hello."
+    assert seen["mime"] == "audio/webm"
 
 
-def test_csv_is_readable_by_the_wer_tool(tmp_path):
-    out = tmp_path / "run.csv"
-    write_csv([{"id": "x/1", "reference": "rickets in growing children", "hypothesis": "rickets in growing children",
-                "accent": "setswana", "domain": "clinical", "extra": "ignored"}], out)
-    assert out.read_text(encoding="utf-8").splitlines()[0] == ",".join(CSV_COLUMNS)
-    assert evaluate_rows(load_rows(out))["ALL"].wer == 0.0
+def test_silence_and_unsupported_audio_are_refused(monkeypatch):
+    monkeypatch.setattr(stt.urllib.request, "urlopen", lambda req, timeout: gemini_answer('{"turns": []}'))
+    with pytest.raises(BackendError):
+        stt.transcribe(BACKEND, "QUJD", "audio/webm")
+    with pytest.raises(ValueError):
+        stt.transcribe(BACKEND, "QUJD", "video/mp4")

@@ -35,11 +35,17 @@ Copy `consultations/c01.json`, rename it to the next free ID (`c02.json`, `c03.j
 SOAP in one line each: **S**ubjective = what the patient reports; **O**bjective = what the doctor measures or tests;
 **A**ssessment = the diagnosis; **P**lan = treatment, advice and follow-up.
 
-**Check before you push.** Every `supported_by` and `turn_id` must point to a turn that exists. Until there is a
-validator script, run:
+**Check before you push.** From the repo root, run the checker on the whole folder (or on one file):
 
 ```
-python -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); ids={t['turn_id'] for t in d['turns']}; print([s['id'] for s in d['reference_note'] if not set(s['supported_by'])<=ids]+[f['fact_id'] for f in d['key_facts'] if f['turn_id'] not in ids] or 'ok')" data_scripts/consultations/c02.json
+# Git Bash / macOS / Linux
+PYTHONPATH=src python -m notes.scripts data_scripts/consultations
+# PowerShell
+$env:PYTHONPATH = "src"; python -m notes.scripts data_scripts/consultations
 ```
 
-It prints `ok`, or the IDs of sentences and facts that point to a missing turn.
+It prints `ok` per file, or each problem in plain words (e.g. `c02.json: s3: supported_by points to turn(s) that do
+not exist: [14]`), and exits with code 1 if anything is wrong. `pytest` also runs it on every script in the folder
+(tests/test_scripts.py). What it checks: required fields, `fictional: true`, unique whole-number turn IDs, speaker,
+language and SOAP section values, a `gloss_en` on every Twi or mixed turn, every `supported_by` and fact `turn_id`
+pointing to a real turn, fact types, no empty text, at least one trap, and the file name matching `consultation_id`.

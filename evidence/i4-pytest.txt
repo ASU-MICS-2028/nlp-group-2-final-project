@@ -1,0 +1,42 @@
+# I4 web app tests, 2026-12-16T17:04Z, Python 3.13.18, fastapi 0.168.1
+$ pytest -v tests/test_site_data.py tests/test_web_app.py tests/test_transcribe.py
+tests/test_site_data.py::test_grounding_rows PASSED
+tests/test_site_data.py::test_survival_rows_with_ci PASSED
+tests/test_site_data.py::test_test_set_skips_total_and_reads_fingerprint PASSED
+tests/test_site_data.py::test_missing_table_fails_loudly PASSED
+tests/test_site_data.py::test_build_records_sources_and_skips_missing_inputs PASSED
+tests/test_site_data.py::test_site_files_agree_with_each_other PASSED
+tests/test_site_data.py::test_every_page_links_every_other_page_and_its_scripts_exist PASSED
+tests/test_web_app.py::test_web_copies_of_the_project_code_are_up_to_date PASSED
+tests/test_web_app.py::test_health_says_the_note_generator_is_off_without_a_key PASSED
+tests/test_web_app.py::test_check_gives_the_same_verdicts_as_the_saved_notes_for_all_57 PASSED
+tests/test_web_app.py::test_check_flags_a_changed_dose_in_an_english_sentence PASSED
+tests/test_web_app.py::test_inject_is_repeatable_and_near_the_target PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body0] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body1] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body2] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body3] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body4] PASSED
+tests/test_web_app.py::test_inject_refuses_a_transcript_with_no_words PASSED
+tests/test_web_app.py::test_note_without_a_key_answers_503_and_spends_no_quota PASSED
+tests/test_web_app.py::test_note_is_written_then_checked PASSED
+tests/test_web_app.py::test_unusable_model_answer_is_a_502_not_a_crash PASSED
+tests/test_web_app.py::test_more_than_four_notes_a_minute_from_one_visitor_gets_429 PASSED
+tests/test_web_app.py::test_try_page_is_linked_from_every_page_and_its_script_exists PASSED
+tests/test_web_app.py::test_pages_follow_the_design_rules_we_can_check_by_machine PASSED
+tests/test_web_app.py::test_transcribe_without_a_key_answers_503 PASSED
+tests/test_web_app.py::test_transcribe_returns_turns_the_checker_can_use PASSED
+tests/test_web_app.py::test_transcribe_refuses_audio_over_two_minutes_and_bad_types PASSED
+tests/test_web_app.py::test_note_refuses_pasted_text_and_forged_tokens PASSED
+tests/test_web_app.py::test_a_recording_token_unlocks_the_note_only_for_that_transcript PASSED
+tests/test_web_app.py::test_sample_note_uses_the_same_damaged_transcript_as_the_page PASSED
+tests/test_web_app.py::test_everyone_together_is_braked_too PASSED
+tests/test_transcribe.py::test_turns_are_numbered_and_odd_labels_are_made_safe PASSED
+tests/test_transcribe.py::test_answer_without_turns_is_an_error PASSED
+tests/test_transcribe.py::test_request_sends_the_audio_inline_with_the_key_in_a_header_not_the_url PASSED
+tests/test_transcribe.py::test_transcribe_reads_gemini_and_strips_the_codec_from_the_type PASSED
+tests/test_transcribe.py::test_silence_and_unsupported_audio_are_refused PASSED
+============================== 36 passed in 1.00s ==============================
+
+$ pytest -q (whole suite)
+198 passed, 1 skipped in 4.78s
