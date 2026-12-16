@@ -148,3 +148,18 @@ details summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
   .picker select { min-width: 0; width: 100%; }
   .picker label { flex: 1 1 100%; }
 }
+
+/* Try it page (live backend) */
+.status-line { font-size: 0.92rem; color: var(--text-2); border-left: 4px solid var(--ok); padding: 6px 12px; background: var(--surface-2); border-radius: 6px; }
+.status-line.warn, .summary.warn { border-left-color: var(--warn); }
+.try-steps { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 4px; }
+.try-steps > li { border-top: 1px solid var(--border); padding: 12px 0 4px; }
+.try-steps .h3 { margin: 0 0 8px; }
+.button[disabled] { opacity: 0.45; cursor: not-allowed; }
+button.button { font: inherit; font-weight: 600; cursor: pointer; border: none; }
+button.button.ghost { border: 1px solid var(--accent); }
+.note-list .edit { display: inline-block; min-width: 4em; padding: 1px 3px; border-radius: 4px; outline: 1px dashed transparent; }
+.note-list .edit:hover, .note-list .edit:focus { outline-color: var(--border); background: var(--surface); }
+.note-list li.edited .edit { outline-color: var(--accent); }
+.note-list .reasons { display: block; font-size: 0.85rem; color: var(--text-2); margin-top: 2px; }
+.note-list li.empty { color: var(--text-2); border-left-color: transparent; }

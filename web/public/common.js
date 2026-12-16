@@ -44,7 +44,7 @@ function source(id, path) {
 }
 
 
-// ---- shared page furniture: active nav link, live-demo link, build date ----
+// ---- shared page furniture: active nav link, mobile menu ----
 function pending(id, text) {
   const node = document.getElementById(id);
   const box = node.closest(".result");
@@ -56,14 +56,29 @@ async function loadJSON(path) {
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.json();
 }
+// Call the backend (web/app.py). Returns {ok, status, data}; never throws, so every page can fall back calmly.
+async function api(path, body) {
+  const base = (window.SITE_CONFIG || {}).apiBase || "";
+  try {
+    const r = await fetch(base + path, body === undefined ? {} : {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    let data = null;
+    try { data = await r.json(); } catch (e) { data = null; }
+    return { ok: r.ok, status: r.status, data };
+  } catch (err) {
+    return { ok: false, status: 0, data: null };
+  }
+}
+function apiError(res) {
+  if (!res.status) return "The live backend could not be reached.";
+  const d = res.data && res.data.detail;
+  return typeof d === "string" ? d : `The live backend answered HTTP ${res.status}.`;
+}
 document.addEventListener("DOMContentLoaded", () => {
   const here = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".site-nav a").forEach((a) => {
     if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
-  });
-  const cfg = window.SITE_CONFIG || {};
-  document.querySelectorAll("[data-demo-link]").forEach((a) => {
-    if (cfg.demoUrl) { a.href = cfg.demoUrl; a.hidden = false; }
   });
   const toggle = document.querySelector(".nav-toggle"), nav = document.querySelector(".site-nav");
   if (toggle && nav) toggle.addEventListener("click", () => {

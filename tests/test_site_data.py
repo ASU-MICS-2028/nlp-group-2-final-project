@@ -59,14 +59,14 @@ def test_build_records_sources_and_skips_missing_inputs(tmp_path):
     ex = tmp_path / "examples.json"
     ex.write_text(json.dumps({"scripts": {"c01": {"turns": [{"turn_id": 1}]}}, "notes": [{"id": "c01-reference"}]}))
     data = sd.build(tmp_path / "v4-grounding-planted.md", None, None, ex)
-    assert data["sources"] == {"grounding": "evidence/v4-grounding-planted.md", "example": "site/data/examples.json"}
+    assert data["sources"] == {"grounding": "evidence/v4-grounding-planted.md", "example": "web/public/data/examples.json"}
     assert "survival" not in data
 
 
 def test_site_files_agree_with_each_other():
     """The committed site data must load, and every example sentence must cite turns that exist."""
     from pathlib import Path
-    site = Path(__file__).resolve().parents[1] / "site"
+    site = Path(__file__).resolve().parents[1] / "web" / "public"
     results = json.loads((site / "data" / "results.json").read_text(encoding="utf-8"))
     examples = json.loads((site / "data" / "examples.json").read_text(encoding="utf-8"))
     for item in examples["notes"]:
@@ -80,8 +80,8 @@ def test_site_files_agree_with_each_other():
 def test_every_page_links_every_other_page_and_its_scripts_exist():
     from pathlib import Path
     import re
-    site = Path(__file__).resolve().parents[1] / "site"
-    pages = ["index.html", "how-it-works.html", "explore.html", "results.html", "about.html"]
+    site = Path(__file__).resolve().parents[1] / "web" / "public"
+    pages = ["index.html", "how-it-works.html", "explore.html", "results.html", "about.html", "try.html"]
     for page in pages:
         html = (site / page).read_text(encoding="utf-8")
         for other in pages:

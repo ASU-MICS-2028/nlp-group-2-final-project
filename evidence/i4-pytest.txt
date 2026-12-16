@@ -1,3 +1,29 @@
-# I4 pytest, re-run 2026-12-16T16:13Z on branch i4-website (5-page site)
-7 passed in 0.13s
-98 passed, 1 skipped in 3.91s
+# I4 web app tests, 2026-12-16T16:24Z, Python 3.13.18, fastapi 0.168.1
+$ pytest -v tests/test_site_data.py tests/test_web_app.py
+tests/test_site_data.py::test_grounding_rows PASSED
+tests/test_site_data.py::test_survival_rows_with_ci PASSED
+tests/test_site_data.py::test_test_set_skips_total_and_reads_fingerprint PASSED
+tests/test_site_data.py::test_missing_table_fails_loudly PASSED
+tests/test_site_data.py::test_build_records_sources_and_skips_missing_inputs PASSED
+tests/test_site_data.py::test_site_files_agree_with_each_other PASSED
+tests/test_site_data.py::test_every_page_links_every_other_page_and_its_scripts_exist PASSED
+tests/test_web_app.py::test_web_copies_of_the_project_code_are_up_to_date PASSED
+tests/test_web_app.py::test_health_says_the_note_generator_is_off_without_a_key PASSED
+tests/test_web_app.py::test_check_gives_the_same_verdicts_as_the_saved_notes_for_all_57 PASSED
+tests/test_web_app.py::test_check_flags_a_changed_dose_in_an_english_sentence PASSED
+tests/test_web_app.py::test_inject_is_repeatable_and_near_the_target PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body0] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body1] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body2] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body3] PASSED
+tests/test_web_app.py::test_bad_input_is_refused_with_422[body4] PASSED
+tests/test_web_app.py::test_inject_refuses_a_transcript_with_no_words PASSED
+tests/test_web_app.py::test_note_without_a_key_answers_503_and_spends_no_quota PASSED
+tests/test_web_app.py::test_note_is_written_then_checked PASSED
+tests/test_web_app.py::test_unusable_model_answer_is_a_502_not_a_crash PASSED
+tests/test_web_app.py::test_more_than_four_notes_a_minute_from_one_visitor_gets_429 PASSED
+tests/test_web_app.py::test_try_page_is_linked_from_every_page_and_its_script_exists PASSED
+============================== 23 passed in 0.78s ==============================
+
+$ pytest -q (whole suite)
+191 passed, 1 skipped in 5.11s

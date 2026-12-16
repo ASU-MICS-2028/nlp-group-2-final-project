@@ -111,3 +111,13 @@ prompt told the model to keep numbers "exactly as said", so a perfect note could
 fact and checker look for "4". Worse, if Gemini's safety filter blocked one consultation (symptoms and drugs can
 trigger it), the whole batch would have crashed. Now numbers are asked for as digits, and a blocked, empty or
 timed-out answer becomes one failed note that we count, while the rest of the batch carries on.
+
+### 2026-12-16 · Opei (Evaluation) · From a website to a web app
+Kobina asked for a live page with a backend rather than a static site, so the marker can actually try the system.
+The pages moved into `web/`, and a small FastAPI backend now runs our own code: the error injector damages a
+transcript to the chosen error rate, the note generator asks Gemini for a note, and the grounding check judges
+every sentence. A visitor can also edit a sentence and check it again. The first test surprised us: changing a
+dose did not raise a flag, because that sentence cited a turn that is partly Twi, and the checker rightly said it
+could not read it. We kept that behaviour and changed the page text to point people at English-cited sentences.
+We picked Vercel's free plan because it runs Python and stays on; the deploy itself still has to be done with
+Kobina's account, and the real Gemini call waits for the model choice.

@@ -1,0 +1,133 @@
+"""Tests for the web app backend (web/app.py, PLAN I4, ADR-10). No network: the note generator is replaced by a fake."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+sys.path.insert(0, str(WEB))
+sys.path.insert(0, str(WEB / "lib"))
+
+import app as web  # noqa: E402
+import sync  # noqa: E402
+from notes.generate import EchoBackend  # noqa: E402
+
+EXAMPLES = json.loads((WEB / "public" / "data" / "examples.json").read_text(encoding="utf-8"))
+client = TestClient(web.app)
+
+
+def turns(script_id: str = "c02") -> list[dict]:
+    return EXAMPLES["scripts"][script_id]["turns"]
+
+
+def note_of(note_id: str) -> list[dict]:
+    item = next(n for n in EXAMPLES["notes"] if n["id"] == note_id)
+    return [{k: s[k] for k in ("id", "section", "text", "supported_by")} for s in item["note"]]
+
+
+@pytest.fixture(autouse=True)
+def no_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    web._recent_notes.clear()
+
+
+def test_web_copies_of_the_project_code_are_up_to_date():
+    """web/lib holds copies (Vercel builds from web/ only). Edit src/, then run `python web/sync.py`."""
+    for src, dst in sync.FILES.items():
+        assert (WEB / "lib" / dst).read_bytes() == (ROOT / src).read_bytes(), f"run python web/sync.py ({src})"
+
+
+def test_health_says_the_note_generator_is_off_without_a_key():
+    data = client.get("/api/health").json()
+    assert data["ok"] is True and data["note_generator"] is False and data["drug_words"] > 100
+
+
+def test_check_gives_the_same_verdicts_as_the_saved_notes_for_all_57():
+    """The live check and the precomputed Explore page must agree (same code, same term list)."""
+    for item in EXAMPLES["notes"]:
+        body = {"turns": turns(item["consultation_id"]), "note": note_of(item["id"])}
+        got = client.post("/api/check", json=body).json()["note"]
+        assert [s["verdict"] for s in got] == [s["verdict"] for s in item["note"]], item["id"]
+
+
+def test_check_flags_a_changed_dose_in_an_english_sentence():
+    note = note_of("c02-reference")
+    plan = next(s for s in note if "10 mg" in s["text"])
+    plan["text"] = plan["text"].replace("10 mg", "50 mg")
+    got = client.post("/api/check", json={"turns": turns(), "note": note}).json()
+    changed = next(s for s in got["note"] if s["id"] == plan["id"])
+    assert changed["verdict"] == "flagged" and any("50" in r for r in changed["reasons"])
+    assert got["summary"]["flagged"] >= 1
+
+
+def test_inject_is_repeatable_and_near_the_target():
+    body = {"turns": turns(), "wer": 0.1, "seed": 3}
+    a, b = client.post("/api/inject", json=body).json(), client.post("/api/inject", json=body).json()
+    assert a == b
+    assert abs(a["measured_wer"] - 0.1) < 0.03
+    assert [t["turn_id"] for t in a["turns"]] == [t["turn_id"] for t in turns()]
+    assert client.post("/api/inject", json={**body, "wer": 0}).json()["turns"][0]["text"] == turns()[0]["text"]
+
+
+@pytest.mark.parametrize("body", [
+    {"turns": [], "wer": 0.1},                                                                    # empty transcript
+    {"turns": [{"turn_id": 1, "speaker": "doctor", "language": "en", "text": "x" * 5000}], "wer": 0.1},  # too long
+    {"turns": [{"turn_id": 1, "speaker": "doctor", "language": "fr", "text": "bonjour"}], "wer": 0.1},   # language
+    {"turns": [{"turn_id": 1, "speaker": "doctor", "language": "en", "text": "hello"}], "wer": 0.9},     # WER cap
+    {"turns": [{"turn_id": 1, "speaker": "doctor", "language": "en", "text": "a"},
+               {"turn_id": 1, "speaker": "patient", "language": "en", "text": "b"}], "wer": 0.1},      # same id twice
+])
+def test_bad_input_is_refused_with_422(body):
+    assert client.post("/api/inject", json=body).status_code == 422
+
+
+def test_inject_refuses_a_transcript_with_no_words():
+    body = {"turns": [{"turn_id": 1, "speaker": "doctor", "language": "en", "text": "..."}], "wer": 0.1}
+    assert client.post("/api/inject", json=body).status_code == 422
+
+
+def test_note_without_a_key_answers_503_and_spends_no_quota():
+    res = client.post("/api/note", json={"turns": turns()})
+    assert res.status_code == 503 and "GEMINI_API_KEY" in res.json()["detail"]
+    assert not web._recent_notes
+
+
+def fake_model(monkeypatch, answer: str) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "test-not-a-key")
+    monkeypatch.setenv("GEMINI_MODEL", "fake-model")
+    monkeypatch.setattr(web, "make_backend", lambda: EchoBackend(answer=answer, model="fake-model"))
+
+
+def test_note_is_written_then_checked(monkeypatch):
+    note = note_of("c02-reference")
+    note[-1]["text"] = "Start metformin 500 mg twice daily."  # a sentence nobody said: must be flagged
+    fake_model(monkeypatch, json.dumps({"note": note}))
+    data = client.post("/api/note", json={"turns": turns()}).json()
+    assert data["model"] == "fake-model" and len(data["note"]) == len(note)
+    assert data["note"][-1]["verdict"] == "flagged"
+
+
+def test_unusable_model_answer_is_a_502_not_a_crash(monkeypatch):
+    fake_model(monkeypatch, "sorry, I cannot help")
+    res = client.post("/api/note", json={"turns": turns()})
+    assert res.status_code == 502 and "no usable note" in res.json()["detail"]
+
+
+def test_more_than_four_notes_a_minute_from_one_visitor_gets_429(monkeypatch):
+    fake_model(monkeypatch, json.dumps({"note": note_of("c02-reference")}))
+    codes = [client.post("/api/note", json={"turns": turns()}).status_code for _ in range(web.NOTE_LIMIT + 1)]
+    assert codes == [200] * web.NOTE_LIMIT + [429]
+
+
+def test_try_page_is_linked_from_every_page_and_its_script_exists():
+    public = WEB / "public"
+    for page in ("index.html", "how-it-works.html", "explore.html", "results.html", "about.html", "try.html"):
+        assert 'href="try.html"' in (public / page).read_text(encoding="utf-8"), page
+    assert (public / "try.js").exists()

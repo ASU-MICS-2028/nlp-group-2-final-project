@@ -110,18 +110,27 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
 
 
 
-### ADR-10: project website (supersedes the hosting part of ADR-7)
-- Status: proposed (the team agreed on 2026-12-16 to build a website; Opei chose option A below on the team's behalf)
+### ADR-10: project website and web app (supersedes the hosting part of ADR-7)
+- Status: proposed (the team agreed on 2026-12-16 to build a website; Kobina chose a live web app with a backend on
+  2026-12-16, replacing the earlier GitHub Pages + Hugging Face Space plan)
 - Date: 2026-12-16
-- Chose (proposal): (A) an always-on static results site in `site/`, published by GitHub Pages from `main`, whose numbers
-  are generated from evidence/ by `src/demo/site_data.py`; plus a small live demo on a Hugging Face ZeroGPU Space,
-  linked from the site only once it works. 2026-12-16 (Kobina): a full multi-page project site (home, how it works,
-  explore the notes, results, data/ethics/team) on GitHub Pages; "explore" shows all 10 scripts and 57 checked notes,
-  computed in advance, so it works without a model or a server.
-- Why: the static site cannot go down before marking and costs nothing; the live demo shows the pipeline running.
-  Since July 2026, free Hugging Face CPU Spaces for Gradio/Docker need PRO, so the live part uses ZeroGPU (free, a
-  small daily GPU quota, account older than 30 days) (checked 2026-12-15 on huggingface.co docs).
-- Gave up: (B) static only (no way to try it); (C) live app only (can be down or out of quota when the marker visits).
+- Chose (proposal): one web app in `web/`, hosted on Vercel's free Hobby plan (Root Directory `web`):
+  - pages: `web/public/` (home, how it works, explore the notes, results, data/ethics/team, try it), plain
+    HTML/CSS/JS; every number comes from evidence/ through `src/demo/site_data.py`;
+  - backend: `web/app.py` (FastAPI): `/api/inject` (X3 error injector), `/api/check` (N2 grounding check, needs no
+    model), `/api/note` (N1 note generator on Gemini, then N2; needs the GEMINI_API_KEY and GEMINI_MODEL host
+    secrets, never in the repo);
+  - the code it runs is copied from src/ into `web/lib/` by `web/sync.py`; a test fails when a copy is stale.
+- Why: the marker can try the real pipeline (damage a transcript, write a note, edit a sentence, see it checked),
+  and the site is always on and free. Vercel Hobby runs Python/FastAPI functions (checked 2026-12-16 on vercel.com
+  docs: Python runtime, FastAPI preset, `public/` served by the CDN, 300 s max duration, 500 MB function bundle).
+  Free Hugging Face CPU Spaces for Gradio/Docker need PRO since July 2026, and GitHub Pages needs an org admin to
+  switch on, so both were dropped. A separate `web/` root keeps the repo's ASR stack (librosa, numpy) out of the
+  function. If the model is off, out of quota or fails, the page says so and uses our hand-written notes, and the
+  Explore page needs no backend at all.
+- Gave up: (B) static site only (nothing to try); (C) Gradio on a Hugging Face ZeroGPU Space (small daily quota,
+  account older than 30 days); (D) live speech recognition (an ASR model does not fit the free function; the app
+  starts from the transcript and simulates recognition errors with X3 instead).
 
 ### ADR-6: how we compute WER (and CER)
 - Status: proposed (carries over Prosit 3 ADR-3, which the team agreed to on 2026-12-01)
