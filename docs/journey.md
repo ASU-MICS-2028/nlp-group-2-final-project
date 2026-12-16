@@ -44,3 +44,11 @@ gastritis and asthma. Checking the doses against Ghana's Standard Treatment Guid
 wrote the guideline page into each script. Kobina read every Twi line and every fact list. From the correct notes we
 then made 47 notes with exactly one planted mistake each (wrong dose, wrong drug, wrong finding, a dropped "no", or a
 sentence nobody said), so we can measure how many mistakes the grounding check really catches.
+
+### 2026-12-16 · Perfect (English ASR) · A wider test set and our first fine-tune
+We built a 205-clip test set with three accents we promised never to train on, ran Whisper-small on it, then fine-tuned
+it on 360 clips. The first training attempt was far too slow (minutes per step), so we put LoRA in the decoder only;
+even then the laptop ran out of memory and swapped. Overall error went down and the accents we trained on improved, but
+a held-out swahili clip made the fine-tuned model repeat one word until it ran out, which turned the held-out average
+from better into worse. We report both, and keep the bad clip in the headline number (evidence/e3-compare.txt).
+Lesson: look at individual transcripts before trusting an average.
