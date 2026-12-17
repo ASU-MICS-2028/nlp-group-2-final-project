@@ -136,3 +136,11 @@ Viva practice: pending
 - wordfreq Python package (https://pypi.org/project/wordfreq/): sure
 - Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall (percentile interval): sure it exists; chapter number not checked
 - Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/): sure (paired bootstrap)
+
+## 2026-12-17: speaker-level intervals and re-running after an input changes
+- Figure 2 (report/figures/fig2-fairness.png) is drawn from evidence/v2-fairness.md by make_fig2_fairness.py; a test
+  fails if the picture and the evidence drift apart. Dots are WER, lines are 95% intervals that re-draw speakers.
+- Re-drawing speakers matters: the held-out change under fine-tuning is +0.111 with interval [-0.124, +0.359], so with
+  62 speakers we cannot say held-out accents got worse, only that the point estimate did.
+- V4 was re-run after #19 changed the planted notes: stress recall 0.766 (36/47), not 0.809. Rule: when a PR changes an
+  input file, re-run every evidence file built from it before the PR merges (experiments/log.md row V4-rerun).

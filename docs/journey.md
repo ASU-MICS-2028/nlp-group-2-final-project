@@ -456,3 +456,40 @@ T3 (cut under the Twi fallback), and writing 3.4. I did not run the code on real
 
 ### 2026-12-17 · Nana (Notes) · Getting the website live on Vercel
 I deployed the web app to my own Vercel account. The first build failed because the Root Directory was the repo root, so Vercel could not find the app. After I set it, the next build failed on a `vercel.json` setting for `app.py` that Vercel did not accept, so we removed that file. The free plan's default time limit is already longer than the one it asked for. I then moved the app from `web/app.py` to `app/main.py` and finished the move so nothing broke: the tests, the copy script, the site data path, and a `.gitignore` exception that would have quietly left the site's data files out. I also found that Git had changed the line endings of three files, which would have failed a byte-for-byte test on my teammates' Macs. The site is live at https://nlp-group-2-final-project.vercel.app/. A curl check showed the pages, the grounding check and the error injector all work, and one real note for c01 came back in about 7 seconds with nothing flagged (evidence/i4-live-check.md). What I learned: read the build error for where the tool was looking, not only for what it suggests. Its first suggestion would have pulled our heavy audio libraries into the website. Not tested yet: the Record button, which needs a microphone in a browser.
+
+### 2026-12-17 · Opei (Evaluation) · Finishing the results and ethics sections, and a stale headline number
+Perfect's reminder listed my remaining work: the results section (3.6) with its fairness table and plot, the ethics
+number slots, the limitations, and marking V2 to V4 done. Most of the writing already sat on my unpushed V2 branch, so
+the first job was to bring in everything the team had merged today. That merge hit four conflicts. In PLAN.md I kept
+Nana's corrected V3 row (she had reviewed and corrected the 20-sentence hand check) and my new V2 row. Perfect had
+already written 3.7 Limitations on main, so I kept his version and changed only what my work makes out of date: his
+bullet said our intervals are too narrow because they resample clips, which is true of the per-accent file he made
+(evidence/v2-fairness-640.md), but my table re-draws speakers, so the bullet now says both things and adds that 38 of
+our 45 accents have 5 or fewer speakers. I also found that his 3.3 already covers RQ1 in full, so I cut my RQ1
+paragraph down to one sentence that points to 3.3, and cut the grounding paragraph that repeated Nana's 3.5. Section 3
+has a three-page budget, and two people saying the same thing in different words would also have been a trap for the
+integrator check.
+
+**What went wrong.** While filling the ethics slot for the grounding check, I re-read the V4 evidence file and its
+header still said "this file uses main's set", from before PR #19 was merged. #19 moved each invented sentence into its
+own section of the note, as our note generator does, and I had noted at the time that this lowers the stress-setting
+recall to 0.766. Nobody re-ran V4 after #19 merged, so the abstract, the conclusion, 3.5, Table 2, the website and the
+learnings note all still said 0.809. I re-ran it on today's main: recall 0.766 (36 of 47 caught), precision 0.973. The
+two extra misses are both invented "unsupported" sentences that cite a Twi turn, which the check cannot read, so the
+Twi blind spot is a little bigger than we were saying. I updated every place that quoted the old number, rebuilt the
+website's data file from the evidence (no hand-typed numbers), and logged the run in experiments/log.md.
+
+A second, smaller catch: with speakers re-drawn, the held-out accents' change under fine-tuning (+0.111) has an
+interval of [-0.124, +0.359], so it is not distinguishable from no change. The ethics section had said fine-tuning
+"widened the gap because held-out accents got worse". I rewrote it to say the gap's point estimate doubled but our 62
+held-out speakers cannot tell that apart from zero. Section 3.3 and the conclusion still say held-out accents "got
+worse" without an interval; I added that to the integrator checks for Perfect and Nana instead of editing their text.
+
+**What we did.** Figure 2 plots WER with speaker-level intervals for the eight test groups, drawn by a small script
+straight from evidence/v2-fairness.md, with a test that fails if the picture and the evidence drift apart. Tables 3 and
+4 now live in report/figures like Nana's Tables 1 and 2. The only slot left in my sections is the Twi WER, which waits
+for Elise's T2.
+
+**What I learned.** When a pull request changes an input, every number downstream of it has to be re-run before
+merge, not just noted in a comment. A "this file uses the old set" line in an evidence header is a to-do that
+nobody owns.
