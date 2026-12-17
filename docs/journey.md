@@ -226,3 +226,27 @@ spoken punctuation like "full stop". With the real mix more facts survive the sa
 and at the error rate our models really reach, a bit over half of the facts we can check are still in the transcript.
 The fine-tuned model is not clearly better here: the intervals overlap, so we say so instead of claiming a win.
 
+### 2026-12-17 · Nana (Notes) · Picking the note model, and reviewing as a team
+Yesterday I reviewed most of Opei's pull requests. Re-running his numbers myself caught real problems before they
+reached the report: the "perfect" transcripts in the error curve had split "38.9" into "38 9", the grounding check
+looked clever only because our planted invented sentences had no citation, and the web app let anyone use our
+Gemini key. Opei fixed each one quickly. I also learned to slow down: I first approved PRs faster than I could
+explain them, so now each review gets a plain-words brief before I decide. Today the blocker was the note model.
+Google's model list had changed a lot (gemini-2.5-flash is now silently routed to another model), so we read the
+official pages and proposed gemini-4-hydrogen with the stable gemini-3.8-flash as fallback, one model for every run.
+
+### 2026-12-15 · Elise (Twi ASR) · Reviewing and merging the sprint reset
+We reviewed Perfect's sprint-reset PR with the AI before merging it. The new day-by-day plan was sound, but cutting
+tasks had left loose ends: T3 was listed both as "never cut" and as dropped by the Twi fallback, some tasks still
+depended on the cut recordings (T4), N2 still mentioned timestamps although E5 was cut, and the copied evidence file
+used Prosit 3 task names. We posted the review on the PR, fixed those points in one extra commit and merged it. The
+open question about which audio I1 and V3 use was later answered by ADR-9 (no recordings, injected errors). Lesson:
+when you cut a task, check every row that depends on it.
+
+### 2026-12-17 · Elise (Twi ASR) · The Akan zip that would not open
+The Twi data downloaded fine and its checksum matched, but `unzip` silently skipped about 2,700 clips and the Mac
+tools stopped early, because the zip's table of contents points to the wrong places. We wrote a small extractor that
+walks the file and keeps a clip only if its checksum matches, which recovered all but 26 clips. Then we split the clips
+into train and test by speaker, so no voice is in both. The scripts and the run log had sat on one laptop overnight
+without being committed; they are now in a PR. Lesson: "tested on 2 files" is not "tested", and commit the code that
+made the evidence on the same day.
