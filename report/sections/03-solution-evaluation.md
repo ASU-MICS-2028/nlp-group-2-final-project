@@ -30,6 +30,26 @@ Source: evidence/e3-640-compare.txt, evidence/e2-640-zeroshot.summary.txt, evide
 **Limits.** One training run and one evaluation run, no seeds; a 360-clip training set; the 205-clip pilot (zero-shot 0.3141, LoRA 0.2783, evidence/e3-compare.txt) points the other way, which shows how much the result depends on which clips are scored. We did not tune the learning rate, rank or number of epochs, and we did not add loop protection (a repetition penalty or length cap) at decoding time, which is the first thing we would try. The merged model is public at https://huggingface.co/pea257/whisper-small-lora-afrispeech-clinical with a model card.
 ## 3.4 Twi ASR (Elise): TBD results
 ## 3.5 Notes and grounding (Nana)
+
+*Draft 2 (2026-12-17), checked by: nobody yet.*
+
+**Note generation.** Each transcript is sent to Gemini (`gemini-4-hydrogen`, temperature 0, JSON output; ADR-12) with one fixed prompt. It asks for an English SOAP note in short sentences, limited to what was said, with numbers as digits, negatives kept, and the supporting turn numbers listed for every sentence. Twi turns are passed untranslated. We generated 220 notes, 10 from clean scripts and 210 from transcripts degraded by the X3 injector at seven WER levels (0.05–0.45, three seeds each); all were valid. Temperature 0 was not fully deterministic, so the saved notes, stored with model ID, date and prompt hash, are the evidence (evidence/n1-llm-notes-scored.txt).
+
+**Grounding check.** N2 checks each sentence against the transcript alone; it never sees the gold facts, so it is independent of the evaluator in §3.6. Tier a checks that the cited turns exist. Tier b requires every number and drug name in the sentence to appear in those turns, rejects opposite polarity ("chest pain" vs "no chest pain"), and requires at least 10% content-word overlap (tuned on c01–c05). N2 cannot read Twi, so a sentence that passes but rests on Twi evidence is marked *unverifiable*. Two simple rules recover part of the Twi: an answer is read with the question it answers, and "daabi" ("no") negates the items asked about.
+
+**Detecting planted errors.** We planted one error (wrong dose, drug or finding, a flipped negation, or an unsupported claim) in each of 47 reference notes (404 sentences). In the stress setting each invented sentence carries a plausible citation, as an LLM's would.
+
+| Stress setting, tiers a+b (all 10 scripts) | Precision | Recall |
+|---|---|---|
+| Unverifiable counted as pass | 0.974 | 0.809 (38/47) |
+| Unverifiable counted as flag | 0.620 | 0.936 |
+| Twi read through the English gloss (oracle) | 0.896 | 0.915 |
+
+Source: evidence/v4-grounding-planted.md.
+
+Three details qualify these figures. Tier a's recall (10/47) is an artefact: it catches only planted sentences without a citation, which N1 never produces. A further 26 of 84 correct sentences (31%) rest on Twi turns and receive no verdict. And all three missed negation flips cite Twi or mixed turns, while the gloss oracle catches 8 of 8, so the check is weakest for Twi-speaking patients (see §4). Because the rules were refined on all ten scripts, c06–c10 is not a clean held-out set.
+
+**Behaviour on generated notes.** N2 flags 2.7% of sentences on clean transcripts and 10.1% at E2's measured WER of 0.43. Of 20 sentences sampled from cases in which a check fired, all 11 flagged by N2 were in fact correct (evidence/v3-handcheck.md). Six were triggered by a drug name or number garbled in the transcript, four by the negation rule (for example "so you do not forget", or a garbled question that made the Twi "daabi" appear to deny the patient's period), and one by low word overlap. The one wrong sentence reproduced a recognition error ("cannot drink" heard as "cannot stool") and passed, because N2 can only be as reliable as the transcript it checks against. We therefore report precision and recall from the planted set only and leave the invented-content rate of generated notes as not measured.
 ## 3.6 Results (Opei)
 ### RQ1 accuracy: TBD table
 ### RQ2 fairness: TBD table + plot
