@@ -20,6 +20,7 @@ Owner: Opei   Backup: Nana
 - `python -m evaluation.error_injector --scripts data_scripts/consultations --out runs/x3 --terms src/evaluation/medical_terms.csv`
 - `python -m evaluation.run_x3 survival --scripts data_scripts/consultations --transcripts runs/x3` (evidence/x3-fact-survival.txt)
 - `python -m pytest tests/test_run_x3.py` (4 tests)
+- same survival command on transcripts made with `--mix-from evidence/e2-whisper-small-zeroshot.csv` (evidence/x3-fact-survival-measured-mix.txt has the exact commands)
 
 ## Glossary (every technical term in one line)
 - medical-term recall: of the medical words in the reference, the share the ASR transcribed correctly.
@@ -93,6 +94,12 @@ Owner: Opei   Backup: Nana
   runs as soon as N1 writes notes. 57 of 124 facts cannot be checked this way: 41 are spoken in Twi or mixed turns,
   16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and
   everyday phrases ("twice a day" -> "twice daily", "percent" -> %); its results on the planted notes did not change.
+- 2026-12-16/17 · X3 re-run with the error mix our own Whisper makes (evidence/x3-fact-survival-measured-mix.txt).
+  On the fair 640-clip set E2's errors are 56% substitutions, 7% deletions, 37% insertions once spoken punctuation
+  ("full stop") is left out, not the 60/20/20 we had guessed. Fewer deletions means fewer lost facts: at 10% WER 81%
+  survive (was 77%). At the WERs our models really reach on that set, 46% [41%, 53%] survive at E2's 0.43 and 49%
+  [43%, 56%] at E3's 0.45. We first anchored on the 205-clip pilot (0.31/0.28) and had to redo it: anchor on the
+  fair test set, and an assumed error mix can move the headline by 5 points.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
 - 2026-12-17 · First real notes (N1, gemini-4-hydrogen) and their scores (evidence/n1-llm-notes-scored.txt,
   `src/evaluation/run_llm_notes.py`). 220 notes, none failed. Fact recall drops from 76% on clean transcripts to 63%

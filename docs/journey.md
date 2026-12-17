@@ -219,6 +219,13 @@ really reach on real audio: AfriSpeech clinical clips for English and UGSpeechDa
 mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
 separate error rates for English and Twi turns.
 
+### 2026-12-16 · Opei (Evaluation) · The error mix we guessed was wrong
+Perfect's Whisper results gave us real transcripts, so we stopped guessing how speech recognition goes wrong and
+measured it. Our Whisper hardly ever drops a word; it mostly swaps or adds words, and many of the added ones are
+spoken punctuation like "full stop". With the real mix more facts survive the same error rate than our guess said,
+and at the error rate our models really reach, a bit over half of the facts we can check are still in the transcript.
+The fine-tuned model is not clearly better here: the intervals overlap, so we say so instead of claiming a win.
+
 ### 2026-12-17 · Nana (Notes) · Picking the note model, and reviewing as a team
 Yesterday I reviewed most of Opei's pull requests. Re-running his numbers myself caught real problems before they
 reached the report: the "perfect" transcripts in the error curve had split "38.9" into "38 9", the grounding check
@@ -336,4 +343,10 @@ fine, I compared every PLAN cell each PR changed against the final file. Nothing
 Our first 180 notes used transcripts damaged to the pilot error rates. Once Perfect's 640-clip results were in, we
 wrote 210 new notes at the real rates (0.43 and 0.45) and the measured error mix. Notes still keep about 63% of the
 facts at those rates. The fine-tuned model is no better here, so the report compares error rates, not the two models.
+
+### 2026-12-17 · Opei (Evaluation) · Anchoring on the fair test set
+Perfect re-scored both English models on the full 640-clip test set, and the numbers changed a lot: 0.43 for plain
+Whisper and 0.45 for our fine-tuned one, instead of 0.31 and 0.28 on the pilot. So we re-did the facts-vs-errors run
+at the new error rates and with the new error mix. Fewer than half of the facts we can check survive at those rates.
+Fine-tuning is not better overall on the fair set, so we no longer compare the two models on facts kept.
 
