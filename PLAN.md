@@ -77,14 +77,14 @@ Phases 1, 2 and 3 run **in parallel**, each against fallback inputs until the ot
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| P0.1 | Repo created, docs added, branch protection on `main` | Elise | none | this file merged | doing (sprint reset on branch `final-sprint-reset`, not pushed) |
+| P0.1 | Repo created, docs added, branch protection on `main` | Elise | none | this file merged | doing (2026-12-17: repo, docs and sprint reset merged (#1); branch protection on `main` is NOT on, GitHub says "Branch not protected") |
 | P0.2 | Team confirms roles (table above) and the proposed idea (who speaks Twi is settled: everyone) | all | none | names confirmed in this file | todo |
 | P0.3 | Decision spike (2 h max): ADR-1 to ADR-5 in docs/decisions.md | all | none | 5 ADRs marked accepted | todo |
 | P0.4 | Recording-consent question: does recording volunteers need ethics approval, and a consent form? (Lecturer approval of the *topic* is no longer needed, relayed by Perfect, not in writing.) Still open; only matters if we record anyone (T4 is cut for the sprint) | Elise | none | written answer saved in docs/ethics-and-data.md, or a note that we recorded nobody | done (2026-12-16: we recorded nobody, ADR-9 option 2; note in docs/ethics-and-data.md) |
 | P0.5 | Carry over Prosit 3 code we reuse (WER, manifest, demo, Whisper adapter) with a link back | Opei | P0.1 | tests pass in the new repo | done (2026-12-15): tests pass (evidence/p0.5-pytest.txt from #2; Opei's re-run on Linux with ffmpeg: 89 passed, 1 skipped for gradio); each copied file's first line links back to Prosit 3; README map lists every carried-over folder |
 | P0.6 | Literature review starter: read and log the core papers in knowledge/reading-list.md | all (2 papers each) | none | each paper has a "read by" name | todo |
 | P0.7 | Report skeleton on day 1: report/outline.md + one file per section with TBD slots | Nana | none | files exist, owners named | done (2026-12-15, AI draft; Nana to review) |
-| P0.8 | Request dataset access early (AfriSpeech-200 already used; UGSpeechData; check terms), with a fallback source. Feasibility notes: evidence/f0-feasibility-checks.md (web-search summaries only, unverified). Someone opens the UGSpeechData page, reads the licence, then adds it to evidence/DATA-LICENCE.md and signs the feasibility file | Elise | none | licence recorded or Twi fallback chosen by the morning of 16 Dec | todo |
+| P0.8 | Request dataset access early (AfriSpeech-200 already used; UGSpeechData; check terms), with a fallback source. Feasibility notes: evidence/f0-feasibility-checks.md (web-search summaries only, unverified). Someone opens the UGSpeechData page, reads the licence, then adds it to evidence/DATA-LICENCE.md and signs the feasibility file | Elise | none | licence recorded or Twi fallback chosen by the morning of 16 Dec | done (#3: licence in evidence/DATA-LICENCE.md, we follow the stricter CC BY-NC-ND 4.0; #21: download checked, Twi GO) |
 | P0.9 | Everyone checks `git config user.name` and SSH key before the first push (Prosit 3 lesson) | all | none | each person's first PR merged | todo |
 
 ## Phase 1 — English ASR and accent fairness (weeks 1–3) · Perfect
@@ -104,7 +104,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| T1 | Twi training data: script to pull an Akan subset from UGSpeechData (no audio committed) | Elise | P0.3 | script + data card summary in evidence/ | todo |
+| T1 | Twi training data: script to pull an Akan subset from UGSpeechData (no audio committed) | Elise | P0.3 | script + data card summary in evidence/ | done (2026-12-17): data card evidence/t1-akan-data-card.md (#21); `src/asr_twi/extract_akan_zip.py` (the zip is damaged, `unzip` skipped 2,731 clips) and `src/asr_twi/make_akan_manifest.py` (split by speaker, seed 42: train 15,742 clips / 612 speakers, test 500 clips / 82 speakers, 0 shared); run log evidence/t1-akan-extract-and-manifest.txt; tests evidence/t1-pytest.txt |
 | T2 | Zero-shot Twi baselines on a small Twi test set (candidates in ADR-2) | Elise | T1 | WER/CER per candidate in experiments/log.md | todo |
 | T3 | Fine-tune the best candidate on the Akan subset (Colab T4, small subset first) | Elise (Perfect backup) | T2 | WER/CER change measured; model on Hugging Face | todo |
 | T4 | Record the bilingual test set: volunteers read the patient turns of our fictional scripts (N3) in Twi; doctor turns in English | Elise + Twi speaker | P0.4, N3 | consented recordings stored off-repo; manifest in repo | cut (sprint; needs P0.4) |
@@ -114,7 +114,7 @@ per-accent comparison (C1) were not finished. This phase finishes them.
 
 | ID | Task | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| N1 | Note generator: transcript in, SOAP note out, fixed template (model choice in ADR-3) | Nana | P0.3 | works on 3 scripts; output saved in evidence/ | doing (Opei helping Nana): code + tests ready (`src/notes/generate.py`, evidence/n1-pytest.txt); the run on 3 scripts waits for the ADR-3 model id and an API key |
+| N1 | Note generator: transcript in, SOAP note out, fixed template (model choice in ADR-3) | Nana | P0.3 | works on 3 scripts; output saved in evidence/ | doing (Opei helping Nana): code + tests ready (`src/notes/generate.py`, evidence/n1-pytest.txt); the run on 3 scripts waits for the model: ADR-12 proposes `gemini-4-hydrogen` (fallback `gemini-3.8-flash`); next: team accepts ADR-12, key set as a secret, quick test on c01/c04 (2026-12-17) |
 | N2 | Grounding check: link each note sentence to the transcript turns that support it (no audio timestamps, E5 is cut); flag sentences with no support | Nana | N1 | pytest with a planted invented sentence that gets flagged | done (Opei helping Nana): `src/notes/grounding.py`, tests/test_grounding.py, evidence/n2-pytest.txt. Built on the planted notes as a stand-in for N1 output; N1 must give each sentence `supported_by` turn ids |
 | N3 | Fictional consultation scripts (doctor in English, patient in Twi/English) + reference SOAP note + **gold key facts** per script. Sprint size: as many as fit on 16 Dec (target 20, minimum 10; say the real count in the report) | Nana + Twi speaker (Opei reviews facts) | none | scripts in `data_scripts/consultations/` | doing (Must). 2026-12-15: format guide in data_scripts/README.md; c01 drafted by AI; c01-c10 Twi and facts checked by Kobina (Opei) 2026-12-15, doses against the Ghana STG (`dose_check` in each script); 2026-12-16: invented sentences in the planted set now sit in their own SOAP section (was always "plan") |
 | N4 | Twi route comparison: translate Twi turns to English first, vs give the Twi transcript directly to the note generator | Nana | N1, T3 | both routes scored on the same scripts | cut |
@@ -145,7 +145,7 @@ marked sections, as the brief requires.
 
 | ID | Report section (brief's weight) | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | todo |
+| R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | doing (2026-12-17: draft 1 in report/sections/01-problem.md, AI draft; 3 claims marked *(check)* until Sanni 2025 and Wiafe 2025 are read) |
 | R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | doing (2026-12-17: Ghanaian-language speech subsection drafted by Elise with AI; other three subsections and "The gap we fill" still empty) |
 | R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | todo |
 | R4 | Ethical analysis (10%) | Opei | V5 | drafted | todo |
