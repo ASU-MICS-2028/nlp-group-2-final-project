@@ -107,7 +107,7 @@ Owner: Opei   Backup: Nana
   model's 0.45. The grounding check flags more as transcripts get worse (3% to 10%). Lesson: our evaluator calls 35% of sentences 'unsupported' even in clean notes, because the LLM
   writes true things that are not on our gold-fact list. A gold-fact list measures recall well and invention badly,
   so we need a hand check before we report any invented-content rate.
-  The check of 20 sentences (evidence/v3-handcheck.md; done by Claude at Kobina's request, not by a person) found no
+  The check of 20 sentences (evidence/v3-handcheck.md; reviewed and corrected by Nana) found no
   invented sentence; every grounding-check flag in the sample was a true sentence whose drug name or number had been
   garbled by the recognition errors, plus one negation false alarm ("so you do not forget"). One sentence was wrong
   because it copied a recognition error ("cannot stool"), which a transcript-based check can never catch.

@@ -4,6 +4,10 @@ Owner: Nana · Page budget: 0.5 · Status: draft 1 (2026-12-17), checked by: nob
 
 Every claim cites a source we read or an evidence file. Results stay TBD until they exist.
 
+For page 1 of the PDF (under the title):
+- Code: https://github.com/ASU-MICS-2028/nlp-group-2-final-project
+- Live web app: https://nlp-group-2-final-project.vercel.app/ (try a consultation, damage the transcript, see the note checked; evidence/i4-live-check.md)
+
 ## Abstract
 In Ghanaian outpatient clinics the record is written in English, but patients often speak Twi, accented English or a mix of both. We study whether a speech-to-note pipeline can produce a faithful English SOAP note from such consultations, and how evenly it serves different speakers. On 640 AfriSpeech-200 test clips, Whisper-small reaches a word error rate (WER) of 0.434 zero-shot; a LoRA fine-tune on 360 clips from six accents lowers WER on those accents from 0.373 to 0.284 but raises it on 36 held-out accents from 0.515 to 0.626, with no overall change we can distinguish from zero. Twi: TBD (T2). To measure how recognition errors reach the note, we inject errors at our measured WERs into ten fictional bilingual consultations: fact recall of Gemini-generated notes falls from 0.76 on clean transcripts to 0.63 [0.58, 0.68] at WER 0.43. A grounding check that verifies each sentence against the transcript turns it cites catches planted errors with precision 0.974 and recall 0.809, but cannot judge the 31% of correct sentences that rest on Twi, so the safety net is weakest for Twi-speaking patients.
 
