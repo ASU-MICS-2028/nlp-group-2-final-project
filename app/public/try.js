@@ -18,7 +18,7 @@ function renderTurns() {
   for (const t of state.turns) {
     const li = el("li", { "data-turn": t.turn_id });
     li.append(el("span", { class: "who" }, `Turn ${t.turn_id}, ${t.speaker}, ${LANG[t.language] || t.language}`), el("br"));
-    li.append(el("span", { lang: t.language === "tw" ? "ak" : "en" }, t.text));
+    li.append(el("span", { lang: t.language === "en" ? "en" : "ak" }, t.text));  // tw and mixed turns are mostly Twi (Akan)
     if (t.gloss_en) { const g = el("span", { class: "gloss" }, t.gloss_en); g.hidden = !showGloss; li.append(g); }
     list.append(li);
   }
