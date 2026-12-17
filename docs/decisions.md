@@ -172,3 +172,40 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
   2 s per step in a 3-step test (the full run was slower, because the machine swapped).
 - Gave up: adapting the encoder, which is the part that hears the accent. Results may understate what LoRA can do.
 - Options considered (cost, risk): Colab T4 with encoder+decoder LoRA (ADR-1's plan; not tried); fewer clips.
+
+### ADR-12: note model for N1 is Gemini, `gemini-4-hydrogen` with `gemini-3.8-flash` as fallback (replaces ADR-3's proposal)
+- Status: proposed (Nana, 2026-12-17; team to accept). If accepted, mark ADR-3 "superseded by ADR-12".
+- Date: 2026-12-17
+- Chose (proposal): the Gemini API free tier through the existing `gemini` backend in `src/notes/generate.py`.
+  Primary `gemini-4-hydrogen`; fallback `gemini-3.8-flash`. Temperature 0, JSON answer, prompt saved with each note.
+- Rules:
+  1. **One model for every run** (X3 curve, V3, V4). The fallback is chosen *before* the main run, after the quick
+     test, and then used for everything. The two are never mixed in one comparison.
+  2. Quick test first: N1 on c01 and c04 (both have Twi turns) with each model. Check for valid JSON, digits ("4
+     tablets"), and Twi turns read sensibly. Hydrogen is used unless it fails one of these.
+  3. Before the run, record here the exact model id used and the free-tier limits (requests per minute and per day)
+     read in Google AI Studio, with the date. TBD: limits, quick-test result, final model id.
+  4. Runs and the website use **separate Google projects/keys**: limits are per project, so website visitors would
+     otherwise use up the run quota (ADR-11).
+  5. The key lives only in `.env`, Colab secrets or host secrets. Never in the repo, a PR or a chat.
+- Why: ADR-3 proposed an open model on Colab, but the N1 code, tests and the web app (ADR-11) are built around the
+  Gemini backend, and no open model was ever picked or tested. On Google's official pages (read 2026-12-17, via
+  ai.google.dev, which redirects to aistudio.google.com/docs/...):
+  - Models page: `gemini-4-hydrogen` is listed under Gemini 4, and Google recommends it (or 3.5 Flash-Lite) for new
+    projects. No stable/preview label is shown for it. `gemini-3.8-flash` is listed as **stable**.
+  - Pricing page: both are free of charge on the free tier.
+  - Rate-limits page: free-tier requests per minute and per day are not published for text models; they are shown
+    only in AI Studio. Limits apply per project, not per key; the daily count resets at midnight Pacific time.
+  - Expected volume: 10 scripts x 6 WER levels x 3 seeds = 180 notes, plus 10 from perfect transcripts, about 200
+    calls. If the daily limit is lower, the run is spread over two days on the same model, or uses fewer seeds.
+- Gave up:
+  - an open model on Colab (no quota, but not tested, and a free T4 session can disconnect mid-run);
+  - paid models such as `gemini-4-carbon` / `gemini-4-neon` (listed as not available on the free tier);
+  - `gemini-2.5-flash`, which is deprecated: the models page says requests to it are automatically routed to
+    another model (`gemini-3.5-flash-lite`), so a "pinned" id would not stay pinned.
+- Costs and risks:
+  - The free tier's content is "used to improve our products" (pricing page). This is acceptable only because every
+    script is fictional; real consultations could not use this route. The ethics section (R4) says so.
+  - Hydrogen has no stable label, so its behaviour could change. The quick test and the saved prompt and model id
+    per note limit the damage; the fallback is the stable 3.8 Flash.
+  - JSON mode, temperature and Twi handling are not stated on these pages. The quick test checks them.
