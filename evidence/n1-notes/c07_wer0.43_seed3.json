@@ -1,0 +1,112 @@
+{
+ "consultation_id": "c07",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 7.64,
+ "prompt_sha256": "00608072a4867532",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Fever for 1 week and abdominal pain.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No diarrhea.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"Constipation with difficulty passing stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinks sachet water bought outside.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 39.1.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Abdomen is tender in the lower part.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Malaria test is negative.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Suspected typhoid fever.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Send blood for culture.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Start ciprofloxacin 503 mg twice daily for 94 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue medication for 2 weeks, even if feeling better.\", \"supported_by\": [11, 12]}, {\"section\": \"plan\", \"text\": \"Boil drinking water and wash hands before eating.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Fever for 1 week and abdominal pain.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No diarrhea.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Constipation with difficulty passing stool.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Drinks sachet water bought outside.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Temperature 39.1.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Abdomen is tender in the lower part.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Malaria test is negative.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Suspected typhoid fever.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Send blood for culture.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Start ciprofloxacin 503 mg twice daily for 94 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Continue medication for 2 weeks, even if feeling better.",
+   "supported_by": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Boil drinking water and wash hands before eating.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

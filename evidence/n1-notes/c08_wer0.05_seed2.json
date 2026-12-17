@@ -4,14 +4,14 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 8.31,
+ "seconds": 11.95,
  "prompt_sha256": "a0a93d20841fe517",
- "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Burning urination and frequent urination for 3 days.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No fever.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No back pain.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No pregnancy.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Last period was 2 weeks ago.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Temperature is 36.8.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Urine dipstick shows nitrites and leukocytes.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Simple urinary tract infection.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Nitrofurantoin 100 mg 4 times a day, every 6 hours, for 5 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Drink plenty of water.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return if fever develops.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Burning on urination and urinary frequency for 3 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No fever.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No back pain.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No pregnancy.\", \"supported_by\": [5, 6]}, {\"section\": \"subjective\", \"text\": \"Last period was 2 weeks ago.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Urine dipstick shows nitrites and leukocytes.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Temperature is 36.8.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Simple urinary tract infection.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Nitrofurantoin 100 mg 4 times a day, every 6 hours, for 5 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Drink plenty of water.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return if fever develops.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Burning urination and frequent urination for 3 days.",
+   "text": "Burning on urination and urinary frequency for 3 days.",
    "supported_by": [
     2
    ]
@@ -55,7 +55,7 @@
   {
    "id": "s6",
    "section": "objective",
-   "text": "Temperature is 36.8.",
+   "text": "Urine dipstick shows nitrites and leukocytes.",
    "supported_by": [
     7
    ]
@@ -63,7 +63,7 @@
   {
    "id": "s7",
    "section": "objective",
-   "text": "Urine dipstick shows nitrites and leukocytes.",
+   "text": "Temperature is 36.8.",
    "supported_by": [
     7
    ]

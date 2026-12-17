@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 10.26,
+ "seconds": 8.11,
  "prompt_sha256": "cf6b5a779b9814d6",
- "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Difficulty breathing and chest wheezing for 2 days.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Has asthma.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Uses a salbutamol inhaler, though it is scarce.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Symptoms started after smoke exposure from burning rubbish near the house.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Wheezing heard on both sides.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Oxygen saturation 94% and breathing rate 22.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Asthma with difficulty breathing and bilateral wheezing triggered by smoke.\",\n      \"supported_by\": [2, 4, 6, 7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Salbutamol inhaler 2 puffs with a spacer whenever breathless.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Prednisolone 40 mg once daily for 7 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Keep away from smoke.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return at once if unable to speak in full sentences.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Difficulty breathing and chest wheezing for 2 days.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"History of asthma.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Uses a salbutamol inhaler, though it is scarce.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Symptoms started after smoke from burning rubbish near the house.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Wheezing on both sides.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Oxygen saturation 94 percent.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Breathing rate 22.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Asthma with difficulty breathing and wheezing triggered by smoke.\",\n      \"supported_by\": [2, 4, 6, 7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Salbutamol inhaler, 2 puffs with a spacer, whenever breathless.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Prednisolone 40 mg once daily for 7 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Keep away from smoke.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return at once if unable to speak in full sentences.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
  "note": [
   {
    "id": "s1",
@@ -19,7 +19,7 @@
   {
    "id": "s2",
    "section": "subjective",
-   "text": "Has asthma.",
+   "text": "History of asthma.",
    "supported_by": [
     3,
     4
@@ -37,7 +37,7 @@
   {
    "id": "s4",
    "section": "subjective",
-   "text": "Symptoms started after smoke exposure from burning rubbish near the house.",
+   "text": "Symptoms started after smoke from burning rubbish near the house.",
    "supported_by": [
     5,
     6
@@ -46,7 +46,7 @@
   {
    "id": "s5",
    "section": "objective",
-   "text": "Wheezing heard on both sides.",
+   "text": "Wheezing on both sides.",
    "supported_by": [
     7
    ]
@@ -54,15 +54,23 @@
   {
    "id": "s6",
    "section": "objective",
-   "text": "Oxygen saturation 94% and breathing rate 22.",
+   "text": "Oxygen saturation 94 percent.",
    "supported_by": [
     7
    ]
   },
   {
    "id": "s7",
+   "section": "objective",
+   "text": "Breathing rate 22.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
    "section": "assessment",
-   "text": "Asthma with difficulty breathing and bilateral wheezing triggered by smoke.",
+   "text": "Asthma with difficulty breathing and wheezing triggered by smoke.",
    "supported_by": [
     2,
     4,
@@ -71,15 +79,15 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s9",
    "section": "plan",
-   "text": "Salbutamol inhaler 2 puffs with a spacer whenever breathless.",
+   "text": "Salbutamol inhaler, 2 puffs with a spacer, whenever breathless.",
    "supported_by": [
     8
    ]
   },
   {
-   "id": "s9",
+   "id": "s10",
    "section": "plan",
    "text": "Prednisolone 40 mg once daily for 7 days.",
    "supported_by": [
@@ -87,7 +95,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "section": "plan",
    "text": "Keep away from smoke.",
    "supported_by": [
@@ -95,7 +103,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s12",
    "section": "plan",
    "text": "Return at once if unable to speak in full sentences.",
    "supported_by": [

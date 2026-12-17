@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 9.68,
- "prompt_sha256": "a416c0e5c55af462",
- "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Stomach pain when eating for 1 month.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Takes diclofenac for knee pain.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No vomiting blood.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No black stool.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Abdomen tender in the upper middle part.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"No other findings.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Likely gastritis from diclofenac.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Stop diclofenac.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Omeprazole 20 mg once daily before breakfast.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Paracetamol 1 g up to 3 times a day for knee pain.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return immediately if vomiting blood or having black stool.\",\n      \"supported_by\": [11]\n    }\n  ]\n}",
+ "seconds": 5.16,
+ "prompt_sha256": "88a6ffef43263a77",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Stomach pain when eating for 1 month.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Takes diclofenac for knee pain.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No vomiting blood or black stool.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Abdomen tender in the upper middle part.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"No other findings.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Likely gastritis from diclofenac.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Stop diclofenac.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Omeprazole 20 mg once daily before breakfast for 1 week.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 g up to 3 times a day for knee pain.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return immediately if vomiting blood or having black stool.\", \"supported_by\": [11]}]}",
  "note": [
   {
    "id": "s1",
@@ -28,7 +28,7 @@
   {
    "id": "s3",
    "section": "subjective",
-   "text": "No vomiting blood.",
+   "text": "No vomiting blood or black stool.",
    "supported_by": [
     5,
     6
@@ -36,15 +36,6 @@
   },
   {
    "id": "s4",
-   "section": "subjective",
-   "text": "No black stool.",
-   "supported_by": [
-    5,
-    6
-   ]
-  },
-  {
-   "id": "s5",
    "section": "objective",
    "text": "Abdomen tender in the upper middle part.",
    "supported_by": [
@@ -52,7 +43,7 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s5",
    "section": "objective",
    "text": "No other findings.",
    "supported_by": [
@@ -60,7 +51,7 @@
    ]
   },
   {
-   "id": "s7",
+   "id": "s6",
    "section": "assessment",
    "text": "Likely gastritis from diclofenac.",
    "supported_by": [
@@ -68,7 +59,7 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s7",
    "section": "plan",
    "text": "Stop diclofenac.",
    "supported_by": [
@@ -76,15 +67,15 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s8",
    "section": "plan",
-   "text": "Omeprazole 20 mg once daily before breakfast.",
+   "text": "Omeprazole 20 mg once daily before breakfast for 1 week.",
    "supported_by": [
     9
    ]
   },
   {
-   "id": "s10",
+   "id": "s9",
    "section": "plan",
    "text": "Paracetamol 1 g up to 3 times a day for knee pain.",
    "supported_by": [
@@ -92,7 +83,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s10",
    "section": "plan",
    "text": "Return immediately if vomiting blood or having black stool.",
    "supported_by": [

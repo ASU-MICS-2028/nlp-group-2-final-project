@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 11.18,
+ "seconds": 12.99,
  "prompt_sha256": "c4e2c94768b15eaf",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Pregnancy is going well.\", \"supported_by\": [1, 2]}, {\"section\": \"subjective\", \"text\": \"Baby moves daily.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No headache, blurred vision, or bleeding.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Gets tired easily.\", \"supported_by\": [4]}, {\"section\": \"objective\", \"text\": \"28 weeks pregnant.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Blood pressure 113/76.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Haemoglobin 9.8.\", \"supported_by\": [6]}, {\"section\": \"assessment\", \"text\": \"Mild anaemia.\", \"supported_by\": [6]}, {\"section\": \"plan\", \"text\": \"Ferrous sulphate 325 mg 3 times daily.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Folic acid 5 mg daily.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"3rd dose of SP for malaria prevention, 3 tablets given today.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Sleep under a treated mosquito net every night.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Next visit in 4 weeks.\", \"supported_by\": [10]}]}",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Pregnancy is going well.\", \"supported_by\": [1, 2]}, {\"section\": \"subjective\", \"text\": \"Baby moves every day.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No headache, blurred vision, or bleeding.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Gets tired easily.\", \"supported_by\": [4]}, {\"section\": \"objective\", \"text\": \"Blood pressure is 113/76.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Haemoglobin is 9.8.\", \"supported_by\": [6]}, {\"section\": \"assessment\", \"text\": \"28 weeks pregnant.\", \"supported_by\": [5]}, {\"section\": \"assessment\", \"text\": \"Mild anaemia.\", \"supported_by\": [6]}, {\"section\": \"plan\", \"text\": \"Ferrous sulphate 325 mg 3 times daily.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Folic acid 5 mg daily.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"3rd dose of SP (3 tablets) given today for malaria prevention.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Sleep under a treated mosquito net every night.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Next visit in 4 weeks.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
@@ -20,7 +20,7 @@
   {
    "id": "s2",
    "section": "subjective",
-   "text": "Baby moves daily.",
+   "text": "Baby moves every day.",
    "supported_by": [
     2
    ]
@@ -45,7 +45,7 @@
   {
    "id": "s5",
    "section": "objective",
-   "text": "28 weeks pregnant.",
+   "text": "Blood pressure is 113/76.",
    "supported_by": [
     5
    ]
@@ -53,17 +53,17 @@
   {
    "id": "s6",
    "section": "objective",
-   "text": "Blood pressure 113/76.",
+   "text": "Haemoglobin is 9.8.",
    "supported_by": [
-    5
+    6
    ]
   },
   {
    "id": "s7",
-   "section": "objective",
-   "text": "Haemoglobin 9.8.",
+   "section": "assessment",
+   "text": "28 weeks pregnant.",
    "supported_by": [
-    6
+    5
    ]
   },
   {
@@ -93,7 +93,7 @@
   {
    "id": "s11",
    "section": "plan",
-   "text": "3rd dose of SP for malaria prevention, 3 tablets given today.",
+   "text": "3rd dose of SP (3 tablets) given today for malaria prevention.",
    "supported_by": [
     8
    ]

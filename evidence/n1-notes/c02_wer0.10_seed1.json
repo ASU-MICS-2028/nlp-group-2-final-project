@@ -4,22 +4,23 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 7.78,
+ "seconds": 11.51,
  "prompt_sha256": "75ee5a5b2d77942a",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Headache every morning.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Takes amlodipine 5 mg every morning, but sometimes forgets recently.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No chest pain.\", \"supported_by\": [5, 6]}, {\"section\": \"subjective\", \"text\": \"No leg swelling.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Blood pressure 168/100.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Morning headache with blood pressure 168/100.\", \"supported_by\": [2, 7]}, {\"section\": \"plan\", \"text\": \"Increase amlodipine to 10 mg once daily.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Reduce salt in food.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Set an alarm so you do not forget the tablet.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Come back in 2 weeks to check blood pressure.\", \"supported_by\": [10]}]}",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Feels well, except for a headache every morning.\", \"supported_by\": [1, 2]}, {\"section\": \"subjective\", \"text\": \"Takes amlodipine 5 mg every morning.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Sometimes forgets to take the medication lately.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"No chest pain.\", \"supported_by\": [5, 6]}, {\"section\": \"subjective\", \"text\": \"No leg swelling.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Blood pressure is 168/100.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Elevated blood pressure.\", \"supported_by\": [7, 8]}, {\"section\": \"assessment\", \"text\": \"Morning headache.\", \"supported_by\": [2]}, {\"section\": \"plan\", \"text\": \"Increase amlodipine to 10 mg once daily.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Reduce salt in food.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Set an alarm to avoid forgetting the tablet.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Return in 2 weeks to check blood pressure.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Headache every morning.",
+   "text": "Feels well, except for a headache every morning.",
    "supported_by": [
+    1,
     2
    ]
   },
   {
    "id": "s2",
    "section": "subjective",
-   "text": "Takes amlodipine 5 mg every morning, but sometimes forgets recently.",
+   "text": "Takes amlodipine 5 mg every morning.",
    "supported_by": [
     3,
     4
@@ -28,6 +29,14 @@
   {
    "id": "s3",
    "section": "subjective",
+   "text": "Sometimes forgets to take the medication lately.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
    "text": "No chest pain.",
    "supported_by": [
     5,
@@ -35,7 +44,7 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s5",
    "section": "subjective",
    "text": "No leg swelling.",
    "supported_by": [
@@ -44,24 +53,32 @@
    ]
   },
   {
-   "id": "s5",
-   "section": "objective",
-   "text": "Blood pressure 168/100.",
-   "supported_by": [
-    7
-   ]
-  },
-  {
    "id": "s6",
-   "section": "assessment",
-   "text": "Morning headache with blood pressure 168/100.",
+   "section": "objective",
+   "text": "Blood pressure is 168/100.",
    "supported_by": [
-    2,
     7
    ]
   },
   {
    "id": "s7",
+   "section": "assessment",
+   "text": "Elevated blood pressure.",
+   "supported_by": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Morning headache.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s9",
    "section": "plan",
    "text": "Increase amlodipine to 10 mg once daily.",
    "supported_by": [
@@ -69,7 +86,7 @@
    ]
   },
   {
-   "id": "s8",
+   "id": "s10",
    "section": "plan",
    "text": "Reduce salt in food.",
    "supported_by": [
@@ -77,17 +94,17 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s11",
    "section": "plan",
-   "text": "Set an alarm so you do not forget the tablet.",
+   "text": "Set an alarm to avoid forgetting the tablet.",
    "supported_by": [
     9
    ]
   },
   {
-   "id": "s10",
+   "id": "s12",
    "section": "plan",
-   "text": "Come back in 2 weeks to check blood pressure.",
+   "text": "Return in 2 weeks to check blood pressure.",
    "supported_by": [
     10
    ]

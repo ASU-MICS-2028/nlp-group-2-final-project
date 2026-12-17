@@ -4,14 +4,14 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 13.41,
+ "seconds": 13.32,
  "prompt_sha256": "1444883b64d06fa9",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Known diabetes.\", \"supported_by\": [1]}, {\"section\": \"subjective\", \"text\": \"Does not feel the diabetes too much.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Frequent urination at night.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Taking metformin 500 mg morning and evening.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No numbness or tingling in feet.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Fasting blood sugar 11.2 mmol/L.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Weight 92 kg.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Diabetes.\", \"supported_by\": [1, 7]}, {\"section\": \"plan\", \"text\": \"Increase metformin to 1 g twice daily after meals.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Cut down on sugary drinks.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Walk for 30 minutes every day.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Check HbA1c in 3 months.\", \"supported_by\": [11]}]}",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Has diabetes.\", \"supported_by\": [1]}, {\"section\": \"subjective\", \"text\": \"Does not feel diabetes symptoms much.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Frequent urination at night.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Currently taking metformin 500 mg morning and evening.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No numbness or tingling in feet.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Fasting blood sugar 11.2 mmol/L.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Weight 92 kg.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Diabetes.\", \"supported_by\": [1, 7]}, {\"section\": \"plan\", \"text\": \"Increase metformin to 1 g twice daily after meals.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Cut down on sugary drinks.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Walk for 30 minutes every day.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Check HbA1c in 3 months.\", \"supported_by\": [11]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Known diabetes.",
+   "text": "Has diabetes.",
    "supported_by": [
     1
    ]
@@ -19,7 +19,7 @@
   {
    "id": "s2",
    "section": "subjective",
-   "text": "Does not feel the diabetes too much.",
+   "text": "Does not feel diabetes symptoms much.",
    "supported_by": [
     2
    ]
@@ -35,7 +35,7 @@
   {
    "id": "s4",
    "section": "subjective",
-   "text": "Taking metformin 500 mg morning and evening.",
+   "text": "Currently taking metformin 500 mg morning and evening.",
    "supported_by": [
     3,
     4

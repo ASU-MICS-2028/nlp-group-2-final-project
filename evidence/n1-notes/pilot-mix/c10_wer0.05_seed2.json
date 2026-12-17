@@ -1,0 +1,113 @@
+{
+ "consultation_id": "c10",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 13.6,
+ "prompt_sha256": "900b00e21ad2c0a7",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Difficulty breathing for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Chest wheezing.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Has asthma.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Uses salbutamol inhaler, though it is scarce.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Symptoms started after smoke exposure from burning rubbish near home.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Wheezing on both sides.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen saturation 94%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 22.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Asthma triggered by smoke.\", \"supported_by\": [4, 6]}, {\"section\": \"plan\", \"text\": \"Salbutamol inhaler 2 puffs with a spacer whenever breathless.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Prednisolone 40 mg once daily for 7 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Keep away from smoke.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Difficulty breathing for 2 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Chest wheezing.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Has asthma.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Uses salbutamol inhaler, though it is scarce.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "subjective",
+   "text": "Symptoms started after smoke exposure from burning rubbish near home.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Wheezing on both sides.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Oxygen saturation 94%.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "objective",
+   "text": "Breathing rate 22.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "assessment",
+   "text": "Asthma triggered by smoke.",
+   "supported_by": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Salbutamol inhaler 2 puffs with a spacer whenever breathless.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Prednisolone 40 mg once daily for 7 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Keep away from smoke.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

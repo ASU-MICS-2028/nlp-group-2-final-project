@@ -4,28 +4,20 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 14.88,
- "prompt_sha256": "4e7481fa3364424a",
- "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Fever for 3 days.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Headache.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Vomited yesterday.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No cough.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Took paracetamol at home, but the fever returned.\",\n      \"supported_by\": [4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No allergies to medicines.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Temperature is 38.9 degrees.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Malaria rapid test is positive.\",\n      \"supported_by\": [7, 8]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Uncomplicated malaria.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Artemether-lumefantrine 4 twice a day for 3.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Paracetamol 1 g every 8 hours for fever.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Drink plenty of water.\",\n      \"supported_by\": [11]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Come back immediately if vomiting everything or feeling worse.\",\n      \"supported_by\": [11]\n    }\n  ]\n}",
+ "seconds": 7.06,
+ "prompt_sha256": "e1bf7ed151d8feb7",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Fever and headache for 3 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomited yesterday.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No cough.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Took paracetamol at home, but the fever returned.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"No drug allergies.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 38.9 degrees.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Malaria rapid test positive.\", \"supported_by\": [7, 8]}, {\"section\": \"assessment\", \"text\": \"Uncomplicated malaria.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Artemether-lumefantrine 4 twice a day for 3 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 g every 8 hours for fever.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Drink plenty of water.\", \"supported_by\": [11]}, {\"section\": \"plan\", \"text\": \"Return immediately if vomiting everything or feeling worse.\", \"supported_by\": [11]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Fever for 3 days.",
+   "text": "Fever and headache for 3 days.",
    "supported_by": [
     2
    ]
   },
   {
    "id": "s2",
-   "section": "subjective",
-   "text": "Headache.",
-   "supported_by": [
-    2
-   ]
-  },
-  {
-   "id": "s3",
    "section": "subjective",
    "text": "Vomited yesterday.",
    "supported_by": [
@@ -34,7 +26,7 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s3",
    "section": "subjective",
    "text": "No cough.",
    "supported_by": [
@@ -43,7 +35,7 @@
    ]
   },
   {
-   "id": "s5",
+   "id": "s4",
    "section": "subjective",
    "text": "Took paracetamol at home, but the fever returned.",
    "supported_by": [
@@ -51,33 +43,33 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s5",
    "section": "subjective",
-   "text": "No allergies to medicines.",
+   "text": "No drug allergies.",
    "supported_by": [
     5,
     6
    ]
   },
   {
-   "id": "s7",
+   "id": "s6",
    "section": "objective",
-   "text": "Temperature is 38.9 degrees.",
+   "text": "Temperature 38.9 degrees.",
    "supported_by": [
     7
    ]
   },
   {
-   "id": "s8",
+   "id": "s7",
    "section": "objective",
-   "text": "Malaria rapid test is positive.",
+   "text": "Malaria rapid test positive.",
    "supported_by": [
     7,
     8
    ]
   },
   {
-   "id": "s9",
+   "id": "s8",
    "section": "assessment",
    "text": "Uncomplicated malaria.",
    "supported_by": [
@@ -85,15 +77,15 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s9",
    "section": "plan",
-   "text": "Artemether-lumefantrine 4 twice a day for 3.",
+   "text": "Artemether-lumefantrine 4 twice a day for 3 days.",
    "supported_by": [
     9
    ]
   },
   {
-   "id": "s11",
+   "id": "s10",
    "section": "plan",
    "text": "Paracetamol 1 g every 8 hours for fever.",
    "supported_by": [
@@ -101,7 +93,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s11",
    "section": "plan",
    "text": "Drink plenty of water.",
    "supported_by": [
@@ -109,9 +101,9 @@
    ]
   },
   {
-   "id": "s13",
+   "id": "s12",
    "section": "plan",
-   "text": "Come back immediately if vomiting everything or feeling worse.",
+   "text": "Return immediately if vomiting everything or feeling worse.",
    "supported_by": [
     11
    ]

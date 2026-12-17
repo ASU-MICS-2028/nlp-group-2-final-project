@@ -4,14 +4,14 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 11.73,
- "prompt_sha256": "244f5cf19844b746",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Difficulty breathing and chest wheezing for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Has asthma.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Uses a salbutamol inhaler, though it is scarce.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"Triggered by smoke from burning rubbish near the house.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Wheezing on both sides.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen saturation 94%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 22.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Asthma with difficulty breathing and wheezing.\", \"supported_by\": [2, 3, 4, 7]}, {\"section\": \"plan\", \"text\": \"Use inhaler, 2 puffs with a spacer.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Prednisolone 48 mg once daily for 1 day.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Keep away from smoke.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if unable to speak in full sentences.\", \"supported_by\": [10]}]}",
+ "seconds": 12.03,
+ "prompt_sha256": "9236a34719cc4878",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Difficulty breathing for 2 days and chest wheezing.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"History of asthma.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"Uses a salbutamol inhaler, which is hard to get.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"Symptoms started after smoke from burning rubbish near the house.\", \"supported_by\": [6]}, {\"section\": \"objective\", \"text\": \"Wheezing on both sides.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen saturation 94%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 22.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Asthma with difficulty breathing and wheezing on both sides.\", \"supported_by\": [2, 4, 7]}, {\"section\": \"plan\", \"text\": \"Use salbutamol inhaler, 2 puffs with a spacer.\", \"supported_by\": [4, 8]}, {\"section\": \"plan\", \"text\": \"Prednisolone 48 mg once daily.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Keep away from smoke.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if unable to speak in full sentences.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Difficulty breathing and chest wheezing for 2 days.",
+   "text": "Difficulty breathing for 2 days and chest wheezing.",
    "supported_by": [
     2
    ]
@@ -19,16 +19,15 @@
   {
    "id": "s2",
    "section": "subjective",
-   "text": "Has asthma.",
+   "text": "History of asthma.",
    "supported_by": [
-    3,
     4
    ]
   },
   {
    "id": "s3",
    "section": "subjective",
-   "text": "Uses a salbutamol inhaler, though it is scarce.",
+   "text": "Uses a salbutamol inhaler, which is hard to get.",
    "supported_by": [
     4
    ]
@@ -36,9 +35,8 @@
   {
    "id": "s4",
    "section": "subjective",
-   "text": "Triggered by smoke from burning rubbish near the house.",
+   "text": "Symptoms started after smoke from burning rubbish near the house.",
    "supported_by": [
-    5,
     6
    ]
   },
@@ -69,10 +67,9 @@
   {
    "id": "s8",
    "section": "assessment",
-   "text": "Asthma with difficulty breathing and wheezing.",
+   "text": "Asthma with difficulty breathing and wheezing on both sides.",
    "supported_by": [
     2,
-    3,
     4,
     7
    ]
@@ -80,15 +77,16 @@
   {
    "id": "s9",
    "section": "plan",
-   "text": "Use inhaler, 2 puffs with a spacer.",
+   "text": "Use salbutamol inhaler, 2 puffs with a spacer.",
    "supported_by": [
+    4,
     8
    ]
   },
   {
    "id": "s10",
    "section": "plan",
-   "text": "Prednisolone 48 mg once daily for 1 day.",
+   "text": "Prednisolone 48 mg once daily.",
    "supported_by": [
     9
    ]

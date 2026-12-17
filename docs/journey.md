@@ -331,3 +331,9 @@ fine, I compared every PLAN cell each PR changed against the final file. Nothing
 
 **What is still open.** My own 640-clip results are pushed on branch `english-e2-e3-640` but are not on main yet, and
 #24 depends on them.
+
+### 2026-12-17 · Opei (Evaluation) · Notes again, on the fair error rates
+Our first 180 notes used transcripts damaged to the pilot error rates. Once Perfect's 640-clip results were in, we
+wrote 210 new notes at the real rates (0.43 and 0.45) and the measured error mix. Notes still keep about 63% of the
+facts at those rates. The fine-tuned model is no better here, so the report compares error rates, not the two models.
+

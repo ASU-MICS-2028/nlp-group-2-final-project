@@ -4,14 +4,14 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 14.42,
- "prompt_sha256": "5f5852ea32db9c39",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Difficulty breathing and wheezing for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"History of asthma.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Uses salbutamol inhaler.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Symptoms started after exposure to smoke from burning rubbish near home.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Wheezing on both sides.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen saturation 94%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 22.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Asthma with difficulty breathing and wheezing.\", \"supported_by\": [2, 3, 4, 7]}, {\"section\": \"plan\", \"text\": \"Salbutamol inhaler 2 puffs with a spacer whenever breathless.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Prednisolone 40 mg once daily for 7 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Keep away from smoke.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if unable to speak in full sentences.\", \"supported_by\": [10]}]}",
+ "seconds": 14.93,
+ "prompt_sha256": "6ad729dc2f985431",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Difficulty breathing and chest wheezing for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Has asthma and uses a salbutamol inhaler.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Symptoms started after exposure to smoke from rubbish burnt near home.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Wheezing on both sides.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Saturation 94%, breathing rate 22.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Asthma with difficulty breathing and wheezing triggered by smoke.\", \"supported_by\": [2, 4, 6, 7]}, {\"section\": \"plan\", \"text\": \"Use inhaler, 2 puffs with a spacer, whenever breathless.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Prednisolone 40 mg once daily for 7 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Keep away from smoke.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if unable to speak in full sentences.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Difficulty breathing and wheezing for 2 days.",
+   "text": "Difficulty breathing and chest wheezing for 2 days.",
    "supported_by": [
     2
    ]
@@ -19,7 +19,7 @@
   {
    "id": "s2",
    "section": "subjective",
-   "text": "History of asthma.",
+   "text": "Has asthma and uses a salbutamol inhaler.",
    "supported_by": [
     3,
     4
@@ -28,23 +28,14 @@
   {
    "id": "s3",
    "section": "subjective",
-   "text": "Uses salbutamol inhaler.",
-   "supported_by": [
-    3,
-    4
-   ]
-  },
-  {
-   "id": "s4",
-   "section": "subjective",
-   "text": "Symptoms started after exposure to smoke from burning rubbish near home.",
+   "text": "Symptoms started after exposure to smoke from rubbish burnt near home.",
    "supported_by": [
     5,
     6
    ]
   },
   {
-   "id": "s5",
+   "id": "s4",
    "section": "objective",
    "text": "Wheezing on both sides.",
    "supported_by": [
@@ -52,42 +43,34 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s5",
    "section": "objective",
-   "text": "Oxygen saturation 94%.",
+   "text": "Saturation 94%, breathing rate 22.",
    "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Asthma with difficulty breathing and wheezing triggered by smoke.",
+   "supported_by": [
+    2,
+    4,
+    6,
     7
    ]
   },
   {
    "id": "s7",
-   "section": "objective",
-   "text": "Breathing rate 22.",
-   "supported_by": [
-    7
-   ]
-  },
-  {
-   "id": "s8",
-   "section": "assessment",
-   "text": "Asthma with difficulty breathing and wheezing.",
-   "supported_by": [
-    2,
-    3,
-    4,
-    7
-   ]
-  },
-  {
-   "id": "s9",
    "section": "plan",
-   "text": "Salbutamol inhaler 2 puffs with a spacer whenever breathless.",
+   "text": "Use inhaler, 2 puffs with a spacer, whenever breathless.",
    "supported_by": [
     8
    ]
   },
   {
-   "id": "s10",
+   "id": "s8",
    "section": "plan",
    "text": "Prednisolone 40 mg once daily for 7 days.",
    "supported_by": [
@@ -95,7 +78,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s9",
    "section": "plan",
    "text": "Keep away from smoke.",
    "supported_by": [
@@ -103,7 +86,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s10",
    "section": "plan",
    "text": "Return at once if unable to speak in full sentences.",
    "supported_by": [

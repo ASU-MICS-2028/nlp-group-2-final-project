@@ -1,0 +1,97 @@
+{
+ "consultation_id": "c03",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 8.81,
+ "prompt_sha256": "308f1c20c06c4d7f",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Frequent urination at night.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Taking metformin 500 mg morning and evening.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No numbness or tingling in the feet.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Fasting blood glucose 13.2 mmol/L.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Weight 92 kg.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Diabetes.\", \"supported_by\": [1, 7]}, {\"section\": \"plan\", \"text\": \"Increase metformin to 1 g twice daily after meals.\", \"supported_by\": [4, 9]}, {\"section\": \"plan\", \"text\": \"Cut down on sugary drinks.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Walk for 30 minutes a day.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Check HbA1c in 3 months.\", \"supported_by\": [11]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Frequent urination at night.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Taking metformin 500 mg morning and evening.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No numbness or tingling in the feet.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Fasting blood glucose 13.2 mmol/L.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Weight 92 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Diabetes.",
+   "supported_by": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Increase metformin to 1 g twice daily after meals.",
+   "supported_by": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Cut down on sugary drinks.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Walk for 30 minutes a day.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Check HbA1c in 3 months.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

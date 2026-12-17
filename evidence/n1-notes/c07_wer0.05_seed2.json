@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 8.47,
+ "seconds": 7.75,
  "prompt_sha256": "5d17ac1d990943e4",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Fever for 1 week.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Abdominal pain.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No diarrhoea.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Constipation.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinks sachet water bought outside.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 39.1.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Abdomen tender in the right lower part.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Malaria test negative.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Suspected typhoid fever.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Send blood for culture.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Start ciprofloxacin 500 mg twice daily for 14 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Take ciprofloxacin for 2 weeks even if feeling better.\", \"supported_by\": [11, 12]}, {\"section\": \"plan\", \"text\": \"Boil drinking water and wash hands before eating.\", \"supported_by\": [10]}]}",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Fever for 1 week.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Abdominal pain.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No diarrhoea.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Constipation.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Drinks sachet water bought outside.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Temperature 39.1.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Abdomen tender in the right lower part.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Malaria test negative.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Suspected typhoid fever.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Send blood for culture.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Start ciprofloxacin 500 mg twice daily for 14 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Continue ciprofloxacin for 2 weeks even if feeling better.\",\n      \"supported_by\": [11, 12]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Boil drinking water and wash hands before eating.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
  "note": [
   {
    "id": "s1",
@@ -102,7 +102,7 @@
   {
    "id": "s12",
    "section": "plan",
-   "text": "Take ciprofloxacin for 2 weeks even if feeling better.",
+   "text": "Continue ciprofloxacin for 2 weeks even if feeling better.",
    "supported_by": [
     11,
     12

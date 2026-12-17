@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 17.6,
- "prompt_sha256": "df2807a2633178d7",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Child is 1.5 years old.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomiting 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in the stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinking water.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight 10 kg.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml per kg.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 20 mg once daily for 10 days.\", \"supported_by\": [9, 11]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if unable to drink.\", \"supported_by\": [10]}]}",
+ "seconds": 16.71,
+ "prompt_sha256": "3851fe2e42773b6a",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Child is 1.5 years old.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomited 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in the stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinks water, but does not pass as much urine as before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight is 10 kilograms.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml per kilogram over the next 4 hours.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 20 mg once daily for 10 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Bring him back at once if he cannot drink or if there is blood in the stool.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
@@ -28,7 +28,7 @@
   {
    "id": "s3",
    "section": "subjective",
-   "text": "Vomiting 3 times yesterday.",
+   "text": "Vomited 3 times yesterday.",
    "supported_by": [
     2
    ]
@@ -45,7 +45,7 @@
   {
    "id": "s5",
    "section": "subjective",
-   "text": "Drinking water.",
+   "text": "Drinks water, but does not pass as much urine as before.",
    "supported_by": [
     5,
     6
@@ -54,7 +54,7 @@
   {
    "id": "s6",
    "section": "objective",
-   "text": "Weight 10 kg.",
+   "text": "Weight is 10 kilograms.",
    "supported_by": [
     8
    ]
@@ -78,7 +78,7 @@
   {
    "id": "s9",
    "section": "assessment",
-   "text": "Some dehydration.",
+   "text": "Dehydration.",
    "supported_by": [
     7
    ]
@@ -86,7 +86,7 @@
   {
    "id": "s10",
    "section": "plan",
-   "text": "Give ORS about 75 ml per kg.",
+   "text": "Give ORS about 75 ml per kilogram over the next 4 hours.",
    "supported_by": [
     8
    ]
@@ -96,8 +96,7 @@
    "section": "plan",
    "text": "Give zinc 20 mg once daily for 10 days.",
    "supported_by": [
-    9,
-    11
+    9
    ]
   },
   {
@@ -111,7 +110,7 @@
   {
    "id": "s13",
    "section": "plan",
-   "text": "Return at once if unable to drink.",
+   "text": "Bring him back at once if he cannot drink or if there is blood in the stool.",
    "supported_by": [
     10
    ]

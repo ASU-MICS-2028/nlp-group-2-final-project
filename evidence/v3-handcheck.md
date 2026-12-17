@@ -1,4 +1,4 @@
-# V3 hand check of 20 LLM note sentences (sample drawn with seed 42 from evidence/n1-notes)
+# V3 hand check of 20 LLM note sentences (sample drawn with seed 42 from the first run, evidence/n1-notes/pilot-mix/ and clean/)
 # Checked by: Claude (AI), 2026-12-17, at Kobina's request. This is NOT a human check: an AI judged an AI's notes.
 # Rule: compare the note sentence with what was said in the gold script turns it cites (Twi read by the checker).
 #   true = same meaning; wrong = contradicts; invented = nobody said it; partly = right but a piece that matters is missing or changed.

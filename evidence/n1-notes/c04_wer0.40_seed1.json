@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 12.09,
- "prompt_sha256": "feb0ad2edbcc2ee1",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomiting 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinking water, but passing less urine than before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight 10 kg.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml per kg over the next 4 hours.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 25 mg once daily.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if he vomits or there is blood in stool.\", \"supported_by\": [10]}]}",
+ "seconds": 14.69,
+ "prompt_sha256": "a5cff1d457ed652b",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomiting 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinking water.\", \"supported_by\": [5, 6]}, {\"section\": \"subjective\", \"text\": \"Passing less urine than before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Eyes slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Weight 10 kg.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Diarrhea and vomiting.\", \"supported_by\": [2]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"ORS 75 ml per kg over the next 4 hours.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Zinc 10 mg once daily for 90 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Bring the baby back at once if there is blood in stool.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
@@ -36,7 +36,7 @@
   {
    "id": "s4",
    "section": "subjective",
-   "text": "Drinking water, but passing less urine than before.",
+   "text": "Drinking water.",
    "supported_by": [
     5,
     6
@@ -44,16 +44,17 @@
   },
   {
    "id": "s5",
-   "section": "objective",
-   "text": "Weight 10 kg.",
+   "section": "subjective",
+   "text": "Passing less urine than before.",
    "supported_by": [
-    8
+    5,
+    6
    ]
   },
   {
    "id": "s6",
    "section": "objective",
-   "text": "Eyes are slightly sunken.",
+   "text": "Eyes slightly sunken.",
    "supported_by": [
     7
    ]
@@ -68,6 +69,22 @@
   },
   {
    "id": "s8",
+   "section": "objective",
+   "text": "Weight 10 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "assessment",
+   "text": "Diarrhea and vomiting.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s10",
    "section": "assessment",
    "text": "Some dehydration.",
    "supported_by": [
@@ -75,23 +92,23 @@
    ]
   },
   {
-   "id": "s9",
+   "id": "s11",
    "section": "plan",
-   "text": "Give ORS about 75 ml per kg over the next 4 hours.",
+   "text": "ORS 75 ml per kg over the next 4 hours.",
    "supported_by": [
     8
    ]
   },
   {
-   "id": "s10",
+   "id": "s12",
    "section": "plan",
-   "text": "Give zinc 25 mg once daily.",
+   "text": "Zinc 10 mg once daily for 90 days.",
    "supported_by": [
     9
    ]
   },
   {
-   "id": "s11",
+   "id": "s13",
    "section": "plan",
    "text": "Continue breastfeeding.",
    "supported_by": [
@@ -99,9 +116,9 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s14",
    "section": "plan",
-   "text": "Return at once if he vomits or there is blood in stool.",
+   "text": "Bring the baby back at once if there is blood in stool.",
    "supported_by": [
     10
    ]

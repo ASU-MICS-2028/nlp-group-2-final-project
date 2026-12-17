@@ -1,0 +1,121 @@
+{
+ "consultation_id": "c01",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 22.38,
+ "prompt_sha256": "0659d0fb48da413e",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Fever for 3 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Headache.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomited yesterday.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No cough.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Took paracetamol at home, but the fever returned.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"No medicine allergies.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 28.9.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Malaria rapid test positive.\", \"supported_by\": [7, 8]}, {\"section\": \"assessment\", \"text\": \"Uncomplicated malaria.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Artemether-lumefantrine 4 tablets a day for 3 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 every 8 hours for fever.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Drink plenty.\", \"supported_by\": [11]}, {\"section\": \"plan\", \"text\": \"Return immediately if vomiting everything.\", \"supported_by\": [11]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Fever for 3 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Headache.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Vomited yesterday.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "No cough.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "subjective",
+   "text": "Took paracetamol at home, but the fever returned.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "subjective",
+   "text": "No medicine allergies.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Temperature 28.9.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "objective",
+   "text": "Malaria rapid test positive.",
+   "supported_by": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "assessment",
+   "text": "Uncomplicated malaria.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Artemether-lumefantrine 4 tablets a day for 3 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Paracetamol 1 every 8 hours for fever.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Drink plenty.",
+   "supported_by": [
+    11
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "plan",
+   "text": "Return immediately if vomiting everything.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

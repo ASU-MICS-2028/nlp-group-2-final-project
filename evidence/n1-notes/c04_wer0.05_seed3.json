@@ -4,14 +4,14 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 9.38,
- "prompt_sha256": "0f2d1e2e156f3ccc",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Patient is 1.5 years old.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomited 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in the stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinking water, but passing less urine than before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight: 10 kg.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml per kg over the next 4 hours.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 20 mg once daily for 10 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return immediately if unable to drink or if there is blood in the stool.\", \"supported_by\": [10]}]}",
+ "seconds": 4.87,
+ "prompt_sha256": "1a84b4ab18067b1a",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Age 1.5 years.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomited 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in the stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinking water, but passing less urine than before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight 10 kg.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml per kg over the next 4 hours.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 20 mg once daily for 10 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return immediately if unable to drink or if there is blood in the stool.\", \"supported_by\": [10]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Patient is 1.5 years old.",
+   "text": "Age 1.5 years.",
    "supported_by": [
     3,
     4
@@ -54,7 +54,7 @@
   {
    "id": "s6",
    "section": "objective",
-   "text": "Weight: 10 kg.",
+   "text": "Weight 10 kg.",
    "supported_by": [
     8
    ]

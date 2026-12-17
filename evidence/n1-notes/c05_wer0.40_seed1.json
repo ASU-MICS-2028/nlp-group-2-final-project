@@ -4,9 +4,9 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 14.94,
- "prompt_sha256": "a90f582e303431c6",
- "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Cough for 5 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Fever.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Brings up yellow phlegm.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Chest pain when breathing.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 38.1.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 24 per minute.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen 95%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Crackles at the base of the right lung.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Pneumonia.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Amoxicillin 9 g 3 times daily for 7 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 g every 8 hours if fever occurs.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return the same day if breathing gets worse.\", \"supported_by\": [11]}]}",
+ "seconds": 9.1,
+ "prompt_sha256": "80a7777af456639a",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Cough for 5 days.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Fever.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Yellow sputum.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Chest pain when breathing.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Temperature 38.9.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Respiratory rate 24 per minute.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Oxygen saturation 95%.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Crackles at the base of the right lung.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Suspected pneumonia.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Amoxicillin 10 g 3 times daily for 7 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"1 g every 8 hours if fever.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return the same day if breathing worsens.\",\n      \"supported_by\": [11]\n    }\n  ]\n}",
  "note": [
   {
    "id": "s1",
@@ -27,7 +27,7 @@
   {
    "id": "s3",
    "section": "subjective",
-   "text": "Brings up yellow phlegm.",
+   "text": "Yellow sputum.",
    "supported_by": [
     3,
     4
@@ -45,7 +45,7 @@
   {
    "id": "s5",
    "section": "objective",
-   "text": "Temperature 38.1.",
+   "text": "Temperature 38.9.",
    "supported_by": [
     7
    ]
@@ -53,7 +53,7 @@
   {
    "id": "s6",
    "section": "objective",
-   "text": "Breathing rate 24 per minute.",
+   "text": "Respiratory rate 24 per minute.",
    "supported_by": [
     7
    ]
@@ -61,7 +61,7 @@
   {
    "id": "s7",
    "section": "objective",
-   "text": "Oxygen 95%.",
+   "text": "Oxygen saturation 95%.",
    "supported_by": [
     7
    ]
@@ -77,7 +77,7 @@
   {
    "id": "s9",
    "section": "assessment",
-   "text": "Pneumonia.",
+   "text": "Suspected pneumonia.",
    "supported_by": [
     8
    ]
@@ -85,7 +85,7 @@
   {
    "id": "s10",
    "section": "plan",
-   "text": "Amoxicillin 9 g 3 times daily for 7 days.",
+   "text": "Amoxicillin 10 g 3 times daily for 7 days.",
    "supported_by": [
     9
    ]
@@ -93,7 +93,7 @@
   {
    "id": "s11",
    "section": "plan",
-   "text": "Paracetamol 1 g every 8 hours if fever occurs.",
+   "text": "1 g every 8 hours if fever.",
    "supported_by": [
     10
    ]
@@ -101,7 +101,7 @@
   {
    "id": "s12",
    "section": "plan",
-   "text": "Return the same day if breathing gets worse.",
+   "text": "Return the same day if breathing worsens.",
    "supported_by": [
     11
    ]

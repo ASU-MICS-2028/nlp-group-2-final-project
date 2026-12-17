@@ -4,14 +4,14 @@
  "model": "gemini-4-hydrogen",
  "date": "2026-12-17",
  "temperature": 0,
- "seconds": 9.05,
- "prompt_sha256": "2e2b329cc05c5941",
- "raw_answer": "{\"note\": [\n  {\"section\": \"subjective\", \"text\": \"Cough for 5 days and fever.\", \"supported_by\": [2]},\n  {\"section\": \"subjective\", \"text\": \"Brings up yellow phlegm.\", \"supported_by\": [3, 4]},\n  {\"section\": \"subjective\", \"text\": \"Mild chest pain when breathing.\", \"supported_by\": [5, 6]},\n  {\"section\": \"objective\", \"text\": \"Temperature 38.5, breathing rate 24 per minute, oxygen saturation 95%.\", \"supported_by\": [7]},\n  {\"section\": \"objective\", \"text\": \"Crackles at the base of the right lung.\", \"supported_by\": [8]},\n  {\"section\": \"assessment\", \"text\": \"Cough with yellow phlegm, fever, mild chest pain when breathing, and crackles at the base of the right lung.\", \"supported_by\": [2, 3, 4, 6, 8]},\n  {\"section\": \"plan\", \"text\": \"Amoxicillin 1 g three times daily for 7 days.\", \"supported_by\": [9]},\n  {\"section\": \"plan\", \"text\": \"Paracetamol 1 g every 9 hours if fever occurs.\", \"supported_by\": [10]},\n  {\"section\": \"plan\", \"text\": \"Return the same day if breathing gets worse.\", \"supported_by\": [11]}\n]}",
+ "seconds": 9.46,
+ "prompt_sha256": "17ca4e804352f40e",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Cough for 5 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Fever.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Yellow phlegm.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Mild chest pain when breathing.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 38.5.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 24 per minute.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen saturation 95%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Crackles at the base of the right lung.\", \"supported_by\": [8]}, {\"section\": \"assessment\", \"text\": \"Pneumonia.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Amoxicillin 1 g 3 times daily for 7 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 g every 1 hour for fever.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return the same day if breathing gets worse.\", \"supported_by\": [11]}]}",
  "note": [
   {
    "id": "s1",
    "section": "subjective",
-   "text": "Cough for 5 days and fever.",
+   "text": "Cough for 5 days.",
    "supported_by": [
     2
    ]
@@ -19,14 +19,22 @@
   {
    "id": "s2",
    "section": "subjective",
-   "text": "Brings up yellow phlegm.",
+   "text": "Fever.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Yellow phlegm.",
    "supported_by": [
     3,
     4
    ]
   },
   {
-   "id": "s3",
+   "id": "s4",
    "section": "subjective",
    "text": "Mild chest pain when breathing.",
    "supported_by": [
@@ -35,15 +43,31 @@
    ]
   },
   {
-   "id": "s4",
+   "id": "s5",
    "section": "objective",
-   "text": "Temperature 38.5, breathing rate 24 per minute, oxygen saturation 95%.",
+   "text": "Temperature 38.5.",
    "supported_by": [
     7
    ]
   },
   {
-   "id": "s5",
+   "id": "s6",
+   "section": "objective",
+   "text": "Breathing rate 24 per minute.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Oxygen saturation 95%.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
    "section": "objective",
    "text": "Crackles at the base of the right lung.",
    "supported_by": [
@@ -51,35 +75,31 @@
    ]
   },
   {
-   "id": "s6",
+   "id": "s9",
    "section": "assessment",
-   "text": "Cough with yellow phlegm, fever, mild chest pain when breathing, and crackles at the base of the right lung.",
+   "text": "Pneumonia.",
    "supported_by": [
-    2,
-    3,
-    4,
-    6,
     8
    ]
   },
   {
-   "id": "s7",
+   "id": "s10",
    "section": "plan",
-   "text": "Amoxicillin 1 g three times daily for 7 days.",
+   "text": "Amoxicillin 1 g 3 times daily for 7 days.",
    "supported_by": [
     9
    ]
   },
   {
-   "id": "s8",
+   "id": "s11",
    "section": "plan",
-   "text": "Paracetamol 1 g every 9 hours if fever occurs.",
+   "text": "Paracetamol 1 g every 1 hour for fever.",
    "supported_by": [
     10
    ]
   },
   {
-   "id": "s9",
+   "id": "s12",
    "section": "plan",
    "text": "Return the same day if breathing gets worse.",
    "supported_by": [
