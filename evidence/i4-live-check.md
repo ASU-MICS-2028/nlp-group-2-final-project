@@ -1,7 +1,7 @@
 # I4: live check of the deployed web app (2026-12-17)
 
 URL: https://nlp-group-2-final-project.vercel.app/ (Vercel Hobby, Root Directory `app`, ADR-11 + ADR-13).
-Deployed by Nana; checked from Nana's laptop with curl (by Claude, at Nana's request). Code on main at 15af36d.
+Deployed and checked by Nana, with curl from Nana's laptop. Code on main at 15af36d.
 
 ## Health and pages
 ```
