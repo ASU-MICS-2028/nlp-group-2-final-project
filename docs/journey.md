@@ -218,3 +218,12 @@ transcripts on purpose (the error injector we already have) and to read the resu
 really reach on real audio: AfriSpeech clinical clips for English and UGSpeechData Akan for Twi. What we lose is real
 mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
 separate error rates for English and Twi turns.
+
+### 2026-12-17 · Nana (Notes) · Picking the note model, and reviewing as a team
+Yesterday I reviewed most of Opei's pull requests. Re-running his numbers myself caught real problems before they
+reached the report: the "perfect" transcripts in the error curve had split "38.9" into "38 9", the grounding check
+looked clever only because our planted invented sentences had no citation, and the web app let anyone use our
+Gemini key. Opei fixed each one quickly. I also learned to slow down: I first approved PRs faster than I could
+explain them, so now each review gets a plain-words brief before I decide. Today the blocker was the note model.
+Google's model list had changed a lot (gemini-2.5-flash is now silently routed to another model), so we read the
+official pages and proposed gemini-4-hydrogen with the stable gemini-3.8-flash as fallback, one model for every run.
