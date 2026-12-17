@@ -53,7 +53,7 @@ Same 640 clips, both models, WER with ADR-6 (evidence/e3-640-compare.txt, e3-640
   be chance.
 - Do not quote the "without loop clips" numbers alone. The loop is a real failure a user would see.
 - This is English only, on read/dictated clips, not consultations. It says nothing yet about Twi or about notes.
-- The trained model is in `data/e3-lora/` on one laptop (git-ignored), not on Hugging Face yet.
+- The trained model is in `data/e3-lora/` on one laptop (git-ignored) and, since 2026-12-17, public on Hugging Face: https://huggingface.co/pea257/whisper-small-lora-afrispeech-clinical (merged weights plus a model card with the licence, the result and "not for clinical use").
 
 ## How to check it
 Setup: `pip install -r requirements.txt -r requirements-model.txt`, then from the repo root:

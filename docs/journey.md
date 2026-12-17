@@ -385,3 +385,33 @@ report must say that.
 **What is still open.** #27 (Elise's Twi baselines) is a draft with its runs not finished. Hugging Face upload of the E3
 model is still not done, since it needs your login. I have not checked whether the V2 fairness tool has been run on the 640-clip results; if not, that is the most useful
 thing left for the report.
+
+### 2026-12-17 · Perfect (English ASR) · Report 3.3, a fairness table that changed the story, and the model goes online
+With the deadline close, we turned my results into report text and closed the open E3 item.
+
+**Report section 3.3.** I wrote the English ASR section from the 640-clip files only (`evidence/e2-640-*`,
+`e3-640-*`), with a results table, the repetition-loop explanation and a limits paragraph, plus my line in section 5.
+I had committed it before you told me to. You corrected me ("never commit unless i tell you to"), I undid the commit
+(soft reset, nothing lost) and waited. The lesson: finish the edits, report them, and wait for the word.
+
+**The fairness table (V2) on the 640 clips.** Running Opei's tool on my two CSVs gave something the plain WER table
+hides: the overall change from fine-tuning, +0.0149, has a 95% interval of [-0.0883, +0.1270] and p = 0.794, so we
+cannot say the fine-tune made the whole set worse or better. It shows clear gains in the accents we trained on
+(twi, hausa, yoruba) and in swahili and the akan groups. The same run let me re-count the held-out accents, which I
+had only quoted from memory: 26 of 36 improved, 10 got worse, which matches. I added the interval to section 3.3
+and saved the table as `evidence/v2-fairness-640.md`. Its intervals resample clips, not speakers, so they are too
+narrow, and the file header says so. My first run of the tool had an empty held-out list (my script looked for the
+accent table in the wrong file; it lives in `e3-640-loops.txt`), so I deleted that output and re-ran it properly.
+
+**Putting the model on Hugging Face.** E3's done-when says "model on Hugging Face". `hf` was not found in your
+terminal because it only exists in the project's `.venv`; running `.venv/bin/hf` fixed that. You made the token and
+logged in yourself (it never passed through the chat), and chose public so teammates and graders can open it. A
+first `hf repo create` call failed because that command name has changed; `hf upload` created the repo anyway. I
+checked from outside the login that the repo is public with all 8 files. I did not download it back and run it. The
+model card says research prototype, not for clinical use, non-commercial (AfriSpeech-200 is CC BY-NC-SA 4.0, our
+reading, not legal advice), and that the fine-tune did not beat zero-shot overall.
+
+**What I learned.** The honest headline of E3 is "no overall change we can prove, better on what we trained on".
+A single WER and an interval say different things, and the interval is the one to put in the report.
+
+**Still open on my side:** re-check #27 when Elise's runs are finished. I did not test loading the uploaded model.
