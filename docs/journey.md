@@ -337,3 +337,9 @@ Whisper and 0.45 for our fine-tuned one, instead of 0.31 and 0.28 on the pilot. 
 at the new error rates and with the new error mix. Fewer than half of the facts we can check survive at those rates.
 Fine-tuning is not better overall on the fair set, so we no longer compare the two models on facts kept.
 
+### 2026-12-17 · Opei (Evaluation) · Fairer for us, less fair for others
+With Perfect's 640-clip results we built the fairness table. We changed the intervals to re-draw whole speakers,
+because several clips from one person are not independent evidence. The table shows something we did not expect:
+fine-tuning made Whisper clearly better for Ghanaian speakers, our target users, but worse for accents it never
+trained on, so the gap between the best and worst group got wider. That goes into the ethics section.
+

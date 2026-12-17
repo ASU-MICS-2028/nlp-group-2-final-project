@@ -101,6 +101,12 @@ Owner: Opei   Backup: Nana
   [43%, 56%] at E3's 0.45. We first anchored on the 205-clip pilot (0.31/0.28) and had to redo it: anchor on the
   fair test set, and an assumed error mix can move the headline by 5 points.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
+- 2026-12-17 · V2 fairness table on the 640 clips (evidence/v2-fairness.md). The intervals now re-draw speakers, not
+  clips (`--speakers`): clips from one voice are not independent, so a clip bootstrap is too sure of itself for small
+  groups (Ghana has 13 speakers). Plain Whisper is worst on accents it never saw (0.52 vs 0.38). Fine-tuning helped
+  Ghanaian speakers most (0.34 -> 0.23) but made the unseen accents worse, so the best-to-worst gap doubled. Lesson:
+  "better on average" and "fairer" are different questions, and one fine-tune can move them in opposite directions.
+
 Viva practice: pending
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)

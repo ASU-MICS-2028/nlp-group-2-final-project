@@ -10,12 +10,15 @@ Every claim cites a source we read or an evidence file. Results stay TBD until t
 Speech recognition is not equally good for everyone: five commercial systems made almost twice as many errors for
 Black American speakers as for white speakers (average WER 0.35 vs 0.19; Koenecke et al., 2020). Our setting
 carries the same risk along accent and language lines, so we measured it rather than assumed it: the best-to-worst
-accent gap is [V2 gap with 95% CI, evidence/v2-fairness.md], accents the model never saw in training score
-[held-out vs seen WER, evidence/v2-fairness.md], and Twi turns score [Twi WER/CER, T2]. A further gap sits in the
+accent-group gap of zero-shot Whisper on our 640-clip test set is 0.19 WER [0.12, 0.34], and accents with no
+AfriSpeech training data score 0.52 [0.41, 0.64] against 0.38 [0.34, 0.41] for the rest (evidence/v2-fairness.md;
+intervals re-draw speakers). Fine-tuning cut Ghanaian speakers' WER from 0.34 to 0.23 but widened the gap to 0.40
+[0.25, 0.76], because held-out accents got worse: a model can become fairer for its target users and less fair for
+everyone else at the same time. Twi turns score [Twi WER/CER, T2]. A further gap sits in the
 evaluation itself: 41 of our 124 gold facts come from Twi or mixed turns, and an English word match cannot check
-them at all (evidence/x3-fact-survival.txt). The same gap appears in our safety layer: [X5 share of true note sentences the
-grounding check cannot verify because the cited turn is Twi, and how many of the missed negation flips are Twi turns,
-evidence/v4-grounding-planted.md]. A system that looks fair on English measures can still fail the patients who
+them at all (evidence/x3-fact-survival.txt). The same gap appears in our safety layer: the grounding check cannot verify 26 of 84 true
+note sentences (31%) because the turn they cite is Twi, and all 3 negation flips it misses cite Twi or mixed turns
+(evidence/v4-grounding-planted.md). A system that looks fair on English measures can still fail the patients who
 speak Twi, so we report Twi results separately and never fold them into one average.
 
 ## Invented content and patient safety
