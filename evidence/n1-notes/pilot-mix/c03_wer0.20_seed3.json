@@ -1,0 +1,89 @@
+{
+ "consultation_id": "c03",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 21.0,
+ "prompt_sha256": "ae4f96ec8bf68cc6",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Frequent urination at night.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Takes metformin 500 mg in the morning and evening.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No numbness or tingling in the feet.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Fasting blood sugar this morning is 11.2 mmol/L.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Weight is 92 kg.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Diabetes.\",\n      \"supported_by\": [1, 2, 7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Increase metformin to 1 g twice daily after meals.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Cut down on sugary drinks and walk for 30 minutes every day.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Check HbA1c in 3 months.\",\n      \"supported_by\": [11]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Frequent urination at night.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Takes metformin 500 mg in the morning and evening.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No numbness or tingling in the feet.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Fasting blood sugar this morning is 11.2 mmol/L.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Weight is 92 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Diabetes.",
+   "supported_by": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Increase metformin to 1 g twice daily after meals.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Cut down on sugary drinks and walk for 30 minutes every day.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Check HbA1c in 3 months.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

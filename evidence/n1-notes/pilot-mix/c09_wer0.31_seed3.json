@@ -1,0 +1,87 @@
+{
+ "consultation_id": "c09",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 21.71,
+ "prompt_sha256": "e2ee2726229a4dce",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Burning stomach pain when eating for 1 month.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Takes diclofenac for knee pain.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No vomiting of blood or black stool.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Upper middle abdominal tenderness.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Likely gastritis from diclofenac.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Stop diclofenac.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Omeprazole 20 mg once daily before breakfast for 4 weeks.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 g 3 times daily for knee pain instead.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return immediately if vomiting blood or passing black stool.\", \"supported_by\": [11]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning stomach pain when eating for 1 month.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Takes diclofenac for knee pain.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No vomiting of blood or black stool.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Upper middle abdominal tenderness.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "assessment",
+   "text": "Likely gastritis from diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "plan",
+   "text": "Stop diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Paracetamol 1 g 3 times daily for knee pain instead.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Return immediately if vomiting blood or passing black stool.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,112 @@
+{
+ "consultation_id": "c06",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 18.85,
+ "prompt_sha256": "efd2120a84b6a6b9",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Pregnancy is going well.\", \"supported_by\": [1, 2]}, {\"section\": \"subjective\", \"text\": \"Baby moves every day.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No headache, blurred vision, or bleeding.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Patient tires quickly.\", \"supported_by\": [4]}, {\"section\": \"objective\", \"text\": \"27 weeks pregnant today.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Blood pressure 118/76.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Haemoglobin 9.8.\", \"supported_by\": [6]}, {\"section\": \"assessment\", \"text\": \"Mild anaemia.\", \"supported_by\": [6]}, {\"section\": \"plan\", \"text\": \"Ferrous sulphate 325 mg 3 times daily.\", \"supported_by\": [7, 11]}, {\"section\": \"plan\", \"text\": \"Third dose for malaria prevention, 3 tablets taken in clinic today.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Sleep under a treated mosquito net every night.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Return for next visit.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Pregnancy is going well.",
+   "supported_by": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Baby moves every day.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No headache, blurred vision, or bleeding.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Patient tires quickly.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "27 weeks pregnant today.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Blood pressure 118/76.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Haemoglobin 9.8.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Mild anaemia.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Ferrous sulphate 325 mg 3 times daily.",
+   "supported_by": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Third dose for malaria prevention, 3 tablets taken in clinic today.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Sleep under a treated mosquito net every night.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Return for next visit.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

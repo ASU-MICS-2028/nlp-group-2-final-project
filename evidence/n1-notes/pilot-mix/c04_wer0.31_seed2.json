@@ -1,0 +1,114 @@
+{
+ "consultation_id": "c04",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 11.94,
+ "prompt_sha256": "b08a87a0a01375cd",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"1.5-year-old male child with diarrhea for 2 days.\",\n      \"supported_by\": [2, 3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Vomited 3 times yesterday.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No blood in the stool.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Drinking water, but not passing as much urine as usual.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Weight is 10 kg.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Eyes are slightly sunken.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Skin pinch goes back slowly.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Diarrhea and vomiting.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Give ORS about 76 ml per kg over 4 hours.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Give zinc 20 ng once daily for 10 days.\",\n      \"supported_by\": [9, 11]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Continue breastfeeding.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return at once if unable to drink or if there is blood in the stool.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "1.5-year-old male child with diarrhea for 2 days.",
+   "supported_by": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Vomited 3 times yesterday.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No blood in the stool.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Drinking water, but not passing as much urine as usual.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Weight is 10 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Eyes are slightly sunken.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Skin pinch goes back slowly.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Diarrhea and vomiting.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Give ORS about 76 ml per kg over 4 hours.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Give zinc 20 ng once daily for 10 days.",
+   "supported_by": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Continue breastfeeding.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Return at once if unable to drink or if there is blood in the stool.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

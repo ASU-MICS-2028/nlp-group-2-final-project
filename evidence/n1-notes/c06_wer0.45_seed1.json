@@ -1,0 +1,120 @@
+{
+ "consultation_id": "c06",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 11.4,
+ "prompt_sha256": "ddf9250935bba8fd",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Pregnancy is going well.\", \"supported_by\": [1, 2]}, {\"section\": \"subjective\", \"text\": \"Baby moves every day.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No headache or blurred vision.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Tires easily.\", \"supported_by\": [4]}, {\"section\": \"objective\", \"text\": \"28 weeks pregnant.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Blood pressure 116/76.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Haemoglobin 9.1.\", \"supported_by\": [6]}, {\"section\": \"assessment\", \"text\": \"A bit anaemic.\", \"supported_by\": [6]}, {\"section\": \"plan\", \"text\": \"Ferrous sulphate 325 mg 3 times daily.\", \"supported_by\": [7, 11]}, {\"section\": \"plan\", \"text\": \"Folic acid 5 mg once daily.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"3rd dose for malaria prevention, 3 taken in front of the doctor.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Sleep under a treated mosquito net every night.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Next visit in 4 weeks.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Pregnancy is going well.",
+   "supported_by": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Baby moves every day.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No headache or blurred vision.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Tires easily.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "28 weeks pregnant.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Blood pressure 116/76.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Haemoglobin 9.1.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "A bit anaemic.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Ferrous sulphate 325 mg 3 times daily.",
+   "supported_by": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Folic acid 5 mg once daily.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "3rd dose for malaria prevention, 3 taken in front of the doctor.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Sleep under a treated mosquito net every night.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "plan",
+   "text": "Next visit in 4 weeks.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

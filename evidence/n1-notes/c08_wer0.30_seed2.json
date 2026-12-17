@@ -1,0 +1,105 @@
+{
+ "consultation_id": "c08",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 9.37,
+ "prompt_sha256": "8fa7e562b3b67d18",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Burning on urination and frequent urination for 3 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No fever.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No back pain.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Not pregnant.\", \"supported_by\": [5, 6]}, {\"section\": \"subjective\", \"text\": \"Last menstrual period was 2 weeks ago.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Urine dipstick showed nitrites and leukocytes.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Temperature is 36.8.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Simple urinary tract infection.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Nitrofurantoin 150 mg 4 times a day, every 6 hours.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Drink plenty of water.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Come back if you get fever.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning on urination and frequent urination for 3 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No fever.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No back pain.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Not pregnant.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "subjective",
+   "text": "Last menstrual period was 2 weeks ago.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Urine dipstick showed nitrites and leukocytes.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Temperature is 36.8.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Simple urinary tract infection.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Nitrofurantoin 150 mg 4 times a day, every 6 hours.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Drink plenty of water.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Come back if you get fever.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

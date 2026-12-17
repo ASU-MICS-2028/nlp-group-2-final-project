@@ -1,0 +1,115 @@
+{
+ "consultation_id": "c10",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 14.06,
+ "prompt_sha256": "0d9dfb8585b13f59",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Difficulty breathing and chest wheezing for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"History of asthma.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Uses a salbutamol inhaler, though it is scarce.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Symptoms started after exposure to smoke from burning near the house.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Wheezing heard on both sides.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Oxygen saturation 94%.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Breathing rate 22.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Asthma with difficulty breathing and bilateral wheezing, triggered by smoke.\", \"supported_by\": [2, 4, 6, 7]}, {\"section\": \"plan\", \"text\": \"Salbutamol inhaler 2 puffs whenever breathless.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Prednisolone 80 mg once daily.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Keep away from smoke.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Come back at once if unable to speak in full sentences.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Difficulty breathing and chest wheezing for 2 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "History of asthma.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Uses a salbutamol inhaler, though it is scarce.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Symptoms started after exposure to smoke from burning near the house.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Wheezing heard on both sides.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Oxygen saturation 94%.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Breathing rate 22.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Asthma with difficulty breathing and bilateral wheezing, triggered by smoke.",
+   "supported_by": [
+    2,
+    4,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Salbutamol inhaler 2 puffs whenever breathless.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Prednisolone 80 mg once daily.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Keep away from smoke.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Come back at once if unable to speak in full sentences.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,97 @@
+{
+ "consultation_id": "c06",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 9.12,
+ "prompt_sha256": "b6ffb1450c830896",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Pregnancy is going well and the baby moves every day.\", \"supported_by\": [1, 2]}, {\"section\": \"subjective\", \"text\": \"No headache, blurred vision, or bleeding.\", \"supported_by\": [3, 4]}, {\"section\": \"objective\", \"text\": \"Gestational age is 28 weeks.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Blood pressure is 1180/76.\", \"supported_by\": [5]}, {\"section\": \"objective\", \"text\": \"Haemoglobin is 9.8.\", \"supported_by\": [6]}, {\"section\": \"assessment\", \"text\": \"Mild anaemia in pregnancy at 28 weeks.\", \"supported_by\": [5, 6]}, {\"section\": \"plan\", \"text\": \"Take ferrous sulphate 325 mg and folic acid 5 mg once daily.\", \"supported_by\": [7, 11]}, {\"section\": \"plan\", \"text\": \"Receive 3rd dose of SP for malaria prevention today in clinic.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Sleep under a mosquito net every night.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Next visit in 4 weeks.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Pregnancy is going well and the baby moves every day.",
+   "supported_by": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No headache, blurred vision, or bleeding.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "objective",
+   "text": "Gestational age is 28 weeks.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Blood pressure is 1180/76.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Haemoglobin is 9.8.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Mild anaemia in pregnancy at 28 weeks.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Take ferrous sulphate 325 mg and folic acid 5 mg once daily.",
+   "supported_by": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Receive 3rd dose of SP for malaria prevention today in clinic.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Sleep under a mosquito net every night.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Next visit in 4 weeks.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

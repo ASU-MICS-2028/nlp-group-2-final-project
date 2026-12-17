@@ -1,0 +1,96 @@
+{
+ "consultation_id": "c08",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 7.48,
+ "prompt_sha256": "80a3625f3f3eb939",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Burning on urination and frequent urination for 3 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No fever.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"No back pain.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Last period was 1 week ago.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Dipstick showed nitrites and leukocytes.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Temperature is 36.8.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Simple urinary tract infection.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Nitrofurantoin 800 mg 4 times a day, every 6 hours, for 9 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Drink plenty of water.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return if fever or back pain develops.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning on urination and frequent urination for 3 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No fever.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No back pain.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Last period was 1 week ago.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Dipstick showed nitrites and leukocytes.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Temperature is 36.8.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "assessment",
+   "text": "Simple urinary tract infection.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Nitrofurantoin 800 mg 4 times a day, every 6 hours, for 9 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Drink plenty of water.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Return if fever or back pain develops.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}
