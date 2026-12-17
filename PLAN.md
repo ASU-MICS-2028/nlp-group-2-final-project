@@ -146,7 +146,7 @@ marked sections, as the brief requires.
 | ID | Report section (brief's weight) | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
 | R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | todo |
-| R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | todo |
+| R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | doing (2026-12-17: Ghanaian-language speech subsection drafted by Elise with AI; other three subsections and "The gap we fill" still empty) |
 | R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | todo |
 | R4 | Ethical analysis (10%) | Opei | V5 | drafted | todo |
 | R5 | Each member's contribution | all | none | one paragraph each | todo |
