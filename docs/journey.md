@@ -251,6 +251,14 @@ into train and test by speaker, so no voice is in both. The scripts and the run 
 without being committed; they are now in a PR. Lesson: "tested on 2 files" is not "tested", and commit the code that
 made the evidence on the same day.
 
+### 2026-12-17 · Opei (Evaluation) · The first real notes
+With Nana's model choice and a key we finally ran the note writer for real: 10 notes from clean transcripts and 180
+from transcripts we damaged on purpose. Before the big run we tried two scripts on both models, as Nana's decision
+asked, and both read the Twi correctly. The notes lose facts as the transcripts get worse, as we expected. What
+surprised us is our own evaluator: it calls a third of the sentences in perfect notes "unsupported", because the
+model writes true advice that is not on our list of key facts. So we will not report that number as invented
+content until a person has checked a sample.
+
 ### 2026-12-17 · Perfect (English ASR) · The fair test said something less flattering
 We rescored both models on Opei's bigger test set (640 clips, 36 accents the model had never heard in training). The
 earlier 205-clip result looked good, but on the fair set the fine-tuned model is slightly worse overall (0.4340 to
@@ -330,6 +338,11 @@ fine, I compared every PLAN cell each PR changed against the final file. Nothing
 
 **What is still open.** My own 640-clip results are pushed on branch `english-e2-e3-640` but are not on main yet, and
 #24 depends on them.
+
+### 2026-12-17 · Opei (Evaluation) · Notes again, on the fair error rates
+Our first 180 notes used transcripts damaged to the pilot error rates. Once Perfect's 640-clip results were in, we
+wrote 210 new notes at the real rates (0.43 and 0.45) and the measured error mix. Notes still keep about 63% of the
+facts at those rates. The fine-tuned model is no better here, so the report compares error rates, not the two models.
 
 ### 2026-12-17 · Opei (Evaluation) · Anchoring on the fair test set
 Perfect re-scored both English models on the full 640-clip test set, and the numbers changed a lot: 0.43 for plain

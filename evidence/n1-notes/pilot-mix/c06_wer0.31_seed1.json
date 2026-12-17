@@ -1,0 +1,119 @@
+{
+ "consultation_id": "c06",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 10.14,
+ "prompt_sha256": "89b77d2c7879ab95",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Pregnancy is going well.\",\n      \"supported_by\": [1, 2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Baby moves every day.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No headache, blurred vision, or bleeding.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Gets tired quickly.\",\n      \"supported_by\": [4]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Gestational age 28 weeks.\",\n      \"supported_by\": [5]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Blood pressure 118/76.\",\n      \"supported_by\": [5]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Haemoglobin 1.8.\",\n      \"supported_by\": [6]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Mild anaemia.\",\n      \"supported_by\": [6]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Ferrous sulphate 325 mg 3 times daily.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Folic acid 5 mg once daily.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"3rd dose of SP for malaria prevention given in clinic.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Sleep under a treated net every night.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Next visit in 4 weeks.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Pregnancy is going well.",
+   "supported_by": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Baby moves every day.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No headache, blurred vision, or bleeding.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Gets tired quickly.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Gestational age 28 weeks.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Blood pressure 118/76.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Haemoglobin 1.8.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Mild anaemia.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Ferrous sulphate 325 mg 3 times daily.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Folic acid 5 mg once daily.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "3rd dose of SP for malaria prevention given in clinic.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Sleep under a treated net every night.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "plan",
+   "text": "Next visit in 4 weeks.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

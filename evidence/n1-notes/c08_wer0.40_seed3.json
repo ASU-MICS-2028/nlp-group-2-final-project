@@ -1,0 +1,87 @@
+{
+ "consultation_id": "c08",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 7.65,
+ "prompt_sha256": "32da8c9ccd04cb71",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Burning urination and frequent urination for 3 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No fever, back pain, or vaginal discharge.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Last period was 2 weeks ago.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Temperature 36.7.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Urine dipstick shows nitrites and leukocytes.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Simple urinary tract infection.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Nitrofurantoin 100 mg 4 times a day, every 6 hours, for 5 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Drink plenty of water.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return if fever or back pain develops.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning urination and frequent urination for 3 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No fever, back pain, or vaginal discharge.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Last period was 2 weeks ago.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Temperature 36.7.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Urine dipstick shows nitrites and leukocytes.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Simple urinary tract infection.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Nitrofurantoin 100 mg 4 times a day, every 6 hours, for 5 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Drink plenty of water.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Return if fever or back pain develops.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

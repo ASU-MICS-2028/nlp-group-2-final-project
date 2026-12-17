@@ -1,0 +1,105 @@
+{
+ "consultation_id": "c03",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 13.76,
+ "prompt_sha256": "f882820c62e5a560",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Has diabetes and does not feel it much.\",\n      \"supported_by\": [1, 2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Urinates many times at night.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Taking metformin 500 mg morning and evening.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No numbness or tingling in feet.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Fasting blood sugar this morning 11.2 mmol/L.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Weight 92 kg.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Diabetes.\",\n      \"supported_by\": [1, 7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Increase metformin to 1 g twice daily after meals.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Cut down on sugary drinks.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Walk for 30 minutes every day.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Check HbA1c in 3 months.\",\n      \"supported_by\": [11]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Has diabetes and does not feel it much.",
+   "supported_by": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Urinates many times at night.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Taking metformin 500 mg morning and evening.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "No numbness or tingling in feet.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Fasting blood sugar this morning 11.2 mmol/L.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Weight 92 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "assessment",
+   "text": "Diabetes.",
+   "supported_by": [
+    1,
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Increase metformin to 1 g twice daily after meals.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Cut down on sugary drinks.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Walk for 30 minutes every day.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Check HbA1c in 3 months.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

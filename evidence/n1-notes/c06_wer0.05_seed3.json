@@ -1,0 +1,111 @@
+{
+ "consultation_id": "c06",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 6.39,
+ "prompt_sha256": "07dd939b9de2954a",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Pregnancy is going well and baby moves daily.\",\n      \"supported_by\": [1, 2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No headache, blurred vision, or bleeding.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Patient gets tired quickly.\",\n      \"supported_by\": [4]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Gestational age is 28 weeks.\",\n      \"supported_by\": [5]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Blood pressure is 818/76.\",\n      \"supported_by\": [5]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Haemoglobin is 9.8.\",\n      \"supported_by\": [6]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Patient is a bit anaemic.\",\n      \"supported_by\": [6]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Ferrous sulphate 325 mg 3 times daily.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Folic acid 5 mg once daily.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"3rd dose of SP given today as 3 tablets in clinic for malaria prevention.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Sleep under a treated mosquito net every night.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Next visit in 4 weeks.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Pregnancy is going well and baby moves daily.",
+   "supported_by": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No headache, blurred vision, or bleeding.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Patient gets tired quickly.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Gestational age is 28 weeks.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Blood pressure is 818/76.",
+   "supported_by": [
+    5
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Haemoglobin is 9.8.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "assessment",
+   "text": "Patient is a bit anaemic.",
+   "supported_by": [
+    6
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Ferrous sulphate 325 mg 3 times daily.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Folic acid 5 mg once daily.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "3rd dose of SP given today as 3 tablets in clinic for malaria prevention.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Sleep under a treated mosquito net every night.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Next visit in 4 weeks.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

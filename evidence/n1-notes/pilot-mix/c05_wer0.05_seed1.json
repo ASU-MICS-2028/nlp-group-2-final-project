@@ -1,0 +1,87 @@
+{
+ "consultation_id": "c05",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 8.34,
+ "prompt_sha256": "fe1f243a6078df9a",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Cough for 5 days and fever.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Brings up yellow phlegm.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Mild chest pain when breathing.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Temperature 38.5, breathing rate 24 per minute, oxygen saturation 95 percent.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Crackles at the base of the right lung.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Pneumonia.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Amoxicillin 1 g three times daily for 7 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Paracetamol 1 g every 8 hours if fever is present.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return the same day if breathing gets worse.\",\n      \"supported_by\": [11]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Cough for 5 days and fever.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Brings up yellow phlegm.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Mild chest pain when breathing.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Temperature 38.5, breathing rate 24 per minute, oxygen saturation 95 percent.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Crackles at the base of the right lung.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Pneumonia.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Amoxicillin 1 g three times daily for 7 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Paracetamol 1 g every 8 hours if fever is present.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Return the same day if breathing gets worse.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

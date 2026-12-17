@@ -1,0 +1,94 @@
+{
+ "consultation_id": "c09",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 14.51,
+ "prompt_sha256": "e8488e3311ae7146",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Burning sensation in the stomach for 1 month.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Takes diclofenac for knee pain.\", \"supported_by\": [4]}, {\"section\": \"subjective\", \"text\": \"No vomiting blood or passing black stool.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Abdomen is tender in the upper middle part.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"No other findings.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Likely gastritis from diclofenac.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Stop diclofenac.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Omeprazole 20 mg once daily before breakfast for 4 weeks.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Paracetamol 1 g up to 3 times a day for the knee.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Come immediately if you vomit blood or have stool.\", \"supported_by\": [11]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning sensation in the stomach for 1 month.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Takes diclofenac for knee pain.",
+   "supported_by": [
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No vomiting blood or passing black stool.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Abdomen is tender in the upper middle part.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "No other findings.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Likely gastritis from diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Stop diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Omeprazole 20 mg once daily before breakfast for 4 weeks.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Paracetamol 1 g up to 3 times a day for the knee.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Come immediately if you vomit blood or have stool.",
+   "supported_by": [
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

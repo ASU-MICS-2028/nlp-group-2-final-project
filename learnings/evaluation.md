@@ -101,6 +101,16 @@ Owner: Opei   Backup: Nana
   [43%, 56%] at E3's 0.45. We first anchored on the 205-clip pilot (0.31/0.28) and had to redo it: anchor on the
   fair test set, and an assumed error mix can move the headline by 5 points.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
+- 2026-12-17 · First real notes (N1, gemini-4-hydrogen) and their scores (evidence/n1-llm-notes-scored.txt,
+  `src/evaluation/run_llm_notes.py`). 220 notes, none failed. Fact recall drops from 76% on clean transcripts to 63%
+  [58%, 68%] at the WER our zero-shot Whisper reaches on the 640-clip test set (0.43), and 62% at the fine-tuned
+  model's 0.45. The grounding check flags more as transcripts get worse (3% to 10%). Lesson: our evaluator calls 35% of sentences 'unsupported' even in clean notes, because the LLM
+  writes true things that are not on our gold-fact list. A gold-fact list measures recall well and invention badly,
+  so we need a hand check before we report any invented-content rate.
+  The check of 20 sentences (evidence/v3-handcheck.md; done by Claude at Kobina's request, not by a person) found no
+  invented sentence; every grounding-check flag in the sample was a true sentence whose drug name or number had been
+  garbled by the recognition errors, plus one negation false alarm ("so you do not forget"). One sentence was wrong
+  because it copied a recognition error ("cannot stool"), which a transcript-based check can never catch.
 - 2026-12-17 · V2 fairness table on the 640 clips (evidence/v2-fairness.md). The intervals now re-draw speakers, not
   clips (`--speakers`): clips from one voice are not independent, so a clip bootstrap is too sure of itself for small
   groups (Ghana has 13 speakers). Plain Whisper is worst on accents it never saw (0.52 vs 0.38). Fine-tuning helped

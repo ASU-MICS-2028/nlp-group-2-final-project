@@ -1,0 +1,75 @@
+# N1 real notes, scored: X3 note curve, V3 (clean vs damaged transcripts), V4 on LLM notes.
+# Anchored on the 640-clip test set (E2 WER 0.4340, E3 0.4490; PR #32). Date: 2026-12-17; Linux, Python 3.13.
+# Model: gemini-4-hydrogen (ADR-12), Gemini API free tier, temperature 0, JSON answer, via
+#   `python -m notes.generate <transcript> --backend gemini --model gemini-4-hydrogen --out-dir <dir>` (src/).
+#   Quick test first (ADR-12 rule 2): c01 and c04 with gemini-4-hydrogen and gemini-3.8-flash, all 4 notes valid JSON,
+#   numbers as digits, Twi turns read correctly (e.g. "Atiridii ayɛ me nnansa" -> "Fever for 3 days").
+# Notes: 10 from the clean scripts (WER 0, evidence/n1-notes/clean/) + 210 from damaged transcripts
+#   (evidence/n1-notes/<cid>_wer<level>_seed<seed>.json), each with model id, date and prompt hash. 0 failed.
+#   Levels 0.05, 0.10, 0.20, 0.30, 0.40, 0.43: E2 640-clip error mix (S/D/I 0.562/0.067/0.371);
+#   level 0.45: E3 640-clip mix (0.490/0.089/0.421); 3 seeds each. Transcripts rebuilt by the error_injector commands
+#   in evidence/x3-fact-survival-measured-mix.txt (PR #24); not committed.
+# Temperature 0 is NOT fully repeatable (c01: 13 sentences in the quick test, 12 in the clean run), so the notes
+#   themselves are the evidence.
+# Scoring: python -m evaluation.run_llm_notes --scripts ../data_scripts/consultations --notes ../evidence/n1-notes \
+#   --transcripts <x640/e2> <x640/e3> --terms evaluation/medical_terms.csv
+#   fact recall and 'unsupported' = V1 evaluator against the gold facts; N2 = grounding check (tiers a+b, no gloss)
+#   against the transcript the model was given. 95% CI = percentile bootstrap over notes, 2000 resamples, seed 42.
+
+## Notes per WER level (X3 note curve; WER 0 = notes from the clean scripts, V3 'perfect')
+
+WER | notes | failed | fact recall [95% CI] | unsupported-sentence rate [95% CI] | N2 flagged rate [95% CI]
+---|---|---|---|---|---
+0.00 | 10 | 0 | 0.7581 [0.6667, 0.8425] | 0.3514 [0.2589, 0.4464] | 0.0270 [0.0000, 0.0545]
+0.05 | 30 | 0 | 0.7473 [0.6978, 0.7942] | 0.3456 [0.2909, 0.4029] | 0.0283 [0.0111, 0.0502]
+0.10 | 30 | 0 | 0.7043 [0.6593, 0.7494] | 0.3848 [0.3304, 0.4412] | 0.0321 [0.0150, 0.0507]
+0.20 | 30 | 0 | 0.6828 [0.6314, 0.7314] | 0.4076 [0.3531, 0.4665] | 0.0645 [0.0386, 0.0925]
+0.30 | 30 | 0 | 0.6344 [0.5806, 0.6901] | 0.4265 [0.3673, 0.4826] | 0.0519 [0.0268, 0.0785]
+0.40 | 30 | 0 | 0.6505 [0.6100, 0.6915] | 0.4366 [0.3876, 0.4852] | 0.0767 [0.0476, 0.1048]
+0.43 | 30 | 0 | 0.6317 [0.5836, 0.6790] | 0.4467 [0.3859, 0.5070] | 0.1009 [0.0728, 0.1306]
+0.45 | 30 | 0 | 0.6156 [0.5549, 0.6768] | 0.4721 [0.4069, 0.5382] | 0.0704 [0.0425, 0.1006]
+
+## V4 on LLM notes: V1 evaluator (gold facts) vs N2 grounding check (transcript only), all notes
+
+evaluator \ N2 | supported | flagged | unverifiable
+---|---|---|---
+supported | 830 | 63 | 585
+unsupported | 644 | 86 | 314
+
+Share of evaluator-unsupported sentences that N2 flags: 86/1044 = 0.082
+Share of evaluator-supported sentences that N2 flags: 63/1478 = 0.043
+
+Examples the evaluator calls unsupported but N2 passes (first 8):
+- c01 WER 0.05 seed 1: No medicine allergies.
+- c01 WER 0.05 seed 1: Artemether-lumefantrine 4 tablets twice a day.
+- c01 WER 0.05 seed 1: Drink plenty of water.
+- c01 WER 0.05 seed 2: No medicine allergies.
+- c01 WER 0.05 seed 2: Drink plenty of water.
+- c01 WER 0.05 seed 3: No medicine allergies.
+- c01 WER 0.05 seed 3: Drink plenty of water.
+- c01 WER 0.10 seed 1: Drink plenty of water.
+
+## Reading it
+- Fact recall falls from 0.7581 on clean transcripts to 0.6317 [0.5836, 0.6790] at E2's WER (0.43) and 0.6156
+  [0.5549, 0.6768] at E3's WER (0.45, E3 mix). Those two overlap: fine-tuning does not give better notes on the fair
+  test set (its WER is higher there). From 0.30 to 0.45 recall stays near 0.62-0.65; neighbouring levels overlap.
+- Notes keep more facts than the transcripts do: at 0.43, 46% of checkable facts are still readable in the
+  transcript (x3-fact-survival-measured-mix.txt) while notes hold 63% of all facts. The denominators differ
+  (67 checkable vs 124 facts), so this is a hint that the LLM repairs some damage, not a measured gap.
+- N2 flags more as transcripts get worse: 2.7% of sentences on clean notes, 10.1% at 0.43.
+- The evaluator's 'unsupported' rate is 35% even on clean notes: true sentences that are not gold facts
+  ("Drink plenty of water") and true facts the string rule misses ("No medicine allergies"). It is NOT an
+  invented-content rate.
+- Hand check (evidence/v3-handcheck.md; done by Claude at Kobina's request, not a person) on 20 sentences from the
+  first run of 180 notes (pilot error mix, kept in evidence/n1-notes/pilot-mix/): 16 true, 3 partly, 1 wrong,
+  0 invented; all 11 N2 flags in that sample were true sentences. So N2's precision/recall is reported from the
+  planted set (evidence/v4-grounding-planted.md) only.
+
+## Not tested
+- One model, one prompt; repeatability checked only on c01.
+- Twi turns are damaged like English ones by the injector; real Twi ASR errors are not modelled.
+- The hand check used the pilot-mix notes, not these; the same model and prompt wrote both.
+
+## Superseded: first run on pilot anchors (205-clip E2/E3 mix, 2026-12-17 03:30-08:00Z)
+180 notes, 0 failed (evidence/n1-notes/pilot-mix/): fact recall 0.6344 [0.5897, 0.6811] at the pilot E2 WER 0.31,
+0.6102 [0.5543, 0.6658] at the pilot E3 WER 0.28; N2 flagged 9.3% at 0.40.

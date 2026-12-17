@@ -1,0 +1,97 @@
+{
+ "consultation_id": "c02",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 9.1,
+ "prompt_sha256": "4424f29d0fd6cf43",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Headache every morning.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Takes amlodipine 5 mg every morning, but sometimes forgets lately.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No chest pain.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No leg swelling.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Blood pressure 168/100.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Blood pressure 168/100 with morning headache.\",\n      \"supported_by\": [2, 7]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Increase amlodipine to 10 mg once daily.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Reduce salt in food.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Set an alarm to avoid forgetting the tablet.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return in 2 weeks to check blood pressure.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Headache every morning.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Takes amlodipine 5 mg every morning, but sometimes forgets lately.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No chest pain.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "No leg swelling.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Blood pressure 168/100.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Blood pressure 168/100 with morning headache.",
+   "supported_by": [
+    2,
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Increase amlodipine to 10 mg once daily.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Reduce salt in food.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Set an alarm to avoid forgetting the tablet.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Return in 2 weeks to check blood pressure.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

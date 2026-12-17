@@ -1,0 +1,96 @@
+{
+ "consultation_id": "c09",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 14.31,
+ "prompt_sha256": "37598bebded5e710",
+ "raw_answer": "{\"note\": [\n  {\"section\": \"subjective\", \"text\": \"Stomach burns when eating for 1 month.\", \"supported_by\": [2]},\n  {\"section\": \"subjective\", \"text\": \"Takes painkillers for knee pain.\", \"supported_by\": [3, 4]},\n  {\"section\": \"subjective\", \"text\": \"No vomiting blood or passing black stool.\", \"supported_by\": [5, 6]},\n  {\"section\": \"objective\", \"text\": \"Upper abdomen is tender.\", \"supported_by\": [7]},\n  {\"section\": \"objective\", \"text\": \"No other findings.\", \"supported_by\": [7]},\n  {\"section\": \"assessment\", \"text\": \"Symptoms likely due to diclofenac.\", \"supported_by\": [8]},\n  {\"section\": \"plan\", \"text\": \"Stop diclofenac.\", \"supported_by\": [8]},\n  {\"section\": \"plan\", \"text\": \"Take omeprazole 20 mg daily before breakfast for 4 weeks.\", \"supported_by\": [9]},\n  {\"section\": \"plan\", \"text\": \"For knee pain, use 1 g up to 3 times a day instead.\", \"supported_by\": [10]},\n  {\"section\": \"plan\", \"text\": \"Come immediately if vomiting blood or passing black stool.\", \"supported_by\": [5, 11]}\n]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Stomach burns when eating for 1 month.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Takes painkillers for knee pain.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No vomiting blood or passing black stool.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "objective",
+   "text": "Upper abdomen is tender.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "No other findings.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "assessment",
+   "text": "Symptoms likely due to diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "plan",
+   "text": "Stop diclofenac.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "plan",
+   "text": "Take omeprazole 20 mg daily before breakfast for 4 weeks.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "For knee pain, use 1 g up to 3 times a day instead.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Come immediately if vomiting blood or passing black stool.",
+   "supported_by": [
+    5,
+    11
+   ]
+  }
+ ],
+ "problems": []
+}

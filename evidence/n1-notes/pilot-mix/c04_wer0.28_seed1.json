@@ -1,0 +1,121 @@
+{
+ "consultation_id": "c04",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 13.13,
+ "prompt_sha256": "6967f03b6f9050c4",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"1.5-year-old male child.\", \"supported_by\": [1, 3, 4]}, {\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomiting 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in the stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"Drinks water, but not as much as before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight 10 kg.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml/kg over the next 4 hours.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 50 mg once daily.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Return at once if he cannot drink or there is blood in the stool.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "1.5-year-old male child.",
+   "supported_by": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Diarrhea for 2 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "Vomiting 3 times yesterday.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "No blood in the stool.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "subjective",
+   "text": "Drinks water, but not as much as before.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Weight 10 kg.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Eyes are slightly sunken.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "objective",
+   "text": "Skin pinch goes back slowly.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "assessment",
+   "text": "Some dehydration.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Give ORS about 75 ml/kg over the next 4 hours.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Give zinc 50 mg once daily.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Continue breastfeeding.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s13",
+   "section": "plan",
+   "text": "Return at once if he cannot drink or there is blood in the stool.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}
