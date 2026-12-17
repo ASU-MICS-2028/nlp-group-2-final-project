@@ -219,6 +219,31 @@ really reach on real audio: AfriSpeech clinical clips for English and UGSpeechDa
 mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
 separate error rates for English and Twi turns.
 
+### 2026-12-17 · Nana (Notes) · Picking the note model, and reviewing as a team
+Yesterday I reviewed most of Opei's pull requests. Re-running his numbers myself caught real problems before they
+reached the report: the "perfect" transcripts in the error curve had split "38.9" into "38 9", the grounding check
+looked clever only because our planted invented sentences had no citation, and the web app let anyone use our
+Gemini key. Opei fixed each one quickly. I also learned to slow down: I first approved PRs faster than I could
+explain them, so now each review gets a plain-words brief before I decide. Today the blocker was the note model.
+Google's model list had changed a lot (gemini-2.5-flash is now silently routed to another model), so we read the
+official pages and proposed gemini-4-hydrogen with the stable gemini-3.8-flash as fallback, one model for every run.
+
+### 2026-12-15 · Elise (Twi ASR) · Reviewing and merging the sprint reset
+We reviewed Perfect's sprint-reset PR with the AI before merging it. The new day-by-day plan was sound, but cutting
+tasks had left loose ends: T3 was listed both as "never cut" and as dropped by the Twi fallback, some tasks still
+depended on the cut recordings (T4), N2 still mentioned timestamps although E5 was cut, and the copied evidence file
+used Prosit 3 task names. We posted the review on the PR, fixed those points in one extra commit and merged it. The
+open question about which audio I1 and V3 use was later answered by ADR-9 (no recordings, injected errors). Lesson:
+when you cut a task, check every row that depends on it.
+
+### 2026-12-17 · Elise (Twi ASR) · The Akan zip that would not open
+The Twi data downloaded fine and its checksum matched, but `unzip` silently skipped about 2,700 clips and the Mac
+tools stopped early, because the zip's table of contents points to the wrong places. We wrote a small extractor that
+walks the file and keeps a clip only if its checksum matches, which recovered all but 26 clips. Then we split the clips
+into train and test by speaker, so no voice is in both. The scripts and the run log had sat on one laptop overnight
+without being committed; they are now in a PR. Lesson: "tested on 2 files" is not "tested", and commit the code that
+made the evidence on the same day.
+
 ### 2026-12-17 · Perfect (English ASR) · The fair test said something less flattering
 We rescored both models on Opei's bigger test set (640 clips, 36 accents the model had never heard in training). The
 earlier 205-clip result looked good, but on the fair set the fine-tuned model is slightly worse overall (0.4340 to
@@ -271,3 +296,30 @@ The 205-clip pilot had looked much better (0.3141 to 0.2783), which shows how mu
 anchors taken from my pilot: 0.31 for zero-shot and 0.28 for fine-tuned. On the 640-clip set they are 0.43 and 0.45,
 and fine-tuning is not an improvement. If #24 merges as is, the ethics section will quote 0.28 for our system while
 the results section says 0.45. X3 needs re-running with the 640-clip transcripts before the numbers go in the report.
+
+### 2026-12-17 · Perfect (English ASR) · A second round of PR reviews, and a number that would have contradicted itself
+Pulled again after Elise, Opei and Nana opened seven more PRs (#24 to #30). None of them conflicted with main, so the
+risk this time was in the content, not the merge.
+
+**What I read and what I decided.**
+- #25 (Nana, ADR-12): proposes `gemini-4-hydrogen` for the note generator, `gemini-3.8-flash` as fallback. It is only a
+  proposal and leaves the unknowns (free-tier limits, the quick test result, the final model id) marked TBD. It also
+  says plainly why sending notes to Google's free tier is acceptable: every script is fictional. I cannot check the
+  model names myself; they are Nana's reading of Google's pages. Merged.
+- #26 (Elise, Akan extractor): the UGSpeechData zip has about 1.96 GB of extra bytes, so `unzip` skipped 2,731 of
+  18,787 clips and Python's zipfile refuses to open it. The extractor walks the file, looks each file up by name, and
+  keeps it only if its size and CRC match. It also refuses paths that would write outside the output folder, and the
+  train/test split is by speaker. Merged.
+- #28, #29, #30 (Elise, report drafts and a repo check): honest drafts. Unread sources are marked *(check)* and each is
+  labelled "checked by: nobody yet". The repo check found that branch protection on main is off. One flag for the
+  integrator: #28's "Hausa 0.43 against Setswana 0.23" is from my 205-clip pilot, not the 640-clip set. Merged.
+- #27 (Elise, Twi baselines) is a draft with its runs still going, so I left it.
+- #24 (Opei, X3 with the measured error mix) I did **not** merge. Its WER anchors (0.31 and 0.28) come from my pilot.
+  On the fair set they are 0.43 and 0.45, and fine-tuning is not an improvement, so the ethics section would quote
+  a number the results section contradicts. It needs a re-run with the 640-clip transcripts.
+
+**A mistake I nearly repeated.** Last time my conflict script overwrote two PLAN cells. This time, before saying it was
+fine, I compared every PLAN cell each PR changed against the final file. Nothing was lost.
+
+**What is still open.** My own 640-clip results are pushed on branch `english-e2-e3-640` but are not on main yet, and
+#24 depends on them.

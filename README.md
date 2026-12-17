@@ -2,8 +2,9 @@
 
 Doctors in Ghana speak with patients in accented English, Twi, or a mix of both, but the medical record is written in
 English. We build and evaluate a pipeline that turns a recorded consultation into an accurate English clinical note,
-checks that it works fairly across African accents, and links every sentence of the note back to the moment in the
-audio it came from, so anything the system invented can be flagged.
+checks that it works fairly across African accents, and links every sentence of the note back to the consultation
+turns it came from (ADR-8), so anything the system invented can be flagged. We recorded no one: the test consultations
+are fictional scripts with recognition errors injected at the rates we measured (ADR-9).
 
 This project extends our Prosit 3 work (Ayamra dictation, Whisper on AfriSpeech-200):
 https://github.com/ASU-MICS-2028/nlp-group-2-prosit-3
@@ -21,12 +22,12 @@ https://github.com/ASU-MICS-2028/nlp-group-2-prosit-3
 consultation audio (doctor turns in English, patient turns in Twi / English)
    │
    ├── English turns ──► English ASR (Whisper, fine-tuned on AfriSpeech clinical) ──┐
-   │                                                                                 ├─► transcript with word timestamps
+   │                                                                                 ├─► transcript, one line per turn
    └── Twi turns ─────► Twi ASR (fine-tuned on Ghanaian speech) ────────────────────┘
                                                                                      │
                                                           note generator (LLM, SOAP template)
                                                                                      │
-                                       grounding check: every note sentence ──► the turns and timestamps it came from
+                                       grounding check: every note sentence ──► the turns it came from (ADR-8)
                                                                                      │
                                         English SOAP note, unsupported sentences flagged for the doctor
 ```
@@ -49,6 +50,8 @@ consultation audio (doctor turns in English, patient turns in Twi / English)
 | `src/notes/` | Note generation and the grounding check (each sentence linked to transcript turns, ADR-8) | Nana |
 | `src/pipeline/` | Joins ASR and notes into one run | Nana |
 | `src/evaluation/` | WER/CER (carried over from Prosit 3), medical-term, fairness and note metrics | Opei |
+| `web/` | Project web app: pages in `web/public`, FastAPI backend `web/app.py`, copies of our code in `web/lib` (ADR-11) | Nana |
+| `tests/` | pytest suite for everything in `src/` and `web/` | everyone |
 | `src/demo/` | Gradio demo (carried over from Prosit 3, extended) | Nana |
 | `src/models/` | Whisper transcription of AfriSpeech clips to a CSV for the WER tool (carried over from Prosit 3) | Perfect |
 | `src/manifest/` | Seeded test-set builder: picks clips and writes the manifest (carried over from Prosit 3, used for E1) | Perfect |

@@ -49,3 +49,7 @@ evidence/f0-feasibility-checks.md (Check 1).
 - Full unzip of all 18,787 clips (only 2 extracted).
 - Format and sample rate of clips other than the one checked.
 - Whether every row in the spreadsheet has a matching mp3 and the other way round.
+
+**Update 2026-12-17:** the advice above to use `unzip` was based on 2 files. On the full file `unzip` skipped 2,731
+clips, so we use `src/asr_twi/extract_akan_zip.py` instead (18,762 written, 26 missing). Run log:
+evidence/t1-akan-extract-and-manifest.txt.
