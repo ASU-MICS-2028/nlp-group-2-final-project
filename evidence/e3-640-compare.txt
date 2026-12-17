@@ -1,0 +1,23 @@
+clips 640; failed input/model checks: 0; loop clips: 17
+
+group | clips | N | WER zero-shot | WER LoRA | change
+---|---|---|---|---|---
+ALL | 640 | 9785 | 0.4340 | 0.4490 | +0.0149
+accents E3 trained on | 251 | 3784 | 0.3726 | 0.2838 | -0.0888
+in AfriSpeech train, not in our 360 | 132 | 1888 | 0.3798 | 0.3935 | +0.0138
+held out (no train clips at all) | 257 | 4113 | 0.5154 | 0.6263 | +0.1109
+clinical | 513 | 7637 | 0.4650 | 0.4868 | +0.0219
+general | 127 | 2148 | 0.3240 | 0.3142 | -0.0098
+E1 group ghana | 116 | 1823 | 0.3379 | 0.2309 | -0.1070
+E1 group held-out | 257 | 4113 | 0.5154 | 0.6263 | +0.1109
+E1 group seen:hausa | 45 | 655 | 0.4305 | 0.3588 | -0.0718
+E1 group seen:idoma | 42 | 636 | 0.4167 | 0.5645 | +0.1478
+E1 group seen:igbo | 45 | 665 | 0.3955 | 0.3368 | -0.0586
+E1 group seen:ijaw | 45 | 517 | 0.4120 | 0.4004 | -0.0116
+E1 group seen:swahili | 45 | 735 | 0.3252 | 0.2408 | -0.0844
+E1 group seen:yoruba | 45 | 641 | 0.3885 | 0.3027 | -0.0858
+
+sensitivity only, loop clips removed from BOTH runs:
+ALL without loop clips | 623 | 9421 | 0.3854 | 0.3340 | -0.0514
+trained-on without loop clips | 245 | 3754 | 0.3596 | 0.2738 | -0.0858
+held out without loop clips | 248 | 3802 | 0.4161 | 0.4048 | -0.0113
