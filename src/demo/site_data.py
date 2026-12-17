@@ -5,7 +5,8 @@ to app/public/data/results.json together with the file it came from. Re-run this
 
 Run (from src/):
   python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival-measured-mix.txt \
-      --e1 ../evidence/e1-test-set-counts.md --example ../app/public/data/examples.json --out ../app/public/data/results.json
+      --e1 ../evidence/e1-test-set-counts.md --example ../app/public/data/examples.json --v2 ../evidence/v2-fairness.md \
+      --out ../app/public/data/results.json
 Any input can be left out; its section then shows "not measured yet" on the site.
 """
 
@@ -73,7 +74,30 @@ def test_set(text: str) -> dict:
     return {"groups": groups, "fingerprint": fingerprint.group(1) if fingerprint else None}
 
 
-def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | None) -> dict:
+FAIR_ROW = re.compile(r"^(\S[^|]*?) \| (\d+) \| (\d+) \| (\d+) \| ([\d.]+) \[([\d.]+), ([\d.]+)\]")
+
+
+def fairness(text: str) -> dict:
+    """V2: WER with speaker-level 95% intervals per E1 group, for each run ('### zero-shot', '### lora')."""
+    runs: dict[str, list[dict]] = {}
+    run = None
+    for line in text.splitlines():
+        if line.startswith("### "):
+            name = line[4:].strip()
+            run = name if name in ("zero-shot", "lora") else None
+            continue
+        m = FAIR_ROW.match(line)
+        if run and m:
+            group, clips, speakers, words, wer, low, high = m.groups()
+            runs.setdefault(run, []).append({"group": group.replace(" (held out)", "").strip(), "clips": int(clips),
+                                             "speakers": int(speakers), "words": int(words), "wer": float(wer),
+                                             "ci_low": float(low), "ci_high": float(high)})
+    if set(runs) != {"zero-shot", "lora"}:
+        raise ValueError("fairness file needs a zero-shot and a lora table")
+    return runs
+
+
+def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | None, v2: Path | None = None) -> dict:
     data: dict = {"built": date.today().isoformat(), "sources": {}}
     if v4:
         data["grounding"] = grounding(v4.read_text(encoding="utf-8"))
@@ -84,6 +108,9 @@ def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | Non
     if e1:
         data["test_set"] = test_set(e1.read_text(encoding="utf-8"))
         data["sources"]["test_set"] = f"evidence/{e1.name}"
+    if v2:
+        data["fairness"] = fairness(v2.read_text(encoding="utf-8"))
+        data["sources"]["fairness"] = f"evidence/{v2.name}"
     if example:
         ex = json.loads(example.read_text(encoding="utf-8"))
         if not ex.get("scripts") or not ex.get("notes"):
@@ -94,11 +121,11 @@ def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | Non
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for name in ("v4", "x3", "e1", "example"):
+    for name in ("v4", "x3", "e1", "example", "v2"):
         ap.add_argument(f"--{name}", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
-    data = build(args.v4, args.x3, args.e1, args.example)
+    data = build(args.v4, args.x3, args.e1, args.example, args.v2)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {', '.join(k for k in data if k not in ('built', 'sources'))}")
