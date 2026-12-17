@@ -147,7 +147,7 @@ marked sections, as the brief requires.
 |---|---|---|---|---|---|
 | R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | doing (2026-12-17: draft 1 in report/sections/01-problem.md, AI draft; 3 claims marked *(check)* until Sanni 2025 and Wiafe 2025 are read) |
 | R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | doing (2026-12-17: Ghanaian-language speech subsection drafted by Elise with AI; other three subsections and "The gap we fill" still empty) |
-| R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | todo |
+| R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | doing (2026-12-17: 3.6 Results and 3.7 Limitations draft 1 by Opei with Claude in report/sections/03-solution-evaluation.md; 3.1-3.5 owners to write) |
 | R4 | Ethical analysis (10%) | Opei | V5 | drafted | todo |
 | R5 | Each member's contribution | all | none | one paragraph each | todo |
 | R6 | Integrator checks (every claim vs evidence), writing quality (10%) | Nana (Elise checks Nana's sections) | R1–R5 | report/integrator-checks.md all fixed | todo |
