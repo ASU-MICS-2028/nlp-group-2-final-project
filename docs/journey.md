@@ -218,3 +218,19 @@ transcripts on purpose (the error injector we already have) and to read the resu
 really reach on real audio: AfriSpeech clinical clips for English and UGSpeechData Akan for Twi. What we lose is real
 mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
 separate error rates for English and Twi turns.
+
+### 2026-12-15 · Elise (Twi ASR) · Reviewing and merging the sprint reset
+We reviewed Perfect's sprint-reset PR with the AI before merging it. The new day-by-day plan was sound, but cutting
+tasks had left loose ends: T3 was listed both as "never cut" and as dropped by the Twi fallback, some tasks still
+depended on the cut recordings (T4), N2 still mentioned timestamps although E5 was cut, and the copied evidence file
+used Prosit 3 task names. We posted the review on the PR, fixed those points in one extra commit and merged it. The
+open question about which audio I1 and V3 use was later answered by ADR-9 (no recordings, injected errors). Lesson:
+when you cut a task, check every row that depends on it.
+
+### 2026-12-17 · Elise (Twi ASR) · The Akan zip that would not open
+The Twi data downloaded fine and its checksum matched, but `unzip` silently skipped about 2,700 clips and the Mac
+tools stopped early, because the zip's table of contents points to the wrong places. We wrote a small extractor that
+walks the file and keeps a clip only if its checksum matches, which recovered all but 26 clips. Then we split the clips
+into train and test by speaker, so no voice is in both. The scripts and the run log had sat on one laptop overnight
+without being committed; they are now in a PR. Lesson: "tested on 2 files" is not "tested", and commit the code that
+made the evidence on the same day.
