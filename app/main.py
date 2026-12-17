@@ -9,8 +9,8 @@ The pages in public/ are plain HTML/CSS/JS. This backend adds the live part of t
   POST /api/note     write a note with the N1 note generator (Gemini), then check it (needs GEMINI_API_KEY and
                      GEMINI_MODEL set as host secrets; never in code, never in chat)
 
-The code it runs is a copy of src/ made by web/sync.py (see that file for why).
-Run locally (from web/):  uvicorn app:app --reload   then open http://127.0.0.1:8000/
+The code it runs is a copy of src/ made by app/sync.py (see that file for why).
+Run locally (from app/):  uvicorn main:app --reload   then open http://127.0.0.1:8000/
 """
 
 from __future__ import annotations

@@ -56,7 +56,7 @@ async function loadJSON(path) {
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.json();
 }
-// Call the backend (web/app.py). Returns {ok, status, data}; never throws, so every page can fall back calmly.
+// Call the backend (app/main.py). Returns {ok, status, data}; never throws, so every page can fall back calmly.
 async function api(path, body) {
   const base = (window.SITE_CONFIG || {}).apiBase || "";
   try {

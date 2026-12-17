@@ -356,3 +356,103 @@ because several clips from one person are not independent evidence. The table sh
 fine-tuning made Whisper clearly better for Ghanaian speakers, our target users, but worse for accents it never
 trained on, so the gap between the best and worst group got wider. That goes into the ethics section.
 
+
+### 2026-12-17 · Perfect (English ASR) · Checking Opei's re-anchoring, and a review I got wrong
+Written in detail because the report's honesty depends on these checks, and because I was reminded that the journey entry
+is part of the job, not an extra. I had finished the #24 and #31 work before writing it, which is the wrong order.
+
+**What I did.**
+- #24 (Opei, X3 fact survival) had been rebuilt on my 640-clip results. I did not take its word for it. I checked the two
+  anchors against my own summary files (0.4340 and 0.4490, so the levels 0.43 and 0.45). The error mix was harder to
+  check: its S/D/I shares (0.562 / 0.067 / 0.371) differ from the raw totals in my run summaries (0.51 / 0.06 / 0.43).
+  I recomputed it with the PR's own `mix_from_csv` and got exactly Opei's numbers. The gap is deliberate: the function
+  leaves out spoken punctuation such as "full stop" and "comma" that Whisper writes out from dictated clips. 300 tests
+  passed and I merged it.
+- #31 (Opei, 220 real Gemini notes): I looked at the key risks first (no API key or token pattern anywhere in the 220
+  committed notes), then reproduced the main table. I rebuilt the damaged transcripts with the error-injector commands
+  written at the top of the X3 evidence file, re-scored the committed notes with `run_llm_notes`, and diffed the result
+  against the committed table. They were identical, so every number in that table can be traced from files in the repo.
+  303 tests passed and I merged it.
+
+**What I got wrong.** I told you #31 was still built on my 205-clip pilot numbers and was about to ask you to choose
+between merging it as it was or regenerating notes with the team's Gemini key. That was wrong. I had read the
+PR's description and file list but not its newest commits. Opei had already re-anchored the notes on the 640-clip
+results (levels 0.43 and 0.45, with the right error mixes), kept the old notes in a `pilot-mix` folder, and merged #24
+into the branch. Nothing needed regenerating. The cost of my mistake was a pause and a question that should not have been
+asked. The fix for me is simple: before judging a PR, read its latest commits and run it, not only its description.
+
+**What the numbers say.** With the damaged transcripts at our models' real WERs, fact recall in the notes falls from
+0.7581 (clean) to 0.6317 at 0.43 and 0.6156 at 0.45; the intervals overlap, so the report cannot say the fine-tuned
+model keeps more facts. The evaluator calls about 35% of sentences "unsupported" even on clean notes, because true advice
+such as "drink plenty of water" is not on the gold-fact list. So we do not claim an invented-content rate. The 20-sentence
+check of those notes was done by an AI at Kobina's request, so it is not the human hand check the plan asks for, and the
+report must say that.
+
+**What is still open.** #27 (Elise's Twi baselines) is a draft with its runs not finished. Hugging Face upload of the E3
+model is still not done, since it needs your login. I have not checked whether the V2 fairness tool has been run on the 640-clip results; if not, that is the most useful
+thing left for the report.
+
+### 2026-12-17 · Perfect (English ASR) · Report 3.3, a fairness table that changed the story, and the model goes online
+With the deadline close, we turned my results into report text and closed the open E3 item.
+
+**Report section 3.3.** I wrote the English ASR section from the 640-clip files only (`evidence/e2-640-*`,
+`e3-640-*`), with a results table, the repetition-loop explanation and a limits paragraph, plus my line in section 5.
+I had committed it before you told me to. You corrected me ("never commit unless i tell you to"), I undid the commit
+(soft reset, nothing lost) and waited. The lesson: finish the edits, report them, and wait for the word.
+
+**The fairness table (V2) on the 640 clips.** Running Opei's tool on my two CSVs gave something the plain WER table
+hides: the overall change from fine-tuning, +0.0149, has a 95% interval of [-0.0883, +0.1270] and p = 0.794, so we
+cannot say the fine-tune made the whole set worse or better. It shows clear gains in the accents we trained on
+(twi, hausa, yoruba) and in swahili and the akan groups. The same run let me re-count the held-out accents, which I
+had only quoted from memory: 26 of 36 improved, 10 got worse, which matches. I added the interval to section 3.3
+and saved the table as `evidence/v2-fairness-640.md`. Its intervals resample clips, not speakers, so they are too
+narrow, and the file header says so. My first run of the tool had an empty held-out list (my script looked for the
+accent table in the wrong file; it lives in `e3-640-loops.txt`), so I deleted that output and re-ran it properly.
+
+**Putting the model on Hugging Face.** E3's done-when says "model on Hugging Face". `hf` was not found in your
+terminal because it only exists in the project's `.venv`; running `.venv/bin/hf` fixed that. You made the token and
+logged in yourself (it never passed through the chat), and chose public so teammates and graders can open it. A
+first `hf repo create` call failed because that command name has changed; `hf upload` created the repo anyway. I
+checked from outside the login that the repo is public with all 8 files. I did not download it back and run it. The
+model card says research prototype, not for clinical use, non-commercial (AfriSpeech-200 is CC BY-NC-SA 4.0, our
+reading, not legal advice), and that the fine-tune did not beat zero-shot overall.
+
+**What I learned.** The honest headline of E3 is "no overall change we can prove, better on what we trained on".
+A single WER and an interval say different things, and the interval is the one to put in the report.
+
+**Still open on my side:** re-check #27 when Elise's runs are finished. I did not test loading the uploaded model.
+
+### 2026-12-17 · Perfect (English ASR) · Covering Elise on Twi, and a limitations section
+Elise has not been reachable since the morning and her T2 pull request (#27) has had no push since 06:33, with the
+deadline the next morning. We decided not to wait for her. This is the plan and what happened so far, written before
+the Twi numbers exist, so nothing here claims a Twi result.
+
+**What we did.** I took the cover role the plan gives me as Elise's backup. I wrote a dated cover note in PLAN
+("Perfect covering Elise") so she would not start the same run again. I copied her MMS model code and its tests from #27
+onto my own branch `t2-twi-covering-elise` (her 4 tests pass, and the whole suite is 307 passed, 8 skipped), and
+downloaded the MMS-1b-all weights plus the Akan (`aka`) adapter. I also wrote report section 3.7 (Limitations) from
+our own evidence files, with a placeholder bullet for Twi that must be filled or replaced by a plain "not measured".
+
+**What went wrong.**
+- My first model download died after 2 MB. I had started it with `&` inside a shell that then exited, and the tool told
+  me "completed", which only meant the shell had finished. I checked the folder size and found it empty, and re-ran
+  it with the tool's own background mode. It completed (3.86 GB).
+- I also misread `du` on the Hugging Face cache, because the files are stored behind shortcuts, so a folder showing
+  2.1 MB held the whole model. Listing the files showed the real sizes.
+- My own plan sounded too sure: I wrote "about 12 GB" of disk without checking. You then said you had no space for the
+  7.66 GB audio file. The disk showed 16 GB free before the model download and 12 GB after, so it fits, tightly, if
+  the zip is deleted after extracting only the 500 test clips. You chose not to download it yet.
+
+**What it means.** The Twi audio (UGSpeechData `Akan.zip`, 7.66 GB) lives only on Elise's laptop, so T2 cannot run
+until someone downloads it. Until then Twi has no measured WER. If it never gets done, the report must say so, and
+only the 116 Ghana clips we already have can be used for anything Twi-related, as Twi-accented English, never as Twi
+speech.
+
+**What I learned.** A background job saying "completed" is not the same as the job having worked, and an estimate of
+disk or time needs a measurement next to it.
+
+**Still open:** the Twi audio download, running MMS-1b-all (Akan) and Whisper-small on the 500-clip test set, deciding
+T3 (cut under the Twi fallback), and writing 3.4. I did not run the code on real Twi audio.
+
+### 2026-12-17 · Nana (Notes) · Getting the website live on Vercel
+I deployed the web app to my own Vercel account. The first build failed because the Root Directory was the repo root, so Vercel could not find the app. After I set it, the next build failed on a `vercel.json` setting for `app.py` that Vercel did not accept, so we removed that file. The free plan's default time limit is already longer than the one it asked for. I then moved the app from `web/app.py` to `app/main.py` and finished the move so nothing broke: the tests, the copy script, the site data path, and a `.gitignore` exception that would have quietly left the site's data files out. I also found that Git had changed the line endings of three files, which would have failed a byte-for-byte test on my teammates' Macs. The site is live at https://nlp-group-2-final-project.vercel.app/. A curl check showed the pages, the grounding check and the error injector all work, and one real note for c01 came back in about 7 seconds with nothing flagged (evidence/i4-live-check.md). What I learned: read the build error for where the tool was looking, not only for what it suggests. Its first suggestion would have pulled our heavy audio libraries into the website. Not tested yet: the Record button, which needs a microphone in a browser.

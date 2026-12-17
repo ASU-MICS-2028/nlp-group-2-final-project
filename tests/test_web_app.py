@@ -1,4 +1,4 @@
-"""Tests for the web app backend (web/app.py, PLAN I4, ADR-11). No network: the note generator is replaced by a fake."""
+"""Tests for the web app backend (app/main.py, PLAN I4, ADR-11, ADR-13). No network: the note generator is replaced by a fake."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "web"
+WEB = ROOT / "app"
 sys.path.insert(0, str(WEB))
 sys.path.insert(0, str(WEB / "lib"))
 
-import app as web  # noqa: E402
+import main as web  # noqa: E402
 import sync  # noqa: E402
 from notes.generate import EchoBackend  # noqa: E402
 
@@ -40,9 +40,9 @@ def no_key(monkeypatch):
 
 
 def test_web_copies_of_the_project_code_are_up_to_date():
-    """web/lib holds copies (Vercel builds from web/ only). Edit src/, then run `python web/sync.py`."""
+    """app/lib holds copies (Vercel builds from app/ only). Edit src/, then run `python app/sync.py`."""
     for src, dst in {**sync.FILES, **sync.script_files()}.items():
-        assert (WEB / "lib" / dst).read_bytes() == (ROOT / src).read_bytes(), f"run python web/sync.py ({src})"
+        assert (WEB / "lib" / dst).read_bytes() == (ROOT / src).read_bytes(), f"run python app/sync.py ({src})"
 
 
 def test_health_says_the_note_generator_is_off_without_a_key():

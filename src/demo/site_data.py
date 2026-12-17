@@ -1,11 +1,11 @@
-"""Build the data file for the results website (web/public/, PLAN I4) from our evidence files.
+"""Build the data file for the results website (app/public/, PLAN I4) from our evidence files.
 
 The website never contains a hand-typed number: every figure on it is read here from an evidence file and written
-to web/public/data/results.json together with the file it came from. Re-run this after a new evidence file lands.
+to app/public/data/results.json together with the file it came from. Re-run this after a new evidence file lands.
 
 Run (from src/):
   python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival-measured-mix.txt \
-      --e1 ../evidence/e1-test-set-counts.md --example ../web/public/data/examples.json --out ../web/public/data/results.json
+      --e1 ../evidence/e1-test-set-counts.md --example ../app/public/data/examples.json --out ../app/public/data/results.json
 Any input can be left out; its section then shows "not measured yet" on the site.
 """
 
@@ -88,7 +88,7 @@ def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | Non
         ex = json.loads(example.read_text(encoding="utf-8"))
         if not ex.get("scripts") or not ex.get("notes"):
             raise ValueError("examples need 'scripts' and 'notes'")
-        data["sources"]["example"] = f"web/public/data/{example.name}"
+        data["sources"]["example"] = f"app/public/data/{example.name}"
     return data
 
 
