@@ -44,6 +44,11 @@ After the work is finished and BEFORE any push, ask once:
 - Answers must only use what the code, the evidence or a cited source shows. Mark anything unverified.
 - Log it in docs/ai-tools-usage.md.
 
+## Journey (every milestone, before every commit)
+Write the `docs/journey.md` entry yourself whenever a milestone is reached (a task done, a result measured, a PR
+reviewed or merged, a mistake found), BEFORE you commit. Do not wait to be asked. Detailed, not a summary: what we
+did, what went wrong, what we did about it, what we learned. Format and rules are under "Session end" below.
+
 ## Session end
 What changed · how to check · what I could not test · teaching block · paste-ready PR description · short teammate message.
 Also add an entry to docs/journey.md (every teammate's AI, every session with real progress):
