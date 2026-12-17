@@ -415,3 +415,38 @@ reading, not legal advice), and that the fine-tune did not beat zero-shot overal
 A single WER and an interval say different things, and the interval is the one to put in the report.
 
 **Still open on my side:** re-check #27 when Elise's runs are finished. I did not test loading the uploaded model.
+
+### 2026-12-17 · Perfect (English ASR) · Covering Elise on Twi, and a limitations section
+Elise has not been reachable since the morning and her T2 pull request (#27) has had no push since 06:33, with the
+deadline the next morning. We decided not to wait for her. This is the plan and what happened so far, written before
+the Twi numbers exist, so nothing here claims a Twi result.
+
+**What we did.** I took the cover role the plan gives me as Elise's backup. I wrote a dated cover note in PLAN
+("Perfect covering Elise") so she would not start the same run again. I copied her MMS model code and its tests from #27
+onto my own branch `t2-twi-covering-elise` (her 4 tests pass, and the whole suite is 307 passed, 8 skipped), and
+downloaded the MMS-1b-all weights plus the Akan (`aka`) adapter. I also wrote report section 3.7 (Limitations) from
+our own evidence files, with a placeholder bullet for Twi that must be filled or replaced by a plain "not measured".
+
+**What went wrong.**
+- My first model download died after 2 MB. I had started it with `&` inside a shell that then exited, and the tool told
+  me "completed", which only meant the shell had finished. I checked the folder size and found it empty, and re-ran
+  it with the tool's own background mode. It completed (3.86 GB).
+- I also misread `du` on the Hugging Face cache, because the files are stored behind shortcuts, so a folder showing
+  2.1 MB held the whole model. Listing the files showed the real sizes.
+- My own plan sounded too sure: I wrote "about 12 GB" of disk without checking. You then said you had no space for the
+  7.66 GB audio file. The disk showed 16 GB free before the model download and 12 GB after, so it fits, tightly, if
+  the zip is deleted after extracting only the 500 test clips. You chose not to download it yet.
+
+**What it means.** The Twi audio (UGSpeechData `Akan.zip`, 7.66 GB) lives only on Elise's laptop, so T2 cannot run
+until someone downloads it. Until then Twi has no measured WER. If it never gets done, the report must say so, and
+only the 116 Ghana clips we already have can be used for anything Twi-related, as Twi-accented English, never as Twi
+speech.
+
+**What I learned.** A background job saying "completed" is not the same as the job having worked, and an estimate of
+disk or time needs a measurement next to it.
+
+**Still open:** the Twi audio download, running MMS-1b-all (Akan) and Whisper-small on the 500-clip test set, deciding
+T3 (cut under the Twi fallback), and writing 3.4. I did not run the code on real Twi audio.
+
+### 2026-12-17 · Nana (Notes) · Getting the website live on Vercel
+I deployed the web app to my own Vercel account. The first build failed because the Root Directory was the repo root, so Vercel could not find the app. After I set it, the next build failed on a `vercel.json` setting for `app.py` that Vercel did not accept, so we removed that file. The free plan's default time limit is already longer than the one it asked for. I then moved the app from `web/app.py` to `app/main.py` and finished the move so nothing broke: the tests, the copy script, the site data path, and a `.gitignore` exception that would have quietly left the site's data files out. I also found that Git had changed the line endings of three files, which would have failed a byte-for-byte test on my teammates' Macs. The site is live at https://nlp-group-2-final-project.vercel.app/. A curl check showed the pages, the grounding check and the error injector all work, and one real note for c01 came back in about 7 seconds with nothing flagged (evidence/i4-live-check.md). What I learned: read the build error for where the tool was looking, not only for what it suggests. Its first suggestion would have pulled our heavy audio libraries into the website. Not tested yet: the Record button, which needs a microphone in a browser.
