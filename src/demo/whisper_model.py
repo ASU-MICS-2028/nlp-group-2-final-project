@@ -76,4 +76,8 @@ def make_transcriber(name: str | None = None) -> Transcriber:
         from models.rnn_ctc import make_rnn_transcriber
 
         return make_rnn_transcriber(name[len("rnn:"):])
+    if name.startswith("mms:"):  # T2: Meta MMS-1b-all with a language adapter, e.g. "mms:aka" for Akan
+        from asr_twi.mms_model import make_mms_transcriber
+
+        return make_mms_transcriber(name[len("mms:"):])
     return make_whisper_transcriber(name)

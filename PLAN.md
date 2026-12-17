@@ -55,7 +55,7 @@ Cover rule (kept from Prosit 3): if someone can't work, their backup covers. Add
 absent person's name in brackets on their rows, and write "(X covering Y)" in the PR title. How we work together:
 [docs/team-workflow.md](docs/team-workflow.md).
 
-Cover notes: none yet.
+Cover notes: 2026-12-17 (Perfect covering Elise): Elise has not been reachable since the morning and #27 (T2) has had no push since 06:33, so Perfect runs T2 on the T1 test set from branch `t2-twi-covering-elise`, reusing Elise's `mms_model.py` (#27). If Elise comes back, tell Perfect before starting T2 again.
 
 ## Phases at a glance
 
