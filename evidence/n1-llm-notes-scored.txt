@@ -55,8 +55,8 @@ Examples the evaluator calls unsupported but N2 passes (first 8):
 - N2 flags more as transcripts get worse: 2.7% of sentences on clean notes, 9.3% at 0.40.
 - The evaluator's 'unsupported' rate is 35% even on CLEAN notes. Many of these sentences are true but are not one of
   our gold facts (e.g. "Drink plenty of water"), and some are true facts the string rule fails to match (e.g. "No
-  medicine allergies"). So 'unsupported' here is NOT the invented-content rate. The 20-sentence hand check (V3,
-  sheet drawn with seed 42) decides how far the evaluator and N2 can be trusted on LLM notes.
+  medicine allergies"). So 'unsupported' here is NOT the invented-content rate. The 20-sentence hand check
+  (evidence/v3-handcheck.md) found 11 of 15 evaluator-unsupported sentences in the sample true.
 - N2 vs evaluator: N2 flags 7.6% of evaluator-unsupported sentences and 3.8% of evaluator-supported ones. Without a
   hand-made answer key this is agreement between two rules, not N2's precision or recall (those are in
   evidence/v4-grounding-planted.md for the planted set).
@@ -66,4 +66,5 @@ Examples the evaluator calls unsupported but N2 passes (first 8):
 ## Not tested
 - Only one model, one prompt; no second run of the same notes (repeatability measured only on c01).
 - Twi turns are damaged like English ones by the injector; real Twi ASR errors are not modelled.
-- The hand check is not done yet: no number above says how many sentences are truly invented.
+- Hand check (evidence/v3-handcheck.md, done by Claude, not a person): 16 of 20 sampled sentences true, 0 invented;
+  every N2 flag in the sample was a true sentence. So no number above is an invented-content rate.
