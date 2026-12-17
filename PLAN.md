@@ -145,7 +145,7 @@ marked sections, as the brief requires.
 
 | ID | Report section (brief's weight) | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | todo |
+| R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | doing (2026-12-17: draft 1 in report/sections/01-problem.md, AI draft; 3 claims marked *(check)* until Sanni 2025 and Wiafe 2025 are read) |
 | R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | todo |
 | R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | todo |
 | R4 | Ethical analysis (10%) | Opei | V5 | drafted | todo |
