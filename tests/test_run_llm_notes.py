@@ -57,3 +57,14 @@ def test_failed_note_is_counted_not_scored(tmp_path):
     result = evaluate(collect(notes, [trans], {"c01": SCRIPT}), {"c01": SCRIPT}, TERMS, set())
     row = result["by_level"][0.2]
     assert (row["n"], row["failed"], row["recall"]) == (1, 1, [])
+
+
+def test_flat_layout_is_read_like_the_folder_layout(tmp_path):
+    notes, trans = tmp_path / "notes", tmp_path / "trans"
+    notes.mkdir()
+    trans.mkdir()
+    trans.joinpath("c01_wer0.10_seed1.json").write_text(json.dumps({"turns": SCRIPT["turns"]}), encoding="utf-8")
+    notes.joinpath("c01_wer0.10_seed1.json").write_text(json.dumps({"consultation_id": "c01", "note": GOOD}),
+                                                         encoding="utf-8")
+    items = collect(notes, [trans], {"c01": SCRIPT})
+    assert [(i["level"], i["seed"]) for i in items] == [(0.1, 1)]

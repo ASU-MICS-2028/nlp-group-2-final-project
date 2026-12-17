@@ -1,0 +1,105 @@
+{
+ "consultation_id": "c08",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 6.53,
+ "prompt_sha256": "8adc51be47fd9f5f",
+ "raw_answer": "{\n  \"note\": [\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Burning on urination and frequent urination for 3 days.\",\n      \"supported_by\": [2]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No fever.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"No back pain.\",\n      \"supported_by\": [3, 4]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Not pregnant.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"subjective\",\n      \"text\": \"Last period was 2 weeks ago.\",\n      \"supported_by\": [5, 6]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Temperature is 36.8.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"objective\",\n      \"text\": \"Urine dipstick shows nitrites and leukocytes.\",\n      \"supported_by\": [7]\n    },\n    {\n      \"section\": \"assessment\",\n      \"text\": \"Simple urinary tract infection.\",\n      \"supported_by\": [8]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Nitrofurantoin 100 mg 4 times a day, every 6 hours, for 5 days.\",\n      \"supported_by\": [9]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Plenty of water.\",\n      \"supported_by\": [10]\n    },\n    {\n      \"section\": \"plan\",\n      \"text\": \"Return if fever or back pain develops.\",\n      \"supported_by\": [10]\n    }\n  ]\n}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Burning on urination and frequent urination for 3 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "No fever.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No back pain.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "Not pregnant.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "subjective",
+   "text": "Last period was 2 weeks ago.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Temperature is 36.8.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Urine dipstick shows nitrites and leukocytes.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Simple urinary tract infection.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Nitrofurantoin 100 mg 4 times a day, every 6 hours, for 5 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Plenty of water.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Return if fever or back pain develops.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

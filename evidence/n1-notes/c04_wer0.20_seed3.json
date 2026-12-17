@@ -1,0 +1,111 @@
+{
+ "consultation_id": "c04",
+ "backend": "gemini",
+ "model": "gemini-4-hydrogen",
+ "date": "2026-12-17",
+ "temperature": 0,
+ "seconds": 9.05,
+ "prompt_sha256": "298a4a74d2809c14",
+ "raw_answer": "{\"note\": [{\"section\": \"subjective\", \"text\": \"Diarrhea for 2 days.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"Vomiting 3 times yesterday.\", \"supported_by\": [2]}, {\"section\": \"subjective\", \"text\": \"No blood in the stool.\", \"supported_by\": [3, 4]}, {\"section\": \"subjective\", \"text\": \"He is drinking water, but not passing as much urine as before.\", \"supported_by\": [5, 6]}, {\"section\": \"objective\", \"text\": \"Weight is 10 kilograms.\", \"supported_by\": [8]}, {\"section\": \"objective\", \"text\": \"Eyes are slightly sunken.\", \"supported_by\": [7]}, {\"section\": \"objective\", \"text\": \"Skin pinch goes back slowly.\", \"supported_by\": [7]}, {\"section\": \"assessment\", \"text\": \"Some dehydration.\", \"supported_by\": [7]}, {\"section\": \"plan\", \"text\": \"Give ORS about 75 ml per kilogram.\", \"supported_by\": [8]}, {\"section\": \"plan\", \"text\": \"Give zinc 20 mg once daily for 10 days.\", \"supported_by\": [9]}, {\"section\": \"plan\", \"text\": \"Continue breastfeeding.\", \"supported_by\": [10]}, {\"section\": \"plan\", \"text\": \"Bring him back at once if there is blood in the stool.\", \"supported_by\": [10]}]}",
+ "note": [
+  {
+   "id": "s1",
+   "section": "subjective",
+   "text": "Diarrhea for 2 days.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s2",
+   "section": "subjective",
+   "text": "Vomiting 3 times yesterday.",
+   "supported_by": [
+    2
+   ]
+  },
+  {
+   "id": "s3",
+   "section": "subjective",
+   "text": "No blood in the stool.",
+   "supported_by": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "s4",
+   "section": "subjective",
+   "text": "He is drinking water, but not passing as much urine as before.",
+   "supported_by": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "section": "objective",
+   "text": "Weight is 10 kilograms.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s6",
+   "section": "objective",
+   "text": "Eyes are slightly sunken.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s7",
+   "section": "objective",
+   "text": "Skin pinch goes back slowly.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s8",
+   "section": "assessment",
+   "text": "Some dehydration.",
+   "supported_by": [
+    7
+   ]
+  },
+  {
+   "id": "s9",
+   "section": "plan",
+   "text": "Give ORS about 75 ml per kilogram.",
+   "supported_by": [
+    8
+   ]
+  },
+  {
+   "id": "s10",
+   "section": "plan",
+   "text": "Give zinc 20 mg once daily for 10 days.",
+   "supported_by": [
+    9
+   ]
+  },
+  {
+   "id": "s11",
+   "section": "plan",
+   "text": "Continue breastfeeding.",
+   "supported_by": [
+    10
+   ]
+  },
+  {
+   "id": "s12",
+   "section": "plan",
+   "text": "Bring him back at once if there is blood in the stool.",
+   "supported_by": [
+    10
+   ]
+  }
+ ],
+ "problems": []
+}

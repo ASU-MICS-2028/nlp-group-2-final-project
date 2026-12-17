@@ -94,6 +94,13 @@ Owner: Opei   Backup: Nana
   16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and
   everyday phrases ("twice a day" -> "twice daily", "percent" -> %); its results on the planted notes did not change.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
+- 2026-12-17 · First real notes (N1, gemini-4-hydrogen) and their scores (evidence/n1-llm-notes-scored.txt,
+  `src/evaluation/run_llm_notes.py`). 190 notes, none failed. Fact recall drops from 76% on clean transcripts to 63%
+  [59%, 68%] at the WER our zero-shot Whisper reaches (0.31). The grounding check flags more as transcripts get
+  worse (3% to 9%). Lesson: our evaluator calls 35% of sentences 'unsupported' even in clean notes, because the LLM
+  writes true things that are not on our gold-fact list. A gold-fact list measures recall well and invention badly,
+  so we need a hand check before we report any invented-content rate.
+
 Viva practice: pending
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)

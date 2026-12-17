@@ -8,8 +8,9 @@ Why here: RQ3 (how recognition errors reach the note) and RQ2 (does the groundin
 real notes, not only in the 47 we planted ourselves).
 
 Inputs (none committed; the commands in the evidence file rebuild them):
-  --notes     folder with one sub-folder per run, named like the transcript it came from
-              (<cid>_wer<level>_seed<seed>/<cid>_note.json, as notes.generate writes them),
+  --notes     folder with one note per run, named like the transcript it came from: either
+              <cid>_wer<level>_seed<seed>.json (evidence/n1-notes) or <cid>_wer<level>_seed<seed>/<cid>_note.json
+              (as notes.generate writes them),
               plus a "clean" folder of notes written from the gold scripts (counted as WER 0, seed 0).
   --transcripts  folders holding the damaged transcripts (<cid>_wer<level>_seed<seed>.json).
   --scripts   the gold scripts c01-c10.
@@ -47,7 +48,14 @@ def collect(notes_dir: Path, transcript_dirs: list[Path], scripts: dict[str, dic
         for path in folder.glob("c*_wer*_seed*.json"):
             transcripts[path.stem] = json.loads(path.read_text(encoding="utf-8"))["turns"]
     items = []
-    for run in sorted(p for p in notes_dir.iterdir() if p.is_dir()):
+    for run in sorted(notes_dir.iterdir()):
+        if run.is_file() and RUN.match(run.stem):      # flat layout: <cid>_wer<level>_seed<seed>.json
+            m = RUN.match(run.stem)
+            items.append({"cid": m["cid"], "level": float(m["level"]), "seed": int(m["seed"]),
+                          "record": json.loads(run.read_text(encoding="utf-8")), "turns": transcripts[run.stem]})
+            continue
+        if not run.is_dir():
+            continue
         if run.name == "clean":
             for path in sorted(run.glob("c*_note.json")):
                 record = json.loads(path.read_text(encoding="utf-8"))
