@@ -50,8 +50,8 @@ consultation audio (doctor turns in English, patient turns in Twi / English)
 | `src/notes/` | Note generation and the grounding check (each sentence linked to transcript turns, ADR-8) | Nana |
 | `src/pipeline/` | Joins ASR and notes into one run | Nana |
 | `src/evaluation/` | WER/CER (carried over from Prosit 3), medical-term, fairness and note metrics | Opei |
-| `web/` | Project web app: pages in `web/public`, FastAPI backend `web/app.py`, copies of our code in `web/lib` (ADR-11) | Nana |
-| `tests/` | pytest suite for everything in `src/` and `web/` | everyone |
+| `app/` | Project web app: pages in `app/public`, FastAPI backend `app/main.py`, copies of our code in `app/lib` (ADR-11, ADR-13) | Nana |
+| `tests/` | pytest suite for everything in `src/` and `app/` | everyone |
 | `src/demo/` | Gradio demo (carried over from Prosit 3, extended) | Nana |
 | `src/models/` | Whisper transcription of AfriSpeech clips to a CSV for the WER tool (carried over from Prosit 3) | Perfect |
 | `src/manifest/` | Seeded test-set builder: picks clips and writes the manifest (carried over from Prosit 3, used for E1) | Perfect |

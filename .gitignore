@@ -4,7 +4,7 @@
 
 # data and audio
 data/
-!web/public/data/
+!app/public/data/
 *.wav
 *.flac
 *.mp3

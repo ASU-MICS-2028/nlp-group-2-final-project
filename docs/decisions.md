@@ -209,3 +209,17 @@ them, mark ADR-4 and ADR-5 "superseded by ADR-8 / ADR-9" in the same PR.
   - Hydrogen has no stable label, so its behaviour could change. The quick test and the saved prompt and model id
     per note limit the damage; the fallback is the stable 3.8 Flash.
   - JSON mode, temperature and Twi handling are not stated on these pages. The quick test checks them.
+
+### ADR-13: the web app folder is `app/`, backend `app/main.py` (changes the folder part of ADR-11)
+- Status: proposed (Nana, 2026-12-17)
+- Date: 2026-12-17
+- Chose: rename `web/` to `app/` and `web/app.py` to `app/main.py`; Vercel Root Directory `app`; no `vercel.json`
+  (its `functions` block for `app.py` failed the build with `[unused_function]`, removed in 7a0037d). Everything
+  else in ADR-11 stays: pages in `app/public/`, copies of our code in `app/lib/` made by `app/sync.py`.
+- Why: Nana chose this while getting the first Vercel deploy to work. Vercel's FastAPI docs list `main.py` and an
+  `app/` folder among the default entrypoint places (vercel.com/docs/frameworks/backend/fastapi, read 2026-12-17).
+  Keeping the Root Directory at `app` (not the repo root) keeps ADR-11's point: Vercel installs only
+  `app/requirements.txt` (FastAPI), not the repo's ASR stack.
+- Gave up: keeping `web/` with Root Directory `web` (also works; tested locally in a clean copy on 2026-12-17).
+- Costs/risks: older notes, evidence and journey entries still say `web/`; they are history and were not rewritten.
+  If Vercel's Root Directory is left at the repo root, it installs librosa and numpy too (slower, bigger bundle).

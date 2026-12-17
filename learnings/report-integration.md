@@ -55,8 +55,8 @@ A second brake covers all visitors together. Recording itself still accepts any 
 ## How to check it
 ```
 pytest tests/test_site_data.py tests/test_web_app.py
-cd src && python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival.txt --e1 ../evidence/e1-test-set-counts.md --example ../web/public/data/examples.json --out ../web/public/data/results.json
-cd ../web && uvicorn app:app --reload   # then open http://127.0.0.1:8000/try.html
+cd src && python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival.txt --e1 ../evidence/e1-test-set-counts.md --example ../app/public/data/examples.json --out ../app/public/data/results.json
+cd ../app && uvicorn main:app --reload  # then open http://127.0.0.1:8000/try.html
 ```
 
 ## Glossary (every technical term in one line)
