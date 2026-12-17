@@ -152,7 +152,7 @@ marked sections, as the brief requires.
 | R5 | Each member's contribution | all | none | one paragraph each | todo |
 | R6 | Integrator checks (every claim vs evidence), writing quality (10%) | Nana (Elise checks Nana's sections) | R1–R5 | report/integrator-checks.md all fixed | todo |
 | R7 | Slides and presentation | Nana + all | R3 | deck in slides/ | todo |
-| R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | todo |
+| R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | doing (2026-12-17: pass 1 on main, evidence/r8-repo-check.md: tests pass, no secrets/audio/personal data, README fixed; re-run after the final merge; second sign-off: nobody yet) |
 
 ## Cut order if time runs short (cut from the bottom first)
 
@@ -176,4 +176,4 @@ through the Twi fallback above, and then the report gives Twi zero-shot results 
 | Writing quality (10%) | Nana (integrator) | report/integrator-checks.md all fixed | todo |
 | Report uploaded to Canvas | Nana | Canvas receipt screenshot in evidence/ | todo |
 | Presentation / viva prep (if required; ask the lecturer) | each | learnings/<area>.md | todo |
-| Final repo check (no secrets, README and PLAN current) | Elise, second person signs off | note in this table | todo |
+| Final repo check (no secrets, README and PLAN current) | Elise, second person signs off | note in this table | doing (pass 1, evidence/r8-repo-check.md) |
