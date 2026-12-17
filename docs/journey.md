@@ -350,3 +350,38 @@ Whisper and 0.45 for our fine-tuned one, instead of 0.31 and 0.28 on the pilot. 
 at the new error rates and with the new error mix. Fewer than half of the facts we can check survive at those rates.
 Fine-tuning is not better overall on the fair set, so we no longer compare the two models on facts kept.
 
+
+### 2026-12-17 · Perfect (English ASR) · Checking Opei's re-anchoring, and a review I got wrong
+Written in detail because the report's honesty depends on these checks, and because I was reminded that the journey entry
+is part of the job, not an extra. I had finished the #24 and #31 work before writing it, which is the wrong order.
+
+**What I did.**
+- #24 (Opei, X3 fact survival) had been rebuilt on my 640-clip results. I did not take its word for it. I checked the two
+  anchors against my own summary files (0.4340 and 0.4490, so the levels 0.43 and 0.45). The error mix was harder to
+  check: its S/D/I shares (0.562 / 0.067 / 0.371) differ from the raw totals in my run summaries (0.51 / 0.06 / 0.43).
+  I recomputed it with the PR's own `mix_from_csv` and got exactly Opei's numbers. The gap is deliberate: the function
+  leaves out spoken punctuation such as "full stop" and "comma" that Whisper writes out from dictated clips. 300 tests
+  passed and I merged it.
+- #31 (Opei, 220 real Gemini notes): I looked at the key risks first (no API key or token pattern anywhere in the 220
+  committed notes), then reproduced the main table. I rebuilt the damaged transcripts with the error-injector commands
+  written at the top of the X3 evidence file, re-scored the committed notes with `run_llm_notes`, and diffed the result
+  against the committed table. They were identical, so every number in that table can be traced from files in the repo.
+  303 tests passed and I merged it.
+
+**What I got wrong.** I told you #31 was still built on my 205-clip pilot numbers and was about to ask you to choose
+between merging it as it was or regenerating notes with the team's Gemini key. That was wrong. I had read the
+PR's description and file list but not its newest commits. Opei had already re-anchored the notes on the 640-clip
+results (levels 0.43 and 0.45, with the right error mixes), kept the old notes in a `pilot-mix` folder, and merged #24
+into the branch. Nothing needed regenerating. The cost of my mistake was a pause and a question that should not have been
+asked. The fix for me is simple: before judging a PR, read its latest commits and run it, not only its description.
+
+**What the numbers say.** With the damaged transcripts at our models' real WERs, fact recall in the notes falls from
+0.7581 (clean) to 0.6317 at 0.43 and 0.6156 at 0.45; the intervals overlap, so the report cannot say the fine-tuned
+model keeps more facts. The evaluator calls about 35% of sentences "unsupported" even on clean notes, because true advice
+such as "drink plenty of water" is not on the gold-fact list. So we do not claim an invented-content rate. The 20-sentence
+check of those notes was done by an AI at Kobina's request, so it is not the human hand check the plan asks for, and the
+report must say that.
+
+**What is still open.** #27 (Elise's Twi baselines) is a draft with its runs not finished. Hugging Face upload of the E3
+model is still not done, since it needs your login. I have not checked whether the V2 fairness tool has been run on the 640-clip results; if not, that is the most useful
+thing left for the report.
