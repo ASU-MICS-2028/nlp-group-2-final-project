@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" font-family="Arial, Helvetica, sans-serif">
+<title>Figure 1. The pipeline as built</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker></defs>
+<rect width="1000" height="480" fill="#ffffff"/>
+<rect x="20" y="20" width="250" height="92" rx="8" fill="#fff6dc" stroke="#8d6e00" stroke-width="1.6"/>
+<text x="145.0" y="42" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">Real speech (test sets)</text>
+<text x="145.0" y="62" text-anchor="middle" font-size="12" fill="#333">AfriSpeech-200: 640 accented-</text>
+<text x="145.0" y="78" text-anchor="middle" font-size="12" fill="#333">English clips</text>
+<text x="145.0" y="94" text-anchor="middle" font-size="12" fill="#333">UGSpeechData Akan: 500 Twi clips</text>
+<rect x="330" y="20" width="330" height="92" rx="8" fill="#fff6dc" stroke="#8d6e00" stroke-width="1.6"/>
+<text x="495.0" y="42" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">1. Speech recognition (§3.3–3.4)</text>
+<text x="495.0" y="62" text-anchor="middle" font-size="12" fill="#333">English: Whisper-small, zero-shot vs LoRA</text>
+<text x="495.0" y="78" text-anchor="middle" font-size="12" fill="#333">Twi: Akan model (§3.4)</text>
+<text x="495.0" y="94" text-anchor="middle" font-size="12" fill="#333">measured: WER and error mix (S/D/I)</text>
+<line x1="270" y1="66" x2="328" y2="66" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="20" y="205" width="145" height="100" rx="8" fill="#f4f6f8" stroke="#455a64" stroke-width="1.6"/>
+<text x="92.5" y="227" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">Consultation script</text>
+<text x="92.5" y="247" text-anchor="middle" font-size="12" fill="#333">c01–c10, fictional</text>
+<text x="92.5" y="263" text-anchor="middle" font-size="12" fill="#333">turns: speaker,</text>
+<text x="92.5" y="279" text-anchor="middle" font-size="12" fill="#333">language, text</text>
+<rect x="183" y="205" width="145" height="100" rx="8" fill="#f4f6f8" stroke="#455a64" stroke-width="1.6"/>
+<text x="255.5" y="227" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">Error injector (X3)</text>
+<text x="255.5" y="247" text-anchor="middle" font-size="12" fill="#333">errors at the</text>
+<text x="255.5" y="263" text-anchor="middle" font-size="12" fill="#333">measured WER and</text>
+<text x="255.5" y="279" text-anchor="middle" font-size="12" fill="#333">mix (or none: clean)</text>
+<rect x="346" y="205" width="145" height="100" rx="8" fill="#f4f6f8" stroke="#455a64" stroke-width="1.6"/>
+<text x="418.5" y="227" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">Transcript</text>
+<text x="418.5" y="247" text-anchor="middle" font-size="12" fill="#333">clean or damaged,</text>
+<text x="418.5" y="263" text-anchor="middle" font-size="12" fill="#333">numbered turns</text>
+<text x="418.5" y="279" text-anchor="middle" font-size="12" fill="#333">(en / tw / mixed)</text>
+<rect x="509" y="205" width="145" height="100" rx="8" fill="#e3f0fb" stroke="#1f5f99" stroke-width="1.6"/>
+<text x="581.5" y="227" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">2. Note generator</text>
+<text x="581.5" y="247" text-anchor="middle" font-size="12" fill="#333">Gemini, one prompt:</text>
+<text x="581.5" y="263" text-anchor="middle" font-size="12" fill="#333">English SOAP note,</text>
+<text x="581.5" y="279" text-anchor="middle" font-size="12" fill="#333">each sentence cites turns</text>
+<rect x="672" y="205" width="145" height="100" rx="8" fill="#e3f0fb" stroke="#1f5f99" stroke-width="1.6"/>
+<text x="744.5" y="227" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">3. Grounding check</text>
+<text x="744.5" y="247" text-anchor="middle" font-size="12" fill="#333">each sentence vs its</text>
+<text x="744.5" y="263" text-anchor="middle" font-size="12" fill="#333">cited turns: supported,</text>
+<text x="744.5" y="279" text-anchor="middle" font-size="12" fill="#333">flagged or unverifiable</text>
+<rect x="835" y="205" width="145" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="907.5" y="227" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">4. Doctor review</text>
+<text x="907.5" y="247" text-anchor="middle" font-size="12" fill="#333">reads the note with</text>
+<text x="907.5" y="263" text-anchor="middle" font-size="12" fill="#333">its flags and</text>
+<text x="907.5" y="279" text-anchor="middle" font-size="12" fill="#333">signs off</text>
+<line x1="165" y1="255.0" x2="181" y2="255.0" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="328" y1="255.0" x2="344" y2="255.0" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="491" y1="255.0" x2="507" y2="255.0" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="654" y1="255.0" x2="670" y2="255.0" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="817" y1="255.0" x2="833" y2="255.0" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M 495 112 L 495 160 L 255.5 160 L 255.5 203" fill="none" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="380" y="154" text-anchor="middle" font-size="11.5" font-style="italic" fill="#37474f">WER, error mix</text>
+<path d="M 418.5 305 C 418.5 350, 744.5 350, 744.5 307" fill="none" stroke="#1f5f99" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="581.5" y="355" text-anchor="middle" font-size="11.5" font-style="italic" fill="#1f5f99">cited turns</text>
+<rect x="183" y="390" width="634" height="62" rx="8" fill="#ffffff" stroke="#6a4c93" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="500.0" y="412" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#1b1b1b">Evaluation only (§3.5–3.6)</text>
+<text x="500.0" y="432" text-anchor="middle" font-size="12" fill="#333">fact recall against 124 gold facts (10 scripts); grounding check on 47 notes with planted errors</text>
+<path d="M 92.5 305 L 92.5 421 L 181 421" fill="none" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)" stroke-dasharray="6 4"/>
+<text x="134.5" y="414" text-anchor="middle" font-size="11.5" font-style="italic" fill="#37474f">gold facts</text>
+<path d="M 797 305 L 797 388" fill="none" stroke="#37474f" stroke-width="1.6" marker-end="url(#head)" stroke-dasharray="6 4"/>
+<text x="849" y="360" text-anchor="middle" font-size="11.5" font-style="italic" fill="#37474f">notes and flags</text>
+<rect x="690" y="22" width="16" height="14" rx="3" fill="#fff6dc" stroke="#8d6e00"/>
+<text x="714" y="34" font-size="12" fill="#333">measured on real speech</text>
+<rect x="690" y="44" width="16" height="14" rx="3" fill="#f4f6f8" stroke="#455a64"/>
+<text x="714" y="56" font-size="12" fill="#333">scripted data (no recordings)</text>
+<rect x="690" y="66" width="16" height="14" rx="3" fill="#e3f0fb" stroke="#1f5f99"/>
+<text x="714" y="78" font-size="12" fill="#333">note generation and checking</text>
+<rect x="690" y="88" width="16" height="14" rx="3" fill="#e8f5e9" stroke="#2e7d32"/>
+<text x="714" y="100" font-size="12" fill="#333">the clinician</text>
+<line x1="690" y1="117" x2="706" y2="117" stroke="#6a4c93" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="714" y="122" font-size="12" fill="#333">evaluation only</text>
+</svg>

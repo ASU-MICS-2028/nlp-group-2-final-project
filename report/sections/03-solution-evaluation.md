@@ -4,8 +4,21 @@ Owner: Perfect, Elise, Nana, Opei · Page budget: 3 · Status: skeleton
 
 Every claim cites a source we read or an evidence file. Results stay TBD until they exist.
 
-## 3.1 System overview (figure: docs/architecture.md diagram)
-## 3.2 Data (AfriSpeech-200, UGSpeechData, our fictional consultations: real count TBD, sprint target 20, minimum 10)
+## 3.1 System overview
+
+*Draft 1 (2026-12-17), checked by: nobody yet.*
+
+![Figure 1. The pipeline as built. Speech recognition is measured on real speech; the note generator and grounding check run on scripted consultations with recognition errors injected at the measured WER and error mix. Dashed: evaluation only.](../figures/fig1-pipeline.svg)
+
+The pipeline has four stages. (1) **Speech recognition** turns each turn of the consultation into text: Whisper-small, zero-shot or LoRA-fine-tuned, for English (§3.3) and a Twi model for Twi turns (§3.4). (2) The **note generator** (N1) turns the transcript into an English SOAP note in which every sentence lists the turns it came from. (3) The **grounding check** (N2) verifies each sentence against those turns and marks it supported, flagged or unverifiable (§3.5). (4) The doctor reviews the note, with the flags as a guide. Because we recorded no consultations (ADR-9), stages 2–3 run on our scripted consultations: either the clean script (a perfect transcript) or the script with recognition errors injected at the WER and error mix we measured in stage 1. Stage 1 is evaluated separately on real speech. The same code runs in a public web app (page 1).
+
+## 3.2 Data
+
+*Draft 1 (2026-12-17), checked by: nobody yet.*
+
+- **Accented English:** AfriSpeech-200 (Olatunji et al., 2023). A fixed 640-clip test set from the test split (seed 42), and 360 clinical clips from the train split for fine-tuning, 60 for each of six accents (§3.3; evidence/e1-test-set-counts.md).
+- **Twi:** the Akan subset of UGSpeechData (Wiafe et al., 2025), split by speaker: 15,742 training clips from 612 speakers and a 500-clip test set from 82 other speakers (evidence/t1-akan-extract-and-manifest.txt).
+- **Consultations:** 10 fictional English–Twi scripts (c01–c10), each covering a common outpatient case such as malaria, hypertension or a urinary tract infection: 115 turns (76 English, 30 Twi, 9 mixed), a reference SOAP note, and 124 gold facts (symptoms, findings, diagnoses, drugs, doses, plans). A team member checked the Twi and the facts, and the doses against the Ghana Standard Treatment Guidelines. We planned 20 scripts and wrote 10, the agreed minimum. From the reference notes we built 47 notes with one planted error each (§3.5).
 ## 3.3 English ASR (Perfect)
 
 We compare Whisper-small (openai/whisper-small) used as released with the same model fine-tuned with LoRA (low-rank adapters, a small set of extra weights trained while the original weights stay frozen). Both are scored on one fixed set of 640 AfriSpeech-200 test clips (seed 42, fingerprint 736a43bc49a91110) with the same WER code and text normalisation (ADR-6). Test clips are never used for training. Everything ran on one Apple M4 laptop (MPS), one run each, so we have no seed-to-seed spread.
@@ -30,6 +43,26 @@ Source: evidence/e3-640-compare.txt, evidence/e2-640-zeroshot.summary.txt, evide
 **Limits.** One training run and one evaluation run, no seeds; a 360-clip training set; the 205-clip pilot (zero-shot 0.3141, LoRA 0.2783, evidence/e3-compare.txt) points the other way, which shows how much the result depends on which clips are scored. We did not tune the learning rate, rank or number of epochs, and we did not add loop protection (a repetition penalty or length cap) at decoding time, which is the first thing we would try. The merged model is public at https://huggingface.co/pea257/whisper-small-lora-afrispeech-clinical with a model card.
 ## 3.4 Twi ASR (Elise): TBD results
 ## 3.5 Notes and grounding (Nana)
+
+*Draft 2 (2026-12-17), checked by: nobody yet.*
+
+**Note generation.** Each transcript is sent to Gemini (`gemini-4-hydrogen`, temperature 0, JSON output; ADR-12) with one fixed prompt. It asks for an English SOAP note in short sentences, limited to what was said, with numbers as digits, negatives kept, and the supporting turn numbers listed for every sentence. Twi turns are passed untranslated. We generated 220 notes, 10 from clean scripts and 210 from transcripts degraded by the X3 injector at seven WER levels (0.05–0.45, three seeds each); all were valid. Temperature 0 was not fully deterministic, so the saved notes, stored with model ID, date and prompt hash, are the evidence (evidence/n1-llm-notes-scored.txt).
+
+**Grounding check.** N2 checks each sentence against the transcript alone; it never sees the gold facts, so it is independent of the evaluator in §3.6. Tier a checks that the cited turns exist. Tier b requires every number and drug name in the sentence to appear in those turns, rejects opposite polarity ("chest pain" vs "no chest pain"), and requires at least 10% content-word overlap (tuned on c01–c05). N2 cannot read Twi, so a sentence that passes but rests on Twi evidence is marked *unverifiable*. Two simple rules recover part of the Twi: an answer is read with the question it answers, and "daabi" ("no") negates the items asked about.
+
+**Detecting planted errors.** We planted one error (wrong dose, drug or finding, a flipped negation, or an unsupported claim) in each of 47 reference notes (404 sentences). In the stress setting each invented sentence carries a plausible citation, as an LLM's would.
+
+| Stress setting, tiers a+b (all 10 scripts) | Precision | Recall |
+|---|---|---|
+| Unverifiable counted as pass | 0.974 | 0.809 (38/47) |
+| Unverifiable counted as flag | 0.620 | 0.936 |
+| Twi read through the English gloss (oracle) | 0.896 | 0.915 |
+
+Source: evidence/v4-grounding-planted.md.
+
+Three details qualify these figures. Tier a's recall (10/47) is an artefact: it catches only planted sentences without a citation, which N1 never produces. A further 26 of 84 correct sentences (31%) rest on Twi turns and receive no verdict. And all three missed negation flips cite Twi or mixed turns, while the gloss oracle catches 8 of 8, so the check is weakest for Twi-speaking patients (see §4). Because the rules were refined on all ten scripts, c06–c10 is not a clean held-out set.
+
+**Behaviour on generated notes.** N2 flags 2.7% of sentences on clean transcripts and 10.1% at E2's measured WER of 0.43. Of 20 sentences sampled from cases in which a check fired, all 11 flagged by N2 were in fact correct (evidence/v3-handcheck.md). Six were triggered by a drug name or number garbled in the transcript, four by the negation rule (for example "so you do not forget", or a garbled question that made the Twi "daabi" appear to deny the patient's period), and one by low word overlap. The one wrong sentence reproduced a recognition error ("cannot drink" heard as "cannot stool") and passed, because N2 can only be as reliable as the transcript it checks against. We therefore report precision and recall from the planted set only and leave the invented-content rate of generated notes as not measured.
 ## 3.6 Results (Opei)
 ### RQ1 accuracy: TBD table
 ### RQ2 fairness: TBD table + plot
@@ -39,7 +72,7 @@ Source: evidence/e3-640-compare.txt, evidence/e2-640-zeroshot.summary.txt, evide
 - **One run, one machine.** Every WER is a single run on one Apple M4 laptop with no seeds, and we tuned nothing in the LoRA fine-tune. The 205-clip pilot and the 640-clip set gave different overall pictures for the same model (3.3), so the English results depend on which clips are scored.
 - **Intervals are too narrow.** Our bootstrap intervals resample clips, not speakers (evidence/v2-fairness-640.md). Clips from the same speaker are not independent, so the true uncertainty is larger. Accent groups with 5 clips are noisy, and the best-to-worst accent gaps lean high because best and worst are picked from the same data.
 - **Repetition loops are not controlled.** A few runaway transcripts move overall WER a lot (3.3). We did not add a decoding-time guard, and the loop-free numbers are a sensitivity check, not a result.
-- **The note evaluator is not a human.** It marks about 35% of sentences "unsupported" even in notes from clean transcripts, because true advice that is not on the gold-fact list counts as unsupported, so we report no invented-content rate. The 20-sentence check of the evaluator was done by an AI at a teammate's request, not by a person (evidence/v3-handcheck.md).
+- **The note evaluator is not a human.** It marks about 35% of sentences "unsupported" even in notes from clean transcripts, because true advice that is not on the gold-fact list counts as unsupported, so we report no invented-content rate. The 20-sentence check of the evaluator covers a sample drawn where a check fired, not a random sample (evidence/v3-handcheck.md).
 - **Model choice for the notes is a proposal.** The note generator uses a Gemini model chosen in ADR-12, which is still "proposed", and we could not independently verify the model names. Notes from a different model could score differently.
 - **Licences limit what we can share.** AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (CC BY-NC-ND 4.0) restrict redistribution and commercial use, so we publish summary tables, not per-clip Twi transcripts, and the model is research-only (evidence/DATA-LICENCE.md).
 - **Twi:** [pending T2: state here whether a Twi WER was measured, on which test set and with which model; if not, say so plainly].
