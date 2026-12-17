@@ -8,7 +8,8 @@ const LABELS = {
   "stress a+b": "Stress test (headline): fakes cite a turn",
   "stress gloss": "Stress test + perfect translation",
 };
-const VERDICT = { supported: "✓ supported", flagged: "⚠ flagged", unverifiable: "? needs a Twi reader" };
+const VERDICT = { supported: "Supported", flagged: "Flagged", unverifiable: "Needs a Twi reader" };
+const MARK = { supported: "✓", flagged: "!", unverifiable: "?" };
 const LANG = { en: "English", tw: "Twi", mixed: "Twi and English" };
 const SVG = "http://www.w3.org/2000/svg";
 const tip = document.getElementById("tooltip");
@@ -43,6 +44,37 @@ function source(id, path) {
   p.replaceChildren("Source: ", el("code", {}, path));
 }
 
+
+// ---- one way to draw a transcript turn and a checked note sentence, on every page ----
+function turnItem(t, showGloss) {
+  const li = el("li", { "data-turn": t.turn_id });
+  li.append(el("span", { class: "who" }, `Turn ${t.turn_id}, ${t.speaker}, ${LANG[t.language] || t.language}`));
+  li.append(el("span", { lang: t.language === "en" ? "en" : "ak" }, t.text));  // tw and mixed turns are mostly Twi (Akan)
+  if (t.gloss_en) { const g = el("span", { class: "gloss" }, t.gloss_en); g.hidden = !showGloss; li.append(g); }
+  return li;
+}
+// s: {text, supported_by, verdict, reasons, planted?}; opts: {editable, onInput, note}
+function sentenceItem(s, opts = {}) {
+  const v = s.verdict || "unchecked";
+  const li = el("li", { class: `sent ${v}`, tabindex: "0" });
+  li.append(el("span", { class: "mark", "aria-hidden": "true" }, MARK[v] || "–"));
+  const body = el("div");
+  const text = el("span", opts.editable ? { class: "text edit", contenteditable: "true", spellcheck: "false", role: "textbox",
+    "aria-label": "Note sentence, editable" } : { class: "text" }, s.text);
+  if (opts.editable && opts.onInput) text.addEventListener("input", () => { opts.onInput(text.textContent.trim()); li.classList.add("edited"); });
+  const cites = s.supported_by || [];
+  body.append(text, el("span", { class: "cite" }, cites.length ? `turn${cites.length > 1 ? "s" : ""} ${cites.join(", ")}` : "no turn cited"));
+  const line = el("span", { class: "verdict" });
+  line.append(el("b", {}, VERDICT[v] || "Not checked yet"));
+  const why = (s.reasons && s.reasons.length) ? s.reasons.join("; ") :
+    v === "supported" ? "numbers, drugs and negatives match the cited turns" : "";
+  if (why) line.append(document.createTextNode(`: ${why}`));
+  if (opts.note) line.append(document.createTextNode(". "), el("span", { class: "planted-tag" }, opts.note));
+  body.append(line);
+  li.append(body);
+  return li;
+}
+function sectionItem(name) { return el("li", { class: "section" }, name); }
 
 // ---- shared page furniture: active nav link, mobile menu ----
 function pending(id, text) {
