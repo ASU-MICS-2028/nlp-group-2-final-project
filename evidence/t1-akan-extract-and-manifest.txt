@@ -1,0 +1,31 @@
+# T1 run: extract Akan.zip and build train/test manifests
+# Date: 2026-12-16T17:38Z · Machine: Darwin arm64, Python 3.14.6 (scratch venv from requirements.txt)
+# Input: ~/Downloads/Akan.zip, MD5 a5eb315db0cbc5a92995956c08d61c71 (matches Science Data Bank)
+# Output folders were outside the repo (audio and CSVs with transcripts are never committed).
+
+$ python -m asr_twi.extract_akan_zip --zip ~/Downloads/Akan.zip --out <scratch>/akan
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0203_u129_1_1688634700791_16197.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0203_u133_1_1688695759141_00373.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0203_u1344_1_1683195438090_07746.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0231_u238_1_1679944785753_08541.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0231_u26_1_1679541506697_11706.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0231_u985_1_1682341631110_14871.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0232_u1130_1_1683193613587_05029.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0232_u1190_2_1682958238543_08194.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0232_u119_2_1679853816516_11359.mp3
+missing: Akan/selected transcribed audios/audios/ak_gh_image_0232_u1214_1_1682894452675_14524.mp3
+written: 18762, crc_mismatch: 11, skipped_bytes: 1966521288, missing: 26
+mp3 files on disk: 18761
+
+$ python -m asr_twi.make_akan_manifest --akan-dir "<scratch>/akan/Akan/selected transcribed audios" --out <scratch>/akan_manifest
+seed: 42
+train: 15742 clips, 612 speakers, 6683 female clips
+test: 500 clips, 82 speakers, 226 female clips
+speakers in both train and test: 0
+dropped rows: empty transcript 0, missing audio 27, duplicate file 0
+
+# Same split twice? (determinism check)
+test.csv identical to first run: yes
+
+# For comparison, other tools on the same file (2026-12-16):
+# unzip: 16,058 mp3 extracted, 2,731 'bad zipfile offset' errors. macOS ditto: stopped after 5,372. macOS tar: 0 ('Invalid header').
