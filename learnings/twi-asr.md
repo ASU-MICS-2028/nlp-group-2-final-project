@@ -27,9 +27,6 @@ Owner: Elise   Backup: Perfect
 - speaker-disjoint split: test speakers never appear in training, so the model cannot just remember voices.
 - seed: a fixed starting number for the random choice, so the same split comes out every time.
 
-## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)
-Viva practice: pending
-
 ## Sources used
 - Wiafe et al., UGSpeechData, Science Data Bank, https://doi.org/10.57760/sciencedb.22298 (see evidence/DATA-LICENCE.md)
 - Wiafe et al., Data in Brief 61 (2025) 111880 (paper; found by search, not read in full)
