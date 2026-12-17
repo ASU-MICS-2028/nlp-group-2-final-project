@@ -6,7 +6,28 @@ Every claim cites a source we read or an evidence file. Results stay TBD until t
 
 ## 3.1 System overview (figure: docs/architecture.md diagram)
 ## 3.2 Data (AfriSpeech-200, UGSpeechData, our fictional consultations: real count TBD, sprint target 20, minimum 10)
-## 3.3 English ASR (Perfect): TBD results
+## 3.3 English ASR (Perfect)
+
+We compare Whisper-small (openai/whisper-small) used as released with the same model fine-tuned with LoRA (low-rank adapters, a small set of extra weights trained while the original weights stay frozen). Both are scored on one fixed set of 640 AfriSpeech-200 test clips (seed 42, fingerprint 736a43bc49a91110) with the same WER code and text normalisation (ADR-6). Test clips are never used for training. Everything ran on one Apple M4 laptop (MPS), one run each, so we have no seed-to-seed spread.
+
+**Fine-tuning set.** 360 clinical clips from the AfriSpeech train split, 60 for each of six accents (twi, yoruba, zulu, setswana, igbo, hausa). LoRA (rank 32) on the decoder attention projections q_proj and v_proj only, 3 epochs, batch 8, learning rate 1e-3, 135 steps, about 51 minutes (evidence/e3-lora-train.log). We trained the decoder only because adapting the encoder as well took about 165 s per step on this laptop, against about 2 s (ADR-10, proposed).
+
+**Test set.** 251 clips from accents E3 trained on (116 Ghana/Twi clips and 45 each of hausa, igbo and yoruba), 132 clips from three accents that exist in AfriSpeech train but not in our 360 (swahili, idoma, ijaw), and 257 clips from 36 accents with no train clips at all ("held out"). The held-out group tells us whether fine-tuning on a few accents helps accents the model has not seen.
+
+| Group (640 clips) | Clips | Words | WER zero-shot | WER LoRA | Change |
+|---|---|---|---|---|---|
+| All | 640 | 9,785 | 0.4340 | 0.4490 | +0.0149 |
+| Accents E3 trained on | 251 | 3,784 | 0.3726 | 0.2838 | -0.0888 |
+| In AfriSpeech train, not in our 360 | 132 | 1,888 | 0.3798 | 0.3935 | +0.0138 |
+| Held out (no train clips) | 257 | 4,113 | 0.5154 | 0.6263 | +0.1109 |
+
+Source: evidence/e3-640-compare.txt, evidence/e2-640-zeroshot.summary.txt, evidence/e3-640-lora.summary.txt. Lower is better.
+
+**What this shows.** Fine-tuning clearly helped the accents it saw (0.3726 to 0.2838), but it did not improve the set overall (0.4340 to 0.4490, slightly worse) and it made held-out accents worse (0.5154 to 0.6263). This is a negative result for "fine-tune on a few accents and expect it to generalise", and we report it as such.
+
+**Why: repetition loops.** We call a transcript a loop when it is more than twice the length of the reference. Zero-shot has 12 such clips (371 inserted words) and LoRA has 8 (1,043 inserted words); 3 clips loop in both (evidence/e3-640-loops.txt). A few loops add far more words than the references contain, so they move WER a lot. As a sensitivity check only (not a result), removing every clip that loops in either run gives 0.3854 for zero-shot and 0.3340 for LoRA overall, and 0.4161 against 0.4048 on held-out accents. So the weak overall number is largely a few runaway transcripts, not uniformly worse recognition. By accent the picture is mixed: 26 of the 36 held-out accents improved and 10 got worse, with 5 to 10 clips each, so single-accent numbers are noisy.
+
+**Limits.** One training run and one evaluation run, no seeds; a 360-clip training set; the 205-clip pilot (zero-shot 0.3141, LoRA 0.2783, evidence/e3-compare.txt) points the other way, which shows how much the result depends on which clips are scored. We did not tune the learning rate, rank or number of epochs, and we did not add loop protection (a repetition penalty or length cap) at decoding time, which is the first thing we would try. The merged model is not yet uploaded to Hugging Face.
 ## 3.4 Twi ASR (Elise): TBD results
 ## 3.5 Notes and grounding (Nana)
 ## 3.6 Results (Opei)
