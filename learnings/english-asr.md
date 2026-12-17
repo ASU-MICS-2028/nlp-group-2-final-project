@@ -14,8 +14,31 @@ served; `models.transcribe.decode_audio` resamples to 16 kHz). Mixed labels ("ig
 ("ijaw(nembe)"), "english" and "delta" are in no group. Train has 971 Twi clinical clips, so Twi is a seen accent
 for E3. Not tested: the download on Colab, and whether 640 clips fit one T4 session for E2 + E3.
 
-The 640-clip set above is now E1. Models still need re-scoring on it. Our E3 training clips come from `train`, so none of
+The 640-clip set above is E1. Both models were scored on it (results below). Our E3 training clips come from `train`, so none of
 them are in this test set. Note that swahili, idoma and ijaw are "seen" in the dataset but were NOT in our E3 subset.
+
+### Results on the 640-clip E1 set (2026-12-17; the headline results)
+Same 640 clips, both models, WER with ADR-6 (evidence/e3-640-compare.txt, e3-640-loops.txt, log rows E2 and E3):
+
+| Group | Clips | Zero-shot | LoRA | Change |
+|---|---|---|---|---|
+| All | 640 | 0.4340 | 0.4490 | +0.0149 (worse) |
+| Accents E3 trained on | 251 | 0.3726 | 0.2838 | -0.0888 |
+| In AfriSpeech train, not in our 360 clips (swahili, idoma, ijaw) | 132 | 0.3798 | 0.3935 | +0.0138 |
+| Held out, no train clips at all | 257 | 0.5154 | 0.6263 | +0.1109 (worse) |
+
+- Fine-tuning clearly helped the accents it trained on, and did not help overall. The held-out result is a negative
+  result for the headline number and we report it as it is.
+- Repetition loops drive it: 12 clips loop zero-shot, 8 after LoRA, but the LoRA loops are much longer (1,043 inserted
+  words against 371). By accent, 26 of the 36 held-out accents got better and 10 got worse. Many held-out accents have
+  5 clips from 1 speaker, so these per-accent changes are weak evidence.
+- Without loop clips from either run (a sensitivity check, not the headline): all 0.3854 -> 0.3340, held-out
+  0.4161 -> 0.4048.
+- Not tested: a decoding limit that stops loops (we did not tune on the test set), more training data, encoder LoRA
+  (ADR-10), more than one seed, confidence intervals (V2 tool is in `src/evaluation/fairness.py`, not yet run on these).
+- Audio for the 640 clips: `data_scripts/prep_e1_from_parquet.py data/e1-640` (checks the fingerprint). Scoring:
+  `run_eval` as in the pilot commands below with `data/e1-640/manifest.csv`, then
+  `data_scripts/compare_e2_e3_640.py` and `data_scripts/loops_640.py`.
 
 ### Pilot run on 205 dev clips (2026-12-16, before the 640-clip set)
 - **E1:** a test set of 205 clips from AfriSpeech-200 `dev`: 9 accents, 15 clinical clips each, plus 10 general clips for
@@ -26,7 +49,7 @@ them are in this test set. Note that swahili, idoma and ijaw are "seen" in the d
   (0.3041 -> 0.3856) because one swahili clip fell into a repetition loop. Full table: `evidence/e3-compare.txt`.
 
 ## What this does and does not show
-- One seed, one training run, 15 to 25 clips per accent, no confidence intervals yet. Small per-accent differences may
+- (Pilot) One seed, one training run, 15 to 25 clips per accent, no confidence intervals yet. Small per-accent differences may
   be chance.
 - Do not quote the "without loop clips" numbers alone. The loop is a real failure a user would see.
 - This is English only, on read/dictated clips, not consultations. It says nothing yet about Twi or about notes.

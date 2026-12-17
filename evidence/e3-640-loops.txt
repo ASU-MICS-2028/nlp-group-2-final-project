@@ -1,0 +1,44 @@
+loop clips: zero-shot 12, LoRA 8, in both 3
+inserted words inside loop clips: zero-shot 371, LoRA 1043
+LoRA-only loops by E1 group: {'seen:idoma': 1, 'held-out': 4}
+zero-shot-only loops by E1 group: {'ghana': 2, 'seen:igbo': 1, 'seen:hausa': 1, 'seen:idoma': 1, 'held-out': 4}
+
+held-out accents (no train clips at all): accent | clips | WER zero-shot | WER LoRA | change
+igarra | 5 | 2.4396 | 0.5934 | -1.8462
+bassa | 5 | 1.5354 | 0.3937 | -1.1417
+agatu | 5 | 1.2059 | 0.6765 | -0.5294
+jukun | 5 | 0.3143 | 0.1143 | -0.2000
+yala mbembe | 5 | 0.4500 | 0.2833 | -0.1667
+khana | 5 | 0.7377 | 0.5902 | -0.1475
+itsekiri | 10 | 0.4701 | 0.3248 | -0.1453
+ika | 10 | 0.3311 | 0.1959 | -0.1351
+bini | 10 | 0.6863 | 0.5556 | -0.1307
+afo | 5 | 0.2969 | 0.1875 | -0.1094
+kubi | 5 | 0.3333 | 0.2258 | -0.1075
+ibani | 5 | 0.4333 | 0.3333 | -0.1000
+eket | 5 | 0.2000 | 0.1000 | -0.1000
+bajju | 10 | 0.3302 | 0.2358 | -0.0943
+anaang | 10 | 0.3642 | 0.2716 | -0.0926
+kanuri | 7 | 0.4472 | 0.3577 | -0.0894
+kalabari | 10 | 0.5222 | 0.4444 | -0.0778
+ikulu | 5 | 0.7069 | 0.6379 | -0.0690
+mada | 10 | 0.5205 | 0.4521 | -0.0685
+brass | 10 | 0.1798 | 0.1124 | -0.0674
+eleme | 10 | 0.4694 | 0.4150 | -0.0544
+ekene | 5 | 0.4156 | 0.3636 | -0.0519
+oklo | 5 | 0.2658 | 0.2152 | -0.0506
+mwaghavul | 10 | 0.3759 | 0.3383 | -0.0376
+ogbia | 10 | 0.3571 | 0.3297 | -0.0275
+obolo | 5 | 0.1772 | 0.1646 | -0.0127
+ebiobo | 5 | 0.4133 | 0.4267 | +0.0133
+jaba | 5 | 0.2326 | 0.2558 | +0.0233
+gbagyi | 10 | 0.3138 | 0.3515 | +0.0377
+idah | 5 | 0.5190 | 0.5570 | +0.0380
+etche | 5 | 0.4800 | 0.6200 | +0.1400
+ekpeye | 10 | 0.5614 | 1.0746 | +0.5132
+berom | 10 | 0.5584 | 1.1546 | +0.5962
+bagi | 5 | 0.4444 | 1.9321 | +1.4877
+ukwuani | 10 | 0.5200 | 2.3400 | +1.8200
+nyandang | 5 | 0.5417 | 2.7778 | +2.2361
+
+held-out accents better with LoRA: 26, worse: 10, same: 0

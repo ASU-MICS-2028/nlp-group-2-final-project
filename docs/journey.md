@@ -218,3 +218,56 @@ transcripts on purpose (the error injector we already have) and to read the resu
 really reach on real audio: AfriSpeech clinical clips for English and UGSpeechData Akan for Twi. What we lose is real
 mixed English-and-Twi conversation audio, and we will say so in the report. A small follow-up: the injector needs
 separate error rates for English and Twi turns.
+
+### 2026-12-17 · Perfect (English ASR) · The fair test said something less flattering
+We rescored both models on Opei's bigger test set (640 clips, 36 accents the model had never heard in training). The
+earlier 205-clip result looked good, but on the fair set the fine-tuned model is slightly worse overall (0.4340 to
+0.4490). It is clearly better on the accents we trained on (0.3726 to 0.2838) and worse on the unseen ones, mostly
+because a few clips make it repeat a word dozens of times. Most unseen accents still improved, so the average hides a
+messier story. We also lost time because the dataset website rate-limited us, so we read the files directly, and
+because a merge script of ours overwrote two PLAN cells that we then restored. Lesson: pull before you build, and
+believe the larger test set.
+
+### 2026-12-17 · Perfect (English ASR) · Reviewing and merging 14 PRs, and what went wrong doing it
+Written in detail on purpose, because the report's contribution and limitations sections will need it.
+
+**How it started.** We found out late that two versions of E1 existed. I had built a 205-clip test set from the
+dev split (PR #22). Opei, helping me, had built a 640-clip one from the test split (PR #16) at the same time, and
+neither of us had pulled before starting. #16's set is better: its 36 held-out accents have no clips at all in the
+training split (mine were three accents I only promised not to train on), and it caps clips per speaker. We kept
+#16 as E1 and kept my 205-clip run as a pilot. Lesson, said to me more than once: pull and check open PRs before
+building anything.
+
+**Reviewing the PRs.** For each PR I merged it with the current main in a scratch copy and ran the whole test suite
+before approving, and I read the code rather than trusting the green tests. What I found:
+- #5 (medical term list): fine. The list was mined partly from the test split's text, so it is a scoring list, not an
+  independent one, and the report must say so.
+- #12 (fairness tool): fine, but its confidence intervals resample clips, not speakers. Some accents have one speaker,
+  so the intervals will be too narrow.
+- #16 (E1): no bugs, but its manifest had no audio files and the download path was untested.
+- #13 and #17: sound. #13 is honest that 57 of 124 facts cannot be checked by string matching, mostly Twi.
+- #18 (web app): Nana had asked for two fixes (the note endpoint was an open proxy to our Gemini key, and the privacy
+  wording). Both were in. Two leftovers: the recording endpoint still accepts any audio, which can use up our free
+  quota (slowed only by rate limits), and the recorded audio goes to Google. The web app's ADR was numbered ADR-10,
+  the same as mine, so I renumbered it ADR-11.
+
+**What went wrong while merging.**
+1. The dataset website rate-limited our audio download (HTTP 429). We read the parquet files directly instead and
+   checked the fingerprint (736a43bc49a91110), so it is provably the same 640 clips.
+2. My first training run took about 165 seconds per step; putting LoRA in the decoder only made a step about 2 seconds.
+   Later the laptop ran out of memory and swapped, and a "5 minute" job took 51 minutes. I should not have promised 5.
+3. I resolved the merge conflicts with a script that picked whole PLAN rows. It overwrote #14's V4 status and #20's
+   V3 wording. I only found that because I wrote a second script to compare every changed PLAN cell against the final
+   file; it was restored in PR #23. Two learnings sections had also been duplicated; no unique line was lost.
+4. #18 merged while GitHub still showed Nana's "changes requested", because she never re-reviewed after the fix.
+
+**The result that matters.** On the fair 640-clip set, zero-shot WER is 0.4340 and fine-tuned 0.4490: slightly worse
+overall. It is clearly better on accents we trained on (0.3726 to 0.2838) and worse on unseen accents (0.5154 to
+0.6263), mostly because of a few clips that repeat one word dozens of times (1,043 inserted words in 8 loop clips,
+against 371 in 12 for zero-shot). 26 of the 36 unseen accents did improve, but most have only 5 clips from one speaker.
+The 205-clip pilot had looked much better (0.3141 to 0.2783), which shows how much the test set matters.
+
+**Open problem found after pulling.** Opei's PR #24 re-ran X3 (fact survival against WER) with the error mix and WER
+anchors taken from my pilot: 0.31 for zero-shot and 0.28 for fine-tuned. On the 640-clip set they are 0.43 and 0.45,
+and fine-tuning is not an improvement. If #24 merges as is, the ethics section will quote 0.28 for our system while
+the results section says 0.45. X3 needs re-running with the 640-clip transcripts before the numbers go in the report.
