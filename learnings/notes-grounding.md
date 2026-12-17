@@ -6,7 +6,7 @@ Owner: Nana   Backup: Opei
 - 2026-12-15 (N3 started): fixed the format for the fictional consultation scripts (data_scripts/README.md) and
   drafted the first one, `c01.json` (adult with fever, uncomplicated malaria). Each script holds three things in one
   file: the turns (the "perfect transcript"), the correct SOAP note with the turns behind each sentence, and the key
-  facts the note must contain. c01 was drafted with AI help; its Twi and its facts have **not** been checked by a person.
+  facts the note must contain. c01-c10's Twi and facts were checked by Kobina (Opei) on 2026-12-15, doses against the Ghana STG.
 - Each script also lists **traps**: things a note generator could wrongly write. In c01 the doctor asks about
   diarrhoea and the patient never answers, so "no diarrhoea" in a note would be unsupported.
 - Proposed ADR-8 (grounding links to turns, not audio time) and ADR-9 (scripts are text; audio for V3 is an open

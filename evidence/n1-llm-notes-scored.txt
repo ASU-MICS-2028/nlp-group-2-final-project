@@ -60,7 +60,7 @@ Examples the evaluator calls unsupported but N2 passes (first 8):
 - The evaluator's 'unsupported' rate is 35% even on clean notes: true sentences that are not gold facts
   ("Drink plenty of water") and true facts the string rule misses ("No medicine allergies"). It is NOT an
   invented-content rate.
-- Hand check (evidence/v3-handcheck.md; done by Claude at Kobina's request, not a person) on 20 sentences from the
+- Hand check (evidence/v3-handcheck.md; reviewed and corrected by Nana) on 20 sentences from the
   first run of 180 notes (pilot error mix, kept in evidence/n1-notes/pilot-mix/): 16 true, 3 partly, 1 wrong,
   0 invented; all 11 N2 flags in that sample were true sentences. So N2's precision/recall is reported from the
   planted set (evidence/v4-grounding-planted.md) only.

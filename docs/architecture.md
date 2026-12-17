@@ -2,6 +2,25 @@
 
 How the parts fit together, who owns each part, and what each part hands to the next. GitHub renders the diagram.
 
+**As built (sprint, ADR-8/ADR-9).** Report Figure 1; source of truth `report/figures/make_figures.py`, which also writes
+`fig1-pipeline.svg` / `.png` / `.mmd`.
+
+```mermaid
+flowchart LR
+    R[Real speech test sets<br/>AfriSpeech-200: 640 English clips<br/>UGSpeechData Akan: 500 Twi clips] --> A[1. Speech recognition<br/>English: Whisper-small, zero-shot vs LoRA<br/>Twi: Akan model<br/>measured: WER and error mix]
+    S[Consultation script<br/>c01-c10, fictional] --> X[Error injector X3<br/>errors at the measured WER and mix<br/>or none: clean]
+    A -- WER, error mix --> X
+    X --> T[Transcript<br/>numbered turns, en / tw / mixed]
+    T --> N1[2. Note generator<br/>Gemini, one prompt<br/>each sentence cites turns]
+    N1 --> N2[3. Grounding check<br/>supported / flagged / unverifiable]
+    T -- cited turns --> N2
+    N2 --> D[4. Doctor review<br/>reads note with flags, signs off]
+    S -. gold facts .-> V[Evaluation only<br/>fact recall vs 124 gold facts, 10 scripts<br/>grounding check on 47 planted-error notes]
+    N2 -. notes and flags .-> V
+```
+
+**Original plan (kept for the record; audio, timestamps and click-to-hear were cut):**
+
 ```mermaid
 flowchart TD
     A[Consultation audio<br/>+ turn list: speaker, language, start, end] --> B{Language of turn}
