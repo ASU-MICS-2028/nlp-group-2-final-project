@@ -1,8 +1,8 @@
 {
- "built": "2026-12-16",
+ "built": "2026-12-17",
  "sources": {
   "grounding": "evidence/v4-grounding-planted.md",
-  "survival": "evidence/x3-fact-survival.txt",
+  "survival": "evidence/x3-fact-survival-measured-mix.txt",
   "test_set": "evidence/e1-test-set-counts.md",
   "example": "web/public/data/examples.json"
  },
@@ -130,42 +130,50 @@
   {
    "wer": 0.05,
    "facts": 201,
-   "still_readable": 181,
-   "survival": 0.9005,
-   "ci_low": 0.8593,
-   "ci_high": 0.9384
+   "still_readable": 192,
+   "survival": 0.9552,
+   "ci_low": 0.9254,
+   "ci_high": 0.9805
   },
   {
    "wer": 0.1,
    "facts": 201,
-   "still_readable": 155,
-   "survival": 0.7711,
-   "ci_low": 0.7101,
-   "ci_high": 0.8257
+   "still_readable": 163,
+   "survival": 0.8109,
+   "ci_low": 0.7634,
+   "ci_high": 0.8557
   },
   {
    "wer": 0.2,
    "facts": 201,
-   "still_readable": 128,
-   "survival": 0.6368,
-   "ci_low": 0.58,
-   "ci_high": 0.6919
+   "still_readable": 143,
+   "survival": 0.7114,
+   "ci_low": 0.65,
+   "ci_high": 0.7696
   },
   {
    "wer": 0.3,
    "facts": 201,
-   "still_readable": 100,
-   "survival": 0.4975,
-   "ci_low": 0.436,
-   "ci_high": 0.5604
+   "still_readable": 120,
+   "survival": 0.597,
+   "ci_low": 0.534,
+   "ci_high": 0.655
   },
   {
    "wer": 0.4,
    "facts": 201,
-   "still_readable": 78,
-   "survival": 0.3881,
-   "ci_low": 0.3266,
-   "ci_high": 0.4523
+   "still_readable": 106,
+   "survival": 0.5274,
+   "ci_low": 0.4686,
+   "ci_high": 0.5888
+  },
+  {
+   "wer": 0.43,
+   "facts": 201,
+   "still_readable": 93,
+   "survival": 0.4627,
+   "ci_low": 0.4093,
+   "ci_high": 0.5251
   }
  ],
  "test_set": {

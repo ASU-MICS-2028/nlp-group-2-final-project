@@ -88,3 +88,8 @@ def test_every_page_links_every_other_page_and_its_scripts_exist():
             assert f'href="{other}"' in html, (page, other)
         for src in re.findall(r'<script src="([^"]+)"', html):
             assert (site / src).exists(), (page, src)
+
+
+def test_survival_reads_only_the_first_table():
+    text = X3 + "\n## E3 mix\ntarget WER | items | facts readable (gold) | still readable | survival [95% CI] | not checkable\n---|---|---|---|---|---\n0.28 | 30 | 201 | 121 | 0.6020 [0.5477, 0.6536] | 171\n"
+    assert all(r["wer"] != 0.28 for r in sd.survival(text))
