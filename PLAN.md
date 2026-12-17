@@ -150,7 +150,7 @@ marked sections, as the brief requires.
 | R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | todo |
 | R4 | Ethical analysis (10%) | Opei | V5 | drafted | todo |
 | R5 | Each member's contribution | all | none | one paragraph each | todo |
-| R6 | Integrator checks (every claim vs evidence), writing quality (10%) | Nana (Elise checks Nana's sections) | R1–R5 | report/integrator-checks.md all fixed | todo |
+| R6 | Integrator checks (every claim vs evidence), writing quality (10%) | Nana (Elise checks Nana's sections) | R1–R5 | report/integrator-checks.md all fixed | doing (2026-12-17: pass 1 on main 64bac16: §1, §2 Twi, §3.3, §3.7, §4 checked, numbers recomputed; 23 rows (2 of them "ok"), 6 block the final PDF, mostly §4 slots and Twi TBDs; report/integrator-checks.md) |
 | R7 | Slides and presentation | Nana + all | R3 | deck in slides/ | todo |
 | R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | doing (2026-12-17: pass 1 on main, evidence/r8-repo-check.md: tests pass, no secrets/audio/personal data, README fixed; re-run after the final merge; second sign-off: nobody yet) |
 

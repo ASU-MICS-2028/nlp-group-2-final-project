@@ -13,3 +13,72 @@ Checked <date> by <name>. Numbers recomputed: <how>. Not checked: <what>.
 
 | # | Line | Issue | Severity | Fixed? |
 |---|---|---|---|---|
+
+---
+
+## Pass 1 (2026-12-17, Nana), on main at 64bac16
+Sections on main only. Nana's own drafts (00, 2 notes subsection, 3.1, 3.2, 3.5, 06) are in PRs #38-#40 and are
+checked by Elise. Empty so far: 3.4 (Twi), 3.6 (results); 05 has only Perfect's line.
+
+## Section 1: report/sections/01-problem.md, owner Elise
+Checked 2026-12-17 by Nana. Numbers recomputed: from evidence/e2-whisper-small-zeroshot.summary.txt and
+evidence/e2-640-zeroshot.summary.txt. Not checked: Koenecke et al. (2024) beyond the reading-list note.
+
+| # | Line | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 28-29 | Hausa 0.43 vs Setswana 0.23 is correct for the 205-clip pilot (0.4333 / 0.2295), but every other section uses the 640-clip set, which has no Setswana. Use the 640 numbers, e.g. Hausa 0.4305 vs Ghana/Twi 0.2851 (evidence/e2-640-zeroshot.summary.txt), or say "pilot". | honesty | |
+| 2 | 21-22, 52 | Sanni et al. (2025) is now read (abstract, 2026-12-17, reading list): the claim matches ("the impact of ASR errors on downstream medical summaries"). Drop *(check)* and "not yet read" in the source list. | minor | |
+| 3 | 31-32 | "Few labelled hours exist" and "real consultations switch language inside a sentence" have no citation. UGSpeechData alone has 104.38 h of transcribed Akan (evidence/f0-feasibility-checks.md), so "few" needs a comparison or softer wording; cite a code-switching source or say it is our scripts' design. | missing citation | |
+| 4 | 33 | "the note-writing LLM can produce fluent text that nobody said" has no citation: Maynez et al. (2020), now in §2, supports it. | missing citation | |
+| 5 | 43 | "checked by a Twi speaker": the evidence says the Twi and facts were checked by Kobina (Opei); say "checked by a team member" unless his fluency is stated somewhere. | check claim | |
+| 6 | 47-48 | "To our knowledge no single published system combines these four (check while writing the literature review)": §2 (PR #40) found none; replace the note with "We found none (§2)". | minor | |
+| 7 | 3 | Status says "AI draft"; team agreed draft markers read "Draft N (date), checked by: <name>", with AI use only in docs/ai-tools-usage.md. | minor | |
+
+## Section 2 (Ghanaian-language speech subsection): report/sections/02-literature.md, owner Elise
+Checked 2026-12-17 by Nana against evidence/t1-akan-data-card.md, evidence/f0-feasibility-checks.md,
+evidence/DATA-LICENCE.md and the reading list.
+
+| # | Line | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 10-24 | All numbers match: 1,107 languages and "more than halves ... 54 languages" (MMS abstract), 18,787 clips and 694 speakers and male > female (t1 data card), 104.38 h (f0 check, project page Fig. 1), licences CC BY 4.0 vs CC BY-NC-ND 4.0 (DATA-LICENCE). | ok | n/a |
+| 2 | 17 | "most clips recorded outside a studio": the data card lists Indoor 9,622, Outdoor 8,333, Other 501, Office 329, In a car 2; nothing says "studio". Say "recorded indoors and outdoors on personal devices" or quote the categories. | check claim | |
+| 3 | 9 | Marker "AI draft" (see §1 #7). | minor | |
+
+## Section 3.3: report/sections/03-solution-evaluation.md, owner Perfect
+Checked 2026-12-17 by Nana. Numbers recomputed against evidence/e3-640-compare.txt, e3-640-loops.txt,
+v2-fairness-640.md, e3-lora-train.log: table, CI [-0.0883, +0.1270] p 0.794, loops 12/8/3 and 371/1,043 words,
+loop-free 0.3854/0.3340 and 0.4161/0.4048, 26 of 36 held-out improved, 116 Ghana clips (58+26+32), 135 steps in
+3,039 s (about 51 min): all match.
+
+| # | Line | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 26 | "Individually significant gains are in accents E3 trained on (twi, hausa, yoruba) and in swahili and the akan groups" leaves out significant gains in 8 held-out accents (bajju, brass, ika, ikulu, jukun, khana, kubi, yala mbembe, 5-10 clips each) and one significant LOSS (etche, +0.14, p 0.023). With about 45 groups tested at p < 0.05, two or three "significant" results are expected by chance: say so, or report only the pre-planned groups. | honesty | |
+| 2 | 26 | Viva risk: be ready to explain why the overall paired test is not significant although most accent groups improved (a few loop clips dominate the total). | viva risk | |
+
+## Section 3.7 Limitations: same file, owner Perfect
+
+| # | Line | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 43 | "we could not independently verify the model names" is no longer true: the N1 quick test ran both ADR-12 models and 220 notes were written with gemini-4-hydrogen (evidence/n1-llm-notes-scored.txt). Keep "ADR-12 is still proposed" (Nana to ask the team to accept it) and "a different model could score differently". | honesty | |
+| 2 | 42 | The hand-check sentence is updated in PR #39 (sample drawn where a check fired; reviewed by Nana). | minor | PR #39 |
+| 3 | 45 | Twi slot still pending T2. | blocks final | |
+
+## Section 4: report/sections/04-ethics.md, owner Opei
+Checked 2026-12-17 by Nana. Sources: reading list (Koenecke 2020/2024, Goddard 2012, Nekoto 2020 abstracts checked
+2026-12-15). Recomputed: 41 of 124 gold facts from Twi or mixed turns (evidence/x3-fact-survival.txt); 46% [41%,
+53%] = 0.4627 [0.4093, 0.5251] at WER 0.43 (evidence/x3-fact-survival-measured-mix.txt).
+
+| # | Line | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 13-14 | Slots can be filled now, but the file name is old: evidence/v2-fairness.md is now evidence/v2-fairness-640.md. Zero-shot best-to-worst gap 2.2623 [0.8709, 5.3965] (igarra vs obolo; driven by loop clips, 5 clips each, leans high); seen 0.3750 [0.3460, 0.4046] vs held-out 0.5154 [0.4183, 0.6500]. Twi slot waits for T2. | blocks final | |
+| 2 | 16-18 | X5 slot: 26 of 84 true sentences (31%) unverifiable because the cited turn is Twi; 3 of 3 missed negation flips cite Twi or mixed turns; gloss oracle catches 8 of 8 (evidence/v4-grounding-planted.md). | blocks final | |
+| 3 | 27 | [X3, X4] "how many note sentences nothing supports": per evidence/n1-llm-notes-scored.txt and v3-handcheck.md, the evaluator's "unsupported" rate is not an invented-content rate; write "not measured" and say why, matching §3.5. | honesty | |
+| 4 | 28-29 | X5 stress slot: unverifiable = pass: recall 0.809, false flags 1 of 84 true sentences (1.2%); unverifiable = flag: recall 0.936, false flags 27 of 84 (32%) (evidence/v4-grounding-planted.md). | blocks final | |
+| 5 | 50 | [P0.8] slot: replace with the reason (licence) or cite evidence/DATA-LICENCE.md. | blocks final | |
+| 6 | 11 | "average WER 0.35 vs 0.19" (Koenecke 2020): matches the reading-list note; full text not read. | ok | n/a |
+
+## Cross-section
+| # | Where | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 3.7, docs/decisions.md | ADR-12 is still "proposed" although every note run used it. Nana: ask the team to accept it and mark ADR-3 superseded. | minor | |
+| 2 | 00, 06 | Twi results appear as "TBD (T2)" in the abstract and conclusion (PR #39); fill when T2 lands. | blocks final | |
