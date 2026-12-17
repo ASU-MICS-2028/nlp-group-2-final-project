@@ -330,3 +330,10 @@ fine, I compared every PLAN cell each PR changed against the final file. Nothing
 
 **What is still open.** My own 640-clip results are pushed on branch `english-e2-e3-640` but are not on main yet, and
 #24 depends on them.
+
+### 2026-12-17 · Opei (Evaluation) · Anchoring on the fair test set
+Perfect re-scored both English models on the full 640-clip test set, and the numbers changed a lot: 0.43 for plain
+Whisper and 0.45 for our fine-tuned one, instead of 0.31 and 0.28 on the pilot. So we re-did the facts-vs-errors run
+at the new error rates and with the new error mix. Fewer than half of the facts we can check survive at those rates.
+Fine-tuning is not better overall on the fair set, so we no longer compare the two models on facts kept.
+

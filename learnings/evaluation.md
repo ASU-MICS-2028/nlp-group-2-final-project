@@ -94,11 +94,12 @@ Owner: Opei   Backup: Nana
   runs as soon as N1 writes notes. 57 of 124 facts cannot be checked this way: 41 are spoken in Twi or mixed turns,
   16 are paraphrased or inferred by the doctor. To get this far the evaluator now reads number words ("four" -> 4) and
   everyday phrases ("twice a day" -> "twice daily", "percent" -> %); its results on the planted notes did not change.
-- 2026-12-16 · X3 re-run with the error mix our own Whisper makes (evidence/x3-fact-survival-measured-mix.txt). E2's
-  errors are 59% substitutions, 7% deletions, 34% insertions once spoken punctuation ("full stop") is left out, not the
-  60/20/20 we had guessed. Fewer deletions means fewer lost facts: at 10% WER 82% survive (was 77%). At the WERs our
-  models really reach, 57% [52%, 62%] survive at E2's 0.31 and 60% [55%, 65%] at E3's 0.28; those intervals overlap,
-  so we cannot say the fine-tuned model keeps more facts. Lesson: an assumed error mix moved the headline by 5 points.
+- 2026-12-16/17 · X3 re-run with the error mix our own Whisper makes (evidence/x3-fact-survival-measured-mix.txt).
+  On the fair 640-clip set E2's errors are 56% substitutions, 7% deletions, 37% insertions once spoken punctuation
+  ("full stop") is left out, not the 60/20/20 we had guessed. Fewer deletions means fewer lost facts: at 10% WER 81%
+  survive (was 77%). At the WERs our models really reach on that set, 46% [41%, 53%] survive at E2's 0.43 and 49%
+  [43%, 56%] at E3's 0.45. We first anchored on the 205-clip pilot (0.31/0.28) and had to redo it: anchor on the
+  fair test set, and an assumed error mix can move the headline by 5 points.
 - fact survival: share of gold facts still readable in the damaged transcript; the most a note could report.
 Viva practice: pending
 

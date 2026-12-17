@@ -23,8 +23,8 @@ speak Twi, so we report Twi results separately and never fold them into one aver
 We argue that a note which states something the patient never said is worse than a note with a gap. Whisper itself invented whole
 phrases in roughly 1% of transcriptions in one study, and 38% of those inventions were judged harmful (Koenecke et
 al., 2024). Our pipeline adds a second source of invention, the note-writing LLM. We therefore measure both: how many
-gold facts survive as transcription gets worse (at the 0.31 WER our zero-shot Whisper reached on AfriSpeech, with the
-error mix it really makes, only 57% [52%, 62%] of the checkable facts are still readable; evidence/x3-fact-survival-measured-mix.txt), how many note sentences nothing supports [X3, X4], and how many planted errors the
+gold facts survive as transcription gets worse (at the 0.43 WER our zero-shot Whisper reached on our 640-clip AfriSpeech test set, with the
+error mix it really makes, only 46% [41%, 53%] of the checkable facts are still readable; evidence/x3-fact-survival-measured-mix.txt), how many note sentences nothing supports [X3, X4], and how many planted errors the
 grounding check catches when every invented sentence carries a plausible citation [X5 stress-setting recall and
 false-flag rate, both unverifiable rows, evidence/v4-grounding-planted.md]. A flag that misses wrong doses, or flags
 so many true sentences that doctors stop reading flags, does not make the system safe.

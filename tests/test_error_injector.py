@@ -115,7 +115,7 @@ def test_mix_from_csv_ignores_spoken_punctuation(tmp_path):
 def test_mix_measured_on_e2_and_e3_matches_the_evidence():
     """The X3 headline mix (evidence/x3-fact-survival-measured-mix.txt) comes from our own E2/E3 transcripts."""
     root = Path(__file__).resolve().parents[1] / "evidence"
-    s, d, i = mix_from_csv(root / "e2-whisper-small-zeroshot.csv")
-    assert (round(s, 3), round(d, 3), round(i, 3)) == (0.591, 0.072, 0.337)
-    s, d, i = mix_from_csv(root / "e3-whisper-small-lora.csv")
-    assert (round(s, 3), round(d, 3), round(i, 3)) == (0.591, 0.099, 0.310)
+    s, d, i = mix_from_csv(root / "e2-640-zeroshot.csv")
+    assert (round(s, 3), round(d, 3), round(i, 3)) == (0.562, 0.067, 0.371)
+    s, d, i = mix_from_csv(root / "e3-640-lora.csv")
+    assert (round(s, 3), round(d, 3), round(i, 3)) == (0.490, 0.089, 0.421)
