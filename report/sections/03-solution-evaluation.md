@@ -4,8 +4,21 @@ Owner: Perfect, Elise, Nana, Opei · Page budget: 3 · Status: skeleton
 
 Every claim cites a source we read or an evidence file. Results stay TBD until they exist.
 
-## 3.1 System overview (figure: docs/architecture.md diagram)
-## 3.2 Data (AfriSpeech-200, UGSpeechData, our fictional consultations: real count TBD, sprint target 20, minimum 10)
+## 3.1 System overview
+
+*Draft 1 (2026-12-17), checked by: nobody yet.*
+
+![Figure 1. The pipeline as built. Speech recognition is measured on real speech; the note generator and grounding check run on scripted consultations with recognition errors injected at the measured WER and error mix. Dashed: evaluation only.](../figures/fig1-pipeline.svg)
+
+The pipeline has four stages. (1) **Speech recognition** turns each turn of the consultation into text: Whisper-small, zero-shot or LoRA-fine-tuned, for English (§3.3) and a Twi model for Twi turns (§3.4). (2) The **note generator** (N1) turns the transcript into an English SOAP note in which every sentence lists the turns it came from. (3) The **grounding check** (N2) verifies each sentence against those turns and marks it supported, flagged or unverifiable (§3.5). (4) The doctor reviews the note, with the flags as a guide. Because we recorded no consultations (ADR-9), stages 2–3 run on our scripted consultations: either the clean script (a perfect transcript) or the script with recognition errors injected at the WER and error mix we measured in stage 1. Stage 1 is evaluated separately on real speech. The same code runs in a public web app (page 1).
+
+## 3.2 Data
+
+*Draft 1 (2026-12-17), checked by: nobody yet.*
+
+- **Accented English:** AfriSpeech-200 (Olatunji et al., 2023). A fixed 640-clip test set from the test split (seed 42), and 360 clinical clips from the train split for fine-tuning, 60 for each of six accents (§3.3; evidence/e1-test-set-counts.md).
+- **Twi:** the Akan subset of UGSpeechData (Wiafe et al., 2025), split by speaker: 15,742 training clips from 612 speakers and a 500-clip test set from 82 other speakers (evidence/t1-akan-extract-and-manifest.txt).
+- **Consultations:** 10 fictional English–Twi scripts (c01–c10), each covering a common outpatient case such as malaria, hypertension or a urinary tract infection: 115 turns (76 English, 30 Twi, 9 mixed), a reference SOAP note, and 124 gold facts (symptoms, findings, diagnoses, drugs, doses, plans). A team member checked the Twi and the facts, and the doses against the Ghana Standard Treatment Guidelines. We planned 20 scripts and wrote 10, the agreed minimum. From the reference notes we built 47 notes with one planted error each (§3.5).
 ## 3.3 English ASR (Perfect)
 
 We compare Whisper-small (openai/whisper-small) used as released with the same model fine-tuned with LoRA (low-rank adapters, a small set of extra weights trained while the original weights stay frozen). Both are scored on one fixed set of 640 AfriSpeech-200 test clips (seed 42, fingerprint 736a43bc49a91110) with the same WER code and text normalisation (ADR-6). Test clips are never used for training. Everything ran on one Apple M4 laptop (MPS), one run each, so we have no seed-to-seed spread.
@@ -59,7 +72,7 @@ Three details qualify these figures. Tier a's recall (10/47) is an artefact: it 
 - **One run, one machine.** Every WER is a single run on one Apple M4 laptop with no seeds, and we tuned nothing in the LoRA fine-tune. The 205-clip pilot and the 640-clip set gave different overall pictures for the same model (3.3), so the English results depend on which clips are scored.
 - **Intervals are too narrow.** Our bootstrap intervals resample clips, not speakers (evidence/v2-fairness-640.md). Clips from the same speaker are not independent, so the true uncertainty is larger. Accent groups with 5 clips are noisy, and the best-to-worst accent gaps lean high because best and worst are picked from the same data.
 - **Repetition loops are not controlled.** A few runaway transcripts move overall WER a lot (3.3). We did not add a decoding-time guard, and the loop-free numbers are a sensitivity check, not a result.
-- **The note evaluator is not a human.** It marks about 35% of sentences "unsupported" even in notes from clean transcripts, because true advice that is not on the gold-fact list counts as unsupported, so we report no invented-content rate. The 20-sentence check of the evaluator was done by an AI at a teammate's request, not by a person (evidence/v3-handcheck.md).
+- **The note evaluator is not a human.** It marks about 35% of sentences "unsupported" even in notes from clean transcripts, because true advice that is not on the gold-fact list counts as unsupported, so we report no invented-content rate. The 20-sentence check of the evaluator covers a sample drawn where a check fired, not a random sample (evidence/v3-handcheck.md).
 - **Model choice for the notes is a proposal.** The note generator uses a Gemini model chosen in ADR-12, which is still "proposed", and we could not independently verify the model names. Notes from a different model could score differently.
 - **Licences limit what we can share.** AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (CC BY-NC-ND 4.0) restrict redistribution and commercial use, so we publish summary tables, not per-clip Twi transcripts, and the model is research-only (evidence/DATA-LICENCE.md).
 - **Twi:** [pending T2: state here whether a Twi WER was measured, on which test set and with which model; if not, say so plainly].
