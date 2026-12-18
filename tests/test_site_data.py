@@ -47,6 +47,32 @@ def test_test_set_skips_total_and_reads_fingerprint():
     assert ts["fingerprint"] == "736a43bc49a91110" and [g["group"] for g in ts["groups"]] == ["ghana"]
 
 
+TWI = """# Twi ASR on the UGSpeechData Akan test set (T2/T3)
+# code commit 84d049d, test-set fingerprint 2a39c450f9e31895, GPU Tesla T4
+
+t2-mms-1b-all-aka: clips 500, failed 0, speakers 82
+  WER 0.5865 [0.5608, 0.6132]   S 7676 D 1540 I 431 N 16449
+  CER 0.2047 [0.1905, 0.2202]
+
+## T3
+t3-mms-aka-finetuned: clips 500, failed 0, speakers 82
+  WER 0.4493 [0.4168, 0.4858]   S 5927 D 711 I 753 N 16449
+  CER 0.1513 [0.1358, 0.1693]
+
+fine-tuned minus zero-shot MMS, WER: -0.1372 [-0.1554, -0.1187], significant: True
+"""
+
+
+def test_twi_runs_with_speaker_cis():
+    tw = sd.twi(TWI)
+    assert [r["run"] for r in tw["runs"]] == ["t2-mms-1b-all-aka", "t3-mms-aka-finetuned"]
+    assert tw["runs"][1]["wer"] == 0.4493 and tw["runs"][1]["cer_high"] == 0.1693 and tw["runs"][0]["d"] == 1540
+    assert tw["fingerprint"] == "2a39c450f9e31895"
+    assert tw["finetune_wer_change"] == {"change": -0.1372, "low": -0.1554, "high": -0.1187}
+    with pytest.raises(ValueError):
+        sd.twi("no runs here")
+
+
 def test_missing_table_fails_loudly():
     with pytest.raises(ValueError):
         sd.grounding("# nothing here")
@@ -74,7 +100,7 @@ def test_site_files_agree_with_each_other():
         assert all(set(s["supported_by"]) <= ids for s in item["note"]), item["id"]
         assert sum(s["planted"] for s in item["note"]) == (0 if item["error_type"] == "none" else 1)
     assert len(examples["scripts"]) == 10 and len(examples["notes"]) == 57
-    assert {"grounding", "survival", "test_set"} <= set(results)
+    assert {"grounding", "survival", "test_set", "twi"} <= set(results)
 
 
 def test_every_page_links_every_other_page_and_its_scripts_exist():

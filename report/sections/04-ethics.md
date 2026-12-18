@@ -11,7 +11,7 @@ Speech recognition is not equally good for everyone: five commercial systems mad
 Black American speakers as for white speakers (average WER 0.35 vs 0.19; Koenecke et al., 2020). Our setting
 carries the same risk along accent and language lines, so we measured it rather than assumed it: the best-to-worst
 accent gap is [V2 gap with 95% CI, evidence/v2-fairness.md], accents the model never saw in training score
-[held-out vs seen WER, evidence/v2-fairness.md], and Twi turns score [Twi WER/CER, T2]. A further gap sits in the
+[held-out vs seen WER, evidence/v2-fairness.md], and Twi speech still has WER 0.449 (CER 0.151) after fine-tuning, while Whisper, the model the English side uses, cannot transcribe Twi at all (WER 6.62; evidence/t2-t3-twi-asr.txt). The Twi and English test sets differ, so these numbers are not a direct comparison. A further gap sits in the
 evaluation itself: 41 of our 124 gold facts come from Twi or mixed turns, and an English word match cannot check
 them at all (evidence/x3-fact-survival.txt). The same gap appears in our safety layer: [X5 share of true note sentences the
 grounding check cannot verify because the cited turn is Twi, and how many of the missed negation flips are Twi turns,

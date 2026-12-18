@@ -450,3 +450,23 @@ T3 (cut under the Twi fallback), and writing 3.4. I did not run the code on real
 
 ### 2026-12-17 · Nana (Notes) · Getting the website live on Vercel
 I deployed the web app to my own Vercel account. The first build failed because the Root Directory was the repo root, so Vercel could not find the app. After I set it, the next build failed on a `vercel.json` setting for `app.py` that Vercel did not accept, so we removed that file. The free plan's default time limit is already longer than the one it asked for. I then moved the app from `web/app.py` to `app/main.py` and finished the move so nothing broke: the tests, the copy script, the site data path, and a `.gitignore` exception that would have quietly left the site's data files out. I also found that Git had changed the line endings of three files, which would have failed a byte-for-byte test on my teammates' Macs. The site is live at https://nlp-group-2-final-project.vercel.app/. A curl check showed the pages, the grounding check and the error injector all work, and one real note for c01 came back in about 7 seconds with nothing flagged (evidence/i4-live-check.md). What I learned: read the build error for where the tool was looking, not only for what it suggests. Its first suggestion would have pulled our heavy audio libraries into the website. Not tested yet: the Record button, which needs a microphone in a browser.
+
+### 2026-12-18 · Opei (Evaluation) · Twi speech recognition on Colab, from a crash to a result
+Nobody had a Twi number yet, and the Twi audio lived only on Elise's laptop. So I ran T2 and T3 myself on a free Colab
+T4, from a notebook that downloads `Akan.zip` straight from Science Data Bank, unpacks it with Elise's T1 script and
+rebuilds her exact 500-clip test set (the clip-list fingerprint and the counts matched hers). Claude watched the run
+from my Google Drive while I was away and told me what each cell printed.
+
+**What went wrong.** The first fine-tuning attempt kept 0 of 4,000 training clips and crashed with a division by zero.
+The notebook skipped clips longer than 12 seconds, but these clips are about 23 seconds long, so every clip was
+skipped. We raised the limit to 30 s and used batch 1 with 16 steps per update to fit the memory. Later, a re-run
+landed on a runtime with no GPU (Colab had quietly given me a CPU), and the Drive connection failed once; I had to
+disconnect, ask for a T4 again and reconnect Drive. Re-running everything also showed something useful: both
+zero-shot models gave exactly the same WER the second time.
+
+**What we found.** Whisper-small cannot do Twi (WER 6.62: it writes English-like text). The MMS Akan adapter gets
+0.587 out of the box, and training only that small adapter for 102 minutes brings it to 0.449 [0.417, 0.486], with
+CER 0.151. The drop is significant with intervals that re-draw speakers (evidence/t2-t3-twi-asr.txt).
+
+**What I learned.** Check the data against the settings before a long run: one look at the clip lengths would have
+saved the crash. And "it ran" is not "it used the GPU": read the first cell's output every time.
