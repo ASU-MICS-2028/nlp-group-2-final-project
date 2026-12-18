@@ -61,7 +61,7 @@ loop-free 0.3854/0.3340 and 0.4161/0.4048, 26 of 36 held-out improved, 116 Ghana
 |---|---|---|---|---|
 | 1 | 43 | "we could not independently verify the model names" is no longer true: the N1 quick test ran both ADR-12 models and 220 notes were written with gemini-4-hydrogen (evidence/n1-llm-notes-scored.txt). Keep "ADR-12 is still proposed" (Nana to ask the team to accept it) and "a different model could score differently". | honesty | fixed by Opei 2026-12-17: sentence removed, "proposed" kept |
 | 2 | 42 | The hand-check sentence is updated in PR #39 (sample drawn where a check fired; reviewed by Nana). | minor | PR #39 |
-| 3 | 45 | Twi slot still pending T2. | blocks final | |
+| 3 | 45 | Twi slot still pending T2. | blocks final | fixed by Opei 2026-12-18 (PR #45): Twi WER 0.449 after fine-tuning and Whisper 6.62, from evidence/t2-t3-twi-asr.txt |
 
 ## Section 4: report/sections/04-ethics.md, owner Opei
 Checked 2026-12-17 by Nana. Sources: reading list (Koenecke 2020/2024, Goddard 2012, Nekoto 2020 abstracts checked
