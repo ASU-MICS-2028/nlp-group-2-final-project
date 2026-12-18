@@ -160,7 +160,7 @@ full stops, so now the note generator gets the text the way a recogniser writes 
 on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
 
 ### 2026-12-16 · Opei (Evaluation) · Ethics draft waits for its own numbers
-Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after she found
+Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after he found
 the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
 results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
 safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
@@ -484,7 +484,7 @@ Once the site was live I went through it as a user and was not happy. When you p
 Perfect's reminder listed my remaining work: the results section (3.6) with its fairness table and plot, the ethics
 number slots, the limitations, and marking V2 to V4 done. Most of the writing already sat on my unpushed V2 branch, so
 the first job was to bring in everything the team had merged today. That merge hit four conflicts. In PLAN.md I kept
-Nana's corrected V3 row (she had reviewed and corrected the 20-sentence hand check) and my new V2 row. Perfect had
+Nana's corrected V3 row (he had reviewed and corrected the 20-sentence hand check) and my new V2 row. Perfect had
 already written 3.7 Limitations on main, so I kept his version and changed only what my work makes out of date: his
 bullet said our intervals are too narrow because they resample clips, which is true of the per-accent file he made
 (evidence/v2-fairness-640.md), but my table re-draws speakers, so the bullet now says both things and adds that 38 of
@@ -650,3 +650,13 @@ old wording, so §3.7 now says so in one sentence instead of implying they were 
 about the 20-sentence check to say it was reviewed and corrected by one team member, as the project rule on how we
 describe our tools requires. **Not done:** the c03 notes and Table 5 are not regenerated. **What I learned:** a fix to
 one input line has to be followed to every number built on it, and where we cannot re-run, the report should say so.
+
+### 2026-12-18 · Nana (Notes) · Building the PDF and stating the c03 limit plainly
+Opei's #57 (a PDF-ready build of the report text) conflicted with #55 in the AI-use log; I merged it on a new branch,
+kept both sets of rows, and the tests pass (322 passed, 12 skipped). I rendered the report text with Times 11 pt, A4 and
+2.54 cm margins in a headless browser, since pandoc and Word were not on this machine: without images and the source
+lists it is 7 pages, with the last page about 60% full; with the figures and sources it is 9. I also rewrote the §3.7
+sentence about the c03 Twi line: the old wording made the note model read it as "does not feel the diabetes much", so
+none of the 40 c03 notes records the excessive thirst, and the sentence now says that c03 recall is understated. **Not
+done:** the c03 notes are not regenerated, and the layout in Word may differ by a few lines from this render.
+**What I learned:** the first description of a limit ("reworded") was too soft once we had looked at the stored notes.
