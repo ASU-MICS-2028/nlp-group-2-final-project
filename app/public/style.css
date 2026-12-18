@@ -98,7 +98,7 @@ section.wrap { padding: var(--s-8) var(--s-6) 0; }
 /* ---- header and navigation ---- */
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: var(--s-3); top: var(--s-3); background: var(--bg); padding: var(--s-2) var(--s-3); z-index: 20; }
-.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); box-shadow: 0 1px 0 var(--line), 0 4px 14px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.18); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
 .brand svg { width: 26px; height: 26px; flex: none; }
@@ -305,3 +305,36 @@ details summary { cursor: pointer; min-height: 44px; display: inline-flex; align
   .ledger th, .ledger td { padding-right: var(--s-2); }
   [id^="table-"] { overflow-x: auto; }
 }
+
+/* Try page: one way in at a time (tabs), then the result */
+.modes { display: inline-flex; gap: var(--s-1); padding: var(--s-1); background: var(--surface); border-radius: var(--r-m); margin-bottom: var(--s-4); flex-wrap: wrap; }
+.mode { font: inherit; min-height: 44px; padding: 0 var(--s-4); border: 0; border-radius: var(--r-m); background: transparent; color: var(--text-muted); cursor: pointer; }
+.mode[aria-selected="true"] { background: var(--bg); color: var(--text); font-weight: 700; box-shadow: 0 0 0 1px var(--line); }
+.option { background: var(--surface); border-radius: var(--r-m); padding: var(--s-5); }
+.option[hidden] { display: none; }
+/* the recorder keeps its own look (button, meter, timer in a row); only the space above and below is smaller */
+.option .recorder { margin: 0; padding-top: var(--s-2); padding-bottom: var(--s-2); }
+.notice { margin-top: var(--s-4); max-width: none; padding-left: var(--s-3); border-left: 2px solid var(--line); }
+
+/* Try it live: last in the menu, an outlined pill with an arrow so it reads as an action, not as the selected page */
+.site-nav a.nav-cta, .site-nav a.nav-cta[aria-current="page"] { color: var(--text); font-weight: 700; background: transparent; border: 2px solid var(--accent); border-radius: 999px;
+  box-shadow: none; padding: 0 var(--s-3); margin-left: 0; gap: var(--s-1); }
+.site-nav a.nav-cta::after { content: "\2192"; transition: transform 150ms var(--ease); }
+.site-nav a.nav-cta:hover { background: var(--accent); color: var(--on-accent); }
+.site-nav a.nav-cta:hover::after { transform: translateX(3px); }
+@media (max-width: 760px) { .site-nav a.nav-cta { margin-left: 0; justify-content: center; } }
+
+/* Smaller form controls on large screens; phones keep the 44px touch size */
+@media (min-width: 761px) {
+  .button { min-height: 38px; padding: 0 var(--s-4); font-size: 0.94rem; }
+  .record-btn { min-width: 12rem; }
+  .picker select { min-height: 36px; min-width: 220px; font-size: 0.94rem; }
+  .mode { min-height: 36px; padding: 0 var(--s-3); font-size: 0.94rem; }
+  .textlink { min-height: 36px; font-size: 0.94rem; }
+  .toggle { min-height: 36px; }
+  .option { padding: var(--s-3) var(--s-4); }
+}
+#result-h { scroll-margin-top: 88px; }
+
+/* Inner pages (not Home, not the title banner): text uses the full page width instead of a half-width column */
+.page-wide section:not(.page-head) p, .page-wide section:not(.page-head) li, .page-wide .result p, .page-wide .steps p { max-width: none; }

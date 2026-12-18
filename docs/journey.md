@@ -650,3 +650,15 @@ old wording, so §3.7 now says so in one sentence instead of implying they were 
 about the 20-sentence check to say it was reviewed and corrected by one team member, as the project rule on how we
 describe our tools requires. **Not done:** the c03 notes and Table 5 are not regenerated. **What I learned:** a fix to
 one input line has to be followed to every number built on it, and where we cannot re-run, the report should say so.
+
+### 2026-12-18 · Nana (Notes) · Making the website lighter
+The site had grown crowded: six menu items, long text on Home, How it works and Results, and a Try page that put three
+kinds of text before the thing a visitor came to do. We cut the words rather than the claims: Home lost the repeated
+"three questions" block, How it works went from about 760 to about 400 words, and the licence table and test-set table
+are folded away. The Try page now has one way in at a time (record, upload or a sample), the short disclaimer right
+under it, and the transcript and checked note below; "Try it live" is the last menu item. Several of my first edits
+overshot (a filled button that looked selected, a recorder I restyled when only its spacing needed to shrink) and were
+undone after you looked at them in the browser. **Not done:** no light and dark toggle (the page already follows the
+system setting), no number or evidence file changed, and the live site still shows the old version until it is
+redeployed. **What I learned:** I cannot see the pages, so each visual change needs the owner's eyes, and a small
+request should get a small edit.

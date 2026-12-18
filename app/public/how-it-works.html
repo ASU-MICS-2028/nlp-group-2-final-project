@@ -20,16 +20,15 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="try.html">Try it live</a>
-      <a href="explore.html">Explore the notes</a>
       <a href="how-it-works.html">How it works</a>
       <a href="results.html">Results</a>
       <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-cta" href="try.html">Try it live</a>
     </nav>
   </div>
 </header>
 
-<main id="content">
+<main id="content" class="page-wide">
 <section class="wrap page-head">
   <h1>How it works</h1>
   <p class="lede">Four stages, each measured on its own, so we can tell where a mistake in the final note came from. Here is one answer from consultation c02 followed through all four.</p>
@@ -55,57 +54,31 @@
 </section>
 
 <section class="wrap steps">
-  <article id="data">
-    <h2>The test material</h2>
-    <p><strong>Consultations.</strong> We wrote 10 fictional consultations (malaria, hypertension, diabetes, a child with
-      diarrhoea, pneumonia, antenatal care, typhoid, a urine infection, gastritis, asthma). The doctor speaks English;
-      the patient answers in Twi, English or a mix. Each script has a correct reference note and a list of gold facts.
-      Doses were checked against Ghana's Standard Treatment Guidelines (7th edition, 2017), and a Twi speaker in our
-      team read every Twi line.</p>
-    <p><strong>Speech.</strong> For speech recognition we use real recordings: the AfriSpeech-200 test split (accented
-      English, clinical and general) and UGSpeechData (Akan/Twi). We did not record anyone ourselves.</p>
-  </article>
   <article>
     <h2>Speech recognition</h2>
-    <p>English turns go to Whisper. We measure it as it comes (zero-shot) and after fine-tuning with LoRA on
-      African-accented clinical speech, on a fixed test set: every Ghanaian clip, six well-represented accents, and 36
-      accents the model never heard in training. Twi turns need a Twi recogniser, which we test separately; the results page says how far that has got. We score
-      both with word error rate (WER) and character error rate (CER). The <a href="results.html">results page</a> says
-      which of these runs are finished.</p>
+    <p>English turns go to Whisper, measured as released and after a LoRA fine-tune on African-accented clinical speech.
+      Twi turns need a Twi recogniser, tested separately. Both are scored with word error rate (WER), per accent, with
+      95% bootstrap intervals. Data: AfriSpeech-200 and UGSpeechData; we recorded nobody.</p>
   </article>
   <article>
     <h2>Writing the note</h2>
-    <p>A language model reads the transcript, with each turn numbered and labelled by speaker and language, and writes
-      a SOAP note (subjective, objective, assessment, plan). Two rules matter most: use only what was said, and cite
-      the turn numbers behind every sentence. Twi turns are given to the model as Twi; the model never sees our English
-      glosses. Temperature is 0, and the exact prompt is saved with each note.</p>
+    <p>A language model reads the numbered transcript and writes a SOAP note (subjective, objective, assessment, plan).
+      It must use only what was said and cite the turns behind every sentence. Twi turns go in as Twi. Temperature is 0
+      and the prompt is saved with each note. Our 10 consultations are fictional, with doses checked against Ghana's
+      Standard Treatment Guidelines and every Twi line read by a Twi speaker.</p>
   </article>
   <article>
     <h2>The grounding check</h2>
-    <p>Our own code, not another language model, checks each sentence against the turns it cites:</p>
-    <ul>
-      <li><strong>Citations:</strong> does the sentence cite turns that exist?</li>
-      <li><strong>Numbers:</strong> is every dose, duration and reading in the sentence also in the cited turns?</li>
-      <li><strong>Drugs:</strong> is every drug name (from our medical term list) also there?</li>
-      <li><strong>"No"s:</strong> does a negative sentence ("No fever.") match a negative answer, including the Twi
-        "daabi" in reply to a yes/no question, and the other way round?</li>
-      <li><strong>Overlap:</strong> do enough of the sentence's content words appear in the cited turns?</li>
-    </ul>
-    <p>Each sentence ends up with one of three marks in the margin: <b class="k-ok">✓</b> supported, <b class="k-flag">!</b> flagged, or <b class="k-twi">?</b> needs a Twi reader, when the cited turns are in Twi and the check cannot
-      read them. A flag asks the doctor to look; it is not a verdict.</p>
+    <p>Our own code, not another model, checks each sentence against the turns it cites: do the turns exist, are the
+      numbers and drug names there, does a “no” match a negative answer (including the Twi “daabi”), and do enough of
+      the content words overlap. Each sentence gets one mark: <b class="k-ok">✓</b> supported, <b class="k-flag">!</b>
+      flagged, or <b class="k-twi">?</b> needs a Twi reader. A flag asks the doctor to look; it is not a verdict.</p>
   </article>
   <article>
     <h2>How we evaluate it</h2>
-    <ul>
-      <li><strong>Planted mistakes:</strong> 47 copies of our correct notes, each with exactly one mistake (wrong dose,
-        wrong drug, wrong finding, a removed "no", or a sentence nobody said), plus the correct sentences, measure how
-        many mistakes the check catches and how many correct sentences it wrongly flags.</li>
-      <li><strong>Recognition errors on purpose:</strong> we damage the perfect transcripts at chosen word error rates
-        (5% to 40%) and measure how many facts survive and how the notes change. We then read that curve at the error
-        rates our recognisers really reach on real audio.</li>
-      <li><strong>Fairness:</strong> every score is reported per accent and for English and Twi separately, with 95%
-        bootstrap confidence intervals, and the best-to-worst accent gap.</li>
-    </ul>
+    <p>We plant one mistake in each of 47 correct notes and count how many the check catches; we damage perfect
+      transcripts at chosen error rates and count the facts that survive; and we report every score per accent and for
+      English and Twi separately. See <a href="results.html">the results</a>.</p>
   </article>
 </section>
 </main>
@@ -114,18 +87,18 @@
   <div class="wrap foot-grid">
     <div>
       <p>Ayamra Bilingual Notes is a group project for ICS4554 Natural Language Processing at Ashesi University
-        (Group 2: Perfect, Elise, Nana and Opei). Every consultation on this site is fictional; no patient data is used.</p>
+        (Group 2: Perfect, Elise, Isaac and Opei). Every consultation on this site is fictional; no patient data is used.</p>
       <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (see <a href="about.html#data">licences</a>). Source
         code and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
     </div>
     <nav aria-label="Footer">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="try.html">Try it live</a></li>
         <li><a href="explore.html">Explore the notes</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
         <li><a href="results.html">Results</a></li>
         <li><a href="about.html">Data, ethics &amp; team</a></li>
+        <li><a href="try.html">Try it live</a></li>
       </ul>
     </nav>
   </div>

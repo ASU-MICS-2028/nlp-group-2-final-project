@@ -20,11 +20,10 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="try.html">Try it live</a>
-      <a href="explore.html">Explore the notes</a>
       <a href="how-it-works.html">How it works</a>
       <a href="results.html">Results</a>
       <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-cta" href="try.html">Try it live</a>
     </nav>
   </div>
 </header>
@@ -54,9 +53,8 @@
 <section class="band" aria-labelledby="numbers-h">
   <div class="wrap">
     <h2 id="numbers-h">What we measured</h2>
-    <p>Every figure below is read from an evidence file in our repository when the site is built
-      (<span data-built></span>), never typed by hand. The <a href="results.html">results page</a> has the charts and
-      the caveats.</p>
+    <p>Each figure is read from an evidence file in our repository (<span data-built></span>). The
+      <a href="results.html">results page</a> has the charts and the caveats.</p>
     <table class="ledger" id="ledger">
       <thead><tr><th scope="col">Figure</th><th scope="col">What it means</th><th scope="col">Evidence</th></tr></thead>
       <tbody><tr><td colspan="3" class="small">Loading…</td></tr></tbody>
@@ -64,26 +62,13 @@
   </div>
 </section>
 
-<section class="wrap two-col" id="problem">
-  <div>
-    <h2>Why a note needs checking</h2>
-    <p>Doctors in Ghanaian clinics spend a large part of each visit writing notes. Speech recognition and a language
-      model could write the first draft, but most speech systems were trained on other accents, many patients answer
-      in Twi, and a language model can write a fluent sentence that nobody said: a drug, a dose or a finding that never
-      came up.</p>
-    <p>A doctor cannot re-listen to every visit, so our note points at its sources. Each sentence names the turns it
-      came from, and our own code checks the two against each other.</p>
-  </div>
-  <div>
-    <h2>Our three questions</h2>
-    <ol class="questions">
-      <li>How many words does speech recognition get wrong for Ghanaian and other African accents, and does
-        fine-tuning help? <a href="results.html#fairness">Answer</a></li>
-      <li>How do those errors turn into missing or wrong facts in the note? <a href="results.html#survival-h">Answer</a></li>
-      <li>Can a simple, transparent check catch the sentences the transcript does not support?
-        <a href="results.html#grounding-h">Answer</a></li>
-    </ol>
-  </div>
+<section class="wrap" id="problem">
+  <h2>Why a note needs checking</h2>
+  <p>Doctors in Ghanaian clinics spend much of each visit writing notes. Speech recognition and a language model could
+    write the first draft, but most speech systems were trained on other accents, many patients answer in Twi, and a
+    language model can write a fluent sentence that nobody said. Our note names the turns behind every sentence, and our
+    own code checks the two against each other.</p>
+  <p>Read <a href="how-it-works.html">how it works</a> or see <a href="results.html">all the results</a>.</p>
 </section>
 </main>
 
@@ -91,18 +76,18 @@
   <div class="wrap foot-grid">
     <div>
       <p>Ayamra Bilingual Notes is a group project for ICS4554 Natural Language Processing at Ashesi University
-        (Group 2: Perfect, Elise, Nana and Opei). Every consultation on this site is fictional; no patient data is used.</p>
+        (Group 2: Perfect, Elise, Isaac and Opei). Every consultation on this site is fictional; no patient data is used.</p>
       <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (see <a href="about.html#data">licences</a>). Source
         code and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
     </div>
     <nav aria-label="Footer">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="try.html">Try it live</a></li>
         <li><a href="explore.html">Explore the notes</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
         <li><a href="results.html">Results</a></li>
         <li><a href="about.html">Data, ethics &amp; team</a></li>
+        <li><a href="try.html">Try it live</a></li>
       </ul>
     </nav>
   </div>
