@@ -1,4 +1,4 @@
-# Table 2. Grounding check on 47 notes with one planted error each (stress setting, tiers a+b, all 10 scripts)
+# Table 3. Grounding check on 47 notes with one planted error each (stress setting, tiers a+b, all 10 scripts)
 
 | Stress setting, tiers a+b (all 10 scripts) | Precision | Recall |
 |---|---|---|

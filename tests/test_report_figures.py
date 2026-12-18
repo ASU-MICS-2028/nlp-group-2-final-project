@@ -14,9 +14,10 @@ SECTIONS = ROOT / "report" / "sections"
 # table file -> section file it appears in
 TABLES = {
     "tab1-english-wer.md": "03-solution-evaluation.md",
-    "tab2-grounding-planted.md": "03-solution-evaluation.md",
-    "tab3-fairness-groups.md": "03-solution-evaluation.md",
-    "tab4-error-propagation.md": "03-solution-evaluation.md",
+    "tab2-twi-asr.md": "03-solution-evaluation.md",
+    "tab3-grounding-planted.md": "03-solution-evaluation.md",
+    "tab4-fairness-groups.md": "03-solution-evaluation.md",
+    "tab5-error-propagation.md": "03-solution-evaluation.md",
 }
 
 
