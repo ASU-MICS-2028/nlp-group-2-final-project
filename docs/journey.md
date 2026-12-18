@@ -674,3 +674,6 @@ done:** the c03 notes are not regenerated, and the layout in Word may differ by 
 
 ### 2026-12-18 · Opei (Evaluation) · Course code on page 1
 Before the Canvas upload we noticed the report's page 1 and the README said ICS554 while the website said ICS4554. I confirmed the course is ICS4554, so the README, the brief note and the PDF title line in report/build_clean.py now say ICS4554. Small, but it is the first line a marker reads.
+
+### 2026-12-18 · Opei (Evaluation) · Trimming the literature review for the page limit
+Measured at Times New Roman 11 pt on A4, without source lists and figures, the report ran past 7 pages. The literature review was the longest section, so I cut 195 words from its prose (794 to 599) without dropping a claim the rest of the report leans on: shorter sentences in each subsection, and three side citations removed (Ritchie 2022, Feng 2021, Manakul 2023) with their source entries. I also removed the working note "(Built from PLAN.md owners and docs/journey.md entries.)" from §5, which was printing in the PDF. In our LibreOffice build the text now fills 7 pages and only the conclusion (about 120 words) runs onto page 8. Each subsection's author should read their part once.
