@@ -350,6 +350,12 @@ Whisper and 0.45 for our fine-tuned one, instead of 0.31 and 0.28 on the pilot. 
 at the new error rates and with the new error mix. Fewer than half of the facts we can check survive at those rates.
 Fine-tuning is not better overall on the fair set, so we no longer compare the two models on facts kept.
 
+### 2026-12-17 · Opei (Evaluation) · Fairer for us, less fair for others
+With Perfect's 640-clip results we built the fairness table. We changed the intervals to re-draw whole speakers,
+because several clips from one person are not independent evidence. The table shows something we did not expect:
+fine-tuning made Whisper clearly better for Ghanaian speakers, our target users, but worse for accents it never
+trained on, so the gap between the best and worst group got wider. That goes into the ethics section.
+
 
 ### 2026-12-17 · Perfect (English ASR) · Checking Opei's re-anchoring, and a review I got wrong
 Written in detail because the report's honesty depends on these checks, and because I was reminded that the journey entry
@@ -453,3 +459,43 @@ I deployed the web app to my own Vercel account. The first build failed because 
 
 ### 2026-12-17 · Opei (Evaluation) · Redesigning the web app
 Once the site was live I went through it as a user and was not happy. When you pressed Record, the only sign anything was happening was a line of text, while every phone recorder shows the sound moving. The pages did not follow the design kit we agreed on, and the home page had a red wavy line under two words that looked like a spelling mistake. I asked Claude to redo the pages against the kit rule by rule. The Try page now draws the microphone level as moving bars with a running clock and a red recording dot, and warns if it hears almost nothing. The red line was meant as a "proofreader" highlight; it is now a hand-drawn circle around "nobody said". Every sentence in a note carries a mark in the margin (tick, ! or ?) instead of coloured badges, and the colours were checked by calculation, not by eye. We learned that a design rule only helps if someone checks the finished page against it; we only noticed once it was live.
+
+### 2026-12-17 · Opei (Evaluation) · Finishing the results and ethics sections, and a stale headline number
+Perfect's reminder listed my remaining work: the results section (3.6) with its fairness table and plot, the ethics
+number slots, the limitations, and marking V2 to V4 done. Most of the writing already sat on my unpushed V2 branch, so
+the first job was to bring in everything the team had merged today. That merge hit four conflicts. In PLAN.md I kept
+Nana's corrected V3 row (she had reviewed and corrected the 20-sentence hand check) and my new V2 row. Perfect had
+already written 3.7 Limitations on main, so I kept his version and changed only what my work makes out of date: his
+bullet said our intervals are too narrow because they resample clips, which is true of the per-accent file he made
+(evidence/v2-fairness-640.md), but my table re-draws speakers, so the bullet now says both things and adds that 38 of
+our 45 accents have 5 or fewer speakers. I also found that his 3.3 already covers RQ1 in full, so I cut my RQ1
+paragraph down to one sentence that points to 3.3, and cut the grounding paragraph that repeated Nana's 3.5. Section 3
+has a three-page budget, and two people saying the same thing in different words would also have been a trap for the
+integrator check.
+
+**What went wrong.** While filling the ethics slot for the grounding check, I re-read the V4 evidence file and its
+header still said "this file uses main's set", from before PR #19 was merged. #19 moved each invented sentence into its
+own section of the note, as our note generator does, and I had noted at the time that this lowers the stress-setting
+recall to 0.766. Nobody re-ran V4 after #19 merged, so the abstract, the conclusion, 3.5, Table 2, the website and the
+learnings note all still said 0.809. I re-ran it on today's main: recall 0.766 (36 of 47 caught), precision 0.973. The
+two extra misses are both invented "unsupported" sentences that cite a Twi turn, which the check cannot read, so the
+Twi blind spot is a little bigger than we were saying. I updated every place that quoted the old number, rebuilt the
+website's data file from the evidence (no hand-typed numbers), and logged the run in experiments/log.md.
+
+A second, smaller catch: with speakers re-drawn, the held-out accents' change under fine-tuning (+0.111) has an
+interval of [-0.124, +0.359], so it is not distinguishable from no change. The ethics section had said fine-tuning
+"widened the gap because held-out accents got worse". I rewrote it to say the gap's point estimate doubled but our 62
+held-out speakers cannot tell that apart from zero. Section 3.3 and the conclusion still say held-out accents "got
+worse" without an interval; I added that to the integrator checks for Perfect and Nana instead of editing their text.
+
+**What we did.** Figure 2 plots WER with speaker-level intervals for the eight test groups, drawn by a small script
+straight from evidence/v2-fairness.md, with a test that fails if the picture and the evidence drift apart. Tables 3 and
+4 now live in report/figures like Nana's Tables 1 and 2. The only slot left in my sections is the Twi WER, which waits
+for Elise's T2.
+
+**What I learned.** When a pull request changes an input, every number downstream of it has to be re-run before
+merge, not just noted in a comment. A "this file uses the old set" line in an evidence header is a to-do that
+nobody owns.
+
+### 2026-12-17 · Nana (Notes) · Writing my report sections and checking everyone's numbers
+I wrote §3.5 (notes and grounding), the abstract and introduction, §3.1 and §3.2, the conclusion, my contribution line and my part of the literature review, all from the evidence files. Trimming §3.5 to about 450 words taught me that the honest caveats matter more than the headline: the grounding check's high precision means little without saying that a third of true sentences rest on Twi it cannot read. While reviewing the 20-sentence hand check I found three Twi quotes that were really the English glosses, and fixed them from the scripts. The causes of the flags added up to 10, not 11. Rebuilding the old c08 transcript showed why: an injected error turned "Could you be pregnant?" into "Could you bu period?", so the Twi "daabi" was read as denying the period. For the literature review I only quoted numbers from abstract pages I could open; one paper (Asgari et al., 2025) stayed blocked, so it is cited without figures and marked (check). We also set two working rules: every figure and table lives in report/figures as its own file, and AI use is recorded only in docs/ai-tools-usage.md. As integrator I checked §1, §2, §3.3, §3.7 and §4 against the evidence. Most numbers were right; the problems were in the sentences around them, such as a list of "significant" accents that left out one significant loss. Later that evening Opei's re-run showed that my V4 numbers were out of date: #19 had changed the planted set after the evidence file was written, so recall is 0.766, not 0.809, and I had copied the old figure into the abstract, §3.5 and the conclusion. I had read the evidence file's own warning about this and missed that #19 had since merged. What I learned: a count that does not add up is worth chasing. And when a merged change alters an input, re-run the evidence built from it before quoting it. Not done yet: §3.4 and §3.6 are empty, Twi results wait on T2, and I1 is still open.

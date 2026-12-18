@@ -93,3 +93,27 @@ def test_every_page_links_every_other_page_and_its_scripts_exist():
 def test_survival_reads_only_the_first_table():
     text = X3 + "\n## E3 mix\ntarget WER | items | facts readable (gold) | still readable | survival [95% CI] | not checkable\n---|---|---|---|---|---\n0.28 | 30 | 201 | 121 | 0.6020 [0.5477, 0.6536] | 171\n"
     assert all(r["wer"] != 0.28 for r in sd.survival(text))
+
+
+def test_fairness_reads_both_runs_with_speakers_and_intervals():
+    text = """### zero-shot
+
+group | clips | speakers | ref words | WER [95% CI] | CER [95% CI] | drug recall [95% CI]
+---|---|---|---|---|---|---
+ghana | 116 | 13 | 1823 | 0.3379 [0.2749, 0.4003] | 0.1966 [0.1584, 0.2328] | n/a
+held-out (held out) | 257 | 62 | 4113 | 0.5154 [0.4126, 0.6408] | 0.2947 [0.2164, 0.3997] | n/a
+
+### lora
+
+group | clips | speakers | ref words | WER [95% CI] | CER [95% CI] | drug recall [95% CI]
+---|---|---|---|---|---|---
+ghana | 116 | 13 | 1823 | 0.2309 [0.1840, 0.2823] | 0.0942 [0.0702, 0.1243] | n/a
+
+### Paired test: lora vs zero-shot
+"""
+    f = sd.fairness(text)
+    assert f["zero-shot"][1] == {"group": "held-out", "clips": 257, "speakers": 62, "words": 4113, "wer": 0.5154,
+                                 "ci_low": 0.4126, "ci_high": 0.6408}
+    assert f["lora"][0]["wer"] == 0.2309
+    with pytest.raises(ValueError):
+        sd.fairness("### zero-shot\n")
