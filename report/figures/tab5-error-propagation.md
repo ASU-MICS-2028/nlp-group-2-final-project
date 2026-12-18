@@ -1,4 +1,4 @@
-# Table 4. How recognition errors reach the note: facts readable in the damaged transcript, facts in the LLM note, and grounding flags, by injected WER
+# Table 5. How recognition errors reach the note: facts readable in the damaged transcript, facts in the LLM note, and grounding flags, by injected WER
 
 | WER | facts still readable in the transcript | facts in the LLM note | note sentences flagged by grounding |
 |---|---|---|---|
