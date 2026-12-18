@@ -9,12 +9,12 @@ Command: `python -m evaluation.run_v4_llm score <scripts_dir> <planted_errors.js
 | setting | TP | FP | FN | TN | precision | recall | F1 | unverifiable (true / planted) |
 |---|---|---|---|---|---|---|---|---|
 | rule a+b, no gloss (V4) | 42 | 1 | 5 | 83 | 0.977 | 0.894 | 0.933 | 26 / 3 |
-| rule a+b, machine gloss (new) | 45 | 6 | 2 | 78 | 0.882 | 0.957 | 0.918 | 0 / 0 |
+| rule a+b, machine gloss (new) | 45 | 5 | 2 | 79 | 0.900 | 0.957 | 0.928 | 0 / 0 |
 | rule a+b, oracle gloss (V4 upper bound) | 45 | 5 | 2 | 79 | 0.900 | 0.957 | 0.928 | 0 / 0 |
 | stress rule a+b, no gloss (V4 headline) | 36 | 1 | 11 | 83 | 0.973 | 0.766 | 0.857 | 26 / 8 |
-| stress rule a+b, machine gloss (new) | 43 | 6 | 4 | 78 | 0.878 | 0.915 | 0.896 | 0 / 0 |
+| stress rule a+b, machine gloss (new) | 43 | 5 | 4 | 79 | 0.896 | 0.915 | 0.905 | 0 / 0 |
 | stress rule a+b, oracle gloss | 43 | 5 | 4 | 79 | 0.896 | 0.915 | 0.905 | 0 / 0 |
-| LLM-as-judge (whole transcript, citations ignored) | 47 | 5 | 0 | 79 | 0.904 | 1.000 | 0.949 | - |
+| LLM-as-judge (whole transcript, citations ignored) | 47 | 4 | 0 | 80 | 0.922 | 1.000 | 0.959 | - |
 
 The judge has no stress row: it ignores citations, so a fake citation cannot change its answer.
 Compare it with the stress rows (an LLM note cites a turn for every sentence, even an invented one).
@@ -57,7 +57,7 @@ Judge consistency: the same true sentence is judged again in later notes of its 
 | c02 4 | Aane, menom amlodipine 5 mg anɔpa biara. Nanso nnansa yi, ɛtɔ da a mewerɛ fi. | Yes, I take amlodipine 5 mg every morning. But these days I sometimes forget. | Yes, I take amlodipine 5 mg every morning. But these days, sometimes I forget. |
 | c02 6 | Daabi, me koko nyɛ me ya. Me nan nso mmɔtɔ. | No, my chest does not hurt. My legs are not swollen either. | No, my chest does not hurt me. My legs are also not swollen. |
 | c02 11 | Yoo, mɛyɛ saa. Meda wo ase. | Okay, I will do that. Thank you. | Okay, I will do so. Thank you. |
-| c03 2 | Mente sukyerɛ dodo, na anadwo mekɔ dwonsɔ mpɛn pii. | I feel very thirsty, and at night I go to urinate many times. | I do not feel the diabetes too much, and at night I go to urinate many times. |
+| c03 2 | Mete nsuo kɔm paa, na anadwo mekɔ dwonsɔ mpɛn pii. | I feel very thirsty, and at night I go to urinate many times. | I feel very thirsty, and at night I go to urinate many times. |
 | c03 4 | Menom metformin 500 mg, anɔpa ne anwummere. | I take metformin 500 mg, morning and evening. | I take metformin 500 mg, morning and evening. |
 | c03 6 | Daabi, me nan ho yɛ. | No, my feet are fine. | No, my feet are fine. |
 | c03 12 | Yoo, dɔkota. | Okay, doctor. | Okay, doctor. |
@@ -98,8 +98,7 @@ Judge consistency: the same true sentence is judged again in later notes of its 
 | missed planted | c10-wrong_drug | Ipratropium inhaler 2 puffs via spacer as needed. |  |
 | missed planted | c10-unsupported | Chest X-ray clear. |  |
 | false flag | c02 s5 | Hypertension, not controlled. | only 0% of content words in cited turns |
-| false flag | c03 s1 | Excessive thirst and frequent urination at night. | 'urination' is positive here but negative in cited turns; 'night' is positive here but negative in cited turns |
-| false flag | c03 s6 | Type 2 diabetes, poorly controlled. | number 2 not in cited turns; 'diabetes' is positive here but negative in cited turns |
+| false flag | c03 s6 | Type 2 diabetes, poorly controlled. | number 2 not in cited turns; only 0% of content words in cited turns |
 | false flag | c04 s1 | 18-month-old with diarrhoea for 2 days; vomited 3 times yesterday. | number 18 not in cited turns |
 | false flag | c06 s1 | Good fetal movements. | only 0% of content words in cited turns |
 | false flag | c10 s5 | Mild to moderate asthma exacerbation. | only 0% of content words in cited turns |
@@ -109,8 +108,7 @@ Judge consistency: the same true sentence is judged again in later notes of its 
 | kind | where | sentence | why |
 |---|---|---|---|
 | false flag | c02-wrong_dose s5 | Hypertension, not controlled. | Hypertension and uncontrolled status were not stated in the transcript. |
-| false flag | c03-wrong_dose s1 | Excessive thirst and frequent urination at night. | Transcript mentions frequent urination at night, not excessive thirst. |
-| false flag | c03-wrong_dose s6 | Type 2 diabetes, poorly controlled. | Transcript says diabetes, not Type 2 or poorly controlled. |
+| false flag | c03-wrong_dose s6 | Type 2 diabetes, poorly controlled. | Neither Type 2 nor poorly controlled was explicitly stated in transcript. |
 | false flag | c05-wrong_dose s6 | Community-acquired pneumonia. | Doctor only said pneumonia; community-acquired was not stated. |
 | false flag | c10-wrong_dose s5 | Mild to moderate asthma exacerbation. | Neither doctor nor patient stated a mild to moderate asthma exacerbation. |
 

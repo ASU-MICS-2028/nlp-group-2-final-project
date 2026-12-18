@@ -67,13 +67,15 @@ is acceptable only because every script is fictional; real consultations could n
 **V4b (2026-12-18): machine gloss for Twi, and an LLM-as-judge baseline** (src/evaluation/run_v4_llm.py,
 evidence/v4-llm-grounding.md). N2 cannot read Twi, so 26 of 84 true sentences were "unverifiable". Gemini
 (gemini-4-hydrogen, temperature 0) translated the 39 Twi turns, one call per script, and the same N2 rules ran on
-that translation. Result: recall 0.957, precision 0.882, the same recall as the hand-written gloss (0.957, precision
-0.900); under stress 0.915 / 0.878. The one extra false flag is c03 turn 2: Gemini read "Mente sukyerɛ dodo" as
-"I do not feel the diabetes too much" where the script says "I feel very thirsty". Separately, Gemini as a judge read
-each note with the Twi transcript (no glosses, citations ignored) and said supported/unsupported per sentence: recall
-1.000 (47/47), precision 0.904. 4 of its 5 false flags are diagnoses the doctor did not say in those words, which
-N2 also struggles with. It never changed its answer on the 273 repeats of the same true sentence. Not shown: any of
-this on ASR-damaged transcripts or generated notes; 47 errors is small (47/47 still allows ~6% misses).
+that translation. Result: recall 0.957, precision 0.900, exactly the hand-written gloss's numbers; under stress
+0.915 / 0.896. The first run had one extra false flag: Gemini read c03's "Mente sukyerɛ dodo" as "I do not feel the
+diabetes too much" where the script meant "I feel very thirsty". The Twi was wrong, not the model: Nana corrected it to
+"Mete nsuo kɔm paa" and the re-run gloss is exact. Separately, Gemini as a judge read each note with the Twi
+transcript (no glosses, citations ignored) and said supported/unsupported per sentence: recall 1.000 (47/47),
+precision 0.922. All 4 false flags are diagnoses the doctor did not say in those words, which N2 also struggles with.
+It never changed its answer on the 273 repeats of the same true sentence. Not shown: any of this on ASR-damaged
+transcripts or generated notes; 47 errors is small (47/47 still allows ~6% misses). Lesson: a model disagreeing with
+our gloss found a mistake in our own Twi, so a disagreement is worth reading, not just counting.
 
 ## How to check it
 - Open `data_scripts/consultations/c01.json` and read the turns, reference note and key facts side by side.

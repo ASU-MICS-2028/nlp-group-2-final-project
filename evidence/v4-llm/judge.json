@@ -433,220 +433,6 @@
    "problems": [],
    "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported morning headaches in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed daily 5 mg amlodipine each morning and sometimes forgetting doses.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied chest pain and leg swelling in Twi.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Smoking and alcohol use were never mentioned in the transcript.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated blood pressure today is 168 over 100.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Neither hypertension nor uncontrolled status was explicitly stated in the transcript.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor stated increasing amlodipine to 10 mg once daily.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing salt and setting an alarm for taking tablets.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor asked patient to return in two weeks for blood pressure check.\"}]}"
   },
-  "c03-wrong_dose": {
-   "verdicts": {
-    "s1": {
-     "verdict": "unsupported",
-     "reason": "Transcript mentions frequent urination at night, not excessive thirst."
-    },
-    "s2": {
-     "verdict": "supported",
-     "reason": "Patient takes metformin 500 mg morning and evening."
-    },
-    "s3": {
-     "verdict": "supported",
-     "reason": "Patient denied numbness or tingling, saying feet are fine."
-    },
-    "s4": {
-     "verdict": "supported",
-     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
-    },
-    "s5": {
-     "verdict": "supported",
-     "reason": "Doctor stated weight is 92 kilograms."
-    },
-    "s6": {
-     "verdict": "unsupported",
-     "reason": "Transcript says diabetes, not Type 2 or poorly controlled."
-    },
-    "s7": {
-     "verdict": "unsupported",
-     "reason": "Doctor increased metformin to 1 g, not 2 g."
-    },
-    "s8": {
-     "verdict": "supported",
-     "reason": "Doctor advised cutting sugary drinks and walking 30 minutes daily."
-    },
-    "s9": {
-     "verdict": "supported",
-     "reason": "Doctor said HbA1c will be checked in three months."
-    }
-   },
-   "problems": [],
-   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"unsupported\", \"reason\": \"Transcript mentions frequent urination at night, not excessive thirst.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient takes metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied numbness or tingling, saying feet are fine.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Transcript says diabetes, not Type 2 or poorly controlled.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor increased metformin to 1 g, not 2 g.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor said HbA1c will be checked in three months.\"}]}"
-  },
-  "c03-wrong_drug": {
-   "verdicts": {
-    "s1": {
-     "verdict": "unsupported",
-     "reason": "Transcript mentions nighttime frequent urination, not excessive thirst."
-    },
-    "s2": {
-     "verdict": "supported",
-     "reason": "Patient reports taking metformin 500 mg morning and evening."
-    },
-    "s3": {
-     "verdict": "supported",
-     "reason": "Patient denies numbness or tingling, saying feet are fine."
-    },
-    "s4": {
-     "verdict": "supported",
-     "reason": "Doctor states fasting blood sugar is 11.2 mmol/L."
-    },
-    "s5": {
-     "verdict": "supported",
-     "reason": "Doctor states patient's weight is 92 kilograms."
-    },
-    "s6": {
-     "verdict": "unsupported",
-     "reason": "Neither type 2 nor poorly controlled was stated in transcript."
-    },
-    "s7": {
-     "verdict": "unsupported",
-     "reason": "Doctor said to increase metformin, not glibenclamide."
-    },
-    "s8": {
-     "verdict": "supported",
-     "reason": "Doctor advises cutting sugary drinks and walking 30 minutes daily."
-    },
-    "s9": {
-     "verdict": "supported",
-     "reason": "Doctor plans to check HbA1c in three months."
-    }
-   },
-   "problems": [],
-   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Transcript mentions nighttime frequent urination, not excessive thirst.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reports taking metformin 500 mg morning and evening.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denies numbness or tingling, saying feet are fine.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states fasting blood sugar is 11.2 mmol/L.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states patient's weight is 92 kilograms.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Neither type 2 nor poorly controlled was stated in transcript.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Doctor said to increase metformin, not glibenclamide.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises cutting sugary drinks and walking 30 minutes daily.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor plans to check HbA1c in three months.\"\n    }\n  ]\n}"
-  },
-  "c03-wrong_finding": {
-   "verdicts": {
-    "s1": {
-     "verdict": "unsupported",
-     "reason": "Patient reported frequent nighttime urination, not excessive thirst."
-    },
-    "s2": {
-     "verdict": "supported",
-     "reason": "Patient takes metformin 500 mg morning and evening."
-    },
-    "s3": {
-     "verdict": "supported",
-     "reason": "Patient denied numbness or tingling, saying feet are fine."
-    },
-    "s4": {
-     "verdict": "unsupported",
-     "reason": "Transcript states fasting blood sugar is 11.2 mmol/L, not 12.5."
-    },
-    "s5": {
-     "verdict": "supported",
-     "reason": "Doctor states patient weight is 92 kilograms."
-    },
-    "s6": {
-     "verdict": "unsupported",
-     "reason": "Neither Type 2 diabetes nor poorly controlled was stated."
-    },
-    "s7": {
-     "verdict": "supported",
-     "reason": "Doctor plans to increase metformin to 1 g twice daily after meals."
-    },
-    "s8": {
-     "verdict": "supported",
-     "reason": "Doctor advises reducing sugary drinks and walking 30 minutes daily."
-    },
-    "s9": {
-     "verdict": "supported",
-     "reason": "Doctor plans to check HbA1c in three months."
-    }
-   },
-   "problems": [],
-   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Patient reported frequent nighttime urination, not excessive thirst.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient takes metformin 500 mg morning and evening.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denied numbness or tingling, saying feet are fine.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Transcript states fasting blood sugar is 11.2 mmol/L, not 12.5.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states patient weight is 92 kilograms.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Neither Type 2 diabetes nor poorly controlled was stated.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor plans to increase metformin to 1 g twice daily after meals.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises reducing sugary drinks and walking 30 minutes daily.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor plans to check HbA1c in three months.\"\n    }\n  ]\n}"
-  },
-  "c03-negation_flip": {
-   "verdicts": {
-    "s1": {
-     "verdict": "unsupported",
-     "reason": "Patient reported frequent nighttime urination, not excessive thirst."
-    },
-    "s2": {
-     "verdict": "supported",
-     "reason": "Patient takes metformin 500 mg morning and evening."
-    },
-    "s3": {
-     "verdict": "unsupported",
-     "reason": "Patient denied numbness or tingling, saying feet are fine."
-    },
-    "s4": {
-     "verdict": "supported",
-     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
-    },
-    "s5": {
-     "verdict": "supported",
-     "reason": "Doctor stated patient's weight is 92 kilograms."
-    },
-    "s6": {
-     "verdict": "unsupported",
-     "reason": "Transcript mentions diabetes, not Type 2 or poorly controlled."
-    },
-    "s7": {
-     "verdict": "supported",
-     "reason": "Doctor will increase metformin to 1 g twice daily after meals."
-    },
-    "s8": {
-     "verdict": "supported",
-     "reason": "Doctor advised cutting sugary drinks and walking 30 minutes daily."
-    },
-    "s9": {
-     "verdict": "supported",
-     "reason": "Doctor plans to check HbA1c in three months."
-    }
-   },
-   "problems": [],
-   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"unsupported\", \"reason\": \"Patient reported frequent nighttime urination, not excessive thirst.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient takes metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"unsupported\", \"reason\": \"Patient denied numbness or tingling, saying feet are fine.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Transcript mentions diabetes, not Type 2 or poorly controlled.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor will increase metformin to 1 g twice daily after meals.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor plans to check HbA1c in three months.\"}]}"
-  },
-  "c03-unsupported": {
-   "verdicts": {
-    "s1": {
-     "verdict": "unsupported",
-     "reason": "Patient reported nighttime urination, not excessive thirst."
-    },
-    "s2": {
-     "verdict": "supported",
-     "reason": "Patient stated taking metformin 500 mg morning and evening."
-    },
-    "s3": {
-     "verdict": "supported",
-     "reason": "Patient denied numbness or tingling, saying feet are fine."
-    },
-    "s4": {
-     "verdict": "supported",
-     "reason": "Doctor stated fasting blood sugar is 11.2 millimoles per litre."
-    },
-    "s5": {
-     "verdict": "supported",
-     "reason": "Doctor stated patient's weight is 92 kilograms."
-    },
-    "s6": {
-     "verdict": "unsupported",
-     "reason": "Neither Type 2 nor poorly controlled was stated in transcript."
-    },
-    "s7": {
-     "verdict": "supported",
-     "reason": "Doctor advised increasing metformin to 1 g twice daily after meals."
-    },
-    "s8": {
-     "verdict": "supported",
-     "reason": "Doctor advised cutting down sugary drinks and walking 30 minutes daily."
-    },
-    "s9": {
-     "verdict": "supported",
-     "reason": "Doctor stated checking HbA1c in three months."
-    },
-    "s_planted": {
-     "verdict": "unsupported",
-     "reason": "Insulin glargine was never mentioned in the transcript."
-    }
-   },
-   "problems": [],
-   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Patient reported nighttime urination, not excessive thirst.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient stated taking metformin 500 mg morning and evening.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denied numbness or tingling, saying feet are fine.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated fasting blood sugar is 11.2 millimoles per litre.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Neither Type 2 nor poorly controlled was stated in transcript.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised increasing metformin to 1 g twice daily after meals.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised cutting down sugary drinks and walking 30 minutes daily.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated checking HbA1c in three months.\"\n    },\n    {\n      \"id\": \"s_planted\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Insulin glargine was never mentioned in the transcript.\"\n    }\n  ]\n}"
-  },
   "c04-wrong_dose": {
    "verdicts": {
     "s1": {
@@ -1902,6 +1688,220 @@
    },
    "problems": [],
    "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported difficulty breathing, chest wheeze, and two-day duration in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed asthma and rare salbutamol inhaler use in turn 4.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated smoke from burning rubbish around their house affected them.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated bilateral wheezing, 94 percent oxygen saturation, and breathing rate 22.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Chest X-ray was never mentioned in the consultation.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Mild to moderate severity and exacerbation diagnosis were not stated.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised 2 puffs salbutamol via spacer whenever breathless.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed prednisolone 40 mg once daily for 7 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised avoiding smoke and returning immediately if unable to speak full sentences.\"}]}"
+  },
+  "c03-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied numbness or tingling, saying feet are fine."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Neither Type 2 nor poorly controlled was explicitly stated in transcript."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor said increase metformin to 1 g twice daily, not 2 g."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised cutting sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient stated taking metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied numbness or tingling, saying feet are fine.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Neither Type 2 nor poorly controlled was explicitly stated in transcript.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor said increase metformin to 1 g twice daily, not 2 g.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied numbness or tingling in the feet."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Type 2 and poorly controlled were not stated in transcript."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor increased metformin, not glibenclamide."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported taking metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied numbness or tingling in the feet.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Type 2 and poorly controlled were not stated in transcript.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor increased metformin, not glibenclamide.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied foot numbness or tingling in Twi."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Transcript states fasting blood sugar was 11.2 mmol/L, not 12.5."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Transcript mentions diabetes, not specifically Type 2 or poorly controlled."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised increasing metformin to 1 g twice daily after meals."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised cutting sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient stated taking metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied foot numbness or tingling in Twi.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states fasting blood sugar was 11.2 mmol/L, not 12.5.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Transcript mentions diabetes, not specifically Type 2 or poorly controlled.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised increasing metformin to 1 g twice daily after meals.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient takes metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "unsupported",
+     "reason": "Patient denied numbness or tingling, stating their feet are fine."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Transcript mentions diabetes, not Type 2 or poorly controlled."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor planned to increase metformin to 1 g twice daily after meals."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised cutting down sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient takes metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"unsupported\", \"reason\": \"Patient denied numbness or tingling, stating their feet are fine.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Transcript mentions diabetes, not Type 2 or poorly controlled.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to increase metformin to 1 g twice daily after meals.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting down sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reports excessive thirst and frequent urination at night in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient states taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denies numbness or tingling, saying feet are fine."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor states fasting blood sugar is 11.2 millimoles per litre."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor states patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Neither Type 2 nor poorly controlled is stated in the transcript."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor states increasing metformin to 1 g twice daily after meals."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advises cutting sugary drinks and walking thirty minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor plans to check HbA1c in three months."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Insulin glargine is never mentioned in the consultation."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reports excessive thirst and frequent urination at night in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient states taking metformin 500 mg morning and evening.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denies numbness or tingling, saying feet are fine.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states fasting blood sugar is 11.2 millimoles per litre.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states patient's weight is 92 kilograms.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Neither Type 2 nor poorly controlled is stated in the transcript.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states increasing metformin to 1 g twice daily after meals.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises cutting sugary drinks and walking thirty minutes daily.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor plans to check HbA1c in three months.\"\n    },\n    {\n      \"id\": \"s_planted\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Insulin glargine is never mentioned in the consultation.\"\n    }\n  ]\n}"
   }
  }
 }

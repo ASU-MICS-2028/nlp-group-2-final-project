@@ -25,16 +25,6 @@
    "problems": [],
    "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"I am well, but my head hurts me every morning.\"}, {\"turn_id\": 4, \"english\": \"Yes, I take amlodipine 5 mg every morning. But these days, sometimes I forget.\"}, {\"turn_id\": 6, \"english\": \"No, my chest does not hurt me. My legs are also not swollen.\"}, {\"turn_id\": 11, \"english\": \"Okay, I will do so. Thank you.\"}]}"
   },
-  "c03": {
-   "glosses": {
-    "2": "I do not feel the diabetes too much, and at night I go to urinate many times.",
-    "4": "I take metformin 500 mg, morning and evening.",
-    "6": "No, my feet are fine.",
-    "12": "Okay, doctor."
-   },
-   "problems": [],
-   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"I do not feel the diabetes too much, and at night I go to urinate many times.\"}, {\"turn_id\": 4, \"english\": \"I take metformin 500 mg, morning and evening.\"}, {\"turn_id\": 6, \"english\": \"No, my feet are fine.\"}, {\"turn_id\": 12, \"english\": \"Okay, doctor.\"}]}"
-  },
   "c04": {
    "glosses": {
     "2": "My child has had diarrhea for two days. He also vomited three times yesterday.",
@@ -103,6 +93,16 @@
    },
    "problems": [],
    "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"It is hard for me to breathe for two days now, and my chest wheezes.\"}, {\"turn_id\": 4, \"english\": \"Yes, I have asthma. I use a salbutamol inhaler, but it is scarce.\"}, {\"turn_id\": 6, \"english\": \"We burned rubbish around our house, and the smoke affected me.\"}, {\"turn_id\": 11, \"english\": \"Okay, I understand.\"}]}"
+  },
+  "c03": {
+   "glosses": {
+    "2": "I feel very thirsty, and at night I go to urinate many times.",
+    "4": "I take metformin 500 mg, morning and evening.",
+    "6": "No, my feet are fine.",
+    "12": "Okay, doctor."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"I feel very thirsty, and at night I go to urinate many times.\"}, {\"turn_id\": 4, \"english\": \"I take metformin 500 mg, morning and evening.\"}, {\"turn_id\": 6, \"english\": \"No, my feet are fine.\"}, {\"turn_id\": 12, \"english\": \"Okay, doctor.\"}]}"
   }
  }
 }

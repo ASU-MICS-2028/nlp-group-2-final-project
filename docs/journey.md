@@ -634,3 +634,11 @@ repeated sentences in §3.5, §3.6 and §4 until the measured length was back un
 test caught that report/figures/tab3 no longer matched §3.5, so we updated both. What we learned: a translation step
 closes the Twi gap on clean scripts, but we have not tested it on damaged transcripts, and 47 planted errors are too
 few to say the judge never misses.
+
+### 2026-12-18 · Opei (Evaluation) · The Twi "mistranslation" was our mistake
+Gemini's one extra false alarm came from c03, where it read our Twi line as "diabetes" instead of "thirst". Nana
+checked the line and found our Twi was wrong ("Mente sukyerɛ dodo"), not the model, and corrected it to "Mete nsuo
+kɔm paa" on main. We re-ran only c03 (one gloss call and five judge calls; the other answers are saved) and re-scored:
+the machine gloss now matches the hand-written gloss exactly (recall 0.957, precision 0.900), and the judge's
+precision rose from 0.904 to 0.922, leaving only diagnoses the doctor never said in those words as its false alarms.
+What we learned: when a model disagrees with our reference, check the reference too.

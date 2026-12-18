@@ -61,13 +61,13 @@ Table 2. Twi WER and CER. Source: evidence/t2-t3-twi-asr.txt; experiments/log.md
 | Stress setting, tiers a+b (all 10 scripts) | Precision | Recall |
 |---|---|---|
 | No gloss, unverifiable = pass | 0.973 | 0.766 (36/47) |
-| Twi glossed by Gemini first | 0.878 | 0.915 (43/47) |
+| Twi glossed by Gemini first | 0.896 | 0.915 (43/47) |
 | Twi hand gloss (oracle) | 0.896 | 0.915 (43/47) |
-| Baseline: Gemini as judge | 0.904 | 1.000 (47/47) |
+| Baseline: Gemini as judge | 0.922 | 1.000 (47/47) |
 
 Table 3. Grounding check on planted errors. Sources: evidence/v4-grounding-planted.md, v4-llm-grounding.md.
 
-Unglossed, 26 of 84 correct sentences (31%) rest on Twi and get no verdict; a Gemini gloss fixes this at the oracle's recall, with one extra false flag (c03 "thirst" read as "diabetes"). Gemini as judge catches all 47, with 5 false flags (mostly unstated diagnoses, which N2 also flags), but costs a call per note; N2 is free and explains each flag. The rules were refined on all ten scripts. **On generated notes** N2 flags 2.7% of sentences on clean transcripts and 10.1% at WER 0.43. In a 20-sentence sample, all 11 flagged sentences were correct but had garbled drug names or numbers (evidence/v3-handcheck.md). The one wrong sentence copied a recognition error and passed: N2 is only as reliable as the transcript.
+Unglossed, 26 of 84 correct sentences (31%) rest on Twi and get no verdict; a Gemini gloss fixes this, matching the hand-gloss oracle exactly. Gemini as judge catches all 47, with 4 false flags, all diagnoses the doctor did not say in those words (N2 flags 3 of them), but costs a call per note; N2 is free and explains each flag. The rules were refined on all ten scripts. **On generated notes** N2 flags 2.7% of sentences on clean transcripts and 10.1% at WER 0.43. In a 20-sentence sample, all 11 flagged sentences were correct but had garbled drug names or numbers (evidence/v3-handcheck.md). The one wrong sentence copied a recognition error and passed: N2 is only as reliable as the transcript.
 ## 3.6 Results (Opei)
 
 All 95% intervals are percentile bootstraps, over speakers for ASR (clips from one speaker are not independent; evidence/v2-fairness.md) and over notes for notes.
