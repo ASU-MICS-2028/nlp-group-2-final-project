@@ -542,3 +542,13 @@ were never trained on, and two training accents are not in the test set at all. 
 it are not. I also caught, earlier today, that #47's §1 still called UGSpeechData "the largest" Akan set and said ASR
 errors "make summaries worse", which our sources do not show; I asked Opei to soften both. What I learned: a correct
 number can still carry a wrong claim if its group name is loose, so check what a group contains, not just its value.
+
+### 2026-12-18 · Elise (Twi ASR) · Repo check, pass 2 (R8)
+The team needed the repo check before submission, so I ran it on main as it stood instead of waiting for the last
+four PRs. I used a fresh virtual environment built only from requirements.txt, and that is what found the real gap: my
+own T1 manifest tests were quietly skipped, because openpyxl was never added to requirements.txt (my pass-1 run had it
+installed by hand). I added it, and the suite went from 315 passed to 323 passed. Secrets, data files, big files and
+personal data all came back clean, now and in history. The README map was missing the notebooks and .github folders,
+and it described src/pipeline as if it worked, when it only holds an empty __init__.py; I fixed all three. What I
+learned: a skipped test can look like a pass, so read the skip reasons, and test from a fresh install, not your own
+machine.
