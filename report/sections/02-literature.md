@@ -15,13 +15,15 @@ Meta's MMS covers 1,107 languages, mostly religious readings, “more than halve
 ## Clinical note generation and hallucination (Nana)
 *Draft 1 (2026-12-17), checked by: nobody yet.*
 
-Physicians rated adapted LLM clinical summaries equivalent (45%) or superior (36%) to experts' (Van Veen et al., 2024), yet hallucination persists across abstractive summarisers (Maynez et al., 2020; Van Veen et al., 2024). Because LLM citations are often incomplete (Gao et al., 2023), we independently verify each cited turn with transparent rules. Most note evaluations assume clean transcripts, whereas Sanni et al. (2025) show >10% ASR drops on African-accented dialogue that degrade downstream LLM medical summaries.
+Physicians rated adapted LLM clinical summaries equivalent (45%) or superior (36%) to experts' (Van Veen et al., 2024), yet hallucination persists across abstractive summarisers (Maynez et al., 2020; Van Veen et al., 2024). ACI-Bench (Yim et al., 2023) benchmarks note generation from doctor–patient dialogue, and detectors such as SelfCheckGPT flag claims that repeated samples disagree on, without any source (Manakul et al., 2023); our check is source-based instead, with rules a doctor can follow. Because LLM citations are often incomplete (Gao et al., 2023), we independently verify each cited turn with transparent rules. Most note evaluations assume clean transcripts, whereas Sanni et al. (2025) show >10% ASR drops on African-accented dialogue that degrade downstream LLM medical summaries.
 
 ### Sources for this subsection (abstract pages opened 2026-12-17 unless marked)
 - Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. *Proceedings of EMNLP 2023*, 6465–6488. https://doi.org/10.18653/v1/2023.emnlp-main.398
+- Manakul, P., Liusie, A., & Gales, M. (2023). SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language models. *Proceedings of EMNLP 2023*, 9004–9017. https://doi.org/10.18653/v1/2023.emnlp-main.557
 - Maynez, J., Narayan, S., Bohnet, B., & McDonald, R. (2020). On faithfulness and factuality in abstractive summarization. *Proceedings of ACL 2020*, 1906–1919. https://doi.org/10.18653/v1/2020.acl-main.173
 - Sanni, M., Abdullahi, T., Kayande, D. D., et al. (2025). Afrispeech-Dialog: A benchmark dataset for spontaneous English conversations in healthcare and beyond. *Proceedings of NAACL 2025*, 8399–8417. https://doi.org/10.18653/v1/2025.naacl-long.426
 - Van Veen, D., Van Uden, C., Blankemeier, L., et al. (2024). Adapted large language models can outperform medical experts in clinical text summarization. *Nature Medicine*, 30, 1134–1142. https://doi.org/10.1038/s41591-024-02855-5
+- Yim, W., Fu, Y., Ben Abacha, A., Snider, N., Lin, T., & Yetisgen, M. (2023). ACI-Bench: A novel ambient clinical intelligence dataset for benchmarking automatic visit note generation. *Scientific Data*, 10. https://arxiv.org/abs/2306.02022
 
 ## Fairness in speech technology (Opei)
 <!-- draft 1, 2026-12-18; sources opened 2026-12-15 (see §4 sources) -->
