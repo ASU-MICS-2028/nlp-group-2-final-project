@@ -1,0 +1,10 @@
+WER on the same 640 clips (lower is better)
+group | clips | zero-shot | zero-shot + guard | LoRA | LoRA + guard
+ALL | 640 | 0.4340 | 0.4175 | 0.4490 | 0.3850
+accents E3 trained on | 251 | 0.3726 | 0.3726 | 0.2838 | 0.2838
+in train, not in our 360 | 132 | 0.3798 | 0.3798 | 0.3935 | 0.3332
+held out | 257 | 0.5154 | 0.4761 | 0.6263 | 0.5018
+
+clips whose transcript changed because of the guard (zero-shot, LoRA): 2 8
+flagged (hyp > 2x ref words): {'zero-shot': 12, 'zero-shot + guard': 11, 'LoRA': 8, 'LoRA + guard': 8}
+inserted words, all clips: {'zero-shot': 1838, 'zero-shot + guard': 1676, 'LoRA': 1856, 'LoRA + guard': 1237}

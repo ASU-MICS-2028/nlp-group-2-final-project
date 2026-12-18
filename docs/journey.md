@@ -299,7 +299,7 @@ before approving, and I read the code rather than trusting the green tests. What
 3. I resolved the merge conflicts with a script that picked whole PLAN rows. It overwrote #14's V4 status and #20's
    V3 wording. I only found that because I wrote a second script to compare every changed PLAN cell against the final
    file; it was restored in PR #23. Two learnings sections had also been duplicated; no unique line was lost.
-4. #18 merged while GitHub still showed Nana's "changes requested", because she never re-reviewed after the fix.
+4. #18 merged while GitHub still showed Nana's "changes requested", because he never re-reviewed after the fix.
 
 **The result that matters.** On the fair 640-clip set, zero-shot WER is 0.4340 and fine-tuned 0.4490: slightly worse
 overall. It is clearly better on accents we trained on (0.3726 to 0.2838) and worse on unseen accents (0.5154 to
@@ -710,3 +710,25 @@ Before the upload we tightened the wording of the report sections (abstract, int
 
 ### 2026-12-18 · Perfect (English ASR) · Plain-words pass over the website
 Nana had just changed the home headline to "Write clinical note. Check every sentence.", and when I read it as a first-time visitor it did not say what the site does, and "Write clinical note" was missing an "a". I rewrote the hero (what you put in, what you get, what the check does, plus a "research prototype, fictional consultations" line) and then read every other page the same way. What I found: the Try page had a dropdown called "Recognition errors (word error rate)" and two near-identical buttons, the Results intro said "Three questions" above four sections, and Results and How it works opened with jargon (LoRA, WER, SOAP). I changed only the wording, kept every element id, and put a "Short answer" line at the top of each result. I left out "you can trust" from the headline on purpose, because we have not earned that claim. **What I could not test:** how the pages look in a browser (only the 24 site tests and a local server response were checked), and whether a real first-time visitor understands it; the Try page's three input tabs are still in the old order.
+### 2026-12-18 · Perfect (English ASR) · The course brief arrives, and the report goes into LaTeX
+Until now we had worked from the rubric weights written in our own docs, and I had told you I could not find a separate
+research paper in the repo. You then pasted the actual brief (ICS4554 Final Project, Fall 2026). It settled three things:
+the report is the paper (4 to 7 pages, excluding references and images, with five named sections and the GitHub link
+on the first page), the deliverables are only the GitHub repository and the Canvas upload, and no presentation or viva
+is required, so R7 in PLAN is not needed. Our merged sections already used the five required headings.
+
+You asked for the paper in LaTeX. I wrote `report/latex/main.tex` from the merged sections and the evidence files, with
+the five sections, the figures, five tables, an author-year bibliography built only from sources already in the
+reading list and the section source lists, and the repo link under the title. Two mistakes in the markdown surfaced while I
+copied it: Elise's contribution line said Perfect and Opei ran T2 and T3, when only Opei did, and the Hausa 0.43 vs Setswana
+0.23 gap in section 1 comes from the 205-clip pilot, not the 640 set. I wrote the LaTeX with the true versions and left the
+markdown for the owners to correct.
+
+**What I could not do.** There is no LaTeX on this machine, so I never compiled it and cannot give a page count. I checked
+what a script can: braces and environments balance, every citation has a bibliography entry, every figure path exists, there
+are no stray `%` or underscores. Some bibliography entries have only the details the reading list holds (for example
+Wiafe's first-author initials), so they read "et al." and should be completed from the papers. **What I learned:** a brief
+is worth reading on day one; we spent two days tracking a rubric we had only second-hand.
+
+### 2026-12-18 · Perfect (English ASR) · A token cap on Whisper's output, and what it did to the fine-tune result
+Nana's conclusion said we would "guard against loops", and I asked what that meant and then fixed it before submission. First I checked what the 12 zero-shot and 8 LoRA "loop" clips really were: by a rough letter-count rule (evidence/e3-640-loops-classified.txt), 7 of 12 and 3 of 8 were not loops at all but references written with the spaces missing, which makes a correct transcript look twice as long. The real runaways were 5 and 5, and three LoRA clips alone produced 619 of its 1,043 inserted words. Then I added an opt-in cap on how many words Whisper may write for a clip (8 tokens per second of audio plus 24), chosen only on the 205 dev clips so the 640 test clips stayed unseen, and re-ran both models on the same 640 clips (about 45 minutes). The overall WER went from 0.4340 to 0.4175 for zero-shot and from 0.4490 to 0.3850 for LoRA, so with the cap the fine-tuned model is no longer worse overall. Held-out accents still got worse after fine-tuning (0.4761 to 0.5018). Not fixed: 8 LoRA clips are still more than twice the reference length. I also did not compute a bootstrap interval for the guarded runs, and Table 1 keeps the unguarded numbers. With Nana's go-ahead (he was unavailable) I changed his §3.3 findings, the §3.7 limitation and the conclusion to say this: the guarded numbers are in the text, flagged as single runs with no interval, and the conclusion now says the pipeline is a drafting aid that a doctor signs. **What I learned:** I had been calling everything over 2x a "loop", and looking at the clips changed what the number meant. **What I could not test:** one run per model, no seeds to vary (greedy decoding), and the cap was never tried on Twi.

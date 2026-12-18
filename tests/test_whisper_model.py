@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from demo.stub_model import stub_transcribe
-from demo.whisper_model import CHUNK_SECONDS, make_transcriber, make_whisper_transcriber
+from demo.whisper_model import CHUNK_SECONDS, make_transcriber, make_whisper_transcriber, max_new_tokens_for
 
 
 class FakePipeline:
@@ -59,3 +59,35 @@ def test_real_model_needs_transformers_installed(monkeypatch):
     monkeypatch.setitem(sys.modules, "transformers", None)
     with pytest.raises(ImportError):
         make_transcriber("openai/whisper-small")
+
+
+def test_guard_is_off_by_default():
+    fake = FakePipeline()
+    make_whisper_transcriber("m", build_pipeline=lambda m, d: fake)(np.zeros(16_000), 16_000)
+    assert "max_new_tokens" not in fake.calls[0][1]["generate_kwargs"]
+
+
+def test_loop_guard_caps_tokens_by_clip_length():
+    fake = FakePipeline()
+    transcribe = make_whisper_transcriber("m", build_pipeline=lambda m, d: fake, loop_guard=True)
+    transcribe(np.zeros(10 * 16_000), 16_000)  # 10 s -> 8*10 + 24
+    assert fake.calls[0][1]["generate_kwargs"]["max_new_tokens"] == 104
+    assert fake.calls[0][1]["generate_kwargs"]["language"] == "english"  # the other settings are kept
+
+
+def test_token_cap_counts_at_most_one_window_and_never_goes_below_the_floor():
+    assert max_new_tokens_for(0.0) == 24
+    assert max_new_tokens_for(-3.0) == 24
+    assert max_new_tokens_for(30.0) == max_new_tokens_for(300.0) == 8 * 30 + 24
+
+
+def test_guard_prefix_builds_a_guarded_whisper(monkeypatch):
+    seen = {}
+
+    def fake_make(name, loop_guard=False, **kw):
+        seen.update(name=name, loop_guard=loop_guard)
+        return lambda samples, sr: ""
+
+    monkeypatch.setattr("demo.whisper_model.make_whisper_transcriber", fake_make)
+    make_transcriber("guard:openai/whisper-small")
+    assert seen == {"name": "openai/whisper-small", "loop_guard": True}

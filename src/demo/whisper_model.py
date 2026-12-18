@@ -22,8 +22,18 @@ import numpy as np
 DEFAULT_MODEL = "openai/whisper-small"
 FALLBACK_MODELS = ("openai/whisper-base", "openai/whisper-tiny")  # same code, smaller (ADR-1)
 CHUNK_SECONDS = 30
+# Loop guard (opt-in, model name "guard:<model>"): cap the tokens the model may write for a clip so a repetition
+# loop cannot run on. Chosen on the 205 DEV clips only (data/e1): the longest true transcript there uses 5.76
+# Whisper tokens per second, so 8 tokens/s + 24 leaves every dev transcript at least 2.3x room. Not tuned on test.
+GUARD_TOKENS_PER_SECOND = 8
+GUARD_EXTRA_TOKENS = 24
 
 Transcriber = Callable[[np.ndarray, int], str]
+
+
+def max_new_tokens_for(seconds: float) -> int:
+    """The most tokens a clip of this length may produce under the loop guard (counts up to one 30 s window)."""
+    return int(GUARD_TOKENS_PER_SECOND * min(max(seconds, 0.0), CHUNK_SECONDS)) + GUARD_EXTRA_TOKENS
 
 
 def _build_hf_pipeline(model_name: str, device: str | int | None) -> Any:
@@ -44,6 +54,7 @@ def make_whisper_transcriber(
     model_name: str = DEFAULT_MODEL,
     device: str | int | None = None,
     build_pipeline: Callable[[str, str | int | None], Any] = _build_hf_pipeline,
+    loop_guard: bool = False,
 ) -> Transcriber:
     """Load the model ONCE and return a function the demo and the eval script can call many times.
 
@@ -52,10 +63,13 @@ def make_whisper_transcriber(
     asr = build_pipeline(model_name, device)
 
     def transcribe(samples: np.ndarray, sample_rate: int) -> str:
+        kwargs: dict[str, Any] = {"language": "english", "task": "transcribe"}
+        if loop_guard:
+            kwargs["max_new_tokens"] = max_new_tokens_for(len(samples) / sample_rate)
         output = asr(
             {"raw": np.asarray(samples, dtype=np.float32), "sampling_rate": sample_rate},
             chunk_length_s=CHUNK_SECONDS,
-            generate_kwargs={"language": "english", "task": "transcribe"},
+            generate_kwargs=kwargs,
         )
         return str(output.get("text", "")).strip()
 
@@ -63,7 +77,8 @@ def make_whisper_transcriber(
 
 
 def make_transcriber(name: str | None = None) -> Transcriber:
-    """Pick a model by name: "stub" (no download), "rnn:<checkpoint>" (ours) or a Hugging Face model id.
+    """Pick a model by name: "stub" (no download), "rnn:<checkpoint>" (ours), "guard:<model>" (Whisper with the
+    loop guard) or a Hugging Face model id.
 
     With no name, reads the DEMO_MODEL environment variable, default "stub" so the demo always starts.
     """
@@ -80,4 +95,6 @@ def make_transcriber(name: str | None = None) -> Transcriber:
         from asr_twi.mms_model import make_mms_transcriber
 
         return make_mms_transcriber(name[len("mms:"):])
+    if name.startswith("guard:"):  # Whisper with the loop guard, e.g. "guard:openai/whisper-small"
+        return make_whisper_transcriber(name[len("guard:"):], loop_guard=True)
     return make_whisper_transcriber(name)
