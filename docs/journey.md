@@ -552,3 +552,28 @@ personal data all came back clean, now and in history. The README map was missin
 and it described src/pipeline as if it worked, when it only holds an empty __init__.py; I fixed all three. What I
 learned: a skipped test can look like a pass, so read the skip reasons, and test from a fresh install, not your own
 machine.
+
+### 2026-12-18 · Perfect (English ASR) · Opei did the Twi runs, and a merge of mine that doubled the contribution lines
+I came back to the repo on Friday morning, the deadline day, because Opei said the Twi part was done. It was: Opei
+had run T2 and T3 on a Colab T4 overnight (`evidence/t2-t3-twi-asr.txt`, merged in #45). On the 500-clip Twi test set
+the MMS Akan adapter scores WER 0.5865, Whisper-small cannot do Twi (6.62), and fine-tuning the adapter gives 0.4493, a
+drop of 0.137 with an interval that excludes zero when speakers are re-drawn. That ended my cover for Elise, so my
+Twi branch was never needed and I never downloaded the 7.66 GB archive. I updated the PLAN cover note to say so.
+
+I then reviewed and merged five more pull requests (#46, #47 from Opei; #49, #50, #51 from Elise) the same way as before:
+secrets scan, current `main` merged in, tests (320 passed, 8 skipped; 321 after #47). I read #47's new 3.3 and 3.7
+against the evidence and the numbers matched. One small inconsistency remains and is not mine to decide: 3.3 quotes the
+paired overall change with the clip-based interval (p = 0.794) while the results text uses the speaker-based one
+(p = 0.818).
+
+**What I got wrong.** My merge script keeps both sides when two branches edit the same file. That is right for logs
+and wrong for the contributions page: #47 had shortened the four bullets for the page limit, #49 still carried the old
+long ones, and the script kept both, leaving eight bullets and an "Elise: TBD". I only noticed when I printed the file
+after merging, which is why I now check merged files that are not logs. The fix keeps one bullet each (Elise's own, and
+the short ones for the other three). It is made on a branch and still needs a pull request.
+
+**What I learned.** A conflict script that never fails is not the same as a merge that is right. Files that are text
+the reader sees (the report) need a look after every merge, not only the tests.
+(Addendum, same day: the clip-based interval in 3.3 is replaced by the speaker-based one, +0.0149 [-0.0923, +0.1282],
+p = 0.818 from evidence/v2-fairness.md, so 3.3 and the results text agree. The clip-based figure stays in
+evidence/v2-fairness-640.md as the earlier run. Contributions page: all four bullets short, as decided with Perfect.)
