@@ -29,12 +29,23 @@ def clean(text: str) -> str:
             if line.strip() == "":
                 skip = False
             continue
+        if line.startswith("For page 1 of the PDF"):                   # working note in 00-abstract-intro.md
+            continue
         if re.match(r"\*Draft \d.*checked by.*\*\s*$", line) or re.match(r"\*Draft \d", line):
             continue                                                   # italic draft label (may be one line)
         if re.match(r"#{1,6} ", line) and out and out[-1].strip() != "":
             out.append("")                                             # Markdown needs a blank line before a heading,
         out.append(line)                                               # else it prints as "## ..." inside the paragraph
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip() + "\n"
+
+
+def title_block() -> str:
+    """Pandoc title block from the README's first heading, so page 1 carries the project title."""
+    readme = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8").split("\n")[0]
+    title = re.sub(r"^#\s*", "", readme)
+    title, _, course = title.partition(" (")
+    course = course.rstrip(")") or "Final Project"
+    return f'---\ntitle: "{title}"\nsubtitle: "{course}, Group 2 (Elise, Nana, Opei, Perfect)"\n---\n\n'
 
 
 def words(text: str) -> int:
@@ -51,7 +62,7 @@ def main() -> int:
         print(f"{f.name:34s} {words(c):5d} words")
         total += words(c)
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text("\n\n".join(parts), encoding="utf-8")
+    OUT.write_text(title_block() + "\n\n".join(parts), encoding="utf-8")
     print(f"{'TOTAL':34s} {total:5d} words -> {OUT}")
     return 0
 

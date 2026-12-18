@@ -26,3 +26,10 @@ def test_sections_on_main_have_no_glued_headings():
         for i, line in enumerate(lines[1:], 1):
             if re.match(r"#{1,6} ", line):
                 assert lines[i - 1].strip() == "", f"{f.name}: heading glued to the line above: {line}"
+
+
+def test_page1_note_dropped_and_title_from_readme():
+    assert "For page 1" not in build_clean.clean("For page 1 of the PDF (under the title):\n- Code: x\n")
+    block = build_clean.title_block()
+    assert block.startswith("---\ntitle: \"Ayamra Bilingual Notes")
+    assert "Group 2" in block
