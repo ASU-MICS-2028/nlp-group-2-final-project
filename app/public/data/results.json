@@ -1,10 +1,11 @@
 {
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "sources": {
   "grounding": "evidence/v4-grounding-planted.md",
   "survival": "evidence/x3-fact-survival-measured-mix.txt",
   "test_set": "evidence/e1-test-set-counts.md",
   "fairness": "evidence/v2-fairness.md",
+  "twi": "evidence/t2-t3-twi-asr.txt",
   "example": "app/public/data/examples.json"
  },
  "grounding": [
@@ -469,5 +470,66 @@
     "ci_high": 0.5644
    }
   ]
+ },
+ "twi": {
+  "runs": [
+   {
+    "run": "t2-mms-1b-all-aka",
+    "model": "MMS-1b-all + Akan adapter, zero-shot",
+    "clips": 500,
+    "failed": 0,
+    "speakers": 82,
+    "wer": 0.5865,
+    "wer_low": 0.5608,
+    "wer_high": 0.6132,
+    "s": 7676,
+    "d": 1540,
+    "i": 431,
+    "words": 16449,
+    "cer": 0.2047,
+    "cer_low": 0.1905,
+    "cer_high": 0.2202
+   },
+   {
+    "run": "t2-whisper-small",
+    "model": "Whisper-small, zero-shot (no Twi)",
+    "clips": 500,
+    "failed": 0,
+    "speakers": 82,
+    "wer": 6.6171,
+    "wer_low": 6.1535,
+    "wer_high": 7.1268,
+    "s": 14952,
+    "d": 1013,
+    "i": 92879,
+    "words": 16449,
+    "cer": 5.441,
+    "cer_low": 5.0009,
+    "cer_high": 5.8963
+   },
+   {
+    "run": "t3-mms-aka-finetuned",
+    "model": "MMS + Akan adapter, fine-tuned (T3)",
+    "clips": 500,
+    "failed": 0,
+    "speakers": 82,
+    "wer": 0.4493,
+    "wer_low": 0.4168,
+    "wer_high": 0.4858,
+    "s": 5927,
+    "d": 711,
+    "i": 753,
+    "words": 16449,
+    "cer": 0.1513,
+    "cer_low": 0.1358,
+    "cer_high": 0.1693
+   }
+  ],
+  "fingerprint": "2a39c450f9e31895",
+  "finetune_wer_change": {
+   "change": -0.1372,
+   "low": -0.1554,
+   "high": -0.1187
+  }
  }
 }

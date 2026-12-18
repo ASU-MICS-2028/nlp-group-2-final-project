@@ -47,6 +47,17 @@
     <p class="source" id="source-fairness"></p>
   </article>
 
+  <article class="result" id="twi" aria-labelledby="twi-h">
+    <h2 id="twi-h">Can a model hear Twi?</h2>
+    <p>500 read Twi clips from UGSpeechData, spoken by 82 people none of the models heard in training. Whisper has no
+      Twi, so it writes English-like text and gets more words wrong than there are words. Meta's MMS model has a small
+      Akan add-on that works out of the box; we then trained only that add-on (0.23% of the model) on 4,000 clips from
+      other speakers, for 102 minutes on a free GPU. One training run.</p>
+    <div id="table-twi"></div>
+    <p class="note" id="twi-change"></p>
+    <p class="source" id="source-twi"></p>
+  </article>
+
   <article class="result" aria-labelledby="survival-h">
     <h2 id="survival-h">How fast do facts disappear as recognition gets worse?</h2>
     <p>We damaged the perfect transcripts of our 10 consultations on purpose, at a chosen word error rate, and counted

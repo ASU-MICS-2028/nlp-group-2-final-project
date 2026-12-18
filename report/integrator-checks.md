@@ -81,5 +81,5 @@ Checked 2026-12-17 by Nana. Sources: reading list (Koenecke 2020/2024, Goddard 2
 | # | Where | Issue | Severity | Fixed? |
 |---|---|---|---|---|
 | 1 | 3.7, docs/decisions.md | ADR-12 is still "proposed" although every note run used it. Nana: ask the team to accept it and mark ADR-3 superseded. | minor | |
-| 2 | 00, 06 | Twi results appear as "TBD (T2)" in the abstract and conclusion (PR #39); fill when T2 lands. | blocks final | |
+| 2 | 00, 06 | Twi results appear as "TBD (T2)" in the abstract and conclusion (PR #39); fill when T2 lands. | blocks final | yes (PR #45: T2/T3 numbers from evidence/t2-t3-twi-asr.txt; also §3.6 and §4) |
 | 3 | §3.3, §6 | "made held-out accents worse" (0.5154 to 0.6263) has no interval. Re-drawing speakers gives a paired change of +0.1109 [-0.1240, +0.3592], p = 0.41, not distinguishable from zero (evidence/v2-fairness.md). Suggest "the point estimate got worse" or cite the interval. Raised by Opei 2026-12-17. | honesty | |

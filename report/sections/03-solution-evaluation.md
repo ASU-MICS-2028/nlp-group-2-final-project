@@ -41,7 +41,23 @@ Source: evidence/e3-640-compare.txt, evidence/e2-640-zeroshot.summary.txt, evide
 **Why: repetition loops.** We call a transcript a loop when it is more than twice the length of the reference. Zero-shot has 12 such clips (371 inserted words) and LoRA has 8 (1,043 inserted words); 3 clips loop in both (evidence/e3-640-loops.txt, which also lists the 36 held-out accents with their WERs). A few loops add far more words than the references contain, so they move WER a lot. As a sensitivity check only (not a result), removing every clip that loops in either run gives 0.3854 for zero-shot and 0.3340 for LoRA overall, and 0.4161 against 0.4048 on held-out accents. So the weak overall number is largely a few runaway transcripts, not uniformly worse recognition. By accent the picture is mixed: 26 of the 36 held-out accents improved and 10 got worse, with 5 to 10 clips each, so single-accent numbers are noisy.
 
 **Limits.** One training run and one evaluation run, no seeds; a 360-clip training set; the 205-clip pilot (zero-shot 0.3141, LoRA 0.2783, evidence/e3-compare.txt) points the other way, which shows how much the result depends on which clips are scored. We did not tune the learning rate, rank or number of epochs, and we did not add loop protection (a repetition penalty or length cap) at decoding time, which is the first thing we would try. The merged model is public at https://huggingface.co/pea257/whisper-small-lora-afrispeech-clinical with a model card.
-## 3.4 Twi ASR (Elise): TBD results
+## 3.4 Twi ASR (Elise)
+
+*Draft 1 (2026-12-18), written by Opei from evidence/t2-t3-twi-asr.txt while covering T2/T3; checked by: nobody yet (Elise to check).*
+
+Whisper has no Twi, so we compare two zero-shot models and one fine-tune on the same 500-clip Akan test set from UGSpeechData (82 speakers, none of them in training; fingerprint 2a39c450f9e31895; §3.2). **MMS-1b-all** (Pratap et al., 2023) is a 1-billion-parameter speech model with a small language adapter per language; we load its Akan (`aka`) adapter. **Whisper-small** is scored as released, told the audio is English, as a floor. For **T3** we fine-tune only the MMS Akan adapter and output layer (2.2 million of 965 million parameters, 0.23%) on 4,000 clips from training speakers: 2 epochs, 16 clips per update, learning rate 1e-3, clips up to 30 s, about 102 minutes on a free Colab T4. A dev set of 150 clips from 20 other training speakers was used only to watch progress. WER uses the same code and normalisation as for English (ADR-6); we also report the character error rate (CER), because Twi words are long and a single wrong letter makes a whole word wrong. The 95% intervals resample the 82 speakers (2,000 resamples, seed 42), not clips, because clips from one speaker are not independent.
+
+| Model (500 Twi clips, 16,449 words) | WER [95% CI] | CER [95% CI] | S / D / I |
+|---|---|---|---|
+| Whisper-small, zero-shot | 6.6171 [6.1535, 7.1268] | 5.4410 [5.0009, 5.8963] | 14,952 / 1,013 / 92,879 |
+| MMS-1b-all + Akan adapter, zero-shot | 0.5865 [0.5608, 0.6132] | 0.2047 [0.1905, 0.2202] | 7,676 / 1,540 / 431 |
+| MMS + Akan adapter, fine-tuned (T3) | 0.4493 [0.4168, 0.4858] | 0.1513 [0.1358, 0.1693] | 5,927 / 711 / 753 |
+
+Source: evidence/t2-t3-twi-asr.txt; experiments/log.md rows T2-mms, T2-whisper, T3. Lower is better.
+
+**What this shows.** Whisper-small cannot transcribe Twi: it writes long English-like text, so its WER is above 1 (92,879 inserted words for 16,449 reference words). The MMS Akan adapter works out of the box but gets more than half the words wrong (0.5865), while its CER of 0.2047 shows that most letters are right. Fine-tuning the adapter lowers WER by 0.137 [0.119, 0.155] to 0.4493 and CER by 0.054 [0.047, 0.060]; both intervals exclude zero. Most of the gain is fewer substituted words (7,676 to 5,927) and dropped words (1,540 to 711); inserted words rose slightly (431 to 753). Dev WER fell from 0.6209 to 0.4869 after epoch 1 and 0.4704 after epoch 2. Both zero-shot models gave the same WER to four decimals on two separate runs.
+
+**Limits.** One training run and one seed, and no tuning of the learning rate, epochs or clip count. Test clips are read prompts from one dataset, not consultation speech, and we did not measure English medical words inside Twi sentences (T4/T5 were cut). 0.32% of letters in the transcripts are not in the adapter's alphabet, so MMS can never produce them. The archive is damaged: 26 clips were not found and 11 failed their checksum (evidence/t1-akan-extract-and-manifest.txt). A first T3 attempt with a 12 s clip limit kept no clips, because the clips are about 23 s long; only the limit and the batch size changed for the run reported here. The fine-tuned adapter is not public, because it is unclear whether the dataset's licence allows sharing a model trained on it (evidence/DATA-LICENCE.md).
 ## 3.5 Notes and grounding (Nana)
 
 *Draft 2 (2026-12-17), checked by: nobody yet.*
@@ -72,7 +88,7 @@ independent (evidence/v2-fairness.md); for notes they re-draw notes.
 ### RQ1 accuracy: does fine-tuning reduce errors?
 
 Section 3.3 gives the English results (Table 1). Re-drawing speakers instead of clips widens the overall paired
-difference slightly, +0.0149 [-0.0923, +0.1282], still not distinguishable from zero. Twi ASR: [T2 result, PR #27].
+difference slightly, +0.0149 [-0.0923, +0.1282], still not distinguishable from zero. For Twi (§3.4, evidence/t2-t3-twi-asr.txt), Whisper-small cannot transcribe at all (WER 6.62), and fine-tuning the MMS Akan adapter lowers WER on 500 clips from 82 unseen speakers from 0.587 to 0.449, a change of -0.137 [-0.155, -0.119] with speakers re-drawn, so here fine-tuning clearly helps.
 
 ### RQ2 fairness: who does the system fail?
 
@@ -124,4 +140,4 @@ AI-checked, reviewed by Nana). The flag rate in the table therefore tracks trans
 - **Model choice for the notes is a proposal.** The note generator uses the Gemini model chosen in ADR-12 (gemini-4-hydrogen), which is still "proposed"; notes from a different model or prompt could score differently.
 - **The medical term list was mined from AfriSpeech dev and test transcripts,** so drug recall on the test set is optimistic.
 - **Licences limit what we can share.** AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (CC BY-NC-ND 4.0) restrict redistribution and commercial use, so we publish summary tables, not per-clip Twi transcripts, and the model is research-only (evidence/DATA-LICENCE.md).
-- **Twi:** [pending T2: state here whether a Twi WER was measured, on which test set and with which model; if not, say so plainly].
+- **Twi is measured on read speech only.** Twi WER and CER come from 500 read clips of UGSpeechData (82 speakers), one training run and one seed (3.4). We have no Twi consultation audio and did not measure code-switched speech, so the Twi numbers say how well the model hears read Twi, not a clinic (evidence/t2-t3-twi-asr.txt).

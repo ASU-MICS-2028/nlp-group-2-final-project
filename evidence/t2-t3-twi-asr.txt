@@ -1,0 +1,94 @@
+# T2 + T3 run: Twi ASR on the UGSpeechData Akan test set (500 clips, 82 speakers)
+# Date: 2026-12-17 (first full run) and 2026-12-18 (second run, below) · Run by Kobina (Opei) on Google Colab, free tier
+# Notebook: notebooks/t2_t3_twi_asr.ipynb (this copy has outputs and the temporary download link removed)
+# Hardware: Tesla T4 (15,360 MiB), Python 3.13.18, torch 2.14.1+cu130, transformers 5.24.1; code commit 84d049d (main)
+# Not committed (UGSpeechData licence, evidence/DATA-LICENCE.md): the audio, test.csv and the per-clip CSVs
+# (t2-mms-1b-all-aka.csv, t2-whisper-small.csv, t3-mms-aka-finetuned.csv), which contain the Twi transcripts,
+# and the trained adapter (t3-mms-aka-adapter.safetensors). They stay in the runner's Google Drive.
+
+## Data (cells 2-4b), identical in both runs
+download: 7,656,891,168 bytes, MD5 a5eb315db0cbc5a92995956c08d61c71 -> MATCHES
+extract_akan_zip: written: 18762, crc_mismatch: 11, missing: 26   (same as Elise's T1 run)
+make_akan_manifest: test 500 clips / 82 speakers, 0 speakers in both train and test, 27 rows dropped (missing audio)
+test-set fingerprint (sha256 of sorted clip ids, first 16 hex): 2a39c450f9e31895
+
+## T2 run times (zero-shot, cells 5a and 5b)
+t2-mms-1b-all-aka: 398 s for 500 clips (first run); 0 failed input/model checks
+t2-whisper-small: 3,783 s (first run) and 4,152 s (second run) for 500 clips; 0 failed input/model checks
+Both runs gave the same WER to 4 decimals for both models (MMS 0.5865, Whisper 6.6171): the T2 numbers reproduce.
+
+## T3 settings (cell 6) and what changed
+N_TRAIN 4000 clips (random, seed 42) from train speakers; N_DEV 150 clips from 20 other train speakers (progress only,
+not used to choose settings); EPOCHS 2; BATCH 1 x ACCUM 16 (16 clips per update, 500 updates); LR 1e-3 (AdamW,
+50-update warm-up then linear decay); MAX_SECONDS 30; SEED 42; fp16 autocast. Only the adapter layers and lm_head
+learn: 2,196,003 of 964,693,411 numbers (0.23%). No test speaker is in training (asserted in the cell).
+The first attempt used MAX_SECONDS 12, BATCH 4, ACCUM 4. It kept 0 of 4,000 training clips (the clips are about 23 s
+long) and stopped with ZeroDivisionError. The run below is the second attempt, with only those three numbers changed.
+Note: the summary header below records batch and lr but not MAX_SECONDS; it was 30.
+
+## T3 training output (cell 6, verbatim)
+train: 4000 clips kept, 0 skipped (unreadable or > 30 s); 2113 of 656814 letters not in the Akan adapter alphabet (0.32%)
+dev: 150 clips kept, 0 skipped (unreadable or > 30 s); 81 of 24610 letters not in the Akan adapter alphabet (0.33%)
+learning 2,196,003 of 964,693,411 numbers
+dev WER before training: 0.6209
+epoch 1 update 25/500 loss 0.816 (5.7 min)
+epoch 1 update 50/500 loss 0.815 (10.7 min)
+epoch 1 update 75/500 loss 0.745 (15.8 min)
+epoch 1 update 100/500 loss 0.633 (20.8 min)
+epoch 1 update 125/500 loss 0.744 (25.8 min)
+epoch 1 update 150/500 loss 0.602 (30.8 min)
+epoch 1 update 175/500 loss 0.711 (35.7 min)
+epoch 1 update 200/500 loss 0.653 (40.9 min)
+epoch 1 update 225/500 loss 0.608 (45.9 min)
+epoch 1 update 250/500 loss 0.551 (51.0 min)
+END OF EPOCH 1: dev WER 0.4869 (51.6 min)
+epoch 2 update 275/500 loss 0.672 (56.6 min)
+epoch 2 update 300/500 loss 0.579 (61.5 min)
+epoch 2 update 325/500 loss 0.576 (66.6 min)
+epoch 2 update 350/500 loss 0.657 (71.5 min)
+epoch 2 update 375/500 loss 0.587 (76.4 min)
+epoch 2 update 400/500 loss 0.581 (81.3 min)
+epoch 2 update 425/500 loss 0.527 (86.3 min)
+epoch 2 update 450/500 loss 0.517 (91.3 min)
+epoch 2 update 475/500 loss 0.568 (96.2 min)
+epoch 2 update 500/500 loss 0.546 (101.2 min)
+END OF EPOCH 2: dev WER 0.4704 (101.8 min)
+adapter saved to <Drive>/ayamra-twi/t3-mms-aka-adapter.safetensors
+
+## T3 scoring (cell 7, verbatim)
+model: facebook/mms-1b-all + aka adapter fine-tuned (T3: 4000 train clips, 2 epochs, lr 0.001, batch 1x16, seed 42)   manifest: test.csv   seconds: 158.0
+clips: 500   failed input/model checks: 0
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 16449 | 5927 | 711 | 753 | 0.4493
+
+## t2-t3-summary.txt (written by cell 7; blank lines may differ)
+# Twi ASR on the UGSpeechData Akan test set (T2/T3)
+# code commit 84d049d, test-set fingerprint 2a39c450f9e31895, GPU Tesla T4
+# torch 2.14.1+cu130, transformers 5.24.1; 95% intervals: 2,000 resamples of speakers, seed 42
+
+t2-mms-1b-all-aka: clips 500, failed 0, speakers 82
+  WER 0.5865 [0.5608, 0.6132]   S 7676 D 1540 I 431 N 16449
+  CER 0.2047 [0.1905, 0.2202]
+
+t2-whisper-small: clips 500, failed 0, speakers 82
+  WER 6.6171 [6.1535, 7.1268]   S 14952 D 1013 I 92879 N 16449
+  CER 5.4410 [5.0009, 5.8963]
+
+MMS minus Whisper, WER: -6.0306 [-6.5408, -5.5746], significant: True
+
+## T3
+model: facebook/mms-1b-all + aka adapter fine-tuned (T3: 4000 train clips, 2 epochs, lr 0.001, batch 1x16, seed 42)   manifest: test.csv   seconds: 158.0
+t3-mms-aka-finetuned: clips 500, failed 0, speakers 82
+  WER 0.4493 [0.4168, 0.4858]   S 5927 D 711 I 753 N 16449
+  CER 0.1513 [0.1358, 0.1693]
+
+fine-tuned minus zero-shot MMS, WER: -0.1372 [-0.1554, -0.1187], significant: True
+fine-tuned minus zero-shot MMS, CER: -0.0535 [-0.0602, -0.0471], significant: True
+training log: ('epoch', 'update', 'train_loss', 'dev_wer', 'minutes') | (1, 250, 0.6855, 0.4869, 51.6) | (2, 500, 0.5675, 0.4704, 101.8)
+
+## Not tested
+One training run with one seed (no spread across seeds). No other learning rates, clip counts or epochs were tried.
+Whisper-small has no Twi; our adapter tells it the audio is English, so its WER above 1 comes from long English-like
+output (92,879 inserted words) and is a floor, not a fair Twi model. Clips longer than 30 s would be skipped; none were.
+The 0.32% of transcript letters outside the adapter's alphabet can never be produced by MMS.

@@ -114,6 +114,21 @@ function renderTestSet(ts, src) {
 
 
 
+function renderTwi(tw, src) {
+  const order = ["t2-whisper-small", "t2-mms-1b-all-aka", "t3-mms-aka-finetuned"];
+  const runs = [...tw.runs].sort((a, b) => order.indexOf(a.run) - order.indexOf(b.run));
+  const n = (x) => x.toFixed(3);
+  table(document.getElementById("table-twi"),
+    ["Model", "Word error rate", "95% CI", "Character error rate", "95% CI", "Swapped / dropped / added words"],
+    runs.map((r) => [r.model, n(r.wer), `${n(r.wer_low)} to ${n(r.wer_high)}`, n(r.cer), `${n(r.cer_low)} to ${n(r.cer_high)}`,
+      `${r.s.toLocaleString()} / ${r.d.toLocaleString()} / ${r.i.toLocaleString()}`]), [1, 2, 3, 4, 5]);
+  const c = tw.finetune_wer_change;
+  if (c) document.getElementById("twi-change").textContent =
+    `Fine-tuning changed the word error rate by ${c.change.toFixed(3)} (95% CI ${c.low.toFixed(3)} to ${c.high.toFixed(3)}): ` +
+    "the interval does not include zero. Intervals re-draw speakers, not clips. Lower is better.";
+  source("source-twi", `${src}, ${runs[0].clips} clips, ${runs[0].speakers} speakers, clip-list fingerprint ${tw.fingerprint}`);
+}
+
 async function main() {
   const res = await loadJSON("data/results.json");
   document.querySelectorAll("[data-built]").forEach((n) => { n.textContent = res.built; });
@@ -121,6 +136,7 @@ async function main() {
   res.survival ? renderSurvival(res.survival, res.sources.survival) : pending("chart-survival", "Not measured yet.");
   res.fairness ? renderFairness(res.fairness, res.sources.fairness) : pending("chart-fairness", "Not on this copy of the site yet: the fairness table is in evidence/v2-fairness.md.");
   res.test_set ? renderTestSet(res.test_set, res.sources.test_set) : pending("table-testset", "Not built yet.");
+  res.twi ? renderTwi(res.twi, res.sources.twi) : pending("table-twi", "Not measured yet.");
 }
 main().catch((err) => {
   document.querySelector("main").prepend(el("p", { class: "note" }, `Could not load the results data (${err.message}).`));

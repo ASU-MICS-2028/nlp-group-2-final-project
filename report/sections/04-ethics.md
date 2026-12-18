@@ -15,7 +15,7 @@ AfriSpeech training data score 0.52 [0.41, 0.64] against 0.38 [0.34, 0.41] for t
 intervals re-draw speakers). Fine-tuning cut Ghanaian speakers' WER from 0.34 to 0.23, but the gap's point estimate
 doubled to 0.40 [0.25, 0.76] because held-out accents moved from 0.52 to 0.63 (a change our 62 held-out speakers
 cannot separate from zero: [-0.12, +0.36]). A model can become fairer for its target users while possibly becoming
-less fair for everyone else, and a small test set may not be able to tell. Twi turns score [Twi WER/CER, T2]. A further gap sits in the
+less fair for everyone else, and a small test set may not be able to tell. Twi speech still has WER 0.449 (CER 0.151) after fine-tuning, while Whisper, the model the English side uses, cannot transcribe Twi at all (WER 6.62; evidence/t2-t3-twi-asr.txt). The Twi and English test sets differ, so these numbers are not a direct comparison. A further gap sits in the
 evaluation itself: 41 of our 124 gold facts come from Twi or mixed turns, and an English word match cannot check
 them at all (evidence/x3-fact-survival.txt). The same gap appears in our safety layer: the grounding check cannot verify 26 of 84 true
 note sentences (31%) because the turn they cite is Twi, and all 3 negation flips it misses cite Twi or mixed turns

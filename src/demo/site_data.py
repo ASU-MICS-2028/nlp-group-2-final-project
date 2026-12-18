@@ -6,7 +6,7 @@ to app/public/data/results.json together with the file it came from. Re-run this
 Run (from src/):
   python -m demo.site_data --v4 ../evidence/v4-grounding-planted.md --x3 ../evidence/x3-fact-survival-measured-mix.txt \
       --e1 ../evidence/e1-test-set-counts.md --example ../app/public/data/examples.json --v2 ../evidence/v2-fairness.md \
-      --out ../app/public/data/results.json
+      --twi ../evidence/t2-t3-twi-asr.txt --out ../app/public/data/results.json
 Any input can be left out; its section then shows "not measured yet" on the site.
 """
 
@@ -74,6 +74,32 @@ def test_set(text: str) -> dict:
     return {"groups": groups, "fingerprint": fingerprint.group(1) if fingerprint else None}
 
 
+TWI_LABELS = {"t2-whisper-small": "Whisper-small, zero-shot (no Twi)",
+              "t2-mms-1b-all-aka": "MMS-1b-all + Akan adapter, zero-shot",
+              "t3-mms-aka-finetuned": "MMS + Akan adapter, fine-tuned (T3)"}
+
+
+def twi(text: str) -> dict:
+    """T2/T3: WER and CER with speaker-bootstrap CIs per model, from the summary block of evidence/t2-t3-twi-asr.txt."""
+    runs = []
+    pattern = (r"^(t[23]-[\w.-]+): clips (\d+), failed (\d+), speakers (\d+)\s*\n"
+               r"\s*WER ([\d.]+) \[([\d.]+), ([\d.]+)\]\s+S (\d+) D (\d+) I (\d+) N (\d+)\s*\n"
+               r"\s*CER ([\d.]+) \[([\d.]+), ([\d.]+)\]")
+    for m in re.finditer(pattern, text, flags=re.M):
+        g = m.groups()
+        runs.append({"run": g[0], "model": TWI_LABELS.get(g[0], g[0]), "clips": int(g[1]), "failed": int(g[2]),
+                     "speakers": int(g[3]), "wer": float(g[4]), "wer_low": float(g[5]), "wer_high": float(g[6]),
+                     "s": int(g[7]), "d": int(g[8]), "i": int(g[9]), "words": int(g[10]),
+                     "cer": float(g[11]), "cer_low": float(g[12]), "cer_high": float(g[13])})
+    if not runs:
+        raise ValueError("no Twi runs found")
+    diff = re.search(r"fine-tuned minus zero-shot MMS, WER: ([+-][\d.]+) \[([+-][\d.]+), ([+-][\d.]+)\]", text)
+    fingerprint = re.search(r"test-set fingerprint ([0-9a-f]{16})", text)
+    return {"runs": runs, "fingerprint": fingerprint.group(1) if fingerprint else None,
+            "finetune_wer_change": ({"change": float(diff.group(1)), "low": float(diff.group(2)),
+                                     "high": float(diff.group(3))} if diff else None)}
+
+
 FAIR_ROW = re.compile(r"^(\S[^|]*?) \| (\d+) \| (\d+) \| (\d+) \| ([\d.]+) \[([\d.]+), ([\d.]+)\]")
 
 
@@ -97,7 +123,8 @@ def fairness(text: str) -> dict:
     return runs
 
 
-def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | None, v2: Path | None = None) -> dict:
+def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | None, v2: Path | None = None,
+          twi_file: Path | None = None) -> dict:
     data: dict = {"built": date.today().isoformat(), "sources": {}}
     if v4:
         data["grounding"] = grounding(v4.read_text(encoding="utf-8"))
@@ -111,6 +138,9 @@ def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | Non
     if v2:
         data["fairness"] = fairness(v2.read_text(encoding="utf-8"))
         data["sources"]["fairness"] = f"evidence/{v2.name}"
+    if twi_file:
+        data["twi"] = twi(twi_file.read_text(encoding="utf-8"))
+        data["sources"]["twi"] = f"evidence/{twi_file.name}"
     if example:
         ex = json.loads(example.read_text(encoding="utf-8"))
         if not ex.get("scripts") or not ex.get("notes"):
@@ -121,11 +151,11 @@ def build(v4: Path | None, x3: Path | None, e1: Path | None, example: Path | Non
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    for name in ("v4", "x3", "e1", "example", "v2"):
+    for name in ("v4", "x3", "e1", "example", "v2", "twi"):
         ap.add_argument(f"--{name}", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
-    data = build(args.v4, args.x3, args.e1, args.example, args.v2)
+    data = build(args.v4, args.x3, args.e1, args.example, args.v2, args.twi)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {', '.join(k for k in data if k not in ('built', 'sources'))}")
