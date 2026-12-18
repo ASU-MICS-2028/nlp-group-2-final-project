@@ -525,3 +525,10 @@ With the Twi results in, the report finally had every section, and it was far to
 
 ### 2026-12-18 · Opei (Evaluation) · Closing the loose ends in PLAN before the PDF
 Before the final PDF I went through PLAN.md and the report to see what was still open. My ethics section had every slot filled once the Twi run landed, but its header still said it was waiting for T2, so I set it to final and marked R4 done. The integrator row about the §4 Twi slot was still open for the same reason, and I closed it with the numbers it now cites. I1, the one-command pipeline, was never built: the web app runs transcript to note to flags and its Record button adds speech, but the ASR runs live in separate notebooks, so we marked I1 cut and wrote down why rather than leave it "todo". P0.9 turned out to be done, since every one of us has a merged PR. What I learned: a status line that is out of date reads like unfinished work to a marker, so the tidy-up matters as much as the last result.
+
+### 2026-12-18 · Elise (Twi ASR) · Catching up and writing my contribution line
+I came back to find that Perfect and Opei had covered T2 and T3 while I could not be reached, using my MMS adapter and
+the T1 test split (PR #45). I had started a T3 subset script on a local branch; it duplicated work that was already
+merged, so I did not push it. I wrote my line in the contributions section, kept short to match the trimmed lines in
+#47, and it says plainly that the Twi runs were done by teammates covering me. What I learned: when you go quiet in a
+sprint, check the PLAN cover notes and merged PRs first, before starting the next task on your own branch.
