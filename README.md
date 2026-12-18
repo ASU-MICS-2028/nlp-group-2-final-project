@@ -48,13 +48,15 @@ consultation audio (doctor turns in English, patient turns in Twi / English)
 | `src/asr_english/` | English ASR: fine-tuning, inference, accent analysis | Perfect |
 | `src/asr_twi/` | Twi ASR: baselines, fine-tuning, inference | Elise |
 | `src/notes/` | Note generation and the grounding check (each sentence linked to transcript turns, ADR-8) | Nana |
-| `src/pipeline/` | Joins ASR and notes into one run | Nana |
+| `src/pipeline/` | Meant to join ASR and notes into one run; only `__init__.py` so far (I1 not built) | Nana |
 | `src/evaluation/` | WER/CER (carried over from Prosit 3), medical-term, fairness and note metrics | Opei |
 | `app/` | Project web app: pages in `app/public`, FastAPI backend `app/main.py`, copies of our code in `app/lib` (ADR-11, ADR-13) | Nana |
 | `tests/` | pytest suite for everything in `src/` and `app/` | everyone |
 | `src/demo/` | Gradio demo (carried over from Prosit 3, extended) | Nana |
 | `src/models/` | Whisper transcription of AfriSpeech clips to a CSV for the WER tool (carried over from Prosit 3) | Perfect |
 | `src/manifest/` | Seeded test-set builder: picks clips and writes the manifest (carried over from Prosit 3, used for E1) | Perfect |
+| `notebooks/` | Colab notebook for the Twi runs, T2 and T3 (`t2_t3_twi_asr.ipynb`) | Elise (run by Opei) |
+| `.github/` | Pull request template | everyone |
 | `data_scripts/` | Scripts that download or rebuild datasets. **No audio or datasets in the repo.** | Elise |
 | `experiments/` | Run configs and `log.md` (one row per run) | everyone |
 | `evidence/` | Raw output behind every number in the report | everyone |

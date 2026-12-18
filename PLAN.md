@@ -152,7 +152,7 @@ marked sections, as the brief requires.
 | R5 | Each member's contribution | all | none | one paragraph each | todo |
 | R6 | Integrator checks (every claim vs evidence), writing quality (10%) | Nana (Elise checks Nana's sections) | R1–R5 | report/integrator-checks.md all fixed | doing (2026-12-17: pass 1 on main 64bac16: §1, §2 Twi, §3.3, §3.7, §4 checked, numbers recomputed; 23 rows (2 of them "ok"), 6 block the final PDF, mostly §4 slots and Twi TBDs; report/integrator-checks.md) |
 | R7 | Slides and presentation | Nana + all | R3 | deck in slides/ | todo |
-| R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | doing (2026-12-17: pass 1 on main, evidence/r8-repo-check.md: tests pass, no secrets/audio/personal data, README fixed; re-run after the final merge; second sign-off: nobody yet) |
+| R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | doing (2026-12-17: pass 1 on main, evidence/r8-repo-check.md; 2026-12-18: pass 2 on main 7a771e0: 323 passed, 9 skipped after adding openpyxl to requirements.txt; no secrets, data or big files; README map fixed. Re-run after #46, #47, #49 and #50 merge; second sign-off: nobody yet) |
 
 ## Cut order if time runs short (cut from the bottom first)
 
