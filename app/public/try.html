@@ -31,8 +31,8 @@
 <main id="content" class="page-wide">
 <section class="wrap page-head">
   <h1>Record a consultation, get a checked note</h1>
-  <p class="lede">Play doctor and patient, in English, Twi or both. We write out what was said, write the doctor's note,
-    and mark every sentence the conversation does not support.</p>
+  <p class="lede">Act out a doctor and a patient, in English, Twi or both. We type out what was said, write the doctor's note
+    from it, and mark every sentence that the conversation does not back up. Three steps: give it a consultation, wait a few seconds, read the note.</p>
   <p id="backend" class="status wait" role="status">Checking the live system…</p>
 </section>
 
@@ -63,12 +63,12 @@
       <p><button class="button ghost" id="upload-btn" type="button">Upload an audio file</button><input id="upload" type="file" accept="audio/*" hidden></p>
     </div>
     <div class="option" id="panel-sample" role="tabpanel" aria-labelledby="tab-sample" hidden>
-      <p>No microphone? Pick one of our 10 fictional consultations.</p>
+      <p>No microphone? Pick one of our 10 fictional consultations. You can also pretend the speech-to-text made mistakes, to see how the note copes.</p>
       <div class="picker">
         <label>Consultation <select id="pick-script"></select></label>
-        <label>Recognition errors (word error rate)
+        <label>Pretend speech-to-text got this share of words wrong
           <select id="pick-wer">
-            <option value="0">0% (perfect transcript)</option>
+            <option value="0">0% (none: perfect transcript)</option>
             <option value="0.05">5%</option>
             <option value="0.1">10%</option>
             <option value="0.2">20%</option>
@@ -76,9 +76,9 @@
           </select>
         </label>
       </div>
-      <p class="actions"><button class="button ghost" id="load-sample" type="button">Load it and write the note</button>
-        <button class="textlink" id="saved-note" type="button">Load it with our hand-written note</button></p>
-      <p class="small">Errors are added by our error injector, and the same choice gives the same errors. The hand-written
+      <p class="actions"><button class="button ghost" id="load-sample" type="button">Load it and write a note with the AI</button>
+        <button class="textlink" id="saved-note" type="button">or use our hand-written note (no AI)</button></p>
+      <p class="small">Mistakes are added by our own program, and the same choice always gives the same mistakes. The hand-written
         note works even when note writing is off.</p>
     </div>
   </div>
