@@ -740,3 +740,6 @@ After PR #66 the report said the capped numbers had no interval, so I scored the
 
 ### 2026-12-18 · Nana (Notes) · Home banner spacing
 On the home page the ring around "checked" sat too tight on the word, so it now has more space inside, and the example box on the right is a little wider so its text takes fewer lines and the box stays short. Only the stylesheet changed. **What I could not test:** the exact look in every browser and screen size; only the site tests and a local run were checked.
+
+### 2026-12-18 · Opei (Evaluation) · Literature review: state of the art on note generation and hallucination detection
+Checking §2 against the rubric (2b broad awareness, 2d state of the art) showed one thin spot: nothing on how others benchmark note generation from consultations or how hallucinations are detected, which is exactly what our grounding check competes with. SelfCheckGPT had been cut in this afternoon's trim to save space. We added one sentence that cites ACI-Bench (Yim et al., 2023) and SelfCheckGPT (Manakul et al., 2023) and says how our check differs (source-based, with rules a doctor can follow). Both papers were already in knowledge/reading-list.md with their abstracts read. Lesson: when trimming for length, keep at least one citation per strand the rubric asks about.
