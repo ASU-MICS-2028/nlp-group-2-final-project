@@ -698,3 +698,6 @@ Akan data has no dialect label, is 58% male and covers ages 15 to 71. **Not done
 wrote scripts c02 to c10, Perfect's missing AI-log entries, the figure wording and rounding items, and the repo-level
 status rows are left to their owners or to a later pass. **What I learned:** my own sentence about 40 notes was wrong in
 the same way the hand-check sentence was: I counted files, not the run the table uses.
+
+### 2026-12-18 · Opei (Evaluation) · Trimming the literature review for the page limit
+Measured at Times New Roman 11 pt on A4, without source lists and figures, the report ran past 7 pages. The literature review was the longest section, so I cut 195 words from its prose (794 to 599) without dropping a claim the rest of the report leans on: shorter sentences in each subsection, and three side citations removed (Ritchie 2022, Feng 2021, Manakul 2023) with their source entries. I also removed the working note "(Built from PLAN.md owners and docs/journey.md entries.)" from §5, which was printing in the PDF. In our LibreOffice build the text now fills 7 pages and only the conclusion (about 120 words) runs onto page 8. Each subsection's author should read their part once.
