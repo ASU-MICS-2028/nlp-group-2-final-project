@@ -642,3 +642,11 @@ kɔm paa" on main. We re-ran only c03 (one gloss call and five judge calls; the 
 the machine gloss now matches the hand-written gloss exactly (recall 0.957, precision 0.900), and the judge's
 precision rose from 0.904 to 0.922, leaving only diagnoses the doctor never said in those words as its false alarms.
 What we learned: when a model disagrees with our reference, check the reference too.
+
+### 2026-12-18 · Nana (Notes) · Limitations: the reworded c03 line and the review wording
+After correcting the c03 Twi line I traced where it reaches the report. Table 3, the abstract, §3.5, §4 and the
+conclusion were already re-scored in #55. The 220 generated notes and the error-propagation numbers still come from the
+old wording, so §3.7 now says so in one sentence instead of implying they were re-run. I also changed the §3.7 line
+about the 20-sentence check to say it was reviewed and corrected by one team member, as the project rule on how we
+describe our tools requires. **Not done:** the c03 notes and Table 5 are not regenerated. **What I learned:** a fix to
+one input line has to be followed to every number built on it, and where we cannot re-run, the report should say so.
