@@ -31,3 +31,4 @@ __pycache__/
 
 # generated runs (rebuilt by seed, e.g. the X3 injected transcripts)
 runs/
+report/build/

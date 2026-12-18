@@ -47,7 +47,7 @@ Whisper has no Twi, so we compare two zero-shot models and one fine-tune on the 
 
 Table 2. Twi WER and CER. Source: evidence/t2-t3-twi-asr.txt; experiments/log.md rows T2-mms, T2-whisper, T3.
 
-**What this shows.** Whisper-small cannot transcribe Twi: it writes long English-like text (92,879 insertions). MMS works out of the box but gets more than half the words wrong, though most letters are right. Fine-tuning lowers WER by 0.137 [0.119, 0.155] and CER by 0.054 [0.047, 0.060],.
+**What this shows.** Whisper-small cannot transcribe Twi: it writes long English-like text (92,879 insertions). MMS works out of the box but gets more than half the words wrong, though most letters are right. Fine-tuning lowers WER by 0.137 [0.119, 0.155] and CER by 0.054 [0.047, 0.060]; both intervals exclude zero.
 ## 3.5 Notes and grounding (Nana)
 
 *Draft 2 (2026-12-17), checked by: nobody yet.*
