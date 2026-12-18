@@ -704,3 +704,6 @@ Measured at Times New Roman 11 pt on A4, without source lists and figures, the r
 
 ### 2026-12-18 · Nana (Notes) · Clearer home banner
 The home banner said "Clinic notes that show what nobody said", which read as unclear. We replaced it with "Write clinical note. Check every sentence.", set on two lines, with "clinical" in the accent colour and a ring around "every". Our first try put the ring around a whole phrase, and it ran off the edges, so it now rings one word. A highlighter-style band failed the site's design-rule test, which forbids gradients, so "clinical" is underlined instead. **What I could not test:** how it looks in every browser; only the site tests and a local run were checked.
+
+### 2026-12-18 · Nana (Notes) · Tighter report wording
+Before the upload we tightened the wording of the report sections (abstract, introduction, problem, literature, solution, ethics, contributions, conclusion) and added the "no gloss, unverifiable = flag" row to Table 3, which matches evidence/v4-grounding-planted.md. The edit also removed some side citations from the literature review; I checked that every author still cited in the text has a source entry. **What I could not test:** a full read-through of the new wording by each section's author, and the page count of the rebuilt PDF.
