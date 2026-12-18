@@ -56,6 +56,8 @@ of Koehn (2004) but re-draw speakers, not clips, so that a gap is only claimed w
 - Nahabwe, A., Kagumire, S., Musinguzi, D., et al. (2025). Benchmarking automatic speech recognition models for African languages. arXiv:2512.10968. https://arxiv.org/abs/2512.10968
 - Olatunji, T., et al. (2023). AfriSpeech-200. *TACL*, 11. (dataset card read 2026-12-18)
 - Radford, A., et al. (2023). Robust speech recognition via large-scale weak supervision. *ICML 2023*. (reading list)
+- Pratap, V., et al. (2023). Scaling speech technology to 1,000+ languages. arXiv:2305.13516. https://arxiv.org/abs/2305.13516
+- Ministry of Health, Ghana (2017). *Standard Treatment Guidelines*, 7th edition.
 - Ritchie, S., Cheng, Y.-C., Chen, M., Mathews, R., van Esch, D., Li, B., & Sim, K. C. (2022). Large vocabulary speech recognition for languages of Africa: Multilingual modeling and self-supervised learning. arXiv:2208.03067. https://arxiv.org/abs/2208.03067
 
 ## The gap we fill

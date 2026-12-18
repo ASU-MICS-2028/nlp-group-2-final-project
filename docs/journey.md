@@ -685,3 +685,16 @@ against the evidence files and found no mismatch beyond the c03 limit already st
 notes are not regenerated, the Word layout was not opened in Word by me, and the usage log has no entries by Perfect, so
 the declaration may be incomplete for Perfect. **What I learned:** a rule about length (two lines) is easier to meet by
 cutting a whole sentence than by trimming each one.
+
+### 2026-12-18 · Nana (Notes) · Fixing what a reviewer found in the PDF
+A reader went through the 8-page PDF against the repository and listed inconsistencies. I checked each against the file it
+points to before changing anything. Nine were real and are fixed in the text: I had written "none of the 40 c03 notes" when
+the main run has 22 (the other 18 are from the superseded pilot run); the hand-check sentence said all 11 flagged sentences
+had garbled drug names or numbers, but the evidence says 6, 4 and 1; "N2 flags 3 of them" is true only with the Twi gloss;
+Pratap et al. (2023) and the Ghana Standard Treatment Guidelines were cited but not listed; Elise's line credited Perfect
+for running T2 and T3, which the log credits to Opei; Table 1's label said "accents E3 trained on" for a group that also
+holds Akan and Fante clips; Table 5 showed four of eight levels without saying so; and the report did not mention that the
+Akan data has no dialect label, is 58% male and covers ages 15 to 71. **Not done:** the spelling of Elise's surname, who
+wrote scripts c02 to c10, Perfect's missing AI-log entries, the figure wording and rounding items, and the repo-level
+status rows are left to their owners or to a later pass. **What I learned:** my own sentence about 40 notes was wrong in
+the same way the hand-check sentence was: I counted files, not the run the table uses.
