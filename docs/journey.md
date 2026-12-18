@@ -660,3 +660,6 @@ sentence about the c03 Twi line: the old wording made the note model read it as 
 none of the 40 c03 notes records the excessive thirst, and the sentence now says that c03 recall is understated. **Not
 done:** the c03 notes are not regenerated, and the layout in Word may differ by a few lines from this render.
 **What I learned:** the first description of a limit ("reworded") was too soft once we had looked at the stored notes.
+
+### 2026-12-18 · Opei (Evaluation) · Course code on page 1
+Before the Canvas upload we noticed the report's page 1 and the README said ICS554 while the website said ICS4554. I confirmed the course is ICS4554, so the README, the brief note and the PDF title line in report/build_clean.py now say ICS4554. Small, but it is the first line a marker reads.
