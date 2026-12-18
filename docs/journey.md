@@ -608,6 +608,18 @@ nobody yet", Elise to confirm R1). I left P0.2, P0.3 and P0.6 alone: every ADR i
 list has no "read by" names, so calling them done would claim something the files do not show. I also left R6, R7, R8,
 the PDF, the page count and the Canvas upload, which are not finished. **What I learned:** a status table is part of
 the evidence, so it can be wrong in both directions, and the safe fix is to change only what a file proves.
+
+### 2026-12-18 · Nana (Notes) · Correcting the Twi line in consultation c03
+Opei's grounding experiment (#55) asked me to check one Twi line in c03, turn 2. The script said "Mente sukyerɛ dodo"
+with the gloss "I feel very thirsty", but Gemini translated it differently and the LLM judge misread it in the same
+way, and it was the only extra false flag the machine gloss added. I could not settle it myself (a web search found no
+dictionary entry), so I changed the line to "Mete nsuo kɔm paa", which also means very thirsty, in the source script,
+the app copy (via `python app/sync.py`) and the example data for the website. The English gloss, the facts and the
+reference note stay the same. The full test suite passed afterwards (314 passed, 12 skipped). **Not done:** the 220
+generated notes and the V4 and #55 numbers were produced from the old wording and are not re-run, and a Twi speaker has
+not yet confirmed the new line, so the "checked by Kobina" mark in the script refers to the old text. Opei re-scores
+after #55 merges. **What I learned:** a script line checked once can still be wrong, and an independent reading by a
+second model is a cheap way to find it.
 ### 2026-12-18 · Opei (Evaluation) · Letting the grounding check read Twi, and testing an LLM judge against it
 The grounding check could not read Twi, so almost a third of the true note sentences came back "unverifiable". We had
 only measured the best case, using the scripts' own English translations. Today we ran the realistic version: Gemini
