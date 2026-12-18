@@ -88,8 +88,8 @@ section.wrap { padding: var(--s-8) var(--s-6) 0; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* The one highlight idea: an ink circle drawn round the words that matter, as a clinician marks a chart. */
-.ink { position: relative; white-space: nowrap; padding: 0 0.12em; }
-.ink::after { content: ""; position: absolute; inset: 0.02em -0.28em -0.12em -0.28em; pointer-events: none;
+.ink { position: relative; white-space: nowrap; padding: 0 0.34em; margin: 0 0.04em; }
+.ink::after { content: ""; position: absolute; inset: -0.14em -0.06em -0.26em -0.06em; pointer-events: none;
   background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M18 62C16 30 82 10 160 11c76 1 130 14 128 42-2 30-70 41-150 40C60 92 12 82 14 58 16 40 46 26 90 20' fill='none' stroke='%230b57a4' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: dark) {
   .ink::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M18 62C16 30 82 10 160 11c76 1 130 14 128 42-2 30-70 41-150 40C60 92 12 82 14 58 16 40 46 26 90 20' fill='none' stroke='%2386bdf5' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
@@ -185,7 +185,7 @@ b.k-ok, .marks-key .k-ok b { color: var(--ok); } b.k-flag { color: var(--danger)
 
 /* ---- home ---- */
 .hero { padding: var(--s-8) 0 var(--s-7); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s-6); align-items: center; }
 .hero h1 { max-width: none; line-height: 1.18; }
 .hero .lede { max-width: 34em; }
 .specimen { background: var(--surface); border-radius: var(--r-m); padding: var(--s-5); }
