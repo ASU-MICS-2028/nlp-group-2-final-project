@@ -64,6 +64,19 @@ wrong model id (HTTP 400/401/403/404) still stops the run, because every script 
 Ethics: the gemini route sends transcripts to Google's free tier, which may use inputs to improve its products. That
 is acceptable only because every script is fictional; real consultations could not use this route.
 
+**V4b (2026-12-18): machine gloss for Twi, and an LLM-as-judge baseline** (src/evaluation/run_v4_llm.py,
+evidence/v4-llm-grounding.md). N2 cannot read Twi, so 26 of 84 true sentences were "unverifiable". Gemini
+(gemini-4-hydrogen, temperature 0) translated the 39 Twi turns, one call per script, and the same N2 rules ran on
+that translation. Result: recall 0.957, precision 0.900, exactly the hand-written gloss's numbers; under stress
+0.915 / 0.896. The first run had one extra false flag: Gemini read c03's "Mente sukyerɛ dodo" as "I do not feel the
+diabetes too much" where the script meant "I feel very thirsty". The Twi was wrong, not the model: Nana corrected it to
+"Mete nsuo kɔm paa" and the re-run gloss is exact. Separately, Gemini as a judge read each note with the Twi
+transcript (no glosses, citations ignored) and said supported/unsupported per sentence: recall 1.000 (47/47),
+precision 0.922. All 4 false flags are diagnoses the doctor did not say in those words, which N2 also struggles with.
+It never changed its answer on the 273 repeats of the same true sentence. Not shown: any of this on ASR-damaged
+transcripts or generated notes; 47 errors is small (47/47 still allows ~6% misses). Lesson: a model disagreeing with
+our gloss found a mistake in our own Twi, so a disagreement is worth reading, not just counting.
+
 ## How to check it
 - Open `data_scripts/consultations/c01.json` and read the turns, reference note and key facts side by side.
 - Run the check command in data_scripts/README.md on it: it prints `ok` when every `supported_by` and `turn_id`
@@ -72,6 +85,11 @@ is acceptable only because every script is fictional; real consultations could n
 ```
 pytest tests/test_grounding.py tests/test_run_v4.py
 cd src && python -m evaluation.run_v4 <scripts_dir> <planted_errors.json> --terms <medical_terms.csv> --out ../evidence/v4-grounding-planted.md
+- V4b (needs GEMINI_API_KEY in the environment only for `call`; `score` reads the saved answers, no key):
+```
+pytest tests/test_run_v4_llm.py
+cd src && python -m evaluation.run_v4_llm score ../data_scripts/consultations ../data_scripts/consultations/planted/planted_errors.json --terms evaluation/medical_terms.csv --llm-dir ../evidence/v4-llm --out ../evidence/v4-llm-grounding.md
+```
 - N1:
 
 ```
@@ -102,6 +120,8 @@ cd src && python -m notes.generate ../data_scripts/consultations/c01.json --back
 - stress test: invented sentences given a fake but plausible citation.
 - backend: the model behind the one-method interface `complete(prompt)`; gemini, transformers or echo (tests).
 - direct route: Twi turns go to the model as Twi; the English glosses are never sent.
+- machine gloss: Gemini's English translation of a Twi turn; the realistic stand-in for the oracle gloss.
+- LLM-as-judge: asking a language model whether each sentence is supported by the transcript; here a baseline, not part of N2.
 
 ## Viva practice (optional; AI may draft questions and answers; add "checked by: <name>" once a human confirms them)
 Viva practice: pending.

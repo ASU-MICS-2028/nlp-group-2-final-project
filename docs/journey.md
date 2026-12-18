@@ -620,3 +620,25 @@ generated notes and the V4 and #55 numbers were produced from the old wording an
 not yet confirmed the new line, so the "checked by Kobina" mark in the script refers to the old text. Opei re-scores
 after #55 merges. **What I learned:** a script line checked once can still be wrong, and an independent reading by a
 second model is a cheap way to find it.
+### 2026-12-18 · Opei (Evaluation) · Letting the grounding check read Twi, and testing an LLM judge against it
+The grounding check could not read Twi, so almost a third of the true note sentences came back "unverifiable". We had
+only measured the best case, using the scripts' own English translations. Today we ran the realistic version: Gemini
+translated the 39 Twi turns and the same rules ran on that. It matched the best case on recall (0.957) and added one
+false alarm, where Gemini read a Twi word in c03 as "diabetes" instead of "thirst" (the judge misread the same
+sentence), so that word is worth a second look by a Twi speaker. We also asked Gemini directly whether each sentence
+was supported. It caught all 47 planted errors, but most of its 5 false alarms were diagnoses the doctor never said
+in those words, the same weakness our rules have, and it costs a model call per note. The first try was blocked
+because the new cloud session had no key; once the key was saved as an environment secret the run took one sitting
+and the key never touched a file. Adding a fourth table row pushed the report over the page limit, so we trimmed
+repeated sentences in §3.5, §3.6 and §4 until the measured length was back under the previous version. The table
+test caught that report/figures/tab3 no longer matched §3.5, so we updated both. What we learned: a translation step
+closes the Twi gap on clean scripts, but we have not tested it on damaged transcripts, and 47 planted errors are too
+few to say the judge never misses.
+
+### 2026-12-18 · Opei (Evaluation) · The Twi "mistranslation" was our mistake
+Gemini's one extra false alarm came from c03, where it read our Twi line as "diabetes" instead of "thirst". Nana
+checked the line and found our Twi was wrong ("Mente sukyerɛ dodo"), not the model, and corrected it to "Mete nsuo
+kɔm paa" on main. We re-ran only c03 (one gloss call and five judge calls; the other answers are saved) and re-scored:
+the machine gloss now matches the hand-written gloss exactly (recall 0.957, precision 0.900), and the judge's
+precision rose from 0.904 to 0.922, leaving only diagnoses the doctor never said in those words as its false alarms.
+What we learned: when a model disagrees with our reference, check the reference too.

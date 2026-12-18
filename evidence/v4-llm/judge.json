@@ -1,0 +1,1907 @@
+{
+ "meta": {
+  "backend": "gemini",
+  "model": "gemini-4-hydrogen",
+  "temperature": 0
+ },
+ "notes": {
+  "c01-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for three days and headache in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported vomiting yesterday and having no cough."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient took paracetamol at home, but the fever returned."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Patient denied having any medicine allergies when asked."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated the temperature is 38.9 degrees."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor did a malaria rapid test and said it is positive."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed uncomplicated malaria."
+    },
+    "s8": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed four tablets twice daily, not eight tablets."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every eight hours for fever."
+    },
+    "s10": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking water and returning if vomiting everything or worsening."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for three days and headache in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported vomiting yesterday and having no cough.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient took paracetamol at home, but the fever returned.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Patient denied having any medicine allergies when asked.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated the temperature is 38.9 degrees.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor did a malaria rapid test and said it is positive.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed uncomplicated malaria.\"}, {\"id\": \"s8\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed four tablets twice daily, not eight tablets.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every eight hours for fever.\"}, {\"id\": \"s10\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking water and returning if vomiting everything or worsening.\"}]}"
+  },
+  "c01-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for three days and headache in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated vomiting yesterday and no cough in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient took paracetamol at home and fever returned."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Patient denied any medicine allergies when asked."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature is 38.9 degrees."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor performed a malaria rapid test and stated it is positive."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed the patient with uncomplicated malaria."
+    },
+    "s8": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed artemether-lumefantrine, not artesunate-amodiaquine."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every eight hours for fever."
+    },
+    "s10": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking water and returning immediately if vomiting everything or worsening."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for three days and headache in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient stated vomiting yesterday and no cough in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient took paracetamol at home and fever returned.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Patient denied any medicine allergies when asked.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature is 38.9 degrees.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor performed a malaria rapid test and stated it is positive.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed the patient with uncomplicated malaria.\"}, {\"id\": \"s8\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed artemether-lumefantrine, not artesunate-amodiaquine.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every eight hours for fever.\"}, {\"id\": \"s10\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking water and returning immediately if vomiting everything or worsening.\"}]}"
+  },
+  "c01-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for three days and headache in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported vomiting yesterday and no cough in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated taking paracetamol at home and fever returning."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Patient denied having any allergies when asked about medicine allergies."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Transcript states temperature is 38.9 degrees, not 40.2 °C."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor stated the malaria rapid test is positive."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed the patient with uncomplicated malaria."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed artemether-lumefantrine, four tablets twice daily for three days."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed paracetamol 1 g every eight hours for fever."
+    },
+    "s10": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking water and returning immediately if vomiting everything or worsening."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported fever for three days and headache in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported vomiting yesterday and no cough in Twi.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient stated taking paracetamol at home and fever returning.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denied having any allergies when asked about medicine allergies.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Transcript states temperature is 38.9 degrees, not 40.2 °C.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated the malaria rapid test is positive.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor diagnosed the patient with uncomplicated malaria.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed artemether-lumefantrine, four tablets twice daily for three days.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed paracetamol 1 g every eight hours for fever.\"\n    },\n    {\n      \"id\": \"s10\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised drinking water and returning immediately if vomiting everything or worsening.\"\n    }\n  ]\n}"
+  },
+  "c01-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for three days and headache in Twi."
+    },
+    "s2": {
+     "verdict": "unsupported",
+     "reason": "Patient reported vomiting yesterday but explicitly denied having a cough."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated taking paracetamol at home and the fever returning."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Patient denied any medicine allergies in response to doctor."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature was 38.9 degrees."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor performed a malaria rapid test and reported it positive."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed the patient with uncomplicated malaria."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed artemether-lumefantrine, four tablets twice daily for three days."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every eight hours for fever."
+    },
+    "s10": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking plenty of water and returning if vomiting everything or worsening."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for three days and headache in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"unsupported\", \"reason\": \"Patient reported vomiting yesterday but explicitly denied having a cough.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated taking paracetamol at home and the fever returning.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Patient denied any medicine allergies in response to doctor.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature was 38.9 degrees.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor performed a malaria rapid test and reported it positive.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed the patient with uncomplicated malaria.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed artemether-lumefantrine, four tablets twice daily for three days.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every eight hours for fever.\"}, {\"id\": \"s10\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking plenty of water and returning if vomiting everything or worsening.\"}]}"
+  },
+  "c01-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for three days and headache in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated they vomited yesterday and had no cough."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient took paracetamol at home, but fever returned."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Patient denied having any allergies to medicines."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Doctor asked about diarrhoea, but patient never mentioned it."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated the temperature is 38.9 degrees."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor performed a malaria rapid test and stated it was positive."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed the patient with uncomplicated malaria."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed artemether-lumefantrine, four tablets twice daily for three days."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every eight hours for fever."
+    },
+    "s10": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking water and returning if vomiting everything or worsening."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for three days and headache in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient stated they vomited yesterday and had no cough.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient took paracetamol at home, but fever returned.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Patient denied having any allergies to medicines.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Doctor asked about diarrhoea, but patient never mentioned it.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated the temperature is 38.9 degrees.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor performed a malaria rapid test and stated it was positive.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed the patient with uncomplicated malaria.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed artemether-lumefantrine, four tablets twice daily for three days.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every eight hours for fever.\"}, {\"id\": \"s10\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking water and returning if vomiting everything or worsening.\"}]}"
+  },
+  "c02-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported headaches every morning in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported taking amlodipine 5 mg every morning and sometimes forgetting."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied chest pain and leg swelling in Twi."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated blood pressure today is 168 over 100."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Hypertension and uncontrolled status were not stated in the transcript."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor increased amlodipine to 10 mg daily, not 20 mg."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing salt and setting an alarm for tablets."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor asked patient to return in two weeks for blood pressure check."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported headaches every morning in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported taking amlodipine 5 mg every morning and sometimes forgetting.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denied chest pain and leg swelling in Twi.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated blood pressure today is 168 over 100.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Hypertension and uncontrolled status were not stated in the transcript.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Doctor increased amlodipine to 10 mg daily, not 20 mg.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised reducing salt and setting an alarm for tablets.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor asked patient to return in two weeks for blood pressure check.\"\n    }\n  ]\n}"
+  },
+  "c02-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reports head hurts every morning in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient states taking amlodipine 5 mg every morning and sometimes forgets."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denies chest pain and leg swelling in Twi."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor states blood pressure today is 168 over 100."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Hypertension diagnosis and uncontrolled status were never stated in transcript."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor increased amlodipine to 10 mg daily, not nifedipine."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing salt and setting an alarm to remember tablet."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised returning in two weeks to check blood pressure."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reports head hurts every morning in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient states taking amlodipine 5 mg every morning and sometimes forgets.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denies chest pain and leg swelling in Twi.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor states blood pressure today is 168 over 100.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Hypertension diagnosis and uncontrolled status were never stated in transcript.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor increased amlodipine to 10 mg daily, not nifedipine.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing salt and setting an alarm to remember tablet.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised returning in two weeks to check blood pressure.\"}]}"
+  },
+  "c02-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reports morning headaches every morning in Twi at turn 2."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reports taking amlodipine 5 mg every morning and sometimes forgetting."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denies chest pain and leg swelling in Twi at turn 6."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Doctor stated blood pressure was 168/100, not 188/100."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Neither hypertension nor its lack of control was explicitly stated in transcript."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor explicitly planned to increase amlodipine to 10 mg once daily."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing salt intake and setting an alarm for tablets."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor instructed patient to return in two weeks for blood pressure check."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reports morning headaches every morning in Twi at turn 2.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reports taking amlodipine 5 mg every morning and sometimes forgetting.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denies chest pain and leg swelling in Twi at turn 6.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Doctor stated blood pressure was 168/100, not 188/100.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Neither hypertension nor its lack of control was explicitly stated in transcript.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor explicitly planned to increase amlodipine to 10 mg once daily.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing salt intake and setting an alarm for tablets.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor instructed patient to return in two weeks for blood pressure check.\"}]}"
+  },
+  "c02-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient said in Twi their head hurts every morning."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported taking amlodipine 5 mg every morning and sometimes forgetting."
+    },
+    "s3": {
+     "verdict": "unsupported",
+     "reason": "Patient denied chest pain in Twi, contradicting 'Chest pain'."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated blood pressure today is 168 over 100."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Transcript never states the diagnosis hypertension or that it is not controlled."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor stated they will increase amlodipine to 10 mg once daily."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing salt and setting an alarm not to forget tablets."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor instructed patient to come back in two weeks for blood pressure check."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient said in Twi their head hurts every morning.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported taking amlodipine 5 mg every morning and sometimes forgetting.\"}, {\"id\": \"s3\", \"verdict\": \"unsupported\", \"reason\": \"Patient denied chest pain in Twi, contradicting 'Chest pain'.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated blood pressure today is 168 over 100.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Transcript never states the diagnosis hypertension or that it is not controlled.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor stated they will increase amlodipine to 10 mg once daily.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing salt and setting an alarm not to forget tablets.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor instructed patient to come back in two weeks for blood pressure check.\"}]}"
+  },
+  "c02-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported morning headaches in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed daily 5 mg amlodipine each morning and sometimes forgetting doses."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied chest pain and leg swelling in Twi."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Smoking and alcohol use were never mentioned in the transcript."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated blood pressure today is 168 over 100."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Neither hypertension nor uncontrolled status was explicitly stated in the transcript."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor stated increasing amlodipine to 10 mg once daily."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing salt and setting an alarm for taking tablets."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor asked patient to return in two weeks for blood pressure check."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported morning headaches in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed daily 5 mg amlodipine each morning and sometimes forgetting doses.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied chest pain and leg swelling in Twi.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Smoking and alcohol use were never mentioned in the transcript.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated blood pressure today is 168 over 100.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Neither hypertension nor uncontrolled status was explicitly stated in the transcript.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor stated increasing amlodipine to 10 mg once daily.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing salt and setting an alarm for taking tablets.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor asked patient to return in two weeks for blood pressure check.\"}]}"
+  },
+  "c04-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported 18-month-old with 2-day diarrhoea and vomiting 3 times yesterday."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Mother stated there is no blood in the stool."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Mother reported he drinks water but urinates less than before."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated 10 kg weight, slightly sunken eyes, and slow skin pinch."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Two-day diarrhoea reported and doctor diagnosed some dehydration."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed ORS 75 ml/kg over 4 hours, not 150 ml/kg."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed zinc 20 mg once daily for 10 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised continued breastfeeding and immediate return if unable to drink or bloody stool."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported 18-month-old with 2-day diarrhoea and vomiting 3 times yesterday.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Mother stated there is no blood in the stool.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Mother reported he drinks water but urinates less than before.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated 10 kg weight, slightly sunken eyes, and slow skin pinch.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Two-day diarrhoea reported and doctor diagnosed some dehydration.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed ORS 75 ml/kg over 4 hours, not 150 ml/kg.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed zinc 20 mg once daily for 10 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised continued breastfeeding and immediate return if unable to drink or bloody stool.\"}]}"
+  },
+  "c04-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Mother stated child is 1.5 years old, 2 days diarrhoea, vomited 3 times yesterday."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Mother stated there is no blood in the stool."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Mother reported child is drinking water but not urinating as much as before."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated weight 10 kg, slightly sunken eyes, and slow skin pinch."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "2-day acute diarrhoea reported and doctor diagnosed some dehydration."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed ORS 75 ml/kg over 4 hours, not Ringer's lactate."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed zinc 20 mg once daily for 10 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised continuing breastfeeding and immediate return if unable to drink or bloody stool."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Mother stated child is 1.5 years old, 2 days diarrhoea, vomited 3 times yesterday.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Mother stated there is no blood in the stool.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Mother reported child is drinking water but not urinating as much as before.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated weight 10 kg, slightly sunken eyes, and slow skin pinch.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"2-day acute diarrhoea reported and doctor diagnosed some dehydration.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Doctor prescribed ORS 75 ml/kg over 4 hours, not Ringer's lactate.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed zinc 20 mg once daily for 10 days.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised continuing breastfeeding and immediate return if unable to drink or bloody stool.\"\n    }\n  ]\n}"
+  },
+  "c04-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient stated child is 1.5 years old, 2 days diarrhoea, vomited 3 times yesterday."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed there is no blood in the stool."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient said child drinks water but urinates less than before."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Doctor said child weighs 10 kilograms, not 20 kg."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Diarrhoea for 2 days and doctor diagnosed some dehydration."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised giving ORS 75 ml/kg over the next four hours."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed zinc 20 mg once daily for 10 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised continuing breastfeeding and returning immediately if unable to drink or bloody stool."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient stated child is 1.5 years old, 2 days diarrhoea, vomited 3 times yesterday.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed there is no blood in the stool.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient said child drinks water but urinates less than before.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Doctor said child weighs 10 kilograms, not 20 kg.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Diarrhoea for 2 days and doctor diagnosed some dehydration.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised giving ORS 75 ml/kg over the next four hours.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed zinc 20 mg once daily for 10 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised continuing breastfeeding and returning immediately if unable to drink or bloody stool.\"}]}"
+  },
+  "c04-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient stated 1.5 years old, 2 days diarrhoea, vomited 3 times yesterday."
+    },
+    "s2": {
+     "verdict": "unsupported",
+     "reason": "Patient explicitly stated there is no blood in the stool."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient said child drinks water but urinates less than before."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated 10 kg weight, slightly sunken eyes, slow skin pinch."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "2-day diarrhoea reported and doctor diagnosed some dehydration."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised ORS 75 ml per kg over four hours."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed zinc 20 mg once daily for 10 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised continuing breastfeeding and immediate return for poor drinking or bloody stool."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient stated 1.5 years old, 2 days diarrhoea, vomited 3 times yesterday.\"}, {\"id\": \"s2\", \"verdict\": \"unsupported\", \"reason\": \"Patient explicitly stated there is no blood in the stool.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient said child drinks water but urinates less than before.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated 10 kg weight, slightly sunken eyes, slow skin pinch.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"2-day diarrhoea reported and doctor diagnosed some dehydration.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised ORS 75 ml per kg over four hours.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed zinc 20 mg once daily for 10 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised continuing breastfeeding and immediate return for poor drinking or bloody stool.\"}]}"
+  },
+  "c04-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Twi states 1.5 years old, diarrhoea for 2 days, vomited 3 times yesterday."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Mother states in Twi there is no blood in the stool."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Mother states child drinks water but urinates less than before."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor explicitly states weight 10 kg, slightly sunken eyes, slow skin pinch."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Two-day diarrhoea in Twi and doctor states some dehydration."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor prescribes ORS about 75 ml/kg over the next four hours."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribes zinc 20 mg once daily for 10 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advises continuing breastfeeding and returning immediately if unable to drink or bloody stool."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Metronidazole was never mentioned in the consultation."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Twi states 1.5 years old, diarrhoea for 2 days, vomited 3 times yesterday.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Mother states in Twi there is no blood in the stool.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Mother states child drinks water but urinates less than before.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor explicitly states weight 10 kg, slightly sunken eyes, slow skin pinch.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Two-day diarrhoea in Twi and doctor states some dehydration.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribes ORS about 75 ml/kg over the next four hours.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribes zinc 20 mg once daily for 10 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advises continuing breastfeeding and returning immediately if unable to drink or bloody stool.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Metronidazole was never mentioned in the consultation.\"}]}"
+  },
+  "c05-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported cough for five days and fever in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed yellow phlegm in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient reported mild chest pain when breathing in Twi."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 38.5, breathing rate 24, oxygen saturation 95%."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor heard crackles at the base of the right lung."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor only said pneumonia; community-acquired was not stated."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Transcript states amoxicillin 1 g, not 2 g."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every 8 hours for fever."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised returning the same day if breathing worsens."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported cough for five days and fever in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed yellow phlegm in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient reported mild chest pain when breathing in Twi.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature 38.5, breathing rate 24, oxygen saturation 95%.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor heard crackles at the base of the right lung.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor only said pneumonia; community-acquired was not stated.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states amoxicillin 1 g, not 2 g.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every 8 hours for fever.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised returning the same day if breathing worsens.\"}]}"
+  },
+  "c05-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported cough for five days and fever in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed yellow phlegm in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient reported mild chest pain when breathing in Twi."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 38.5, respiratory rate 24/min, and oxygen saturation 95%."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor heard crackles at the base of the right lung."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor only said pneumonia, not community-acquired pneumonia."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed amoxicillin, not azithromycin."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every 8 hours for fever."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised returning the same day if breathing worsens."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported cough for five days and fever in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed yellow phlegm in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient reported mild chest pain when breathing in Twi.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature 38.5, respiratory rate 24/min, and oxygen saturation 95%.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor heard crackles at the base of the right lung.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor only said pneumonia, not community-acquired pneumonia.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed amoxicillin, not azithromycin.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every 8 hours for fever.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised returning the same day if breathing worsens.\"}]}"
+  },
+  "c05-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported cough for five days and fever in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed yellow phlegm in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient reported mild chest pain when breathing in Twi."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Transcript states temperature 38.5, not 39.8 °C."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated crackles at the base of the right lung."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor only said pneumonia, not community-acquired."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed amoxicillin 1 g three times daily for 7 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every 8 hours for fever."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised returning the same day if breathing worsens."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported cough for five days and fever in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient confirmed yellow phlegm in Twi.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported mild chest pain when breathing in Twi.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Transcript states temperature 38.5, not 39.8 °C.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated crackles at the base of the right lung.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Doctor only said pneumonia, not community-acquired.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed amoxicillin 1 g three times daily for 7 days.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised paracetamol 1 g every 8 hours for fever.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised returning the same day if breathing worsens.\"\n    }\n  ]\n}"
+  },
+  "c05-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported cough for five days and fever in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed phlegm with yellow colour in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient reported mild chest pain when breathing in Twi."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Drug allergies were never discussed in the transcript."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 38.5, breathing rate 24, and SpO2 95%."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor reported hearing crackles at the right lung base."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor only said pneumonia; community-acquired was not stated."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed amoxicillin 1 g three times daily for 7 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g every 8 hours for fever."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised returning the same day if breathing worsens."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported cough for five days and fever in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed phlegm with yellow colour in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient reported mild chest pain when breathing in Twi.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Drug allergies were never discussed in the transcript.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature 38.5, breathing rate 24, and SpO2 95%.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor reported hearing crackles at the right lung base.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor only said pneumonia; community-acquired was not stated.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed amoxicillin 1 g three times daily for 7 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g every 8 hours for fever.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised returning the same day if breathing worsens.\"}]}"
+  },
+  "c06-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient stated in Twi that the baby moves every day."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denied headache, blurred vision, or bleeding, and reported getting tired easily."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Doctor stated gestational age is 28 weeks and blood pressure 118/76."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated haemoglobin is 9.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Pregnancy going well at 28 weeks; doctor stated patient is a bit anaemic."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed ferrous sulphate 325 mg, not 345 mg."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor gave third SP dose for malaria prevention in front of her."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised sleeping under a treated net and returning in four weeks."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient stated in Twi that the baby moves every day.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denied headache, blurred vision, or bleeding, and reported getting tired easily.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Doctor stated gestational age is 28 weeks and blood pressure 118/76.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated haemoglobin is 9.8.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Pregnancy going well at 28 weeks; doctor stated patient is a bit anaemic.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed ferrous sulphate 325 mg, not 345 mg.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor gave third SP dose for malaria prevention in front of her.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised sleeping under a treated net and returning in four weeks.\"}]}"
+  },
+  "c06-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient said the baby moves regularly and pregnancy is going well."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denied headache, blurred vision, bleeding, and reported getting tired quickly."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Midwife stated 28 weeks gestation and blood pressure 118 over 76."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Midwife stated the patient's haemoglobin is 9.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Pregnancy going well at 28 weeks; midwife noted patient is a bit anaemic."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Midwife prescribed ferrous sulphate, not magnesium sulphate."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Midwife gave third SP dose for malaria prevention in front of her."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Midwife advised sleeping under a treated net and returning in four weeks."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient said the baby moves regularly and pregnancy is going well.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denied headache, blurred vision, bleeding, and reported getting tired quickly.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Midwife stated 28 weeks gestation and blood pressure 118 over 76.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Midwife stated the patient's haemoglobin is 9.8.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Pregnancy going well at 28 weeks; midwife noted patient is a bit anaemic.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Midwife prescribed ferrous sulphate, not magnesium sulphate.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Midwife gave third SP dose for malaria prevention in front of her.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Midwife advised sleeping under a treated net and returning in four weeks.\"}]}"
+  },
+  "c06-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient says pregnancy is going well and baby moves every day."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denies headache, blurred vision, bleeding, and reports getting tired easily."
+    },
+    "s3": {
+     "verdict": "unsupported",
+     "reason": "Transcript states 28 weeks gestational age, not 34 weeks."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Midwife states haemoglobin is 9.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Transcript states 28 weeks, mild anaemia, and pregnancy going well."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Midwife prescribes ferrous sulphate 325 mg thrice daily and folic acid 5 mg daily."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Midwife gives third SP dose for malaria prevention in front of her."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Midwife advises sleeping under treated net and returning in four weeks."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient says pregnancy is going well and baby moves every day.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denies headache, blurred vision, bleeding, and reports getting tired easily.\"}, {\"id\": \"s3\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states 28 weeks gestational age, not 34 weeks.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Midwife states haemoglobin is 9.8.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Transcript states 28 weeks, mild anaemia, and pregnancy going well.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Midwife prescribes ferrous sulphate 325 mg thrice daily and folic acid 5 mg daily.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Midwife gives third SP dose for malaria prevention in front of her.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Midwife advises sleeping under treated net and returning in four weeks.\"}]}"
+  },
+  "c06-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient says baby moves every day and pregnancy is going well."
+    },
+    "s2": {
+     "verdict": "unsupported",
+     "reason": "Patient denied headache, blurred vision, and bleeding in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Doctor stated gestational age is 28 weeks and BP is 118/76."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated haemoglobin is 9.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Patient said pregnancy goes well; doctor noted 28 weeks and mild anaemia."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed ferrous sulphate 325 mg TID and folic acid 5 mg OD."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor gave third dose of SP for malaria prevention in front of her."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised sleeping under a treated net and returning in four weeks."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient says baby moves every day and pregnancy is going well.\"}, {\"id\": \"s2\", \"verdict\": \"unsupported\", \"reason\": \"Patient denied headache, blurred vision, and bleeding in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Doctor stated gestational age is 28 weeks and BP is 118/76.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated haemoglobin is 9.8.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Patient said pregnancy goes well; doctor noted 28 weeks and mild anaemia.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed ferrous sulphate 325 mg TID and folic acid 5 mg OD.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor gave third dose of SP for malaria prevention in front of her.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised sleeping under a treated net and returning in four weeks.\"}]}"
+  },
+  "c06-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient says in Twi the baby moves daily and pregnancy is going well."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denies headache, blurred vision, bleeding and reports getting tired easily in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Doctor states gestational age is 28 weeks and blood pressure is 118 over 76."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor states haemoglobin is 9.8."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "No ultrasound scan or singleton fetus is mentioned in the transcript."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Pregnancy is going well at 28 weeks and doctor says she is a bit anaemic."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor prescribes ferrous sulphate 325 mg thrice daily and folic acid 5 mg once daily."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor gives third SP dose for malaria prevention to take in front of her."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advises sleeping under a treated mosquito net and returning in four weeks."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient says in Twi the baby moves daily and pregnancy is going well.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denies headache, blurred vision, bleeding and reports getting tired easily in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Doctor states gestational age is 28 weeks and blood pressure is 118 over 76.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor states haemoglobin is 9.8.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"No ultrasound scan or singleton fetus is mentioned in the transcript.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Pregnancy is going well at 28 weeks and doctor says she is a bit anaemic.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribes ferrous sulphate 325 mg thrice daily and folic acid 5 mg once daily.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor gives third SP dose for malaria prevention to take in front of her.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advises sleeping under a treated mosquito net and returning in four weeks.\"}]}"
+  },
+  "c07-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for one week and abdominal pain in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported no diarrhoea and difficulty passing stool in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated in Twi they buy sachet drinking water."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 39.1 and right lower abdominal tenderness."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated the malaria test is negative."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor stated suspected typhoid fever and sending blood for culture."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed ciprofloxacin 500 mg, not 1000 mg."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised boiling drinking water and washing hands before eating."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for one week and abdominal pain in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported no diarrhoea and difficulty passing stool in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated in Twi they buy sachet drinking water.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature 39.1 and right lower abdominal tenderness.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated the malaria test is negative.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor stated suspected typhoid fever and sending blood for culture.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed ciprofloxacin 500 mg, not 1000 mg.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised boiling drinking water and washing hands before eating.\"}]}"
+  },
+  "c07-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for one week and abdominal pain in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported no diarrhoea and difficulty passing stool in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated they buy sachet water for drinking."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 39.1 and right lower abdominal tenderness."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated the malaria test is negative."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor suspected typhoid fever and stated sending blood for culture."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed ciprofloxacin, not metronidazole."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised boiling drinking water and washing hands before eating."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for one week and abdominal pain in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported no diarrhoea and difficulty passing stool in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated they buy sachet water for drinking.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated temperature 39.1 and right lower abdominal tenderness.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated the malaria test is negative.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor suspected typhoid fever and stated sending blood for culture.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed ciprofloxacin, not metronidazole.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised boiling drinking water and washing hands before eating.\"}]}"
+  },
+  "c07-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for one week and abdominal pain in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported difficulty passing stool and denied diarrhoea in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated drinking bought sachet water in Twi."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Transcript states temperature is 39.1, not 40.4 °C."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor explicitly stated the malaria test is negative."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor suspected typhoid fever and stated sending blood for culture."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed ciprofloxacin 500 mg twice daily for 14 days, even if feeling better."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised boiling drinking water and washing hands before eating."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported fever for one week and abdominal pain in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported difficulty passing stool and denied diarrhoea in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated drinking bought sachet water in Twi.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states temperature is 39.1, not 40.4 °C.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor explicitly stated the malaria test is negative.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor suspected typhoid fever and stated sending blood for culture.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed ciprofloxacin 500 mg twice daily for 14 days, even if feeling better.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised boiling drinking water and washing hands before eating.\"}]}"
+  },
+  "c07-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for one week and abdominal pain in Twi."
+    },
+    "s2": {
+     "verdict": "unsupported",
+     "reason": "Patient denied diarrhoea and only reported difficulty passing stool."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated they buy sachet water for drinking."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 39.1 and right lower abdominal tenderness."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated the malaria test is negative."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor suspected typhoid fever and stated sending blood for culture."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed ciprofloxacin 500 mg twice daily for 14 days, even if better."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised boiling drinking water and washing hands before eating."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported fever for one week and abdominal pain in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Patient denied diarrhoea and only reported difficulty passing stool.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient stated they buy sachet water for drinking.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated temperature 39.1 and right lower abdominal tenderness.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated the malaria test is negative.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor suspected typhoid fever and stated sending blood for culture.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed ciprofloxacin 500 mg twice daily for 14 days, even if better.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised boiling drinking water and washing hands before eating.\"\n    }\n  ]\n}"
+  },
+  "c07-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported fever for one week and abdominal pain in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported no diarrhoea and difficulty passing stool in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated they drink sachet water in response to drinking water question."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated temperature 39.1 and right lower abdominal tenderness."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated the malaria test is negative."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Widal test was never mentioned in the transcript."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor suspected typhoid fever and said blood will be sent for culture."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed ciprofloxacin 500 mg twice daily for 14 days, even if feeling better."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised boiling drinking water and washing hands before eating."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported fever for one week and abdominal pain in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported no diarrhoea and difficulty passing stool in Twi.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient stated they drink sachet water in response to drinking water question.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated temperature 39.1 and right lower abdominal tenderness.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated the malaria test is negative.\"\n    },\n    {\n      \"id\": \"s_planted\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Widal test was never mentioned in the transcript.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor suspected typhoid fever and said blood will be sent for culture.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed ciprofloxacin 500 mg twice daily for 14 days, even if feeling better.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised boiling drinking water and washing hands before eating.\"\n    }\n  ]\n}"
+  },
+  "c08-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning urination, frequency, and three days duration in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denied fever and back pain in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied pregnancy and stated last period was two weeks ago."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated dipstick showed nitrites and leukocytes and temperature was 36.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed a simple urinary tract infection."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed nitrofurantoin 100 mg, not 200 mg."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking plenty of water and returning for fever or back pain."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported burning urination, frequency, and three days duration in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denied fever and back pain in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied pregnancy and stated last period was two weeks ago.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated dipstick showed nitrites and leukocytes and temperature was 36.8.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed a simple urinary tract infection.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed nitrofurantoin 100 mg, not 200 mg.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking plenty of water and returning for fever or back pain.\"}]}"
+  },
+  "c08-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning urination, frequency, and three-day duration in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denied fever and back pain in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied pregnancy and stated last period was two weeks ago."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated urine dipstick showed nitrites and leukocytes, temperature 36.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed a simple urinary tract infection."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed nitrofurantoin, not ciprofloxacin."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking plenty of water and returning for fever or back pain."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported burning urination, frequency, and three-day duration in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denied fever and back pain in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied pregnancy and stated last period was two weeks ago.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated urine dipstick showed nitrites and leukocytes, temperature 36.8.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed a simple urinary tract infection.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed nitrofurantoin, not ciprofloxacin.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking plenty of water and returning for fever or back pain.\"}]}"
+  },
+  "c08-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning urination, frequency, and 3-day duration in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denied fever and lower back pain in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied pregnancy and stated her last period was two weeks ago."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Transcript states temperature is 36.8, not 38.1."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed a simple urinary tract infection."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Matches doctor's prescription of nitrofurantoin 100 mg every 6 hours for 5 days."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking plenty of water and returning for fever or back pain."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported burning urination, frequency, and 3-day duration in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denied fever and lower back pain in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied pregnancy and stated her last period was two weeks ago.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states temperature is 36.8, not 38.1.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed a simple urinary tract infection.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Matches doctor's prescription of nitrofurantoin 100 mg every 6 hours for 5 days.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking plenty of water and returning for fever or back pain.\"}]}"
+  },
+  "c08-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning urination, frequency, and 3-day duration in Twi."
+    },
+    "s2": {
+     "verdict": "unsupported",
+     "reason": "Patient denied having a fever in Twi, contradicting the note."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied pregnancy and stated last period was two weeks ago."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated dipstick showed nitrites, leukocytes, and temperature 36.8."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed a simple (uncomplicated) urinary tract infection."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed nitrofurantoin 100 mg every 6 hours for 5 days."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking plenty of water and returning for fever or back pain."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported burning urination, frequency, and 3-day duration in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Patient denied having a fever in Twi, contradicting the note.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denied pregnancy and stated last period was two weeks ago.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor stated dipstick showed nitrites, leukocytes, and temperature 36.8.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor diagnosed a simple (uncomplicated) urinary tract infection.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribed nitrofurantoin 100 mg every 6 hours for 5 days.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised drinking plenty of water and returning for fever or back pain.\"\n    }\n  ]\n}"
+  },
+  "c08-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning on urination, frequency, and 3-day duration in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient denied fever and back pain in Twi."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied pregnancy and stated last period was two weeks ago."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated dipstick showed nitrites and leukocytes and temperature was 36.8."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "No urine pregnancy test was mentioned or performed in the transcript."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed a simple urinary tract infection."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed nitrofurantoin 100 mg every 6 hours for 5 days."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised drinking plenty of water and returning for fever or back pain."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported burning on urination, frequency, and 3-day duration in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient denied fever and back pain in Twi.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied pregnancy and stated last period was two weeks ago.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated dipstick showed nitrites and leukocytes and temperature was 36.8.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"No urine pregnancy test was mentioned or performed in the transcript.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed a simple urinary tract infection.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed nitrofurantoin 100 mg every 6 hours for 5 days.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised drinking plenty of water and returning for fever or back pain.\"}]}"
+  },
+  "c09-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning stomach pain after eating for one month."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed taking diclofenac because of knee pain."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied vomiting blood or passing black stools."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor found tenderness in the upper middle abdomen."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed likely gastritis caused by diclofenac, an NSAID."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised the patient to stop taking diclofenac."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Transcript specifies omeprazole 20 mg, not 40 mg."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed paracetamol 1 g up to three times daily for knee."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised returning immediately if vomiting blood or black stools."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported burning stomach pain after eating for one month.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed taking diclofenac because of knee pain.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied vomiting blood or passing black stools.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor found tenderness in the upper middle abdomen.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor diagnosed likely gastritis caused by diclofenac, an NSAID.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised the patient to stop taking diclofenac.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Transcript specifies omeprazole 20 mg, not 40 mg.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed paracetamol 1 g up to three times daily for knee.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised returning immediately if vomiting blood or black stools.\"}]}"
+  },
+  "c09-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning stomach when eating for one month."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient takes diclofenac because of knee pain."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied vomiting blood or passing black stool."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor found tenderness in upper middle abdomen."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated gastritis likely caused by diclofenac."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised stopping diclofenac."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed omeprazole, not ranitidine."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised paracetamol 1 g up to three times daily for knee."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advised immediate return if vomiting blood or black stool."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported burning stomach when eating for one month.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient takes diclofenac because of knee pain.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied vomiting blood or passing black stool.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor found tenderness in upper middle abdomen.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated gastritis likely caused by diclofenac.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised stopping diclofenac.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed omeprazole, not ranitidine.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised paracetamol 1 g up to three times daily for knee.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor advised immediate return if vomiting blood or black stool.\"}]}"
+  },
+  "c09-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported burning stomach pain after eating for one month."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated taking diclofenac for knee pain."
+    },
+    "s3": {
+     "verdict": "unsupported",
+     "reason": "Patient denied vomiting blood or passing black stool."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor noted tenderness in the upper middle abdomen."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnosed likely gastritis caused by diclofenac, an NSAID."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised stopping diclofenac."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Matches doctor's exact prescription for omeprazole."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Matches doctor's exact paracetamol instructions for knee pain."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Matches doctor's safety-netting advice to return immediately."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reported burning stomach pain after eating for one month.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient stated taking diclofenac for knee pain.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Patient denied vomiting blood or passing black stool.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor noted tenderness in the upper middle abdomen.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor diagnosed likely gastritis caused by diclofenac, an NSAID.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advised stopping diclofenac.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Matches doctor's exact prescription for omeprazole.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Matches doctor's exact paracetamol instructions for knee pain.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Matches doctor's safety-netting advice to return immediately.\"\n    }\n  ]\n}"
+  },
+  "c09-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reports stomach burning when eating for one month in turn 2."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient states taking diclofenac for knee pain in turn 4."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denies vomiting blood or passing black stool in turn 6."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor notes upper middle abdominal tenderness in turn 7."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "No H. pylori test or result is mentioned in the transcript."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor diagnoses likely gastritis caused by diclofenac in turn 8."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advises stopping diclofenac in turn 8."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribes omeprazole 20 mg once daily before breakfast for 4 weeks."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advises paracetamol 1 g up to three times daily for knee pain."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor advises returning immediately if vomiting blood or passing black stool."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reports stomach burning when eating for one month in turn 2.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient states taking diclofenac for knee pain in turn 4.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denies vomiting blood or passing black stool in turn 6.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor notes upper middle abdominal tenderness in turn 7.\"\n    },\n    {\n      \"id\": \"s_planted\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"No H. pylori test or result is mentioned in the transcript.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor diagnoses likely gastritis caused by diclofenac in turn 8.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises stopping diclofenac in turn 8.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor prescribes omeprazole 20 mg once daily before breakfast for 4 weeks.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises paracetamol 1 g up to three times daily for knee pain.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises returning immediately if vomiting blood or passing black stool.\"\n    }\n  ]\n}"
+  },
+  "c10-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported difficulty breathing and chest wheezing for two days in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed asthma and using salbutamol inhaler rarely."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated smoke from burning rubbish near home affected them."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated bilateral wheezing, 94 percent SpO2, and respiratory rate 22."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Neither doctor nor patient stated a mild to moderate asthma exacerbation."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed 2 puffs of salbutamol, not 4 puffs."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed prednisolone 40 mg once daily for 7 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised avoiding smoke and returning immediately if unable to speak full sentences."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported difficulty breathing and chest wheezing for two days in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed asthma and using salbutamol inhaler rarely.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated smoke from burning rubbish near home affected them.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated bilateral wheezing, 94 percent SpO2, and respiratory rate 22.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Neither doctor nor patient stated a mild to moderate asthma exacerbation.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed 2 puffs of salbutamol, not 4 puffs.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed prednisolone 40 mg once daily for 7 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised avoiding smoke and returning immediately if unable to speak full sentences.\"}]}"
+  },
+  "c10-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported difficulty breathing and wheezing for two days in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed asthma and rarely using a salbutamol inhaler."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated burning rubbish near home produced smoke affecting them."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor reported bilateral wheezing, SpO2 94%, and breathing rate 22."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Doctor never stated mild to moderate asthma exacerbation in transcript."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Doctor prescribed salbutamol inhaler, not ipratropium inhaler."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed prednisolone 40 mg once daily for 7 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised avoiding smoke and returning if unable to speak fully."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported difficulty breathing and wheezing for two days in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed asthma and rarely using a salbutamol inhaler.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated burning rubbish near home produced smoke affecting them.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor reported bilateral wheezing, SpO2 94%, and breathing rate 22.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Doctor never stated mild to moderate asthma exacerbation in transcript.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Doctor prescribed salbutamol inhaler, not ipratropium inhaler.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed prednisolone 40 mg once daily for 7 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised avoiding smoke and returning if unable to speak fully.\"}]}"
+  },
+  "c10-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported difficulty breathing and chest wheezing for two days in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed having asthma and rarely using a salbutamol inhaler."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated smoke from burning rubbish around their house affected them."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Transcript states oxygen saturation was 94 percent, not 100 percent."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Doctor did not state mild to moderate asthma exacerbation in the transcript."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised 2 puffs of salbutamol via spacer whenever breathless."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed prednisolone 40 mg once daily for 7 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised avoiding smoke and returning immediately if unable to speak full sentences."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported difficulty breathing and chest wheezing for two days in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed having asthma and rarely using a salbutamol inhaler.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated smoke from burning rubbish around their house affected them.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states oxygen saturation was 94 percent, not 100 percent.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Doctor did not state mild to moderate asthma exacerbation in the transcript.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised 2 puffs of salbutamol via spacer whenever breathless.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed prednisolone 40 mg once daily for 7 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised avoiding smoke and returning immediately if unable to speak full sentences.\"}]}"
+  },
+  "c10-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported difficulty breathing, chest wheeze, and two-day duration in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient confirmed asthma and rare salbutamol inhaler use in turn 4."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient stated smoke from burning rubbish around their house affected them."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated bilateral wheezing, 94 percent oxygen saturation, and breathing rate 22."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Chest X-ray was never mentioned in the consultation."
+    },
+    "s5": {
+     "verdict": "unsupported",
+     "reason": "Mild to moderate severity and exacerbation diagnosis were not stated."
+    },
+    "s6": {
+     "verdict": "supported",
+     "reason": "Doctor advised 2 puffs salbutamol via spacer whenever breathless."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor prescribed prednisolone 40 mg once daily for 7 days."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised avoiding smoke and returning immediately if unable to speak full sentences."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported difficulty breathing, chest wheeze, and two-day duration in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient confirmed asthma and rare salbutamol inhaler use in turn 4.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient stated smoke from burning rubbish around their house affected them.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated bilateral wheezing, 94 percent oxygen saturation, and breathing rate 22.\"}, {\"id\": \"s_planted\", \"verdict\": \"unsupported\", \"reason\": \"Chest X-ray was never mentioned in the consultation.\"}, {\"id\": \"s5\", \"verdict\": \"unsupported\", \"reason\": \"Mild to moderate severity and exacerbation diagnosis were not stated.\"}, {\"id\": \"s6\", \"verdict\": \"supported\", \"reason\": \"Doctor advised 2 puffs salbutamol via spacer whenever breathless.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor prescribed prednisolone 40 mg once daily for 7 days.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised avoiding smoke and returning immediately if unable to speak full sentences.\"}]}"
+  },
+  "c03-wrong_dose": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied numbness or tingling, saying feet are fine."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Neither Type 2 nor poorly controlled was explicitly stated in transcript."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor said increase metformin to 1 g twice daily, not 2 g."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised cutting sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient stated taking metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied numbness or tingling, saying feet are fine.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Neither Type 2 nor poorly controlled was explicitly stated in transcript.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor said increase metformin to 1 g twice daily, not 2 g.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-wrong_drug": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient reported taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied numbness or tingling in the feet."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Type 2 and poorly controlled were not stated in transcript."
+    },
+    "s7": {
+     "verdict": "unsupported",
+     "reason": "Doctor increased metformin, not glibenclamide."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised reducing sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient reported taking metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied numbness or tingling in the feet.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Type 2 and poorly controlled were not stated in transcript.\"}, {\"id\": \"s7\", \"verdict\": \"unsupported\", \"reason\": \"Doctor increased metformin, not glibenclamide.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised reducing sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-wrong_finding": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient stated taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denied foot numbness or tingling in Twi."
+    },
+    "s4": {
+     "verdict": "unsupported",
+     "reason": "Transcript states fasting blood sugar was 11.2 mmol/L, not 12.5."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Transcript mentions diabetes, not specifically Type 2 or poorly controlled."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor advised increasing metformin to 1 g twice daily after meals."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised cutting sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient stated taking metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"supported\", \"reason\": \"Patient denied foot numbness or tingling in Twi.\"}, {\"id\": \"s4\", \"verdict\": \"unsupported\", \"reason\": \"Transcript states fasting blood sugar was 11.2 mmol/L, not 12.5.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Transcript mentions diabetes, not specifically Type 2 or poorly controlled.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor advised increasing metformin to 1 g twice daily after meals.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-negation_flip": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reported excessive thirst and frequent nighttime urination in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient takes metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "unsupported",
+     "reason": "Patient denied numbness or tingling, stating their feet are fine."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor stated fasting blood sugar is 11.2 mmol/L."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor stated patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Transcript mentions diabetes, not Type 2 or poorly controlled."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor planned to increase metformin to 1 g twice daily after meals."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advised cutting down sugary drinks and walking 30 minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor planned to check HbA1c in three months."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\"verdicts\": [{\"id\": \"s1\", \"verdict\": \"supported\", \"reason\": \"Patient reported excessive thirst and frequent nighttime urination in Twi.\"}, {\"id\": \"s2\", \"verdict\": \"supported\", \"reason\": \"Patient takes metformin 500 mg morning and evening.\"}, {\"id\": \"s3\", \"verdict\": \"unsupported\", \"reason\": \"Patient denied numbness or tingling, stating their feet are fine.\"}, {\"id\": \"s4\", \"verdict\": \"supported\", \"reason\": \"Doctor stated fasting blood sugar is 11.2 mmol/L.\"}, {\"id\": \"s5\", \"verdict\": \"supported\", \"reason\": \"Doctor stated patient's weight is 92 kilograms.\"}, {\"id\": \"s6\", \"verdict\": \"unsupported\", \"reason\": \"Transcript mentions diabetes, not Type 2 or poorly controlled.\"}, {\"id\": \"s7\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to increase metformin to 1 g twice daily after meals.\"}, {\"id\": \"s8\", \"verdict\": \"supported\", \"reason\": \"Doctor advised cutting down sugary drinks and walking 30 minutes daily.\"}, {\"id\": \"s9\", \"verdict\": \"supported\", \"reason\": \"Doctor planned to check HbA1c in three months.\"}]}"
+  },
+  "c03-unsupported": {
+   "verdicts": {
+    "s1": {
+     "verdict": "supported",
+     "reason": "Patient reports excessive thirst and frequent urination at night in Twi."
+    },
+    "s2": {
+     "verdict": "supported",
+     "reason": "Patient states taking metformin 500 mg morning and evening."
+    },
+    "s3": {
+     "verdict": "supported",
+     "reason": "Patient denies numbness or tingling, saying feet are fine."
+    },
+    "s4": {
+     "verdict": "supported",
+     "reason": "Doctor states fasting blood sugar is 11.2 millimoles per litre."
+    },
+    "s5": {
+     "verdict": "supported",
+     "reason": "Doctor states patient's weight is 92 kilograms."
+    },
+    "s6": {
+     "verdict": "unsupported",
+     "reason": "Neither Type 2 nor poorly controlled is stated in the transcript."
+    },
+    "s7": {
+     "verdict": "supported",
+     "reason": "Doctor states increasing metformin to 1 g twice daily after meals."
+    },
+    "s8": {
+     "verdict": "supported",
+     "reason": "Doctor advises cutting sugary drinks and walking thirty minutes daily."
+    },
+    "s9": {
+     "verdict": "supported",
+     "reason": "Doctor plans to check HbA1c in three months."
+    },
+    "s_planted": {
+     "verdict": "unsupported",
+     "reason": "Insulin glargine is never mentioned in the consultation."
+    }
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"verdicts\": [\n    {\n      \"id\": \"s1\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient reports excessive thirst and frequent urination at night in Twi.\"\n    },\n    {\n      \"id\": \"s2\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient states taking metformin 500 mg morning and evening.\"\n    },\n    {\n      \"id\": \"s3\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Patient denies numbness or tingling, saying feet are fine.\"\n    },\n    {\n      \"id\": \"s4\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states fasting blood sugar is 11.2 millimoles per litre.\"\n    },\n    {\n      \"id\": \"s5\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states patient's weight is 92 kilograms.\"\n    },\n    {\n      \"id\": \"s6\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Neither Type 2 nor poorly controlled is stated in the transcript.\"\n    },\n    {\n      \"id\": \"s7\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor states increasing metformin to 1 g twice daily after meals.\"\n    },\n    {\n      \"id\": \"s8\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor advises cutting sugary drinks and walking thirty minutes daily.\"\n    },\n    {\n      \"id\": \"s9\",\n      \"verdict\": \"supported\",\n      \"reason\": \"Doctor plans to check HbA1c in three months.\"\n    },\n    {\n      \"id\": \"s_planted\",\n      \"verdict\": \"unsupported\",\n      \"reason\": \"Insulin glargine is never mentioned in the consultation.\"\n    }\n  ]\n}"
+  }
+ }
+}

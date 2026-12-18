@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "backend": "gemini",
+  "model": "gemini-4-hydrogen",
+  "temperature": 0
+ },
+ "scripts": {
+  "c01": {
+   "glosses": {
+    "2": "Good morning, doctor. I have had a fever for three days now, and my head also hurts.",
+    "4": "I vomited yesterday. As for a cough, there is none. I took paracetamol at home, but the fever came back.",
+    "6": "No, I do not have any allergy.",
+    "12": "Okay, thank you, doctor."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"Good morning, doctor. I have had a fever for three days now, and my head also hurts.\"}, {\"turn_id\": 4, \"english\": \"I vomited yesterday. As for a cough, there is none. I took paracetamol at home, but the fever came back.\"}, {\"turn_id\": 6, \"english\": \"No, I do not have any allergy.\"}, {\"turn_id\": 12, \"english\": \"Okay, thank you, doctor.\"}]}"
+  },
+  "c02": {
+   "glosses": {
+    "2": "I am well, but my head hurts me every morning.",
+    "4": "Yes, I take amlodipine 5 mg every morning. But these days, sometimes I forget.",
+    "6": "No, my chest does not hurt me. My legs are also not swollen.",
+    "11": "Okay, I will do so. Thank you."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"I am well, but my head hurts me every morning.\"}, {\"turn_id\": 4, \"english\": \"Yes, I take amlodipine 5 mg every morning. But these days, sometimes I forget.\"}, {\"turn_id\": 6, \"english\": \"No, my chest does not hurt me. My legs are also not swollen.\"}, {\"turn_id\": 11, \"english\": \"Okay, I will do so. Thank you.\"}]}"
+  },
+  "c04": {
+   "glosses": {
+    "2": "My child has had diarrhea for two days. He also vomited three times yesterday.",
+    "4": "He is one and a half years old. There is no blood in it.",
+    "6": "He drinks water, but he does not urinate much like before.",
+    "11": "Okay, I will give him the ORS and the zinc."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"My child has had diarrhea for two days. He also vomited three times yesterday.\"}, {\"turn_id\": 4, \"english\": \"He is one and a half years old. There is no blood in it.\"}, {\"turn_id\": 6, \"english\": \"He drinks water, but he does not urinate much like before.\"}, {\"turn_id\": 11, \"english\": \"Okay, I will give him the ORS and the zinc.\"}]}"
+  },
+  "c05": {
+   "glosses": {
+    "2": "I have had a cough for five days now, and my body is hot.",
+    "4": "Yes, it is yellow in colour.",
+    "6": "When I breathe, my chest hurts a little.",
+    "12": "Thank you."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"I have had a cough for five days now, and my body is hot.\"}, {\"turn_id\": 4, \"english\": \"Yes, it is yellow in colour.\"}, {\"turn_id\": 6, \"english\": \"When I breathe, my chest hurts a little.\"}, {\"turn_id\": 12, \"english\": \"Thank you.\"}]}"
+  },
+  "c06": {
+   "glosses": {
+    "2": "It is going well. The baby moves every day.",
+    "4": "No, there is none. But I get tired quickly.",
+    "11": "Okay, I will take the ferrous every day."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"It is going well. The baby moves every day.\"}, {\"turn_id\": 4, \"english\": \"No, there is none. But I get tired quickly.\"}, {\"turn_id\": 11, \"english\": \"Okay, I will take the ferrous every day.\"}]}"
+  },
+  "c07": {
+   "glosses": {
+    "2": "My body has been hot for one week now, and my stomach hurts.",
+    "4": "It is not diarrhoea, but I cannot go to the toilet well.",
+    "6": "We buy water outside, sachet water.",
+    "11": "The ciprofloxacin, should I take it for two weeks?"
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"My body has been hot for one week now, and my stomach hurts.\"}, {\"turn_id\": 4, \"english\": \"It is not diarrhoea, but I cannot go to the toilet well.\"}, {\"turn_id\": 6, \"english\": \"We buy water outside, sachet water.\"}, {\"turn_id\": 11, \"english\": \"The ciprofloxacin, should I take it for two weeks?\"}]}"
+  },
+  "c08": {
+   "glosses": {
+    "2": "When I urinate, it burns me, and I go to urinate many times. It has been like this for three days.",
+    "4": "No, my body is not hot. My lower back also does not hurt me.",
+    "6": "No, my period came two weeks ago.",
+    "11": "Okay, thank you."
+   },
+   "problems": [],
+   "raw_answer": "{\n  \"glosses\": [\n    {\n      \"turn_id\": 2,\n      \"english\": \"When I urinate, it burns me, and I go to urinate many times. It has been like this for three days.\"\n    },\n    {\n      \"turn_id\": 4,\n      \"english\": \"No, my body is not hot. My lower back also does not hurt me.\"\n    },\n    {\n      \"turn_id\": 6,\n      \"english\": \"No, my period came two weeks ago.\"\n    },\n    {\n      \"turn_id\": 11,\n      \"english\": \"Okay, thank you.\"\n    }\n  ]\n}"
+  },
+  "c09": {
+   "glosses": {
+    "2": "When I eat, my stomach burns. It has been like this for one month.",
+    "4": "Yes, I take diclofenac because my knee hurts.",
+    "6": "No, it is not like that.",
+    "12": "Okay, doctor."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"When I eat, my stomach burns. It has been like this for one month.\"}, {\"turn_id\": 4, \"english\": \"Yes, I take diclofenac because my knee hurts.\"}, {\"turn_id\": 6, \"english\": \"No, it is not like that.\"}, {\"turn_id\": 12, \"english\": \"Okay, doctor.\"}]}"
+  },
+  "c10": {
+   "glosses": {
+    "2": "It is hard for me to breathe for two days now, and my chest wheezes.",
+    "4": "Yes, I have asthma. I use a salbutamol inhaler, but it is scarce.",
+    "6": "We burned rubbish around our house, and the smoke affected me.",
+    "11": "Okay, I understand."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"It is hard for me to breathe for two days now, and my chest wheezes.\"}, {\"turn_id\": 4, \"english\": \"Yes, I have asthma. I use a salbutamol inhaler, but it is scarce.\"}, {\"turn_id\": 6, \"english\": \"We burned rubbish around our house, and the smoke affected me.\"}, {\"turn_id\": 11, \"english\": \"Okay, I understand.\"}]}"
+  },
+  "c03": {
+   "glosses": {
+    "2": "I feel very thirsty, and at night I go to urinate many times.",
+    "4": "I take metformin 500 mg, morning and evening.",
+    "6": "No, my feet are fine.",
+    "12": "Okay, doctor."
+   },
+   "problems": [],
+   "raw_answer": "{\"glosses\": [{\"turn_id\": 2, \"english\": \"I feel very thirsty, and at night I go to urinate many times.\"}, {\"turn_id\": 4, \"english\": \"I take metformin 500 mg, morning and evening.\"}, {\"turn_id\": 6, \"english\": \"No, my feet are fine.\"}, {\"turn_id\": 12, \"english\": \"Okay, doctor.\"}]}"
+  }
+ }
+}

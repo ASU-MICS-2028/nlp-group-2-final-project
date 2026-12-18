@@ -52,7 +52,7 @@ Table 2. Twi WER and CER. Source: evidence/t2-t3-twi-asr.txt; experiments/log.md
 
 *Draft 2 (2026-12-17), checked by: nobody yet.*
 
-**Note generation.** Each transcript is sent to Gemini (`gemini-4-hydrogen`, temperature 0, JSON output; ADR-12) with one fixed prompt: short sentences, only what was said, numbers as digits, negatives kept, and the supporting turns listed for every sentence; Twi turns are passed untranslated. We generated 220 notes, 10 from clean scripts and 210 from damaged transcripts (seven WER levels, three seeds); all were valid, and the saved notes are the evidence since temperature 0 was not fully deterministic.
+**Note generation.** Each transcript is sent to Gemini (`gemini-4-hydrogen`, temperature 0, JSON output; ADR-12) with one fixed prompt (short sentences, only what was said, numbers as digits, negatives kept, supporting turns listed per sentence; Twi passed untranslated). We generated 220 valid notes (10 clean, 210 damaged: seven WER levels, three seeds); temperature 0 was not fully deterministic, so the saved notes are the evidence.
 
 **Grounding check.** N2 checks each sentence against the transcript alone, never the gold facts. Tier a checks that the cited turns exist. Tier b requires every number and drug name to appear in those turns, rejects opposite polarity ("no chest pain"), and needs 10% content-word overlap. N2 cannot read Twi, so a sentence resting on Twi is *unverifiable*, except that an answer is read with its question and "daabi" negates the items asked about.
 
@@ -60,16 +60,17 @@ Table 2. Twi WER and CER. Source: evidence/t2-t3-twi-asr.txt; experiments/log.md
 
 | Stress setting, tiers a+b (all 10 scripts) | Precision | Recall |
 |---|---|---|
-| Unverifiable counted as pass | 0.973 | 0.766 (36/47) |
-| Unverifiable counted as flag | 0.620 | 0.936 |
-| Twi read through the English gloss (oracle) | 0.896 | 0.915 |
+| No gloss, unverifiable = pass | 0.973 | 0.766 (36/47) |
+| Twi glossed by Gemini first | 0.896 | 0.915 (43/47) |
+| Twi hand gloss (oracle) | 0.896 | 0.915 (43/47) |
+| Baseline: Gemini as judge | 0.922 | 1.000 (47/47) |
 
-Table 3. Grounding check on planted errors. Source: evidence/v4-grounding-planted.md.
+Table 3. Grounding check on planted errors. Sources: evidence/v4-grounding-planted.md, v4-llm-grounding.md.
 
-26 of 84 correct sentences (31%) rest on Twi and get no verdict, and all three missed negation flips cite Twi or mixed turns (the gloss oracle catches 8 of 8). The rules were refined on all ten scripts. **On generated notes** N2 flags 2.7% of sentences on clean transcripts and 10.1% at WER 0.43. In a 20-sentence sample, all 11 sentences N2 flagged were correct, mostly drug names or numbers garbled in the transcript (evidence/v3-handcheck.md). The one wrong sentence copied a recognition error and passed: N2 is only as reliable as the transcript.
+Unglossed, 26 of 84 correct sentences (31%) rest on Twi and get no verdict; a Gemini gloss fixes this, matching the hand-gloss oracle exactly. Gemini as judge catches all 47, with 4 false flags, all diagnoses the doctor did not say in those words (N2 flags 3 of them), but costs a call per note; N2 is free and explains each flag. The rules were refined on all ten scripts. **On generated notes** N2 flags 2.7% of sentences on clean transcripts and 10.1% at WER 0.43. In a 20-sentence sample, all 11 flagged sentences were correct but had garbled drug names or numbers (evidence/v3-handcheck.md). The one wrong sentence copied a recognition error and passed: N2 is only as reliable as the transcript.
 ## 3.6 Results (Opei)
 
-All 95% intervals are percentile bootstraps; for ASR they re-draw speakers, not clips, because clips from one speaker are not independent (evidence/v2-fairness.md); for notes they re-draw notes.
+All 95% intervals are percentile bootstraps, over speakers for ASR (clips from one speaker are not independent; evidence/v2-fairness.md) and over notes for notes.
 
 **RQ1 (accuracy).** Fine-tuning clearly helps Twi (-0.137 [-0.155, -0.119], §3.4) but not English overall (+0.0149 [-0.0923, +0.1282] with speakers re-drawn, §3.3).
 
@@ -99,7 +100,7 @@ Fine-tuning makes our target users the best-served group (Ghana -0.107 [-0.140, 
 
 Table 5. Error propagation (220 notes by gemini-4-hydrogen, 0 failed; evidence/n1-llm-notes-scored.txt).
 
-Transcript survival counts the 67 of 124 facts an English word match can read; note recall counts all 124. Notes lose about a sixth of their facts at our models' error rates. Because every flag in our sample was a true sentence with a garbled drug name or number (§3.5), the flag rate tracks transcript damage, not invented content.
+Transcript survival counts the 67 of 124 facts an English word match can read; note recall counts all 124. Notes lose about a sixth of their facts at our models' error rates. As sampled flags were true but garbled (§3.5), the flag rate tracks transcript damage, not invention.
 
 ## 3.7 Limitations
 - **No consultation audio.** ASR is measured on dataset clips, not doctor–patient talk or code-switched speech; notes come from scripts damaged by an injector calibrated on English, which does not model real Twi errors.
