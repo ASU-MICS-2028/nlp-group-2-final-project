@@ -608,3 +608,6 @@ nobody yet", Elise to confirm R1). I left P0.2, P0.3 and P0.6 alone: every ADR i
 list has no "read by" names, so calling them done would claim something the files do not show. I also left R6, R7, R8,
 the PDF, the page count and the Canvas upload, which are not finished. **What I learned:** a status table is part of
 the evidence, so it can be wrong in both directions, and the safe fix is to change only what a file proves.
+
+### 2026-12-18 · Opei (Evaluation) · Headings vanished in the PDF build
+I built a preview PDF of the report from main with the new build_clean.py and pandoc, and six headings (the Ghanaian-speech part of §2, its source list, and §3.3 to §3.6) came out as plain "## ..." text inside the paragraph above them. The script drops the italic "Draft ... checked by" lines, and where such a line sat between a paragraph and a heading, the heading lost the blank line Markdown needs. The sections were also joined with a single newline. We now put a blank line before every heading and between sections, and a test checks every section on main for glued headings (it fails on the old script, passes on the new one). What I learned: check the built PDF, not only the word count, because a build step can quietly change how the report looks.

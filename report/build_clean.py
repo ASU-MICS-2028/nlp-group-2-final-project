@@ -31,7 +31,9 @@ def clean(text: str) -> str:
             continue
         if re.match(r"\*Draft \d.*checked by.*\*\s*$", line) or re.match(r"\*Draft \d", line):
             continue                                                   # italic draft label (may be one line)
-        out.append(line)
+        if re.match(r"#{1,6} ", line) and out and out[-1].strip() != "":
+            out.append("")                                             # Markdown needs a blank line before a heading,
+        out.append(line)                                               # else it prints as "## ..." inside the paragraph
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip() + "\n"
 
 
@@ -49,7 +51,7 @@ def main() -> int:
         print(f"{f.name:34s} {words(c):5d} words")
         total += words(c)
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text("\n".join(parts), encoding="utf-8")
+    OUT.write_text("\n\n".join(parts), encoding="utf-8")
     print(f"{'TOTAL':34s} {total:5d} words -> {OUT}")
     return 0
 
