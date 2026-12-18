@@ -23,7 +23,6 @@ All WERs come from evaluation.wer (ADR-3 normalisation, numbers NOT converted).
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
 from pathlib import Path
 
 from evaluation.wer import ErrorCounts, count_errors, load_rows
