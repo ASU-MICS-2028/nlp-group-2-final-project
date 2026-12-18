@@ -1,4 +1,4 @@
-# The brief (ICS554 Final Project) — the only source of requirements
+# The brief (ICS4554 Final Project) — the only source of requirements
 
 Work in groups on any NLP project the group chooses and faculty approve. It must be technically compelling and
 interesting for a graduate NLP class. We were told we may extend one of our three Prosits.
