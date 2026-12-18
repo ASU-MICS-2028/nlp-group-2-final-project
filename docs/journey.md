@@ -577,3 +577,23 @@ the reader sees (the report) need a look after every merge, not only the tests.
 (Addendum, same day: the clip-based interval in 3.3 is replaced by the speaker-based one, +0.0149 [-0.0923, +0.1282],
 p = 0.818 from evidence/v2-fairness.md, so 3.3 and the results text agree. The clip-based figure stays in
 evidence/v2-fairness-640.md as the earlier run. Contributions page: all four bullets short, as decided with Perfect.)
+
+### 2026-12-18 · Perfect (English ASR) · Reading the whole report once, and a clean build so no draft text reaches the PDF
+With the pull requests merged, I read the merged report on `main` from the abstract to the conclusion and re-checked its
+numbers against `evidence/`. The English and Twi tables, the speaker-based fairness table, the grounding figures (0.973
+and 0.766, 26 of 84) and the error-propagation table all matched their files. What did not match was not a number but
+leftover working text: every section file still carries its "Every claim cites a source we read... Results stay TBD"
+line, owner and status lines, "checked by: nobody yet" labels and HTML comments, and section 3's header still said
+"3.1-3.5 skeleton". Section 3.4 also ended in ",." after the CER interval.
+
+**What we did about it.** I fixed the 3.4 typo directly. I did not delete the "checked by: nobody yet" labels from the
+source files, because the team rule says an AI draft keeps that label until a person confirms it, and erasing it
+would hide that nobody had. Instead I wrote `report/build_clean.py`, which joins the sections and drops those lines and
+comments into `report/build/report-clean.md` (git-ignored) without touching the sources. Running it left no draft
+marker in the output. It counts 4,424 words in total and about 3,690 without the source lists, of which about 385 are
+table cells. At roughly 500 to 650 words a page that suggests 6 to 7 pages, but I could not build a real page count here
+(no Word, pandoc or LaTeX), so that estimate is unconfirmed: Nana has to check it in the real build.
+
+**What I learned.** "All numbers match" is not the same as "ready to hand in". The things a marker sees first (a status
+line, a "TBD" sentence) are the things we least thought about. **Still open:** the real page count, whether anyone has
+read the literature drafts, and the 3.2 consultation counts, which I did not verify against the scripts.
