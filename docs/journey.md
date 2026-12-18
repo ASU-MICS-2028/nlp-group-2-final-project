@@ -597,3 +597,14 @@ table cells. At roughly 500 to 650 words a page that suggests 6 to 7 pages, but 
 **What I learned.** "All numbers match" is not the same as "ready to hand in". The things a marker sees first (a status
 line, a "TBD" sentence) are the things we least thought about. **Still open:** the real page count, whether anyone has
 read the literature drafts, and the 3.2 consultation counts, which I did not verify against the scripts.
+
+### 2026-12-18 · Perfect (English ASR) · Making PLAN say what is true
+Before the PDF, PLAN.md still described a project that was less finished than the repo was. R1, R2, R3 and R5 said
+"doing" while their text was merged, R5 even said Elise's line was empty after #49 had added it, and the deliverables
+checklist listed the five report sections as `todo`. A marker reading PLAN would think we had not finished. I checked
+each row against the files first: all four R rows and the five section rows have merged text, so I changed them to
+`done`, with the real caveats kept in the cell (AI drafts, abstracts checked but papers not read in full, "checked by:
+nobody yet", Elise to confirm R1). I left P0.2, P0.3 and P0.6 alone: every ADR is still "proposed" and the reading
+list has no "read by" names, so calling them done would claim something the files do not show. I also left R6, R7, R8,
+the PDF, the page count and the Canvas upload, which are not finished. **What I learned:** a status table is part of
+the evidence, so it can be wrong in both directions, and the safe fix is to change only what a file proves.
