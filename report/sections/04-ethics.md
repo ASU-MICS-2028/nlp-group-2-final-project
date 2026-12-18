@@ -27,13 +27,12 @@ but 32% of true sentences would be flagged, almost all because they cite Twi. A 
 ## Accountability and automation bias
 
 Clinicians using decision support followed its wrong advice more often than those without it (risk ratio 1.26), more so
-under time pressure (Goddard, Roudsari and Wyatt, 2012), as in a busy clinic. Our response is limited: every note is a draft, unsupported sentences are shown, not hidden, each sentence
-links to the turns behind it, and the doctor, not the system, signs the note.
+under time pressure (Goddard, Roudsari and Wyatt, 2012), as in a busy clinic. So every note is a draft, flags are shown, each sentence links to its turns, and the doctor signs the note.
 
 ## Privacy, consent, licences and data sovereignty
 
-All consultations are fictional and we recorded no one (ADR-9). The note generator and the web app send text or practice audio to the free Gemini tier, whose provider may
-use inputs (Google's pricing page); real consultations could not use this route. We follow UGSpeechData's stricter licence (CC BY-NC-ND 4.0), so our fine-tuned Twi adapter stays private; AfriSpeech-200 is CC BY-NC-SA 4.0 (evidence/DATA-LICENCE.md). Twi technology should be built with Twi-speaking communities (Nekoto et al., 2020).
+All consultations are fictional and we recorded no one (ADR-9). Our free Gemini tier may use its inputs (Google's
+pricing page), so real consultations could not use this route. We follow UGSpeechData's stricter licence (CC BY-NC-ND 4.0), so our fine-tuned Twi adapter stays private; AfriSpeech-200 is CC BY-NC-SA 4.0 (evidence/DATA-LICENCE.md). Twi technology should be built with Twi-speaking communities (Nekoto et al., 2020).
 
 ## Sources for this section (opened and checked 2026-12-15, abstract or relevant passage)
 - Koenecke et al. (2020), Racial disparities in automated speech recognition, PNAS 117(14).

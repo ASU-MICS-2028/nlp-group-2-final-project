@@ -24,14 +24,8 @@ Akan speech set appeared only in 2025 (Wiafe et al., 2025).
   against 0.23 for Setswana-accented speakers (evidence/e2-whisper-small-zeroshot.summary.txt), and a misheard
   drug or dose matters more than a small word. Twi has few labelled hours, and consultations
   switch language inside a sentence.
-- **Invention.** Both the speech model and the note-writing LLM can produce fluent text nobody said. Whisper invented
-  phrases in about 1% of transcriptions in one study (Koenecke et al., 2024); in a medical record that is a safety
-  risk, not a typo.
-
-## What is new in our approach
-
-One evaluation of accented English **and** Twi speech feeding one English note, with a **grounding check** on every
-sentence (ADR-8) and measured fairness and error propagation (ADR-9); we found no system that combines these (§2).
+- **Invention.** The speech model and the note-writing LLM can both produce fluent text nobody said (Koenecke et al.,
+  2024); in a medical record that is a safety risk, not a typo.
 
 ## Sources for this section
 - Olatunji et al. (2023), AfriSpeech-200, TACL 11 (verified in Prosit 3).
