@@ -674,3 +674,14 @@ done:** the c03 notes are not regenerated, and the layout in Word may differ by 
 
 ### 2026-12-18 · Opei (Evaluation) · Course code on page 1
 Before the Canvas upload we noticed the report's page 1 and the README said ICS554 while the website said ICS4554. I confirmed the course is ICS4554, so the README, the brief note and the PDF title line in report/build_clean.py now say ICS4554. Small, but it is the first line a marker reads.
+
+### 2026-12-18 · Nana (Notes) · The AI declaration and the report PDF
+The brief allows no more than two lines for an AI declaration, so the report now ends its text with one run-in paragraph
+that names the assistant, points to docs/ai-tools-usage.md and says we checked its output and own the content. I took the
+AI sentences out of Elise's and Opei's contribution lines, because the declaration now covers everyone. I also rebuilt the
+PDF in the ACL paper layout and made an editable Word file; both are kept outside the repository, in the course folder,
+because the PDF is not meant to be committed. Before that I recomputed the numbers in every table and the abstract
+against the evidence files and found no mismatch beyond the c03 limit already stated in section 3.7. **Not done:** the c03
+notes are not regenerated, the Word layout was not opened in Word by me, and the usage log has no entries by Perfect, so
+the declaration may be incomplete for Perfect. **What I learned:** a rule about length (two lines) is easier to meet by
+cutting a whole sentence than by trimming each one.
