@@ -1,0 +1,52 @@
+model: guard:openai/whisper-small   manifest: data/e1-640/manifest.csv   seconds: 1143.3
+python 3.12.13 on macOS-27.0-arm64-arm-64bit (arm)
+clips: 640   failed input/model checks: 0
+
+group | N | S | D | I | WER
+---|---|---|---|---|---
+ALL | 9785 | 2164 | 245 | 1676 | 0.4175
+accent=twi | 905 | 101 | 16 | 141 | 0.2851
+accent=akan (fante) | 485 | 100 | 16 | 105 | 0.4557
+accent=akan | 433 | 56 | 16 | 65 | 0.3164
+accent=yoruba | 641 | 124 | 17 | 108 | 0.3885
+accent=igbo | 665 | 143 | 16 | 104 | 0.3955
+accent=hausa | 655 | 141 | 49 | 92 | 0.4305
+accent=swahili | 735 | 113 | 7 | 119 | 0.3252
+accent=idoma | 636 | 149 | 10 | 106 | 0.4167
+accent=ijaw | 517 | 144 | 8 | 61 | 0.4120
+accent=afo | 64 | 6 | 1 | 12 | 0.2969
+accent=agatu | 34 | 20 | 0 | 21 | 1.2059
+accent=anaang | 162 | 39 | 2 | 18 | 0.3642
+accent=bagi | 162 | 39 | 22 | 11 | 0.4444
+accent=bajju | 106 | 17 | 1 | 17 | 0.3302
+accent=bassa | 127 | 64 | 2 | 69 | 1.0630
+accent=berom | 317 | 102 | 6 | 69 | 0.5584
+accent=bini | 153 | 45 | 11 | 49 | 0.6863
+accent=brass | 178 | 15 | 1 | 16 | 0.1798
+accent=ebiobo | 75 | 18 | 1 | 12 | 0.4133
+accent=ekene | 77 | 22 | 1 | 9 | 0.4156
+accent=eket | 60 | 5 | 2 | 5 | 0.2000
+accent=ekpeye | 228 | 81 | 9 | 38 | 0.5614
+accent=eleme | 147 | 43 | 1 | 25 | 0.4694
+accent=etche | 50 | 17 | 2 | 5 | 0.4800
+accent=gbagyi | 239 | 52 | 1 | 22 | 0.3138
+accent=ibani | 60 | 13 | 2 | 11 | 0.4333
+accent=idah | 79 | 28 | 1 | 12 | 0.5190
+accent=igarra | 91 | 39 | 2 | 79 | 1.3187
+accent=ika | 148 | 17 | 1 | 31 | 0.3311
+accent=ikulu | 58 | 28 | 0 | 13 | 0.7069
+accent=itsekiri | 117 | 34 | 3 | 18 | 0.4701
+accent=jaba | 43 | 8 | 1 | 1 | 0.2326
+accent=jukun | 70 | 3 | 0 | 19 | 0.3143
+accent=kalabari | 90 | 30 | 1 | 16 | 0.5222
+accent=kanuri | 123 | 35 | 1 | 19 | 0.4472
+accent=khana | 61 | 36 | 0 | 9 | 0.7377
+accent=kubi | 93 | 14 | 0 | 17 | 0.3333
+accent=mada | 146 | 50 | 1 | 25 | 0.5205
+accent=mwaghavul | 133 | 36 | 2 | 12 | 0.3759
+accent=nyandang | 72 | 28 | 0 | 11 | 0.5417
+accent=obolo | 79 | 11 | 2 | 1 | 0.1772
+accent=ogbia | 182 | 44 | 9 | 12 | 0.3571
+accent=oklo | 79 | 9 | 0 | 12 | 0.2658
+accent=ukwuani | 150 | 31 | 1 | 46 | 0.5200
+accent=yala mbembe | 60 | 14 | 0 | 13 | 0.4500
