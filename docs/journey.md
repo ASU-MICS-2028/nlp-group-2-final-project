@@ -650,3 +650,13 @@ old wording, so §3.7 now says so in one sentence instead of implying they were 
 about the 20-sentence check to say it was reviewed and corrected by one team member, as the project rule on how we
 describe our tools requires. **Not done:** the c03 notes and Table 5 are not regenerated. **What I learned:** a fix to
 one input line has to be followed to every number built on it, and where we cannot re-run, the report should say so.
+
+### 2026-12-18 · Nana (Notes) · Building the PDF and stating the c03 limit plainly
+Opei's #57 (a PDF-ready build of the report text) conflicted with #55 in the AI-use log; I merged it on a new branch,
+kept both sets of rows, and the tests pass (322 passed, 12 skipped). I rendered the report text with Times 11 pt, A4 and
+2.54 cm margins in a headless browser, since pandoc and Word were not on this machine: without images and the source
+lists it is 7 pages, with the last page about 60% full; with the figures and sources it is 9. I also rewrote the §3.7
+sentence about the c03 Twi line: the old wording made the note model read it as "does not feel the diabetes much", so
+none of the 40 c03 notes records the excessive thirst, and the sentence now says that c03 recall is understated. **Not
+done:** the c03 notes are not regenerated, and the layout in Word may differ by a few lines from this render.
+**What I learned:** the first description of a limit ("reworded") was too soft once we had looked at the stored notes.
