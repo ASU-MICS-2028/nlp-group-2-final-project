@@ -160,7 +160,7 @@ full stops, so now the note generator gets the text the way a recogniser writes 
 on the normalised words. Lesson: normalise for scoring, not for the model that reads the text.
 
 ### 2026-12-16 · Opei (Evaluation) · Ethics draft waits for its own numbers
-Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after she found
+Nana checked every number in the ethics draft. Two of them came from the X3 run, which we had to redo after he found
 the decimal bug, so they are now marked slots until the X3 PR is merged. She also pointed out that our own grounding
 results are an ethics finding: the check is weakest for patients who speak Twi. That now has its own slot, the
 safety paragraph uses the harder stress-test numbers, and our opinion about invented sentences is marked as an argument.
@@ -484,7 +484,7 @@ Once the site was live I went through it as a user and was not happy. When you p
 Perfect's reminder listed my remaining work: the results section (3.6) with its fairness table and plot, the ethics
 number slots, the limitations, and marking V2 to V4 done. Most of the writing already sat on my unpushed V2 branch, so
 the first job was to bring in everything the team had merged today. That merge hit four conflicts. In PLAN.md I kept
-Nana's corrected V3 row (she had reviewed and corrected the 20-sentence hand check) and my new V2 row. Perfect had
+Nana's corrected V3 row (he had reviewed and corrected the 20-sentence hand check) and my new V2 row. Perfect had
 already written 3.7 Limitations on main, so I kept his version and changed only what my work makes out of date: his
 bullet said our intervals are too narrow because they resample clips, which is true of the per-accent file he made
 (evidence/v2-fairness-640.md), but my table re-draws speakers, so the bullet now says both things and adds that 38 of
