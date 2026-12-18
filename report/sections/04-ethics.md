@@ -11,18 +11,15 @@ Speech recognition is not equally good for everyone (§2), so we measured the ga
 accent-group gap is 0.19 WER [0.12, 0.34], and accents with no
 AfriSpeech training data score 0.52 [0.41, 0.64] against 0.38 [0.34, 0.41] for the rest (evidence/v2-fairness.md).
 Fine-tuning cut Ghanaian speakers' WER from 0.34 to 0.23, but the gap's point estimate doubled to 0.40 [0.25, 0.76]
-because held-out accents moved from 0.52 to 0.63, a change our 62 held-out speakers cannot separate from zero. Twi still has WER 0.449 after fine-tuning, and Whisper cannot transcribe it at all (WER 6.62;
-evidence/t2-t3-twi-asr.txt). Downstream, the grounding check cannot verify 31% of true
-note sentences because they cite Twi, while all three negation flips it misses cite Twi or mixed turns
-(evidence/v4-grounding-planted.md). A system that looks fair on English measures can still fail Twi-speaking patients,
+because held-out accents moved from 0.52 to 0.63, a change our 62 held-out speakers cannot separate from zero. Twi WER is still 0.449 after fine-tuning (evidence/t2-t3-twi-asr.txt). The grounding check reads 31% of true note sentences only through a machine translation of Twi (§3.5). A system that looks fair on English measures can still fail Twi-speaking patients,
 so we report Twi separately and never fold it into one average.
 
 ## Invented content and patient safety
 
 A note that states something the patient never said is worse than a note with a gap. 38% of Whisper's invented phrases were judged
 harmful in one study (Koenecke et al., 2024), and our note-writing LLM adds a second source of invention. At WER 0.43 only 46% [41%, 53%] of checkable facts remain readable
-(evidence/x3-fact-survival-measured-mix.txt), and we could not measure an invented-content rate on real notes (§3.7). If the check flagged every sentence it cannot read, recall would rise to 0.94
-but 32% of true sentences would be flagged, almost all because they cite Twi. A check that misses wrong doses, or flags so much that doctors stop reading, is not a safety net.
+(evidence/x3-fact-survival-measured-mix.txt), and we could not measure an invented-content rate on real notes (§3.7).
+A check that misses wrong doses, or flags so much that doctors stop reading, is not a safety net.
 
 ## Accountability and automation bias
 

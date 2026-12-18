@@ -525,3 +525,18 @@ With the Twi results in, the report finally had every section, and it was far to
 
 ### 2026-12-18 · Opei (Evaluation) · Closing the loose ends in PLAN before the PDF
 Before the final PDF I went through PLAN.md and the report to see what was still open. My ethics section had every slot filled once the Twi run landed, but its header still said it was waiting for T2, so I set it to final and marked R4 done. The integrator row about the §4 Twi slot was still open for the same reason, and I closed it with the numbers it now cites. I1, the one-command pipeline, was never built: the web app runs transcript to note to flags and its Record button adds speech, but the ASR runs live in separate notebooks, so we marked I1 cut and wrote down why rather than leave it "todo". P0.9 turned out to be done, since every one of us has a merged PR. What I learned: a status line that is out of date reads like unfinished work to a marker, so the tidy-up matters as much as the last result.
+
+### 2026-12-18 · Opei (Evaluation) · Letting the grounding check read Twi, and testing an LLM judge against it
+The grounding check could not read Twi, so almost a third of the true note sentences came back "unverifiable". We had
+only measured the best case, using the scripts' own English translations. Today we ran the realistic version: Gemini
+translated the 39 Twi turns and the same rules ran on that. It matched the best case on recall (0.957) and added one
+false alarm, where Gemini read a Twi word in c03 as "diabetes" instead of "thirst" (the judge misread the same
+sentence), so that word is worth a second look by a Twi speaker. We also asked Gemini directly whether each sentence
+was supported. It caught all 47 planted errors, but most of its 5 false alarms were diagnoses the doctor never said
+in those words, the same weakness our rules have, and it costs a model call per note. The first try was blocked
+because the new cloud session had no key; once the key was saved as an environment secret the run took one sitting
+and the key never touched a file. Adding a fourth table row pushed the report over the page limit, so we trimmed
+repeated sentences in §3.5, §3.6 and §4 until the measured length was back under the previous version. The table
+test caught that report/figures/tab3 no longer matched §3.5, so we updated both. What we learned: a translation step
+closes the Twi gap on clean scripts, but we have not tested it on damaged transcripts, and 47 planted errors are too
+few to say the judge never misses.

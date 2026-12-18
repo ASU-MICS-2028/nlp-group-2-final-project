@@ -255,6 +255,16 @@ def build(scripts_dir: Path, planted_path: Path, terms_path: Path, llm_dir: Path
     for name, (pos, neg) in settings + [("LLM-as-judge", (jpos, jneg))]:
         bt = score(pos, neg, False)["by_type"]
         out.append(f"| {name} | " + " | ".join(f"{bt[e][0]}/{bt[e][1]}" if e in bt else "-" for e in ERROR_TYPES) + " |")
+    out += ["", "## What this does not show", "",
+            "- Perfect transcripts only (script text): neither the gloss nor the judge was run on ASR-damaged transcripts "
+            "or on the 220 generated notes, where V3 found every sampled N2 flag was a garbled true sentence.",
+            f"- {len(jpos)} planted errors is a small set: catching all of them still allows a true miss rate of up to "
+            f"about 3/{len(jpos)} = {3 / len(jpos):.3f} (rule of three, 95%).",
+            "- One model, one run, temperature 0. The judge saw each note once; the consistency count above is the only "
+            "repeat measurement. The same model family (Gemini) wrote no note here: the notes are the planted reference notes.",
+            "- The machine gloss is checked only against the scripts' own English glosses (written with the scripts, "
+            "Twi checked by a team member), not by an independent Twi speaker.",
+            "- Cost: the gloss is 1 call per consultation; the judge is 1 call per note. N2 makes no calls."]
     out += ["", "## Problems in the model answers", ""] + [f"- {p}" for p in gl_problems + j_problems] + \
            (["- none"] if not gl_problems + j_problems else []) + [""]
 
