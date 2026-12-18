@@ -20,7 +20,7 @@ from pathlib import Path
 SECTIONS = Path(__file__).parent / "sections"
 OUT = Path(__file__).parent / "build" / "report-clean.md"
 TITLE = ('---\ntitle: "Ayamra Bilingual Notes: from doctor–patient speech to traceable English clinical notes"\n'
-         'subtitle: "ICS554 Natural Language Processing, Final Project, Group 2 (Elise, Nana, Opei, Perfect)"\n---\n')
+         'subtitle: "ICS554 Natural Language Processing, Final Project, Group 2"\n---\n')
 LIST = re.compile(r"^\s*([-*+]|\d+\.) ")
 
 
