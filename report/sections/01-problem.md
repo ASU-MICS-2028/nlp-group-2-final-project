@@ -8,47 +8,33 @@ whose source is listed but not yet read in full; fix or drop it before the PDF.
 
 ## The problem (technical and societal)
 
-In Ghanaian outpatient clinics the medical record is written in English, but the consultation often is not: patients
-speak Twi, accented English, or a mix of both in one sentence. A system that listens to the consultation and drafts
-the English note could give the doctor time back, but only if it hears local speech correctly and only if the doctor
-can trust that every sentence in the note was actually said. Our question is therefore not "can a machine write a
-note?" but **"can it write a faithful one, equally well for every patient?"**
+In Ghanaian outpatient clinics the medical record is written in English, but patients often speak Twi, accented
+English, or a mix of both in one sentence. Our question is not "can a machine write a note?" but **"can it write a
+faithful one, equally well for every patient?"**
 
 ## Why it matters in the African context
 
-AfriSpeech-200 was created because clinical speech recognition is common in high-income countries but missing for
-African clinicians, and no public benchmark for accented African clinical speech existed before it (Olatunji et al.,
-2023). Later work reports that recognition errors on African-accented medical conversations make LLM summaries
-worse (Sanni et al., 2025) *(check)*. For Twi the gap is larger still: the widely used Whisper model has no Twi or
-Akan language option at all (evidence/f0-feasibility-checks.md, Check 5), and the largest open Akan speech set we
-found was published only in 2025 (Wiafe et al., 2025) *(check)*.
+No public benchmark for accented African clinical speech existed before AfriSpeech-200 (Olatunji et al., 2023). Recognition errors on African-accented medical conversations also make LLM summaries worse (Sanni et al.,
+2025). For Twi the gap is larger: Whisper has no Twi option (evidence/f0-feasibility-checks.md), and the largest open
+Akan speech set appeared only in 2025 (Wiafe et al., 2025).
 
 ## Why it is technically hard
 
-- **Accents.** Off-the-shelf Whisper-small already shows a gap on our English test pilot: word error rate 0.43 for
-  Hausa-accented speakers against 0.23 for Setswana-accented speakers (205 clips, evidence/e2-whisper-small-zeroshot.summary.txt).
-  Errors on a drug name or a dose matter far more than errors on small words.
-- **Twi is low-resource and mixed.** Few labelled hours exist, and real consultations switch language inside a
-  sentence (a Twi sentence with "paracetamol" in the middle).
-- **Invention.** Both the speech model and the note-writing LLM can produce fluent text that nobody said. Whisper
-  invented phrases in about 1% of transcriptions in one study (Koenecke et al., 2024); in a medical record such a
-  sentence is a safety risk, not a typo.
+- **Accents.** Off-the-shelf Whisper-small already shows a gap in our English pilot: WER 0.43 for Hausa-accented
+  against 0.23 for Setswana-accented speakers (evidence/e2-whisper-small-zeroshot.summary.txt), and a misheard
+  drug or dose matters more than a small word. Twi has few labelled hours, and consultations
+  switch language inside a sentence.
+- **Invention.** Both the speech model and the note-writing LLM can produce fluent text nobody said. Whisper invented
+  phrases in about 1% of transcriptions in one study (Koenecke et al., 2024); in a medical record that is a safety
+  risk, not a typo.
 
 ## What is new in our approach
 
-1. One evaluation of accented English **and** Twi speech feeding a single English SOAP note.
-2. A **grounding check** that links every note sentence to the consultation turns that support it and flags
-   sentences with no support (ADR-8).
-3. Fictional bilingual consultation scripts (English doctor, Twi/English patient) with reference notes and gold key
-   facts, checked by a Twi speaker (data_scripts/consultations/).
-4. Measured fairness (accent and language gaps) and error propagation: how recognition errors, injected at the error
-   rates we measured, carry into the note (ADR-9).
-
-To our knowledge no single published system combines these four *(check while writing the literature review; adjust
-this claim if we find one)*.
+One evaluation of accented English **and** Twi speech feeding one English note, with a **grounding check** on every
+sentence (ADR-8) and measured fairness and error propagation (ADR-9); we found no system that combines these (§2).
 
 ## Sources for this section
 - Olatunji et al. (2023), AfriSpeech-200, TACL 11 (verified in Prosit 3).
-- Sanni et al. (2025), Afrispeech-Dialog, NAACL *(not yet read)*.
-- Wiafe et al. (2025), UGSpeechData, Data in Brief 61 *(not yet read)*.
+- Sanni et al. (2025), Afrispeech-Dialog, NAACL (abstract page read 2026-12-17, see §2).
+- Wiafe et al. (2025), UGSpeechData, Data in Brief 61 (paper not accessible; facts from the dataset page, evidence/t1-akan-data-card.md).
 - Koenecke et al. (2024), Careless Whisper, ACM FAccT (abstract checked 2026-12-15).
