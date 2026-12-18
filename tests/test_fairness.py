@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from evaluation.fairness import build, clip_items, groups_of
+from evaluation.fairness import build, clip_items, groups_of, pool
 from evaluation.term_recall import load_terms
 
 TERMS = load_terms(Path(__file__).parent / "fixtures" / "mini_terms.csv")
@@ -45,8 +45,8 @@ def test_groups_are_lower_cased():
 def test_table_gap_heldout_and_paired(runs):
     a, b = runs
     text = build([f"zero-shot={a}", f"lora={b}"], "accent", {"zulu"}, TERMS, ["a.csv", "b.csv"])
-    assert "zulu (held out) | 5 | 20 | 0.5000 [0.5000, 0.5000]" in text
-    assert "twi | 5 | 20 | 0.2500 [0.2500, 0.2500]" in text
+    assert "zulu (held out) | 5 | - | 20 | 0.5000 [0.5000, 0.5000]" in text
+    assert "twi | 5 | - | 20 | 0.2500 [0.2500, 0.2500]" in text
     assert "zulu 0.5000 - twi 0.2500 = 0.2500 [0.2500, 0.2500]" in text
     assert "Seen accents WER 0.2500 [0.2500, 0.2500]; held-out accents WER 0.5000 [0.5000, 0.5000]" in text
     # drug recall: twi keeps amlodipine (5/5), zulu loses it (0/5)
@@ -72,3 +72,23 @@ def test_unknown_heldout_and_different_clips_raise(runs, tmp_path):
     other = write(tmp_path / "o.csv", [("q", "fever", "fever", "twi")])
     with pytest.raises(ValueError):
         build([f"x={a}", f"y={other}"], "accent", set(), None, ["a", "o"])
+
+
+def test_pool_sums_clips_per_speaker():
+    # speaker A: (1/4) and (3/4) -> one item (4, 8); speaker B: (0/4) -> (0, 4)
+    items = [(1, 4), (3, 4), (0, 4)]
+    assert sorted(pool(items, [0, 1, 2], ["A", "A", "B"])) == [(0, 4), (4, 8)]
+    assert pool(items, [0, 2], None) == [(1, 4), (0, 4)]
+
+
+def test_speaker_file_regroups_and_counts_speakers(runs, tmp_path):
+    a, b = runs
+    spk = tmp_path / "spk.csv"
+    with open(spk, "w", newline="", encoding="utf-8") as handle:
+        w = csv.writer(handle)
+        w.writerow(["id", "speaker_id", "group"])
+        w.writerows([(f"t{i}", f"s{i % 2}", "ghana") for i in range(5)] + [(f"z{i}", "s9", "held-out") for i in range(5)])
+    text = build([f"zero-shot={a}", f"lora={b}"], "group", {"held-out"}, None, ["a.csv", "b.csv"], spk)
+    assert "Bootstrap items are SPEAKERS" in text
+    assert "ghana | 5 | 2 | 20 | 0.2500" in text
+    assert "held-out (held out) | 5 | 1 | 20 | 0.5000 [1 item]" in text

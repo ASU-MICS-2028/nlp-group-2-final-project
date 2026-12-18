@@ -59,7 +59,7 @@ loop-free 0.3854/0.3340 and 0.4161/0.4048, 26 of 36 held-out improved, 116 Ghana
 
 | # | Line | Issue | Severity | Fixed? |
 |---|---|---|---|---|
-| 1 | 43 | "we could not independently verify the model names" is no longer true: the N1 quick test ran both ADR-12 models and 220 notes were written with gemini-4-hydrogen (evidence/n1-llm-notes-scored.txt). Keep "ADR-12 is still proposed" (Nana to ask the team to accept it) and "a different model could score differently". | honesty | |
+| 1 | 43 | "we could not independently verify the model names" is no longer true: the N1 quick test ran both ADR-12 models and 220 notes were written with gemini-4-hydrogen (evidence/n1-llm-notes-scored.txt). Keep "ADR-12 is still proposed" (Nana to ask the team to accept it) and "a different model could score differently". | honesty | fixed by Opei 2026-12-17: sentence removed, "proposed" kept |
 | 2 | 42 | The hand-check sentence is updated in PR #39 (sample drawn where a check fired; reviewed by Nana). | minor | PR #39 |
 | 3 | 45 | Twi slot still pending T2. | blocks final | |
 
@@ -70,15 +70,16 @@ Checked 2026-12-17 by Nana. Sources: reading list (Koenecke 2020/2024, Goddard 2
 
 | # | Line | Issue | Severity | Fixed? |
 |---|---|---|---|---|
-| 1 | 13-14 | Slots can be filled now, but the file name is old: evidence/v2-fairness.md is now evidence/v2-fairness-640.md. Zero-shot best-to-worst gap 2.2623 [0.8709, 5.3965] (igarra vs obolo; driven by loop clips, 5 clips each, leans high); seen 0.3750 [0.3460, 0.4046] vs held-out 0.5154 [0.4183, 0.6500]. Twi slot waits for T2. | blocks final | |
-| 2 | 16-18 | X5 slot: 26 of 84 true sentences (31%) unverifiable because the cited turn is Twi; 3 of 3 missed negation flips cite Twi or mixed turns; gloss oracle catches 8 of 8 (evidence/v4-grounding-planted.md). | blocks final | |
-| 3 | 27 | [X3, X4] "how many note sentences nothing supports": per evidence/n1-llm-notes-scored.txt and v3-handcheck.md, the evaluator's "unsupported" rate is not an invented-content rate; write "not measured" and say why, matching §3.5. | honesty | |
-| 4 | 28-29 | X5 stress slot: unverifiable = pass: recall 0.809, false flags 1 of 84 true sentences (1.2%); unverifiable = flag: recall 0.936, false flags 27 of 84 (32%) (evidence/v4-grounding-planted.md). | blocks final | |
-| 5 | 50 | [P0.8] slot: replace with the reason (licence) or cite evidence/DATA-LICENCE.md. | blocks final | |
+| 1 | 13-14 | Slots can be filled now, but the file name is old: evidence/v2-fairness.md is now evidence/v2-fairness-640.md. Zero-shot best-to-worst gap 2.2623 [0.8709, 5.3965] (igarra vs obolo; driven by loop clips, 5 clips each, leans high); seen 0.3750 [0.3460, 0.4046] vs held-out 0.5154 [0.4183, 0.6500]. Twi slot waits for T2. | blocks final | filled by Opei 2026-12-17 from evidence/v2-fairness.md (speaker-level intervals, kept on purpose: the clip-level file v2-fairness-640.md is too narrow); Twi slot still waits for T2 |
+| 2 | 16-18 | X5 slot: 26 of 84 true sentences (31%) unverifiable because the cited turn is Twi; 3 of 3 missed negation flips cite Twi or mixed turns; gloss oracle catches 8 of 8 (evidence/v4-grounding-planted.md). | blocks final | filled 2026-12-17 |
+| 3 | 27 | [X3, X4] "how many note sentences nothing supports": per evidence/n1-llm-notes-scored.txt and v3-handcheck.md, the evaluator's "unsupported" rate is not an invented-content rate; write "not measured" and say why, matching §3.5. | honesty | fixed by Opei 2026-12-17: "could not measure" with the reason |
+| 4 | 28-29 | X5 stress slot: unverifiable = pass: recall 0.809, false flags 1 of 84 true sentences (1.2%); unverifiable = flag: recall 0.936, false flags 27 of 84 (32%) (evidence/v4-grounding-planted.md). | blocks final | filled by Opei 2026-12-17 with the re-run on main after #19: recall 0.766 (36/47), not 0.809; 1 of 84 false flags; flag-mode 0.936, 27 of 84 |
+| 5 | 50 | [P0.8] slot: replace with the reason (licence) or cite evidence/DATA-LICENCE.md. | blocks final | fixed by Opei 2026-12-17: cites evidence/DATA-LICENCE.md |
 | 6 | 11 | "average WER 0.35 vs 0.19" (Koenecke 2020): matches the reading-list note; full text not read. | ok | n/a |
 
 ## Cross-section
 | # | Where | Issue | Severity | Fixed? |
 |---|---|---|---|---|
 | 1 | 3.7, docs/decisions.md | ADR-12 is still "proposed" although every note run used it. Nana: ask the team to accept it and mark ADR-3 superseded. | minor | |
-| 2 | 00, 06 | Twi results appear as "TBD (T2)" in the abstract and conclusion (PR #39); fill when T2 lands. | blocks final | yes (PR #45: T2/T3 numbers from evidence/t2-t3-twi-asr.txt) |
+| 2 | 00, 06 | Twi results appear as "TBD (T2)" in the abstract and conclusion (PR #39); fill when T2 lands. | blocks final | yes (PR #45: T2/T3 numbers from evidence/t2-t3-twi-asr.txt; also §3.6 and §4) |
+| 3 | §3.3, §6 | "made held-out accents worse" (0.5154 to 0.6263) has no interval. Re-drawing speakers gives a paired change of +0.1109 [-0.1240, +0.3592], p = 0.41, not distinguishable from zero (evidence/v2-fairness.md). Suggest "the point estimate got worse" or cite the interval. Raised by Opei 2026-12-17. | honesty | |

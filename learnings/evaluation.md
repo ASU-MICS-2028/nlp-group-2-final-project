@@ -111,6 +111,11 @@ Owner: Opei   Backup: Nana
   invented sentence; every grounding-check flag in the sample was a true sentence whose drug name or number had been
   garbled by the recognition errors, plus one negation false alarm ("so you do not forget"). One sentence was wrong
   because it copied a recognition error ("cannot stool"), which a transcript-based check can never catch.
+- 2026-12-17 · V2 fairness table on the 640 clips (evidence/v2-fairness.md). The intervals now re-draw speakers, not
+  clips (`--speakers`): clips from one voice are not independent, so a clip bootstrap is too sure of itself for small
+  groups (Ghana has 13 speakers). Plain Whisper is worst on accents it never saw (0.52 vs 0.38). Fine-tuning helped
+  Ghanaian speakers most (0.34 -> 0.23) but made the unseen accents worse, so the best-to-worst gap doubled. Lesson:
+  "better on average" and "fairer" are different questions, and one fine-tune can move them in opposite directions.
 
 Viva practice: pending
 
@@ -131,3 +136,16 @@ Viva practice: pending
 - wordfreq Python package (https://pypi.org/project/wordfreq/): sure
 - Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall (percentile interval): sure it exists; chapter number not checked
 - Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/): sure (paired bootstrap)
+
+## Web app redesign (2026-12-17)
+- Checking a page against the design kit is a list, not a feeling: grep for gradients, thick side borders, uppercase labels and middots; compute contrast ratios; measure page width at 390 px. The machine-checkable rules live in `tests/test_web_app.py`.
+- A recorder must show it is listening. The Web Audio `AnalyserNode` gives the loudness many times a second; we draw it as bars, so silence (a muted microphone) is visible before you waste a recording.
+- Not tested: the Record button on the live Vercel site, and real Twi speech through Gemini.
+
+## 2026-12-17: speaker-level intervals and re-running after an input changes
+- Figure 2 (report/figures/fig2-fairness.png) is drawn from evidence/v2-fairness.md by make_fig2_fairness.py; a test
+  fails if the picture and the evidence drift apart. Dots are WER, lines are 95% intervals that re-draw speakers.
+- Re-drawing speakers matters: the held-out change under fine-tuning is +0.111 with interval [-0.124, +0.359], so with
+  62 speakers we cannot say held-out accents got worse, only that the point estimate did.
+- V4 was re-run after #19 changed the planted notes: stress recall 0.766 (36/47), not 0.809. Rule: when a PR changes an
+  input file, re-run every evidence file built from it before the PR merges (experiments/log.md row V4-rerun).

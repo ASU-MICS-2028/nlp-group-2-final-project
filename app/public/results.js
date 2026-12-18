@@ -59,11 +59,51 @@ function renderSurvival(rows, src) {
     svg.append(hit);
   });
   const last = rows[rows.length - 1];
-  svg.append(el("svg:text", { x: x(last.wer) - 6, y: y(last.survival) - 12, "text-anchor": "end", class: "label" }, `${pct(last.survival)} at ${pct(last.wer)}`));
+  svg.append(el("svg:text", { x: x(last.wer) - 10, y: y(last.survival) + 26, "text-anchor": "end", class: "label" }, `${pct(last.survival)} of facts at ${pct(last.wer)} errors`));
   box.replaceChildren(svg);
   table(document.getElementById("table-survival"), ["Word error rate", "Facts still readable", "95% CI", "Count"],
     rows.map((d) => [pct(d.wer), pct(d.survival), `${pct(d.ci_low)} to ${pct(d.ci_high)}`, `${d.still_readable} / ${d.facts}`]), [0, 1, 3]);
   source("source-survival", src + " (10 scripts × 3 seeds per level; facts that only Twi carries are left out)");
+}
+
+// ---- chart 3: WER per speaker group, dot = WER, line = 95% interval (speakers re-drawn) ----
+const GROUP_NAME = { ghana: "Ghana (twi, akan, fante)", "held-out": "Held out (36 accents)", ALL: "All 640 clips" };
+function renderFairness(f, src) {
+  const runs = [["zero-shot", "Whisper-small as released", "var(--series-1)"], ["lora", "After our fine-tune", "var(--series-2)"]];
+  const order = f["zero-shot"].map((r) => r.group).sort((a, b) => (a === "ALL") - (b === "ALL") || (a === "held-out") - (b === "held-out") ||
+    f["zero-shot"].find((r) => r.group === a).wer - f["zero-shot"].find((r) => r.group === b).wer);
+  const get = (run, g) => f[run].find((r) => r.group === g);
+  const max = Math.max(...runs.flatMap(([k]) => f[k].map((r) => r.ci_high))) + 0.05;
+  const W = 760, left = 200, right = 24, rowH = 34, top = 8, H = top + order.length * rowH + 28;
+  const x = (v) => left + (v / max) * (W - left - right);
+  const box = document.getElementById("chart-fairness");
+  const legend = el("div", { class: "legend" });
+  runs.forEach(([, label, c]) => { const sp = el("span"); sp.append(el("i", { style: `background:${c}` }), label); legend.append(sp); });
+  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}` });
+  for (let t = 0; t <= max; t += 0.2) {
+    svg.append(el("svg:line", { x1: x(t), x2: x(t), y1: top, y2: H - 22, stroke: "var(--grid)" }));
+    svg.append(el("svg:text", { x: x(t), y: H - 6, "text-anchor": "middle" }, pct(t)));
+  }
+  order.forEach((g, i) => {
+    const y0 = top + i * rowH + rowH / 2;
+    const name = GROUP_NAME[g] || g.replace("seen:", "").replace(/^./, (c) => c.toUpperCase());
+    svg.append(el("svg:text", { x: left - 12, y: y0 + 4, "text-anchor": "end", class: "label" }, `${name}, ${get("zero-shot", g).speakers} speakers`));
+    runs.forEach(([k, label, c], j) => {
+      const r = get(k, g), y = y0 - 5 + j * 10;
+      svg.append(el("svg:line", { x1: x(r.ci_low), x2: x(r.ci_high), y1: y, y2: y, stroke: c, "stroke-width": 2, "stroke-linecap": "round" }));
+      svg.append(el("svg:circle", { cx: x(r.wer), cy: y, r: 4.5, fill: c, stroke: "var(--bg)", "stroke-width": 2 }));
+      const hit = el("svg:rect", { x: left, y: y - 5, width: W - left - right, height: 10, fill: "transparent" });
+      const html = `<b>${name}</b><br>${label}: ${pct(r.wer)} of words wrong<br>95% CI ${pct(r.ci_low)} to ${pct(r.ci_high)}<br>${r.clips} clips, ${r.speakers} speakers`;
+      hit.addEventListener("mousemove", (e) => showTip(e, html)); hit.addEventListener("mouseleave", hideTip);
+      svg.append(hit);
+    });
+  });
+  box.replaceChildren(legend, svg);
+  table(document.getElementById("table-fairness"), ["Group", "Speakers", "Clips", "As released [95% CI]", "Fine-tuned [95% CI]"],
+    order.map((g) => { const a = get("zero-shot", g), b = get("lora", g);
+      return [GROUP_NAME[g] || g.replace("seen:", ""), a.speakers, a.clips, `${pct(a.wer)} [${pct(a.ci_low)}, ${pct(a.ci_high)}]`,
+        `${pct(b.wer)} [${pct(b.ci_low)}, ${pct(b.ci_high)}]`]; }), [1, 2]);
+  source("source-fairness", src + " (2,000 resamples of speakers, seed 42)");
 }
 
 function renderTestSet(ts, src) {
@@ -94,6 +134,7 @@ async function main() {
   document.querySelectorAll("[data-built]").forEach((n) => { n.textContent = res.built; });
   res.grounding ? renderGrounding(res.grounding, res.sources.grounding) : pending("chart-grounding", "Not measured yet.");
   res.survival ? renderSurvival(res.survival, res.sources.survival) : pending("chart-survival", "Not measured yet.");
+  res.fairness ? renderFairness(res.fairness, res.sources.fairness) : pending("chart-fairness", "Not on this copy of the site yet: the fairness table is in evidence/v2-fairness.md.");
   res.test_set ? renderTestSet(res.test_set, res.sources.test_set) : pending("table-testset", "Not built yet.");
   res.twi ? renderTwi(res.twi, res.sources.twi) : pending("table-twi", "Not measured yet.");
 }

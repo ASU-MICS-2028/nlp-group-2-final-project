@@ -13,15 +13,8 @@ function setRecordStatus(text) { $("record-status").textContent = text; }
 
 function renderTurns() {
   const list = $("turns"), showGloss = $("show-gloss").checked;
-  list.replaceChildren();
-  if (!state.turns.length) { list.append(el("li", { class: "small" }, "Nothing yet: record a consultation, or load a sample below.")); return; }
-  for (const t of state.turns) {
-    const li = el("li", { "data-turn": t.turn_id });
-    li.append(el("span", { class: "who" }, `Turn ${t.turn_id}, ${t.speaker}, ${LANG[t.language] || t.language}`), el("br"));
-    li.append(el("span", { lang: t.language === "en" ? "en" : "ak" }, t.text));  // tw and mixed turns are mostly Twi (Akan)
-    if (t.gloss_en) { const g = el("span", { class: "gloss" }, t.gloss_en); g.hidden = !showGloss; li.append(g); }
-    list.append(li);
-  }
+  if (!state.turns.length) { list.replaceChildren(el("li", { class: "empty" }, "Your consultation appears here, turn by turn.")); return; }
+  list.replaceChildren(...state.turns.map((t) => turnItem(t, showGloss)));
 }
 
 function highlight(cited) {
@@ -32,20 +25,20 @@ function renderNote() {
   const list = $("note");
   list.replaceChildren();
   $("recheck").disabled = !state.note.length;
-  if (!state.note.length) { list.append(el("li", { class: "empty" }, "No note yet.")); return; }
+  if (!state.note.length) {
+    list.append(el("li", { class: "empty" }, "The note appears here once the transcript is ready."));
+    return;
+  }
   let section = "";
   state.note.forEach((s, i) => {
-    if (s.section !== section) { section = s.section; list.append(el("li", { class: "section" }, section)); }
-    const li = el("li", { class: s.verdict || "" });
-    const text = el("span", { class: "edit", contenteditable: "true", spellcheck: "false", role: "textbox",
-      "aria-label": `Sentence ${i + 1}` }, s.text);
-    text.addEventListener("input", () => { state.note[i].text = text.textContent.trim(); li.classList.add("edited"); });
-    text.addEventListener("focus", () => highlight(s.supported_by));
-    li.append(text, el("br"));
-    li.append(el("span", { class: `badge ${s.verdict || ""}` }, VERDICT[s.verdict] || "not checked"),
-      el("span", { class: "small" }, ` cites turn ${s.supported_by.join(", ") || "none"}`));
-    if (s.reasons && s.reasons.length) li.append(el("span", { class: "reasons" }, s.reasons.join("; ")));
-    li.addEventListener("mouseenter", () => highlight(s.supported_by));
+    if (s.section !== section) { section = s.section; list.append(sectionItem(section)); }
+    const li = sentenceItem(s, { editable: true, onInput: (text) => { state.note[i].text = text; } });
+    const pick = () => {
+      list.querySelectorAll(".sent").forEach((x) => x.classList.toggle("active", x === li));
+      highlight(s.supported_by);
+    };
+    li.addEventListener("click", pick);
+    li.addEventListener("focusin", pick);
     list.append(li);
   });
 }
@@ -91,48 +84,99 @@ async function writeNote() {
 }
 
 // ---- main flow: recording or audio file -> transcript -> note -> check ----
-const rec = { media: null, chunks: [], timer: null, started: 0 };
+// While recording, the bars in the meter move with the microphone's loudness (Web Audio AnalyserNode), the clock
+// counts up, and the button turns into Stop. With reduced motion the bars do not scroll; one level bar is redrawn.
+const rec = { media: null, chunks: [], timer: null, started: 0, ctx: null, analyser: null, raf: 0, levels: [] };
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+function clock(sec) { return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`; }
+function recorderState(name) { $("recorder").dataset.state = name; }
+
+function drawMeter() {
+  const canvas = $("meter"), dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+  const g = canvas.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const css = getComputedStyle(document.documentElement);
+  const data = new Uint8Array(rec.analyser.fftSize);
+  rec.analyser.getByteTimeDomainData(data);
+  let sum = 0;
+  for (const v of data) { const x = (v - 128) / 128; sum += x * x; }
+  const level = Math.min(1, Math.sqrt(sum / data.length) * 4);   // speech sits around 0.2-0.8 after the gain
+  g.fillStyle = css.getPropertyValue("--danger").trim() || "#b3122b";
+  if (still.matches) {
+    g.fillRect(0, h / 2 - 4, Math.max(4, level * w), 8);
+  } else {
+    rec.levels.push(level);
+    const bar = 4, gap = 3, n = Math.floor(w / (bar + gap));
+    if (rec.levels.length > n) rec.levels.splice(0, rec.levels.length - n);
+    rec.levels.forEach((lv, i) => {
+      const bh = Math.max(3, lv * (h - 12));
+      const x = w - (rec.levels.length - i) * (bar + gap);
+      g.fillRect(x, (h - bh) / 2, bar, bh);
+    });
+  }
+  if (level >= 0.04) rec.heard = Date.now();
+  const said = Date.now() - (rec.heard || rec.started) > 2000 ? "recording, but too quiet to hear" : "recording";
+  if ($("record-status").textContent !== said) $("record-status").textContent = said;
+  rec.raf = requestAnimationFrame(drawMeter);
+}
 
 async function startRecording() {
-  if (!navigator.mediaDevices || !window.MediaRecorder) { setRecordStatus("This browser cannot record audio; upload a file instead."); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { setRecordStatus("This browser cannot record audio. Upload a file instead."); return; }
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (err) { setRecordStatus("The microphone was not allowed. Allow it in the address bar and try again."); return; }
-  rec.chunks = [];
+  catch (err) { setRecordStatus("The microphone was blocked. Allow it in the address bar, then try again."); return; }
+  rec.chunks = []; rec.levels = []; rec.heard = 0; rec.started = Date.now();
   rec.media = new MediaRecorder(stream);
   rec.media.addEventListener("dataavailable", (e) => { if (e.data.size) rec.chunks.push(e.data); });
   rec.media.addEventListener("stop", () => {
     stream.getTracks().forEach((t) => t.stop());
     transcribe(new Blob(rec.chunks, { type: rec.media.mimeType || "audio/webm" }), "your recording");
   });
+  try {
+    rec.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    rec.analyser = rec.ctx.createAnalyser();
+    rec.analyser.fftSize = 1024;
+    rec.ctx.createMediaStreamSource(stream).connect(rec.analyser);
+    $("meter-idle").hidden = true;
+    drawMeter();
+  } catch (err) { rec.analyser = null; }   // no meter, but recording still works
   rec.media.start();
   rec.started = Date.now();
-  $("record").textContent = "Stop and make the note"; $("record").setAttribute("aria-pressed", "true");
+  recorderState("recording");
+  $("record-label").textContent = "Stop and write the note"; $("record").setAttribute("aria-pressed", "true");
+  $("rec-time").textContent = "0:00";
   rec.timer = setInterval(() => {
-    const s = Math.round((Date.now() - rec.started) / 1000);
-    setRecordStatus(`Recording… ${s} s of ${MAX_SECONDS}`);
-    if (s >= MAX_SECONDS) stopRecording();
-  }, 500);
+    const sec = (Date.now() - rec.started) / 1000;
+    $("rec-time").textContent = clock(sec);
+    if (sec >= MAX_SECONDS) stopRecording();
+  }, 250);
 }
 
 function stopRecording() {
   clearInterval(rec.timer);
+  cancelAnimationFrame(rec.raf);
+  if (rec.ctx) { rec.ctx.close(); rec.ctx = null; }
   if (rec.media && rec.media.state !== "inactive") rec.media.stop();
-  $("record").textContent = "Start recording"; $("record").setAttribute("aria-pressed", "false");
+  $("record-label").textContent = "Start recording"; $("record").setAttribute("aria-pressed", "false");
 }
 
 async function transcribe(blob, what) {
-  if (blob.size > 2_200_000) { setRecordStatus("That file is too big: keep it under about 2 minutes (2 MB)."); return; }
+  if (blob.size > 2_200_000) { say("That file is too big. Keep it under about 2 minutes (2 MB).", "warn"); return; }
   const b64 = await new Promise((resolve) => {
     const r = new FileReader(); r.onload = () => resolve(String(r.result).split(",")[1] || ""); r.readAsDataURL(blob);
   });
-  $("record").disabled = true; $("upload-btn").disabled = true; setRecordStatus(`Writing out ${what}…`); say("");
+  $("record").disabled = true; $("upload-btn").disabled = true; recorderState("working");
+  setRecordStatus(`writing out ${what}…`); say(`Writing out ${what}. This takes a few seconds.`);
   const res = await api("/api/transcribe", { audio_b64: b64, mime: blob.type || "audio/webm" });
-  $("record").disabled = false; $("upload-btn").disabled = false;
-  if (!res.ok) { setRecordStatus(apiError(res)); return; }
+  $("record").disabled = false; $("upload-btn").disabled = false; recorderState("idle");
+  if (!res.ok) { setRecordStatus("not written out"); say(apiError(res), "warn"); return; }
   state.source = "recording"; state.token = res.data.token;
   setTranscript(res.data.turns, `written out by ${res.data.model}`);
-  setRecordStatus(`Done: ${res.data.turns.length} turns.`);
+  setRecordStatus(`${res.data.turns.length} turns written out`);
   await writeNote();
 }
 
@@ -167,18 +211,19 @@ async function backendStatus() {
   if (!res.ok) {
     line.textContent = "The live system cannot be reached from this copy of the site, so recording and checking are off. ";
     line.append(el("a", { href: "explore.html" }, "Read the 57 checked notes"), " instead.");
-    line.classList.add("warn");
+    line.className = "status warn";
     ["record", "write-note", "recheck", "load-sample", "saved-note", "pick-wer", "pick-script"].forEach((id) => { $(id).disabled = true; });
     $("upload-btn").disabled = true;
     return;
   }
   state.generator = res.data.note_generator;
   if (state.generator) {
-    line.textContent = `Live: speech-to-text and note writing (${res.data.model}) and the grounding check are running.`;
+    line.textContent = `Live: speech-to-text, note writing (${res.data.model}) and the grounding check are running.`;
+    line.className = "status";
   } else {
     line.textContent = "The grounding check is live, but recording and note writing are switched off on this copy " +
       "(no Gemini key yet). Load a sample below with our hand-written note to see the check work.";
-    line.classList.add("warn");
+    line.className = "status warn";
     $("record").disabled = true; $("upload-btn").disabled = true; $("load-sample").disabled = true;
   }
 }

@@ -4,6 +4,7 @@
   "grounding": "evidence/v4-grounding-planted.md",
   "survival": "evidence/x3-fact-survival-measured-mix.txt",
   "test_set": "evidence/e1-test-set-counts.md",
+  "fairness": "evidence/v2-fairness.md",
   "twi": "evidence/t2-t3-twi-asr.txt",
   "example": "app/public/data/examples.json"
  },
@@ -83,18 +84,18 @@
    "fp": 27,
    "fn": 3,
    "tn": 57,
-   "unverifiable": "26 / 6"
+   "unverifiable": "26 / 8"
   },
   {
    "setting": "stress a+b",
    "unverifiable_as": "pass",
-   "precision": 0.974,
-   "recall": 0.809,
-   "tp": 38,
+   "precision": 0.973,
+   "recall": 0.766,
+   "tp": 36,
    "fp": 1,
-   "fn": 9,
+   "fn": 11,
    "tn": 83,
-   "unverifiable": "26 / 6"
+   "unverifiable": "26 / 8"
   },
   {
    "setting": "stress gloss",
@@ -301,6 +302,174 @@
    }
   ],
   "fingerprint": "736a43bc49a91110"
+ },
+ "fairness": {
+  "zero-shot": [
+   {
+    "group": "ghana",
+    "clips": 116,
+    "speakers": 13,
+    "words": 1823,
+    "wer": 0.3379,
+    "ci_low": 0.2749,
+    "ci_high": 0.4003
+   },
+   {
+    "group": "held-out",
+    "clips": 257,
+    "speakers": 62,
+    "words": 4113,
+    "wer": 0.5154,
+    "ci_low": 0.4126,
+    "ci_high": 0.6408
+   },
+   {
+    "group": "seen:hausa",
+    "clips": 45,
+    "speakers": 28,
+    "words": 655,
+    "wer": 0.4305,
+    "ci_low": 0.3354,
+    "ci_high": 0.5312
+   },
+   {
+    "group": "seen:idoma",
+    "clips": 42,
+    "speakers": 16,
+    "words": 636,
+    "wer": 0.4167,
+    "ci_low": 0.3055,
+    "ci_high": 0.5357
+   },
+   {
+    "group": "seen:igbo",
+    "clips": 45,
+    "speakers": 35,
+    "words": 665,
+    "wer": 0.3955,
+    "ci_low": 0.3055,
+    "ci_high": 0.5071
+   },
+   {
+    "group": "seen:ijaw",
+    "clips": 45,
+    "speakers": 16,
+    "words": 517,
+    "wer": 0.412,
+    "ci_low": 0.3222,
+    "ci_high": 0.5071
+   },
+   {
+    "group": "seen:swahili",
+    "clips": 45,
+    "speakers": 28,
+    "words": 735,
+    "wer": 0.3252,
+    "ci_low": 0.2626,
+    "ci_high": 0.3967
+   },
+   {
+    "group": "seen:yoruba",
+    "clips": 45,
+    "speakers": 39,
+    "words": 641,
+    "wer": 0.3885,
+    "ci_low": 0.3026,
+    "ci_high": 0.4854
+   },
+   {
+    "group": "ALL",
+    "clips": 640,
+    "speakers": 237,
+    "words": 9785,
+    "wer": 0.434,
+    "ci_low": 0.3861,
+    "ci_high": 0.495
+   }
+  ],
+  "lora": [
+   {
+    "group": "ghana",
+    "clips": 116,
+    "speakers": 13,
+    "words": 1823,
+    "wer": 0.2309,
+    "ci_low": 0.184,
+    "ci_high": 0.2823
+   },
+   {
+    "group": "held-out",
+    "clips": 257,
+    "speakers": 62,
+    "words": 4113,
+    "wer": 0.6263,
+    "ci_low": 0.4,
+    "ci_high": 0.8659
+   },
+   {
+    "group": "seen:hausa",
+    "clips": 45,
+    "speakers": 28,
+    "words": 655,
+    "wer": 0.3588,
+    "ci_low": 0.2582,
+    "ci_high": 0.4644
+   },
+   {
+    "group": "seen:idoma",
+    "clips": 42,
+    "speakers": 16,
+    "words": 636,
+    "wer": 0.5645,
+    "ci_low": 0.2534,
+    "ci_high": 1.0001
+   },
+   {
+    "group": "seen:igbo",
+    "clips": 45,
+    "speakers": 35,
+    "words": 665,
+    "wer": 0.3368,
+    "ci_low": 0.2543,
+    "ci_high": 0.4366
+   },
+   {
+    "group": "seen:ijaw",
+    "clips": 45,
+    "speakers": 16,
+    "words": 517,
+    "wer": 0.4004,
+    "ci_low": 0.3133,
+    "ci_high": 0.4914
+   },
+   {
+    "group": "seen:swahili",
+    "clips": 45,
+    "speakers": 28,
+    "words": 735,
+    "wer": 0.2408,
+    "ci_low": 0.1852,
+    "ci_high": 0.2977
+   },
+   {
+    "group": "seen:yoruba",
+    "clips": 45,
+    "speakers": 39,
+    "words": 641,
+    "wer": 0.3027,
+    "ci_low": 0.2304,
+    "ci_high": 0.3785
+   },
+   {
+    "group": "ALL",
+    "clips": 640,
+    "speakers": 237,
+    "words": 9785,
+    "wer": 0.449,
+    "ci_low": 0.3473,
+    "ci_high": 0.5644
+   }
+  ]
  },
  "twi": {
   "runs": [

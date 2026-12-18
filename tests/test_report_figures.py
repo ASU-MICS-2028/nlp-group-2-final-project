@@ -15,6 +15,8 @@ SECTIONS = ROOT / "report" / "sections"
 TABLES = {
     "tab1-english-wer.md": "03-solution-evaluation.md",
     "tab2-grounding-planted.md": "03-solution-evaluation.md",
+    "tab3-fairness-groups.md": "03-solution-evaluation.md",
+    "tab4-error-propagation.md": "03-solution-evaluation.md",
 }
 
 
@@ -61,3 +63,16 @@ def test_svg_and_mermaid_are_what_the_script_draws():
     spec.loader.exec_module(mf)
     assert (FIG / "fig1-pipeline.svg").read_text(encoding="utf-8") == mf.pipeline_svg()
     assert (FIG / "fig1-pipeline.mmd").read_text(encoding="utf-8") == mf.MERMAID
+
+
+def test_figure_2_is_what_the_script_draws_from_the_evidence():
+    """Figure 2 is drawn from evidence/v2-fairness.md by make_fig2_fairness.py; re-run it when the evidence changes."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_fig2_fairness", FIG / "make_fig2_fairness.py")
+    mf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mf)
+    data = mf.read_table(mf.EVIDENCE.read_text(encoding="utf-8"))
+    assert data["zero-shot"]["ghana"][:3] == (0.3379, 0.2749, 0.4003)
+    assert set(mf.ORDER) <= set(data["lora"])
+    assert (FIG / "fig2-fairness.svg").read_text(encoding="utf-8") == mf.draw(data)
+    assert (FIG / "fig2-fairness.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
