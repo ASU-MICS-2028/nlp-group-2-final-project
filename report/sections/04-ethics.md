@@ -1,6 +1,6 @@
 # 4. Ethical analysis
 
-Owner: Opei · Page budget: 0.75 · Status: draft 2 (2026-12-17; only the Twi ASR slot waits for T2). Result slots in [square brackets] are filled only
+Owner: Opei · Page budget: 0.75 · Status: draft 3 (2026-12-18; every slot filled, the Twi ASR slot from T2/T3), checked by: nobody yet. Result slots in [square brackets] are filled only
 from the evidence/ files named next to them.
 
 Every claim cites a source we read or an evidence file. Results stay TBD until they exist.
