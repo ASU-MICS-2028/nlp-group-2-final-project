@@ -1,4 +1,4 @@
-# Ayamra Bilingual Notes: from doctor–patient speech to traceable English clinical notes (ICS554 Final Project)
+# Ayamra Bilingual Notes: from doctor–patient speech to traceable English clinical notes (ICS4554 Final Project)
 
 Doctors in Ghana speak with patients in accented English, Twi, or a mix of both, but the medical record is written in
 English. We build and evaluate a pipeline that turns a recorded consultation into an accurate English clinical note,
@@ -10,7 +10,7 @@ This project extends our Prosit 3 work (Ayamra dictation, Whisper on AfriSpeech-
 https://github.com/ASU-MICS-2028/nlp-group-2-prosit-3
 
 - **GitHub:** https://github.com/ASU-MICS-2028/nlp-group-2-final-project (also goes on page 1 of the report)
-- **Team:** Perfect, Opei, Elise, Nana (ICS554, Ashesi)
+- **Team:** Perfect, Opei, Elise, Nana (ICS4554, Ashesi)
 - **Start here:** [knowledge/understanding.md](knowledge/understanding.md) (the ask, the mental model, our hypotheses),
   then [docs/proposal.md](docs/proposal.md) (the case, by rubric section) and [docs/architecture.md](docs/architecture.md)
 - **How we work together:** [docs/team-workflow.md](docs/team-workflow.md) (roles, branches, PRs, reviews, AI rules)
