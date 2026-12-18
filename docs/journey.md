@@ -532,3 +532,13 @@ the T1 test split (PR #45). I had started a T3 subset script on a local branch; 
 merged, so I did not push it. I wrote my line in the contributions section, kept short to match the trimmed lines in
 #47, and it says plainly that the Twi runs were done by teammates covering me. What I learned: when you go quiet in a
 sprint, check the PLAN cover notes and merged PRs first, before starting the next task on your own branch.
+
+### 2026-12-18 · Elise (Twi ASR) · Checking Nana's report sections (R6)
+My R6 job is to check the integrator's own sections, since nobody checks the checker otherwise. I checked them on
+Opei's #47 branch, because that trimmed text is what goes into the PDF. I re-traced every number to its evidence file
+and recounted the script turns and facts myself; they all matched. The one problem was a label: the abstract says the
+fine-tune lowered WER "on those [six] accents", but the 251-clip group it quotes includes 58 Akan and Fante clips that
+were never trained on, and two training accents are not in the test set at all. The number is right, the words around
+it are not. I also caught, earlier today, that #47's §1 still called UGSpeechData "the largest" Akan set and said ASR
+errors "make summaries worse", which our sources do not show; I asked Opei to soften both. What I learned: a correct
+number can still carry a wrong claim if its group name is loose, so check what a group contains, not just its value.
