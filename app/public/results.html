@@ -20,28 +20,25 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="try.html">Try it live</a>
-      <a href="explore.html">Explore the notes</a>
       <a href="how-it-works.html">How it works</a>
       <a href="results.html">Results</a>
       <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-cta" href="try.html">Try it live</a>
     </nav>
   </div>
 </header>
 
-<main id="content">
+<main id="content" class="page-wide">
 <section id="results" class="wrap page-head">
   <h1>Results</h1>
-  <p class="lede">Three questions, answered with our own measurements. Every number on this page is read from an
-    evidence file in the repository by <code>src/demo/site_data.py</code> (built <span data-built></span>); anything we
-    have not measured says so.</p>
+  <p class="lede">Three questions, answered with our own measurements. Every number is read from an evidence file in the
+    repository (built <span data-built></span>); anything we have not measured says so.</p>
 
   <article class="result" id="fairness" aria-labelledby="fairness-h">
     <h2 id="fairness-h">Who does speech recognition fail?</h2>
-    <p>Word error rate of Whisper-small, as released and after our LoRA fine-tune on 360 clips from six accents, on
-      640 test clips. The intervals re-draw speakers, not clips, because clips from one speaker are not independent.
-      Fine-tuning helped the Ghanaian speakers it was trained for. For the 36 accents with no training data the
-      error rate rose, but with 62 speakers we cannot tell that change apart from no change.</p>
+    <p>Whisper-small as released and after a LoRA fine-tune on 360 clips from six accents, on 640 test clips. Fine-tuning
+      helped the accents it was trained for. For the 36 unseen accents the error rate rose, but with 62 speakers we
+      cannot tell that from no change.</p>
     <div id="chart-fairness" class="chart" role="img" aria-label="Word error rate with 95% intervals per speaker group, zero-shot and fine-tuned"></div>
     <details><summary>Table view</summary><div id="table-fairness"></div></details>
     <p class="source" id="source-fairness"></p>
@@ -49,10 +46,9 @@
 
   <article class="result" id="twi" aria-labelledby="twi-h">
     <h2 id="twi-h">Can a model hear Twi?</h2>
-    <p>500 read Twi clips from UGSpeechData, spoken by 82 people none of the models heard in training. Whisper has no
-      Twi, so it writes English-like text and gets more words wrong than there are words. Meta's MMS model has a small
-      Akan add-on that works out of the box; we then trained only that add-on (0.23% of the model) on 4,000 clips from
-      other speakers, for 102 minutes on a free GPU. One training run.</p>
+    <p>500 read Twi clips from 82 speakers the models never heard. Whisper has no Twi and gets more words wrong than
+      there are words. Meta's MMS model with its Akan add-on works out of the box, and training only that add-on (0.23%
+      of the model) helped. One training run.</p>
     <div id="table-twi"></div>
     <p class="note" id="twi-change"></p>
     <p class="source" id="source-twi"></p>
@@ -60,10 +56,9 @@
 
   <article class="result" aria-labelledby="survival-h">
     <h2 id="survival-h">How fast do facts disappear as recognition gets worse?</h2>
-    <p>We damaged the perfect transcripts of our 10 consultations on purpose, at a chosen word error rate, and counted
-      how many of the facts a note needs are still readable. This is a ceiling: a note cannot report a fact that is no
-      longer there. The damage copies the mix of errors our own Whisper made (mostly swapped and added words, few
-      dropped ones), and 43% is the error rate it reached on our test clips.</p>
+    <p>We damaged our 10 perfect transcripts at chosen error rates, copying the mix of errors our Whisper made, and
+      counted the facts still readable. A note cannot report a fact that is no longer there, so this is a ceiling. 43%
+      is the rate Whisper reached on our test clips.</p>
     <div id="chart-survival" class="chart" role="img" aria-label="Share of facts still readable at each word error rate"></div>
     <details><summary>Table view</summary><div id="table-survival"></div></details>
     <p class="source" id="source-survival"></p>
@@ -71,22 +66,21 @@
 
   <article class="result" aria-labelledby="grounding-h">
     <h2 id="grounding-h">Does the check catch sentences nobody said?</h2>
-    <p>47 notes, each with one planted mistake (wrong dose, wrong drug, wrong finding, a removed “no”, or an added
-      sentence), and 84 correct sentences, on perfect transcripts. The stress test is the realistic one: a note-writing
-      model cites a turn even when it invents. The check is weakest where the patient spoke Twi, because it can only
-      mark those sentences “needs a Twi reader”.</p>
+    <p>47 notes with one planted mistake each, and 84 correct sentences, on perfect transcripts. The stress test is the
+      realistic one: a note-writing model cites a turn even when it invents. The check is weakest where the patient
+      spoke Twi, because it can only mark those sentences “needs a Twi reader”.</p>
     <div id="chart-grounding" class="chart" role="img" aria-label="Recall and precision of the grounding check per setting"></div>
     <details><summary>Table view</summary><div id="table-grounding"></div></details>
     <p class="source" id="source-grounding"></p>
   </article>
 
-  <article class="result" aria-labelledby="testset-h">
-    <h2 id="testset-h">The speech test set</h2>
-    <p>Clips from the AfriSpeech-200 test split, chosen with a fixed seed: every Ghanaian (Twi and Akan) clip, six
-      well-represented accents, and 36 accents the model never heard in training.</p>
+  <details class="result" id="testset" aria-labelledby="testset-h">
+    <summary id="testset-h">The speech test set</summary>
+    <p>AfriSpeech-200 test clips, chosen with a fixed seed: every Ghanaian clip, six well-represented accents, and 36
+      accents never heard in training.</p>
     <div id="table-testset"></div>
     <p class="source" id="source-testset"></p>
-  </article>
+  </details>
 </section>
 </main>
 
@@ -94,18 +88,18 @@
   <div class="wrap foot-grid">
     <div>
       <p>Ayamra Bilingual Notes is a group project for ICS4554 Natural Language Processing at Ashesi University
-        (Group 2: Perfect, Elise, Nana and Opei). Every consultation on this site is fictional; no patient data is used.</p>
+        (Group 2: Perfect, Elise, Isaac and Opei). Every consultation on this site is fictional; no patient data is used.</p>
       <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (see <a href="about.html#data">licences</a>). Source
         code and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
     </div>
     <nav aria-label="Footer">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="try.html">Try it live</a></li>
         <li><a href="explore.html">Explore the notes</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
         <li><a href="results.html">Results</a></li>
         <li><a href="about.html">Data, ethics &amp; team</a></li>
+        <li><a href="try.html">Try it live</a></li>
       </ul>
     </nav>
   </div>

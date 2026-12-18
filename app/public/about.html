@@ -20,22 +20,22 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="try.html">Try it live</a>
-      <a href="explore.html">Explore the notes</a>
       <a href="how-it-works.html">How it works</a>
       <a href="results.html">Results</a>
       <a href="about.html">Data, ethics &amp; team</a>
+      <a class="nav-cta" href="try.html">Try it live</a>
     </nav>
   </div>
 </header>
 
-<main id="content">
+<main id="content" class="page-wide">
 <section class="wrap page-head">
   <h1>Data, ethics &amp; team</h1>
 </section>
 
 <section id="data" class="wrap">
-  <h2>Data and licences</h2>
+  <details>
+  <summary>Data and licences</summary>
   <table>
     <thead><tr><th>Source</th><th>What we use it for</th><th>Licence</th></tr></thead>
     <tbody>
@@ -45,6 +45,7 @@
     </tbody>
   </table>
   <p class="small">No audio, datasets or model files are stored in our repository. We recorded nobody.</p>
+  </details>
 </section>
 
 <section id="limits" class="wrap">
@@ -81,7 +82,7 @@
   <ul class="team">
     <li><strong>Perfect</strong><span>English speech recognition</span></li>
     <li><strong>Elise</strong><span>Twi data and speech recognition</span></li>
-    <li><strong>Nana</strong><span>Notes, grounding, integration</span></li>
+    <li><strong>Isaac</strong><span>Notes, grounding, integration</span></li>
     <li><strong>Opei</strong><span>Evaluation and ethics</span></li>
   </ul>
 </section>
@@ -91,18 +92,18 @@
   <div class="wrap foot-grid">
     <div>
       <p>Ayamra Bilingual Notes is a group project for ICS4554 Natural Language Processing at Ashesi University
-        (Group 2: Perfect, Elise, Nana and Opei). Every consultation on this site is fictional; no patient data is used.</p>
+        (Group 2: Perfect, Elise, Isaac and Opei). Every consultation on this site is fictional; no patient data is used.</p>
       <p>Data: AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (see <a href="about.html#data">licences</a>). Source
         code and every evidence file: <a href="https://github.com/ASU-MICS-2028/nlp-group-2-final-project">github.com/ASU-MICS-2028/nlp-group-2-final-project</a>.</p>
     </div>
     <nav aria-label="Footer">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="try.html">Try it live</a></li>
         <li><a href="explore.html">Explore the notes</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
         <li><a href="results.html">Results</a></li>
         <li><a href="about.html">Data, ethics &amp; team</a></li>
+        <li><a href="try.html">Try it live</a></li>
       </ul>
     </nav>
   </div>

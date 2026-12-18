@@ -58,12 +58,6 @@ async function ledger() {
   if (at) rows.push(row(pct(at.survival), `of a consultation's facts are still readable in the transcript when ` +
     `${pct(at.wer)} of the words are wrong, the error rate Whisper-small reached on our test clips ` +
     `(95% CI ${pct(at.ci_low)} to ${pct(at.ci_high)}). A note cannot report a fact that is no longer there.`, res.sources.survival));
-  if (res.test_set) {
-    const clips = res.test_set.groups.reduce((n, r) => n + Number(r.clips), 0);
-    const mins = res.test_set.groups.reduce((n, r) => n + Number(r.minutes), 0);
-    rows.push(row(String(clips), `accented test clips (${Math.round(mins)} minutes of audio from the AfriSpeech-200 ` +
-      `test split), including every Ghanaian clip and 36 accents never heard in training.`, res.sources.test_set));
-  }
   if (rows.length) document.querySelector("#ledger tbody").replaceChildren(...rows);
   else message("Not measured yet.");
 }

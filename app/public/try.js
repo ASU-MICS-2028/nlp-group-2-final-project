@@ -176,11 +176,17 @@ async function transcribe(blob, what) {
   if (!res.ok) { setRecordStatus("not written out"); say(apiError(res), "warn"); return; }
   state.source = "recording"; state.token = res.data.token;
   setTranscript(res.data.turns, `written out by ${res.data.model}`);
+  showResult();
   setRecordStatus(`${res.data.turns.length} turns written out`);
   await writeNote();
 }
 
 // ---- add-on: sample consultations ----
+// Bring the transcript and the checked note into view (below the sticky header), not the top of the page.
+function showResult() {
+  document.getElementById("result-h").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
 async function loadSample() {
   const id = $("pick-script").value, wer = Number($("pick-wer").value);
   state.source = id; state.wer = wer; state.token = null;
@@ -192,7 +198,7 @@ async function loadSample() {
     else { $("pick-wer").value = "0"; state.wer = 0; say(`${apiError(res)} Showing the perfect transcript instead.`, "warn"); }
   } else say("");
   setTranscript(turns, label);
-  document.getElementById("content").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  showResult();
 }
 
 async function useSavedNote(reason) {
@@ -242,7 +248,22 @@ async function main() {
   $("show-gloss").addEventListener("change", renderTurns);
   $("load-sample").addEventListener("click", async () => { await loadSample(); await writeNote(); });
   $("saved-note").addEventListener("click", async () => { await loadSample(); await useSavedNote(""); });
+  const tabs = [...document.querySelectorAll(".mode")];
+  const pick_tab = (tab) => tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick_tab(t));
+    t.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); const next = tabs[(to + tabs.length) % tabs.length]; pick_tab(next); next.focus();
+    });
+  });
   await backendStatus();
+  if (!state.generator) pick_tab(document.getElementById("tab-sample"));  // no key: recording is off, so open the sample tab
 }
 
 main().catch((err) => say(`Could not load the page data: ${err.message}`, "warn"));
