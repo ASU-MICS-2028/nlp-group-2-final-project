@@ -14,9 +14,9 @@ faithful one, equally well for every patient?"**
 
 ## Why it matters in the African context
 
-No public benchmark for accented African clinical speech existed before AfriSpeech-200 (Olatunji et al., 2023). Recognition errors on African-accented medical conversations also make LLM summaries worse (Sanni et al.,
-2025). For Twi the gap is larger: Whisper has no Twi option (evidence/f0-feasibility-checks.md), and the largest open
-Akan speech set appeared only in 2025 (Wiafe et al., 2025).
+No public benchmark for accented African clinical speech existed before AfriSpeech-200 (Olatunji et al., 2023). Recognition errors on African-accented medical conversations also affect LLM summaries of them (Sanni et al.,
+2025). For Twi the gap is larger: Whisper has no Twi option (evidence/f0-feasibility-checks.md), and the open Akan
+speech set we train on (UGSpeechData, 104 h) was released only in 2025 (Wiafe et al., 2025).
 
 ## Why it is technically hard
 
