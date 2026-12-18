@@ -1,4 +1,4 @@
-# Table 3. WER by speaker group, zero-shot vs LoRA, with 95% intervals that re-draw speakers (640 test clips)
+# Table 4. WER by speaker group, zero-shot vs LoRA, with 95% intervals that re-draw speakers (640 test clips)
 
 | Group (E1 test set, 640 clips) | Speakers | WER zero-shot [95% CI] | WER LoRA [95% CI] |
 |---|---|---|---|
