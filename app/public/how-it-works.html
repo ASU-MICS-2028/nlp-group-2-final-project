@@ -31,7 +31,7 @@
 <main id="content" class="page-wide">
 <section class="wrap page-head">
   <h1>How it works</h1>
-  <p class="lede">Four stages, each measured on its own, so we can tell where a mistake in the final note came from. Here is one answer from consultation c02 followed through all four.</p>
+  <p class="lede">In short: speech becomes text, text becomes a note, and our code checks the note against the text. Four stages, each measured on its own, so we can tell where a mistake in the final note came from. Here is one answer from consultation c02 followed through all four.</p>
 </section>
 
 <section id="pipeline" class="wrap">
@@ -45,7 +45,7 @@
       <span class="by">Speech recognition: Whisper-small for accented English; Twi needs its own recogniser.</span></li>
     <li><span class="stage">Note sentence</span>
       <span class="artifact">No chest pain; no leg swelling. <span class="cite">turn 6</span></span>
-      <span class="by">A language model writes the SOAP note and must name the turns behind every sentence.</span></li>
+      <span class="by">A language model writes the note (in SOAP form: what the patient reports, what was found, the assessment, the plan) and must name the turns behind every sentence.</span></li>
     <li><span class="stage">Check</span>
       <span class="artifact">Turn 6 is Twi, so the check reads its “daabi” (no) as the answer to a yes/no question and
         compares the “no”s.</span>

@@ -31,12 +31,12 @@
 <main id="content" class="page-wide">
 <section id="results" class="wrap page-head">
   <h1>Results</h1>
-  <p class="lede">Three questions, answered with our own measurements. Every number is read from an evidence file in the
+  <p class="lede">Four questions, answered with our own measurements. Every number is read from an evidence file in the
     repository (built <span data-built></span>); anything we have not measured says so.</p>
 
   <article class="result" id="fairness" aria-labelledby="fairness-h">
     <h2 id="fairness-h">Who does speech recognition fail?</h2>
-    <p>Whisper-small as released and after a LoRA fine-tune on 360 clips from six accents, on 640 test clips. Fine-tuning
+    <p><strong>Short answer: it is worse for some accents, and our extra training did not fix that.</strong> We tested Whisper-small (the speech-to-text model), as released and after extra training (a LoRA fine-tune) on 360 clips from six accents, on 640 test clips. The lower the word error rate (the share of words it gets wrong), the better. Fine-tuning
       helped the accents it was trained for. For the 36 unseen accents the error rate rose, but with 62 speakers we
       cannot tell that from no change.</p>
     <div id="chart-fairness" class="chart" role="img" aria-label="Word error rate with 95% intervals per speaker group, zero-shot and fine-tuned"></div>
@@ -46,7 +46,7 @@
 
   <article class="result" id="twi" aria-labelledby="twi-h">
     <h2 id="twi-h">Can a model hear Twi?</h2>
-    <p>500 read Twi clips from 82 speakers the models never heard. Whisper has no Twi and gets more words wrong than
+    <p><strong>Short answer: yes, with a model built for Twi.</strong> 500 read Twi clips from 82 speakers the models never heard. Whisper has no Twi and gets more words wrong than
       there are words. Meta's MMS model with its Akan add-on works out of the box, and training only that add-on (0.23%
       of the model) helped. One training run.</p>
     <div id="table-twi"></div>
@@ -56,7 +56,7 @@
 
   <article class="result" aria-labelledby="survival-h">
     <h2 id="survival-h">How fast do facts disappear as recognition gets worse?</h2>
-    <p>We damaged our 10 perfect transcripts at chosen error rates, copying the mix of errors our Whisper made, and
+    <p><strong>Short answer: quickly. Each wrongly heard word can remove a fact the note needed.</strong> We damaged our 10 perfect transcripts at chosen error rates, copying the mix of errors our Whisper made, and
       counted the facts still readable. A note cannot report a fact that is no longer there, so this is a ceiling. 43%
       is the rate Whisper reached on our test clips.</p>
     <div id="chart-survival" class="chart" role="img" aria-label="Share of facts still readable at each word error rate"></div>
@@ -66,7 +66,7 @@
 
   <article class="result" aria-labelledby="grounding-h">
     <h2 id="grounding-h">Does the check catch sentences nobody said?</h2>
-    <p>47 notes with one planted mistake each, and 84 correct sentences, on perfect transcripts. The stress test is the
+    <p><strong>Short answer: it catches most, and it is weakest on Twi.</strong> We wrote 47 notes with one planted mistake each, and 84 correct sentences, on perfect transcripts. The stress test is the
       realistic one: a note-writing model cites a turn even when it invents. The check is weakest where the patient
       spoke Twi, because it can only mark those sentences “needs a Twi reader”.</p>
     <div id="chart-grounding" class="chart" role="img" aria-label="Recall and precision of the grounding check per setting"></div>
