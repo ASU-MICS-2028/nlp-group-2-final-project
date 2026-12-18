@@ -25,7 +25,7 @@ import csv
 import json
 import random
 from collections import defaultdict
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 
 DATASET = "evie-8/afrispeech-200"

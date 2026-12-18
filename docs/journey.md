@@ -740,3 +740,6 @@ After PR #66 the report said the capped numbers had no interval, so I scored the
 
 ### 2026-12-18 · Nana (Notes) · Home banner spacing
 On the home page the ring around "checked" sat too tight on the word, so it now has more space inside, and the example box on the right is a little wider so its text takes fewer lines and the box stays short. Only the stylesheet changed. **What I could not test:** the exact look in every browser and screen size; only the site tests and a local run were checked.
+
+### 2026-12-18 · Opei (Evaluation) · Code tidy for the coding-organisation criterion
+Checking the repo against the rubric's "is your code well written and organised?" turned up three things a marker could see. `src/pipeline/` was an empty package (the joined-up run, I1, was cut; the web app and the evaluation scripts already join the stages), so we removed it and its README row. There was no automatic test run, so we added a small GitHub Actions workflow that installs requirements.txt and runs pytest on every push and pull request; in a fresh virtual environment with only requirements.txt the suite gives 343 passed, 2 skipped. A code checker (ruff, error rules only) found three unused imports, which we deleted. Lesson: an empty folder reads as unfinished work, even when the README admits it.
