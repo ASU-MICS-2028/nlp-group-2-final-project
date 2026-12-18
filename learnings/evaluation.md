@@ -137,6 +137,11 @@ Viva practice: pending
 - Efron and Tibshirani (1993), An Introduction to the Bootstrap, Chapman & Hall (percentile interval): sure it exists; chapter number not checked
 - Koehn (2004), Statistical Significance Tests for Machine Translation Evaluation, EMNLP (https://aclanthology.org/W04-3250/): sure (paired bootstrap)
 
+## Web app redesign (2026-12-17)
+- Checking a page against the design kit is a list, not a feeling: grep for gradients, thick side borders, uppercase labels and middots; compute contrast ratios; measure page width at 390 px. The machine-checkable rules live in `tests/test_web_app.py`.
+- A recorder must show it is listening. The Web Audio `AnalyserNode` gives the loudness many times a second; we draw it as bars, so silence (a muted microphone) is visible before you waste a recording.
+- Not tested: the Record button on the live Vercel site, and real Twi speech through Gemini.
+
 ## 2026-12-17: speaker-level intervals and re-running after an input changes
 - Figure 2 (report/figures/fig2-fairness.png) is drawn from evidence/v2-fairness.md by make_fig2_fairness.py; a test
   fails if the picture and the evidence drift apart. Dots are WER, lines are 95% intervals that re-draw speakers.

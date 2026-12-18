@@ -16,32 +16,19 @@ function renderNote(script, item) {
   turns.replaceChildren(); note.replaceChildren();
   const byId = new Map();
   const showGloss = document.getElementById("gloss-toggle").checked;
-  for (const t of script.turns) {
-    const li = el("li", { "data-turn": t.turn_id });
-    li.append(el("span", { class: "who" }, `Turn ${t.turn_id}, ${t.speaker}, ${LANG[t.language] || t.language}`), el("br"));
-    li.append(el("span", { lang: t.language === "en" ? "en" : "ak" }, t.text));  // tw and mixed turns are mostly Twi (Akan)
-    if (t.gloss_en) {
-      const g = el("span", { class: "gloss" }, t.gloss_en);
-      g.hidden = !showGloss;
-      li.append(g);
-    }
-    turns.append(li); byId.set(t.turn_id, li);
-  }
+  for (const t of script.turns) { const li = turnItem(t, showGloss); turns.append(li); byId.set(t.turn_id, li); }
   const select = (li, s) => {
-    note.querySelectorAll("li").forEach((x) => x.classList.toggle("active", x === li));
+    note.querySelectorAll(".sent").forEach((x) => x.classList.toggle("active", x === li));
     byId.forEach((t, id) => t.classList.toggle("cited", s.supported_by.includes(id)));
     const first = s.supported_by.map((id) => byId.get(id)).find(Boolean);
-    if (first && window.matchMedia("(max-width: 760px)").matches) first.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (first && window.matchMedia("(max-width: 900px)").matches) first.scrollIntoView({ block: "nearest" });
   };
+  let section = "";
   for (const s of item.note) {
-    const li = el("li", { class: s.verdict, tabindex: "0" });
-    li.append(el("span", { class: "section" }, s.section), el("br"));
-    li.append(el("span", { class: `badge ${s.verdict}` }, VERDICT[s.verdict]));
-    if (s.planted) li.append(el("span", { class: "badge planted" }, "planted mistake"));
-    else if (s.verdict === "flagged") li.append(el("span", { class: "badge planted" }, "false alarm: this sentence is correct"));
-    li.append(document.createTextNode(s.text));
-    const why = s.reasons.length ? s.reasons.join("; ") : "numbers, drugs and negatives match the cited turns";
-    li.append(el("span", { class: "why" }, `Cites turn ${s.supported_by.join(", ") || "none"}: ${why}`));
+    if (s.section !== section) { section = s.section; note.append(sectionItem(section)); }
+    const tag = s.planted ? "This is the planted mistake." :
+      (s.verdict === "flagged" ? "False alarm: this sentence is correct." : "");
+    const li = sentenceItem(s, { note: tag });
     li.addEventListener("click", () => select(li, s));
     li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(li, s); } });
     note.append(li);
