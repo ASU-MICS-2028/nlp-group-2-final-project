@@ -83,3 +83,20 @@ Checked 2026-12-17 by Nana. Sources: reading list (Koenecke 2020/2024, Goddard 2
 | 1 | 3.7, docs/decisions.md | ADR-12 is still "proposed" although every note run used it. Nana: ask the team to accept it and mark ADR-3 superseded. | minor | |
 | 2 | 00, 06 | Twi results appear as "TBD (T2)" in the abstract and conclusion (PR #39); fill when T2 lands. | blocks final | yes (PR #45: T2/T3 numbers from evidence/t2-t3-twi-asr.txt; also §3.6 and §4) |
 | 3 | §3.3, §6 | "made held-out accents worse" (0.5154 to 0.6263) has no interval. Re-drawing speakers gives a paired change of +0.1109 [-0.1240, +0.3592], p = 0.41, not distinguishable from zero (evidence/v2-fairness.md). Suggest "the point estimate got worse" or cite the interval. Raised by Opei 2026-12-17. | honesty | fixed 2026-12-18 by Opei: §3.3, abstract and conclusion now say the held-out rise is not significant once speakers are re-drawn |
+| 3 | §3.3, §6 | "made held-out accents worse" (0.5154 to 0.6263) has no interval. Re-drawing speakers gives a paired change of +0.1109 [-0.1240, +0.3592], p = 0.41, not distinguishable from zero (evidence/v2-fairness.md). Suggest "the point estimate got worse" or cite the interval. Raised by Opei 2026-12-17. | honesty | |
+
+## Nana's own sections (abstract, intro, §2 notes subsection, §3.1, §3.2, §3.5, conclusion), checked by Elise
+Checked 2026-12-18 by Elise (with Claude) on the #47 branch (report-length at be7a848), since that is the text going into
+the PDF. Numbers recomputed against evidence/e3-640-compare.txt, v2-fairness.md, t2-t3-twi-asr.txt,
+n1-llm-notes-scored.txt, v4-grounding-planted.md, v3-handcheck.md and e1-test-set-counts.md; script counts recounted
+from data_scripts/consultations/ (115 turns: 76 en, 30 tw, 9 mixed; 124 key facts). All match: 0.434; 0.373 to 0.284;
+0.515 to 0.626 with "not significant"; Twi 6.62, 0.587, 0.449 [0.417, 0.486], 500 clips / 82 speakers; 220 notes;
+fact recall 0.76 to 0.63 [0.58, 0.68]; N2 flags 2.7% and 10.1%; Table 3; 26 of 84 (31%); 8 of 8; 11 of 11 flags true.
+Literature: the Sanni sentence says "affect", which matches the abstract page (aclanthology.org/2025.naacl-long.426).
+Van Veen 45% / 36% was not re-opened today.
+
+| # | Where | Issue | Severity | Fixed? |
+|---|---|---|---|---|
+| 1 | 00 abstract; §3.2 | "360 clips from six accents ... lowers WER on those accents from 0.373 to 0.284" and §3.2 "251 clips from accents we fine-tune on": the six training accents are twi, yoruba, zulu, setswana, igbo, hausa (experiments/log.md E3), but the 251-clip group is ghana (twi 58, akan 26, akan (fante) 32) + yoruba, igbo, hausa (evidence/v2-fairness.md). So 58 of the 251 clips are Akan/Fante, never trained on, and zulu/setswana are not in the test set. Suggest: "lowers WER from 0.373 to 0.284 on 251 test clips from four of the training accents and two related Ghanaian accents (Akan, Fante)". The same label is in §3.3 (Perfect) and the evidence file. | honesty | |
+| 2 | 00, §2, §3.1, §3.2, §3.5, 06 | Headers still say "checked by: nobody yet". Change to "checked by: Elise, 2026-12-18" once row 1 is fixed. | minor | |
+| 3 | §2 notes, line 23 | "AI scribes are in wide use (Tierney et al., 2024)": the source is one health system's rollout; "in use at scale in at least one large health system" is safer. Optional. | minor | |

@@ -55,7 +55,7 @@ Cover rule (kept from Prosit 3): if someone can't work, their backup covers. Add
 absent person's name in brackets on their rows, and write "(X covering Y)" in the PR title. How we work together:
 [docs/team-workflow.md](docs/team-workflow.md).
 
-Cover notes: 2026-12-17 (Perfect covering Elise): Elise has not been reachable since the morning and #27 (T2) has had no push since 06:33, so Perfect runs T2 on the T1 test set from branch `t2-twi-covering-elise`, reusing Elise's `mms_model.py` (#27). If Elise comes back, tell Perfect before starting T2 again.
+Cover notes: 2026-12-17 (Perfect covering Elise): Elise has not been reachable since the morning and #27 (T2) has had no push since 06:33, so Perfect runs T2 on the T1 test set from branch `t2-twi-covering-elise`, reusing Elise's `mms_model.py` (#27). If Elise comes back, tell Perfect before starting T2 again. 2026-12-18: Opei ran T2 and T3 on Colab (evidence/t2-t3-twi-asr.txt) and Elise is back, so Perfect's cover ended; the T2 branch is not needed.
 
 ## Phases at a glance
 
@@ -145,14 +145,14 @@ marked sections, as the brief requires.
 
 | ID | Report section (brief's weight) | Owner | Blocked-by | Done-when | Status |
 |---|---|---|---|---|---|
-| R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | doing (2026-12-17: draft 1 in report/sections/01-problem.md, AI draft; 3 claims marked *(check)* until Sanni 2025 and Wiafe 2025 are read) |
-| R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | doing (2026-12-17: Ghanaian-language speech subsection drafted by Elise with AI; other three subsections and "The gap we fill" still empty) 2026-12-18 (Opei): "African-accented clinical ASR", "Fairness in speech technology" and "The gap we fill" drafted from reading-list sources; all four subsections now have text; trimmed for the page limit. |
-| R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | doing (2026-12-17: 3.6 Results and 3.7 Limitations draft 1 by Opei with Claude in report/sections/03-solution-evaluation.md; 3.1-3.5 owners to write; 2026-12-17: §3.6 draft 2 with Tables 3-4 and Figure 2; §3.7 merged with Perfect's version) 2026-12-18 (Opei): §3.1–3.7 trimmed for the 4–7 page limit (every number kept with its evidence file); tables renumbered 1–5 with the Twi table added to report/figures. |
+| R1 | Problem identification (10%) | Elise | P0.6 | drafted, every claim cited | done (2026-12-18, tidied by Perfect: drafted in report/sections/01-problem.md, AI draft; no *(check)* marker is left in the text, checked by: nobody yet; Elise to confirm) |
+| R2 | Literature review (15%) | all, split by area | P0.6 | drafted, reputable and current sources | done (2026-12-18, tidied by Perfect: all four subsections and "The gap we fill" have text, sources are abstract-checked not read in full, checked by: nobody yet; history: Ghanaian-language speech subsection drafted by Elise with AI; other three subsections and "The gap we fill" still empty) 2026-12-18 (Opei): "African-accented clinical ASR", "Fairness in speech technology" and "The gap we fill" drafted from reading-list sources; all four subsections now have text; trimmed for the page limit. | 
+| R3 | Solution and evaluation (50%) | each owner writes their part; Opei joins results | Phase 5 | every number links to evidence | done (2026-12-18, tidied by Perfect: §3.1-3.7 all drafted; Perfect re-checked the numbers in §3.3-3.7 and the abstract against evidence/ in a read-through; Nana's pass 1 is R6; history: 3.6 Results and 3.7 Limitations draft 1 by Opei with Claude in report/sections/03-solution-evaluation.md; 3.1-3.5 owners to write; 2026-12-17: §3.6 draft 2 with Tables 3-4 and Figure 2; §3.7 merged with Perfect's version) 2026-12-18 (Opei): §3.1–3.7 trimmed for the 4–7 page limit (every number kept with its evidence file); tables renumbered 1–5 with the Twi table added to report/figures. | 
 | R4 | Ethical analysis (10%) | Opei | V5 | drafted | done (2026-12-18, Opei): all slots filled including Twi (#45); trimmed to the page limit (#47); header set to final |
-| R5 | Each member's contribution | all | none | one paragraph each | doing 2026-12-18 (Opei): Perfect, Nana and Opei lines written and shortened; Elise's line still empty (needs Elise). |
+| R5 | Each member's contribution | all | none | one paragraph each | done (2026-12-18): four lines in report/sections/05-contributions.md (Elise's merged in #49; Perfect, Nana and Opei lines shortened by Opei, #47). |
 | R6 | Integrator checks (every claim vs evidence), writing quality (10%) | Nana (Elise checks Nana's sections) | R1–R5 | report/integrator-checks.md all fixed | doing (2026-12-17: pass 1 on main 64bac16: §1, §2 Twi, §3.3, §3.7, §4 checked, numbers recomputed; 23 rows (2 of them "ok"), 6 block the final PDF, mostly §4 slots and Twi TBDs; report/integrator-checks.md) |
 | R7 | Slides and presentation | Nana + all | R3 | deck in slides/ | todo |
-| R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | doing (2026-12-17: pass 1 on main, evidence/r8-repo-check.md: tests pass, no secrets/audio/personal data, README fixed; re-run after the final merge; second sign-off: nobody yet) |
+| R8 | Code organisation check (5%): README current, tests pass, no secrets | Elise, second person signs off | all | note in this table | doing (2026-12-17: pass 1 on main, evidence/r8-repo-check.md; 2026-12-18: pass 2 on main 7a771e0: 323 passed, 9 skipped after adding openpyxl to requirements.txt; no secrets, data or big files; README map fixed. Re-run after #46, #47, #49 and #50 merge; second sign-off: nobody yet) |
 
 ## Cut order if time runs short (cut from the bottom first)
 
@@ -168,12 +168,12 @@ through the Twi fallback above, and then the report gives Twi zero-shot results 
 | Code on GitHub, organised (rubric 5%) | Elise | repo URL in README; R8 sign-off | todo |
 | GitHub link on page 1 of the report | Nana | report PDF | todo |
 | Report 4–7 pages, required sections clearly marked | Nana | report PDF | todo |
-| Problem identification (10%) | Elise | report/sections/01-problem.md | todo |
-| Literature review (15%) | all | report/sections/02-literature.md | todo |
-| Solution and evaluation (50%) | all | report/sections/03-solution-evaluation.md + evidence/ | todo |
-| Ethical analysis (10%) | Opei | report/sections/04-ethics.md | todo |
-| Each member's contribution | all | report/sections/05-contributions.md | todo |
+| Problem identification (10%) | Elise | report/sections/01-problem.md | drafted, merged (2026-12-18); see R1 |
+| Literature review (15%) | all | report/sections/02-literature.md | drafted, merged (2026-12-18); see R2 |
+| Solution and evaluation (50%) | all | report/sections/03-solution-evaluation.md + evidence/ | drafted, merged (2026-12-18); see R3 |
+| Ethical analysis (10%) | Opei | report/sections/04-ethics.md | drafted, merged (2026-12-18); see R4 |
+| Each member's contribution | all | report/sections/05-contributions.md | drafted, merged (2026-12-18); see R5 |
 | Writing quality (10%) | Nana (integrator) | report/integrator-checks.md all fixed | todo |
 | Report uploaded to Canvas | Nana | Canvas receipt screenshot in evidence/ | todo |
 | Presentation / viva prep (if required; ask the lecturer) | each | learnings/<area>.md | todo |
-| Final repo check (no secrets, README and PLAN current) | Elise, second person signs off | note in this table | doing (pass 1, evidence/r8-repo-check.md) |
+| Final repo check (no secrets, README and PLAN current) | Elise, second person signs off | note in this table | doing (pass 2, evidence/r8-repo-check.md; second sign-off still missing) |

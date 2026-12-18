@@ -32,7 +32,7 @@ We compare Whisper-small as released with the same model fine-tuned with LoRA (H
 
 Table 1. English WER. Source: evidence/e3-640-compare.txt. Lower is better.
 
-**What this shows.** Fine-tuning helped the accents it saw, but not the set overall (paired change +0.0149 [-0.0883, +0.1270], p = 0.794), and the held-out WER rose from 0.515 to 0.626, but not significantly once speakers are re-drawn (+0.111 [-0.124, +0.359], p = 0.407; evidence/v2-fairness.md). This is a negative result for generalising from a few accents. **Why: repetition loops.** Transcripts more than twice the reference length (zero-shot 12 clips, LoRA 8 with 1,043 inserted words; evidence/e3-640-loops.txt) drive the overall number: without them (a sensitivity check only) WER is 0.3854 zero-shot against 0.3340 LoRA, and 0.4161 against 0.4048 on held-out accents. The 205-clip pilot pointed the other way (0.3141 vs 0.2783; evidence/e3-compare.txt). Model: huggingface.co/pea257/whisper-small-lora-afrispeech-clinical.
+**What this shows.** Fine-tuning helped the accents it saw, but not the set overall (paired change +0.0149 [-0.0923, +0.1282], p = 0.818, speakers re-drawn; evidence/v2-fairness.md), and the held-out WER rose from 0.515 to 0.626, but not significantly once speakers are re-drawn (+0.111 [-0.124, +0.359], p = 0.407; evidence/v2-fairness.md). This is a negative result for generalising from a few accents. **Why: repetition loops.** Transcripts more than twice the reference length (zero-shot 12 clips, LoRA 8 with 1,043 inserted words; evidence/e3-640-loops.txt) drive the overall number: without them (a sensitivity check only) WER is 0.3854 zero-shot against 0.3340 LoRA, and 0.4161 against 0.4048 on held-out accents. The 205-clip pilot pointed the other way (0.3141 vs 0.2783; evidence/e3-compare.txt). Model: huggingface.co/pea257/whisper-small-lora-afrispeech-clinical.
 ## 3.4 Twi ASR (Elise)
 
 *Draft 1 (2026-12-18), written by Opei from evidence/t2-t3-twi-asr.txt while covering T2/T3; checked by: nobody yet (Elise to check).*
@@ -47,7 +47,7 @@ Whisper has no Twi, so we compare two zero-shot models and one fine-tune on the 
 
 Table 2. Twi WER and CER. Source: evidence/t2-t3-twi-asr.txt; experiments/log.md rows T2-mms, T2-whisper, T3.
 
-**What this shows.** Whisper-small cannot transcribe Twi: it writes long English-like text (92,879 insertions). MMS works out of the box but gets more than half the words wrong, though most letters are right. Fine-tuning lowers WER by 0.137 [0.119, 0.155] and CER by 0.054 [0.047, 0.060],.
+**What this shows.** Whisper-small cannot transcribe Twi: it writes long English-like text (92,879 insertions). MMS works out of the box but gets more than half the words wrong, though most letters are right. Fine-tuning lowers WER by 0.137 [0.119, 0.155] and CER by 0.054 [0.047, 0.060]; both intervals exclude zero.
 ## 3.5 Notes and grounding (Nana)
 
 *Draft 2 (2026-12-17), checked by: nobody yet.*

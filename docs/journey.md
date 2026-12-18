@@ -526,6 +526,88 @@ With the Twi results in, the report finally had every section, and it was far to
 ### 2026-12-18 · Opei (Evaluation) · Closing the loose ends in PLAN before the PDF
 Before the final PDF I went through PLAN.md and the report to see what was still open. My ethics section had every slot filled once the Twi run landed, but its header still said it was waiting for T2, so I set it to final and marked R4 done. The integrator row about the §4 Twi slot was still open for the same reason, and I closed it with the numbers it now cites. I1, the one-command pipeline, was never built: the web app runs transcript to note to flags and its Record button adds speech, but the ASR runs live in separate notebooks, so we marked I1 cut and wrote down why rather than leave it "todo". P0.9 turned out to be done, since every one of us has a merged PR. What I learned: a status line that is out of date reads like unfinished work to a marker, so the tidy-up matters as much as the last result.
 
+### 2026-12-18 · Elise (Twi ASR) · Catching up and writing my contribution line
+I came back to find that Perfect and Opei had covered T2 and T3 while I could not be reached, using my MMS adapter and
+the T1 test split (PR #45). I had started a T3 subset script on a local branch; it duplicated work that was already
+merged, so I did not push it. I wrote my line in the contributions section, kept short to match the trimmed lines in
+#47, and it says plainly that the Twi runs were done by teammates covering me. What I learned: when you go quiet in a
+sprint, check the PLAN cover notes and merged PRs first, before starting the next task on your own branch.
+
+### 2026-12-18 · Elise (Twi ASR) · Checking Nana's report sections (R6)
+My R6 job is to check the integrator's own sections, since nobody checks the checker otherwise. I checked them on
+Opei's #47 branch, because that trimmed text is what goes into the PDF. I re-traced every number to its evidence file
+and recounted the script turns and facts myself; they all matched. The one problem was a label: the abstract says the
+fine-tune lowered WER "on those [six] accents", but the 251-clip group it quotes includes 58 Akan and Fante clips that
+were never trained on, and two training accents are not in the test set at all. The number is right, the words around
+it are not. I also caught, earlier today, that #47's §1 still called UGSpeechData "the largest" Akan set and said ASR
+errors "make summaries worse", which our sources do not show; I asked Opei to soften both. What I learned: a correct
+number can still carry a wrong claim if its group name is loose, so check what a group contains, not just its value.
+
+### 2026-12-18 · Elise (Twi ASR) · Repo check, pass 2 (R8)
+The team needed the repo check before submission, so I ran it on main as it stood instead of waiting for the last
+four PRs. I used a fresh virtual environment built only from requirements.txt, and that is what found the real gap: my
+own T1 manifest tests were quietly skipped, because openpyxl was never added to requirements.txt (my pass-1 run had it
+installed by hand). I added it, and the suite went from 315 passed to 323 passed. Secrets, data files, big files and
+personal data all came back clean, now and in history. The README map was missing the notebooks and .github folders,
+and it described src/pipeline as if it worked, when it only holds an empty __init__.py; I fixed all three. What I
+learned: a skipped test can look like a pass, so read the skip reasons, and test from a fresh install, not your own
+machine.
+
+### 2026-12-18 · Perfect (English ASR) · Opei did the Twi runs, and a merge of mine that doubled the contribution lines
+I came back to the repo on Friday morning, the deadline day, because Opei said the Twi part was done. It was: Opei
+had run T2 and T3 on a Colab T4 overnight (`evidence/t2-t3-twi-asr.txt`, merged in #45). On the 500-clip Twi test set
+the MMS Akan adapter scores WER 0.5865, Whisper-small cannot do Twi (6.62), and fine-tuning the adapter gives 0.4493, a
+drop of 0.137 with an interval that excludes zero when speakers are re-drawn. That ended my cover for Elise, so my
+Twi branch was never needed and I never downloaded the 7.66 GB archive. I updated the PLAN cover note to say so.
+
+I then reviewed and merged five more pull requests (#46, #47 from Opei; #49, #50, #51 from Elise) the same way as before:
+secrets scan, current `main` merged in, tests (320 passed, 8 skipped; 321 after #47). I read #47's new 3.3 and 3.7
+against the evidence and the numbers matched. One small inconsistency remains and is not mine to decide: 3.3 quotes the
+paired overall change with the clip-based interval (p = 0.794) while the results text uses the speaker-based one
+(p = 0.818).
+
+**What I got wrong.** My merge script keeps both sides when two branches edit the same file. That is right for logs
+and wrong for the contributions page: #47 had shortened the four bullets for the page limit, #49 still carried the old
+long ones, and the script kept both, leaving eight bullets and an "Elise: TBD". I only noticed when I printed the file
+after merging, which is why I now check merged files that are not logs. The fix keeps one bullet each (Elise's own, and
+the short ones for the other three). It is made on a branch and still needs a pull request.
+
+**What I learned.** A conflict script that never fails is not the same as a merge that is right. Files that are text
+the reader sees (the report) need a look after every merge, not only the tests.
+(Addendum, same day: the clip-based interval in 3.3 is replaced by the speaker-based one, +0.0149 [-0.0923, +0.1282],
+p = 0.818 from evidence/v2-fairness.md, so 3.3 and the results text agree. The clip-based figure stays in
+evidence/v2-fairness-640.md as the earlier run. Contributions page: all four bullets short, as decided with Perfect.)
+
+### 2026-12-18 · Perfect (English ASR) · Reading the whole report once, and a clean build so no draft text reaches the PDF
+With the pull requests merged, I read the merged report on `main` from the abstract to the conclusion and re-checked its
+numbers against `evidence/`. The English and Twi tables, the speaker-based fairness table, the grounding figures (0.973
+and 0.766, 26 of 84) and the error-propagation table all matched their files. What did not match was not a number but
+leftover working text: every section file still carries its "Every claim cites a source we read... Results stay TBD"
+line, owner and status lines, "checked by: nobody yet" labels and HTML comments, and section 3's header still said
+"3.1-3.5 skeleton". Section 3.4 also ended in ",." after the CER interval.
+
+**What we did about it.** I fixed the 3.4 typo directly. I did not delete the "checked by: nobody yet" labels from the
+source files, because the team rule says an AI draft keeps that label until a person confirms it, and erasing it
+would hide that nobody had. Instead I wrote `report/build_clean.py`, which joins the sections and drops those lines and
+comments into `report/build/report-clean.md` (git-ignored) without touching the sources. Running it left no draft
+marker in the output. It counts 4,424 words in total and about 3,690 without the source lists, of which about 385 are
+table cells. At roughly 500 to 650 words a page that suggests 6 to 7 pages, but I could not build a real page count here
+(no Word, pandoc or LaTeX), so that estimate is unconfirmed: Nana has to check it in the real build.
+
+**What I learned.** "All numbers match" is not the same as "ready to hand in". The things a marker sees first (a status
+line, a "TBD" sentence) are the things we least thought about. **Still open:** the real page count, whether anyone has
+read the literature drafts, and the 3.2 consultation counts, which I did not verify against the scripts.
+
+### 2026-12-18 · Perfect (English ASR) · Making PLAN say what is true
+Before the PDF, PLAN.md still described a project that was less finished than the repo was. R1, R2, R3 and R5 said
+"doing" while their text was merged, R5 even said Elise's line was empty after #49 had added it, and the deliverables
+checklist listed the five report sections as `todo`. A marker reading PLAN would think we had not finished. I checked
+each row against the files first: all four R rows and the five section rows have merged text, so I changed them to
+`done`, with the real caveats kept in the cell (AI drafts, abstracts checked but papers not read in full, "checked by:
+nobody yet", Elise to confirm R1). I left P0.2, P0.3 and P0.6 alone: every ADR is still "proposed" and the reading
+list has no "read by" names, so calling them done would claim something the files do not show. I also left R6, R7, R8,
+the PDF, the page count and the Canvas upload, which are not finished. **What I learned:** a status table is part of
+the evidence, so it can be wrong in both directions, and the safe fix is to change only what a file proves.
 ### 2026-12-18 · Opei (Evaluation) · Letting the grounding check read Twi, and testing an LLM judge against it
 The grounding check could not read Twi, so almost a third of the true note sentences came back "unverifiable". We had
 only measured the best case, using the scripts' own English translations. Today we ran the realistic version: Gemini
