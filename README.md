@@ -48,7 +48,6 @@ consultation audio (doctor turns in English, patient turns in Twi / English)
 | `src/asr_english/` | English ASR: fine-tuning, inference, accent analysis | Perfect |
 | `src/asr_twi/` | Twi ASR: baselines, fine-tuning, inference | Elise |
 | `src/notes/` | Note generation and the grounding check (each sentence linked to transcript turns, ADR-8) | Nana |
-| `src/pipeline/` | Meant to join ASR and notes into one run; only `__init__.py` so far (I1 not built) | Nana |
 | `src/evaluation/` | WER/CER (carried over from Prosit 3), medical-term, fairness and note metrics | Opei |
 | `app/` | Project web app: pages in `app/public`, FastAPI backend `app/main.py`, copies of our code in `app/lib` (ADR-11, ADR-13) | Nana |
 | `tests/` | pytest suite for everything in `src/` and `app/` | everyone |
