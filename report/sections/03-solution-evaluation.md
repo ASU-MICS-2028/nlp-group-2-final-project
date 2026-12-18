@@ -1,6 +1,6 @@
 # 3. Solution and evaluation
 
-Owner: Perfect, Elise, Nana, Opei · Page budget: 3 · Status: skeleton
+Owner: Perfect, Elise, Nana, Opei · Page budget: 3 · Status: 3.6-3.7 draft 1 (Opei); 3.1-3.5 skeleton
 
 Every claim cites a source we read or an evidence file. Results stay TBD until they exist.
 
@@ -54,7 +54,7 @@ Source: evidence/e3-640-compare.txt, evidence/e2-640-zeroshot.summary.txt, evide
 
 | Stress setting, tiers a+b (all 10 scripts) | Precision | Recall |
 |---|---|---|
-| Unverifiable counted as pass | 0.974 | 0.809 (38/47) |
+| Unverifiable counted as pass | 0.973 | 0.766 (36/47) |
 | Unverifiable counted as flag | 0.620 | 0.936 |
 | Twi read through the English gloss (oracle) | 0.896 | 0.915 |
 
@@ -64,15 +64,64 @@ Three details qualify these figures. Tier a's recall (10/47) is an artefact: it 
 
 **Behaviour on generated notes.** N2 flags 2.7% of sentences on clean transcripts and 10.1% at E2's measured WER of 0.43. Of 20 sentences sampled from cases in which a check fired, all 11 flagged by N2 were in fact correct (evidence/v3-handcheck.md). Six were triggered by a drug name or number garbled in the transcript, four by the negation rule (for example "so you do not forget", or a garbled question that made the Twi "daabi" appear to deny the patient's period), and one by low word overlap. The one wrong sentence reproduced a recognition error ("cannot drink" heard as "cannot stool") and passed, because N2 can only be as reliable as the transcript it checks against. We therefore report precision and recall from the planted set only and leave the invented-content rate of generated notes as not measured.
 ## 3.6 Results (Opei)
-### RQ1 accuracy: TBD table
-### RQ2 fairness: TBD table + plot
-### RQ3 safety: TBD error-propagation and grounding tables
+
+Draft 2 (2026-12-17, written with Claude; every number names its evidence file). All 95% intervals are percentile
+bootstraps (2,000 resamples, seed 42). For ASR they re-draw speakers, not clips, because clips from one speaker are not
+independent (evidence/v2-fairness.md); for notes they re-draw notes.
+
+### RQ1 accuracy: does fine-tuning reduce errors?
+
+Section 3.3 gives the English results (Table 1). Re-drawing speakers instead of clips widens the overall paired
+difference slightly, +0.0149 [-0.0923, +0.1282], still not distinguishable from zero. Twi ASR: [T2 result, PR #27].
+
+### RQ2 fairness: who does the system fail?
+
+| Group (E1 test set, 640 clips) | Speakers | WER zero-shot [95% CI] | WER LoRA [95% CI] |
+|---|---|---|---|
+| Ghana (twi, akan, fante) | 13 | 0.338 [0.275, 0.400] | 0.231 [0.184, 0.282] |
+| All accents with AfriSpeech train data (Ghana + 6) | 175 | 0.375 [0.342, 0.410] | 0.320 [0.269, 0.393] |
+| Held out (36 accents, no train data) | 62 | 0.515 [0.413, 0.641] | 0.626 [0.400, 0.866] |
+| Best-to-worst gap across the 8 groups | | 0.190 [0.123, 0.345] | 0.395 [0.247, 0.763] |
+
+Source: evidence/v2-fairness.md (Table 3; Figure 2 plots the same intervals). Zero-shot Whisper serves accents with no
+AfriSpeech training data worst. Fine-tuning makes our target users the best-served group: the paired change for
+Ghanaian speakers is -0.107 [-0.140, -0.071], and Hausa, Yoruba and Swahili also improve significantly. For held-out
+accents the point estimate gets worse (+0.111), but with only 62 speakers the interval [-0.124, +0.359] includes no
+change, so the doubling of the gap is a warning, not a measured effect. Within Ghana, Fante speakers score worst in
+both runs, but there are only 3 of them.
+
+![Figure 2](../figures/fig2-fairness.png)
+
+### RQ3 safety: how do recognition errors reach the note, and does grounding catch invented sentences?
+
+We cannot record patients, so we damage the gold transcripts of our 10 fictional consultations on purpose, at a
+chosen WER and with the mix of substitutions, deletions and insertions our own Whisper makes (ADR-9;
+evidence/x3-fact-survival-measured-mix.txt). Three numbers per error rate (Table 4):
+
+| WER | facts still readable in the transcript | facts in the LLM note | note sentences flagged by grounding |
+|---|---|---|---|
+| 0 (clean) | 1.000 | 0.758 [0.667, 0.843] | 2.7% |
+| 0.10 | 0.811 [0.763, 0.856] | 0.704 [0.659, 0.749] | 3.2% |
+| 0.43 (zero-shot WER) | 0.463 [0.409, 0.525] | 0.632 [0.584, 0.679] | 10.1% |
+| 0.45 (LoRA WER, its own mix) | 0.493 [0.433, 0.558] | 0.616 [0.555, 0.677] | 7.0% |
+
+(Notes: 220 by gemini-4-hydrogen, ADR-12, 0 failed; evidence/n1-llm-notes-scored.txt.) Transcript survival counts
+only the 67 of 124 facts an English word match can read; note recall counts all 124, so the two columns are not on
+the same base. Notes lose about a sixth of their facts at the error rates our models reach, and the model seems to
+repair some damage, since the note keeps more than the transcript shows (a hint, not a measured gap).
+
+Grounding quality on planted errors and on these notes is reported in 3.5: in the stress setting the check catches
+36 of 47 invented sentences with 1 false flag among 84 true ones (evidence/v4-grounding-planted.md), but on real notes
+every flag in our 20-sentence sample was a true sentence with a garbled drug name or number (evidence/v3-handcheck.md;
+AI-checked, reviewed by Nana). The flag rate in the table therefore tracks transcript damage, not invented content.
+
 ## 3.7 Limitations
 - **Speech data is not consultation audio.** English accuracy is measured on AfriSpeech-200 clips (read clinical and general text), not on real doctor-patient talk. Our fictional consultation scripts exist only as text, so the notes are generated from perfect transcripts or transcripts damaged by an error injector (ADR-9), not from audio we recorded. The injector is calibrated to our measured English WERs (0.43 and 0.45); it damages Twi turns in the same way as English ones and does not model real Twi speech errors (evidence/n1-llm-notes-scored.txt).
 - **One run, one machine.** Every WER is a single run on one Apple M4 laptop with no seeds, and we tuned nothing in the LoRA fine-tune. The 205-clip pilot and the 640-clip set gave different overall pictures for the same model (3.3), so the English results depend on which clips are scored.
-- **Intervals are too narrow.** Our bootstrap intervals resample clips, not speakers (evidence/v2-fairness-640.md). Clips from the same speaker are not independent, so the true uncertainty is larger. Accent groups with 5 clips are noisy, and the best-to-worst accent gaps lean high because best and worst are picked from the same data.
+- **Few speakers per accent.** Clips from the same speaker are not independent, so the per-accent intervals in evidence/v2-fairness-640.md, which resample clips, are too narrow. The group table in 3.6 resamples speakers instead (evidence/v2-fairness.md), which widens the intervals, but 38 of our 45 accents have 5 or fewer speakers (Twi 6, Fante 3; evidence/e1-640-speakers.csv). Best-to-worst gaps lean high because best and worst are picked from the same data.
 - **Repetition loops are not controlled.** A few runaway transcripts move overall WER a lot (3.3). We did not add a decoding-time guard, and the loop-free numbers are a sensitivity check, not a result.
-- **The note evaluator is not a human.** It marks about 35% of sentences "unsupported" even in notes from clean transcripts, because true advice that is not on the gold-fact list counts as unsupported, so we report no invented-content rate. The 20-sentence check of the evaluator covers a sample drawn where a check fired, not a random sample (evidence/v3-handcheck.md).
-- **Model choice for the notes is a proposal.** The note generator uses a Gemini model chosen in ADR-12, which is still "proposed", and we could not independently verify the model names. Notes from a different model could score differently.
+- **The note evaluator is not a human.** It marks about 35% of sentences "unsupported" even in notes from clean transcripts, because true advice that is not on the gold-fact list counts as unsupported, so we report no invented-content rate. The 20-sentence check of the evaluator covers a sample drawn where a check fired, not a random sample (evidence/v3-handcheck.md); it was judged by an AI (Claude) and reviewed by one team member, not by a clinician.
+- **Model choice for the notes is a proposal.** The note generator uses the Gemini model chosen in ADR-12 (gemini-4-hydrogen), which is still "proposed"; notes from a different model or prompt could score differently.
+- **The medical term list was mined from AfriSpeech dev and test transcripts,** so drug recall on the test set is optimistic.
 - **Licences limit what we can share.** AfriSpeech-200 (CC BY-NC-SA 4.0) and UGSpeechData (CC BY-NC-ND 4.0) restrict redistribution and commercial use, so we publish summary tables, not per-clip Twi transcripts, and the model is research-only (evidence/DATA-LICENCE.md).
 - **Twi:** [pending T2: state here whether a Twi WER was measured, on which test set and with which model; if not, say so plainly].
